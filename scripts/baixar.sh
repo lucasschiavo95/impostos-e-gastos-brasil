@@ -9,7 +9,7 @@ ANO=${ANO:-$(date +%Y)}
 MES=$(date +%Y%m)
 
 baixar() { # url destino
-  curl -fsSL --retry 4 --retry-delay 5 --retry-all-errors -m 180 -o "$2.parte" "$1" && mv "$2.parte" "$2"
+  curl -fsSL --connect-timeout 10 --retry 4 --retry-delay 5 --retry-all-errors -m 180 -o "$2.parte" "$1" && mv "$2.parte" "$2"
 }
 export -f baixar
 
@@ -17,7 +17,7 @@ export -f baixar
 relatorio_receita() {
   local base=https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal ano mes achado links
   for ano in "$ANO" $((ANO - 1)); do
-    links=$(for inicio in 0 20; do curl -sSL --retry 4 --retry-all-errors -m 60 "$base/$ano?b_start:int=$inicio"; done | grep -oE "$base/$ano/[^\"/]*anexo[^\"/]*\.xlsx" || true)
+    links=$(for inicio in 0 20; do curl -sSL --connect-timeout 10 --retry 4 --retry-all-errors -m 60 "$base/$ano?b_start:int=$inicio"; done | grep -oE "$base/$ano/[^\"/]*anexo[^\"/]*\.xlsx" || true)
     for mes in dez nov out set ago jul jun mai abr mar fev jan; do
       achado=$(grep -m1 -E -- "-$mes-?$ano" <<< "$links" || true)
       if [ -n "$achado" ]; then echo "$achado"; return; fi
