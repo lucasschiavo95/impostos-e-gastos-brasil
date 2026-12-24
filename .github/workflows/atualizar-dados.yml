@@ -1,0 +1,40 @@
+# Toda segunda: baixa as bases, remonta site/dados/contas.json, confere e testa. Só publica se tudo passar.
+# As mudanças de impostos (site/dados/mudancas.json) são escritas à mão e não mudam aqui.
+name: Atualizar dados
+on:
+  schedule:
+    - cron: "43 11 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", "testes/**"]
+permissions:
+  contents: write
+concurrency:
+  group: atualizar-dados
+jobs:
+  atualizar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: scripts/baixar.sh
+      - run: python3 scripts/montar_dados.py
+      - run: python3 scripts/testar_dados.py
+      - name: Testar o site
+        working-directory: testes
+        run: |
+          npm install --no-fund --no-audit
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Publicar se algo mudou
+        if: github.event_name != 'push'
+        run: |
+          git add site/dados/contas.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza os dados do orçamento"
+          git push

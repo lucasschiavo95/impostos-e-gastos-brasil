@@ -1,0 +1,42 @@
+/* Cálculos e formatos, sem mexer na página (testados em testes/util.test.mjs). */
+const nf = (c) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+const N0 = nf(0), N1 = nf(1), N2 = nf(2);
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+// Os dados estão em milhões de reais
+export function reais(mi) {
+  const a = Math.abs(mi), s = mi < 0 ? '−' : '';
+  if (a >= 999950) return `${s}R$ ${N2.format(a / 1e6)} trilhões`.replace(/^(−?R\$ 1,\d+) trilhões/, '$1 trilhão');
+  if (a >= 99950) return `${s}R$ ${N0.format(a / 1e3)} bilhões`;
+  if (a >= 999.5) return `${s}R$ ${N1.format(a / 1e3)} ${a < 1950 ? 'bilhão' : 'bilhões'}`;
+  return `${s}R$ ${N0.format(a)} ${Math.round(a) === 1 ? 'milhão' : 'milhões'}`;
+}
+export const curto = (mi) => reais(mi).replace(/ trilh(ão|ões)/, ' tri').replace(/ bilh(ão|ões)/, ' bi').replace(/ milh(ão|ões)/, ' mi');
+export const pct = (v, casas = 1) => `${nf(casas).format(v)}%`;
+export const comSinal = (v) => (Math.abs(v) < 0.05 ? '0,0%' : `${v > 0 ? '+' : '−'}${pct(Math.abs(v))}`);
+export const variacao = (antes, depois) => (antes > 0 ? (depois / antes - 1) * 100 : null);
+
+export function dataLonga(iso) { // 2026-12-17 ou 2026-11
+  const [a, m, d] = iso.split('-').map(Number);
+  return d ? `${d === 1 ? '1º' : d} de ${MESES[m - 1]} de ${a}` : `${MESES[m - 1]} de ${a}`;
+}
+export const soma = (l) => l.reduce((s, v) => s + v, 0);
+
+// Nomes de programas vêm em maiúsculas e sem acento
+export function frase(s) {
+  const t = s.replace(/\s*\((LEI|CF)[^)]*\)?/gi, '').toLowerCase().trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+// Marcas redondas para o eixo, de zero até passar do máximo
+export function marcas(max, n = 4) {
+  if (!(max > 0)) return [0, 1];
+  const bruto = max / n, p = 10 ** Math.floor(Math.log10(bruto));
+  const passo = [1, 2, 2.5, 5, 10].find((m) => m * p >= bruto) * p;
+  const l = [];
+  for (let v = 0; v < max + passo * 0.999; v += passo) l.push(+v.toPrecision(12));
+  return l;
+}
+export function filtrar(lista, { ano, sentido, quem }) {
+  return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || m.sentido === sentido) && (quem === 'todos' || m.quem.includes(quem)));
+}

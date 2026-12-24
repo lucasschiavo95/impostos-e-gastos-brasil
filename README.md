@@ -1,1 +1,54 @@
-# impostos-e-gastos-brasil
+# Impostos e gastos do Brasil
+
+Site gratuito e de código aberto que mostra, em linguagem comum:
+
+- **O que muda nos impostos:** as alíquotas que subiram e desceram em 2026 e as que sobem e descem em 2027, com a norma e o link de cada uma.
+- **Arrecadação:** quanto cada tributo federal rende, desde 2019.
+- **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
+- **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
+- **Transparência:** emendas parlamentares e a parte sigilosa do cartão corporativo.
+
+O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build.
+
+## Como rodar
+
+```bash
+scripts/baixar.sh
+```
+
+```bash
+python3 scripts/montar_dados.py && python3 scripts/testar_dados.py
+```
+
+```bash
+python3 -m http.server -d site 8000
+```
+
+Testes: `cd testes && npm install && npm test`.
+
+## De onde vêm os dados
+
+| Dado | Fonte |
+|---|---|
+| Orçamento, receitas, emendas e cartão | Portal da Transparência (CGU) |
+| Inflação (IPCA) | IBGE, tabela 1737 do Sidra |
+| Conferência dos totais | Tesouro Nacional, relatório fiscal (RREO) no Siconfi |
+| Mudanças de impostos | Texto das leis, páginas oficiais e Agência Brasil, conferidos à mão |
+
+## Como atualizar as mudanças de impostos
+
+Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
+campos e atualize `conferido_em`. O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
+última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
+GitHub (`.github/workflows/atualizar-dados.yml`).
+
+## Cuidados na leitura
+
+- Os gastos cobrem o Poder Executivo federal. Congresso, Judiciário e Ministério Público ficam de fora.
+- A amortização da dívida fica separada: quase toda ela é dívida antiga trocada por nova.
+- Verba que cai ao longo do ano nem sempre é corte: pode ser previsão refeita ou dinheiro que mudou de programa.
+- A arrecadação do Portal da Transparência fica cerca de 3% abaixo da publicada pelo Tesouro em 2025.
+
+## Licença
+
+Código sob [licença MIT](LICENSE). Dados montados pelo projeto sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br).

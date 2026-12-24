@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impostos e gastos do Brasil</title>
+  <meta name="description" content="Que impostos sobem e descem em 2027, quanto cada um arrecada, para onde vai o dinheiro do governo federal e o que foi cortado do orçamento. Dados oficiais, com a fonte de cada número.">
+  <meta property="og:title" content="Impostos e gastos do Brasil">
+  <meta property="og:description" content="Que impostos sobem e descem, para onde vai o dinheiro e o que foi cortado. Com a fonte de cada número.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173f5f'/%3E%3Cpath d='M10 24V9m-4 4 4-4 4 4M22 8v15m-4-4 4 4 4-4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo"><div class="topo-dentro">
+    <a class="marca" href="#">Impostos e gastos do Brasil</a>
+    <nav aria-label="Seções">
+      <a href="#impostos">O que muda</a>
+      <a href="#arrecadacao">Arrecadação</a>
+      <a href="#gastos">Gastos</a>
+      <a href="#cortes">Cortes</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#metodo">Método</a>
+    </nav>
+  </div></header>
+
+  <div class="capa"><div class="capa-dentro">
+    <h1>O que muda nos impostos em 2027 e para onde vai o dinheiro</h1>
+    <p class="lede" id="lede">Carregando os dados…</p>
+    <div class="placar">
+      <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"></ul></div>
+      <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"></ul></div>
+    </div>
+    <p class="nota">Projeto independente, sem vínculo com o governo. Cada mudança traz a fonte e o link para conferir. <span id="conferido"></span></p>
+    <noscript><p>Os números precisam de JavaScript, que está desligado neste navegador.</p></noscript>
+  </div></div>
+
+  <main id="conteudo" tabindex="-1">
+    <section id="impostos" class="secao">
+      <h2>Impostos: o que sobe e o que desce</h2>
+      <p class="sub">Laranja sobe, azul desce. Isso indica a direção da alíquota, não se a mudança é boa ou ruim. O preço final depende também de quanto as empresas repassam.</p>
+      <div class="controles">
+        <fieldset class="grupo" id="f-ano"><legend>Quando</legend></fieldset>
+        <fieldset class="grupo" id="f-sentido"><legend>Direção</legend></fieldset>
+        <label class="campo">Quem sente <select id="f-quem"></select></label>
+      </div>
+      <p class="nota" id="contagem" role="status"></p>
+      <ul class="mudancas" id="lista"></ul>
+    </section>
+
+    <section id="arrecadacao" class="secao">
+      <h2>Quanto cada imposto arrecada</h2>
+      <p class="sub">Só tributos federais. ICMS, IPVA, ISS e IPTU vão para estados e municípios e não aparecem aqui. Toque num imposto para ver a evolução.</p>
+      <div class="dupla">
+        <div class="painel">
+          <label class="campo">Ano <select id="r-ano"></select></label>
+          <p class="leitura" id="r-leitura"></p>
+          <ul class="barras" id="r-barras"></ul>
+        </div>
+        <div class="painel">
+          <h3 id="r-titulo"></h3><p class="nota" id="r-sub"></p>
+          <div class="grafico" id="r-grafico"></div>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="r-tabela"></div></details>
+          <p class="fonte">Fonte: Portal da Transparência (CGU), receitas do governo federal até <span class="d-receita"></span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gastos" class="secao">
+      <h2>Para onde vai o dinheiro</h2>
+      <p class="sub">Despesas do Poder Executivo federal por área. A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento.</p>
+      <div class="dupla">
+        <div class="painel">
+          <div class="controles">
+            <label class="campo">Ano <select id="g-ano"></select></label>
+            <label class="caixa"><input type="checkbox" id="g-divida"> Incluir amortização da dívida</label>
+          </div>
+          <p class="leitura" id="g-leitura"></p>
+          <ul class="barras" id="g-barras"></ul>
+          <button type="button" id="g-mais">Mostrar todas as áreas</button>
+        </div>
+        <div class="painel">
+          <h3 id="g-titulo"></h3><p class="nota" id="g-sub"></p>
+          <div class="grafico" id="g-grafico"></div>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="g-tabela"></div></details>
+          <p class="nota">A amortização fica de fora porque, na maior parte, é dívida antiga trocada por dívida nova: não é dinheiro novo saindo. Os juros entram.</p>
+          <p class="fonte">Fonte: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cortes" class="secao">
+      <h2>Cortes no orçamento</h2>
+      <p class="sub" id="c-intro"></p>
+      <div class="cartoes" id="c-cartoes"></div>
+      <div class="painel">
+        <h3>Ministérios em <span class="ano-atual"></span>: verba aprovada e verba de agora</h3>
+        <p class="nota">Compara o orçamento aprovado no começo do ano com o que vale hoje, sem contar a dívida e a reserva de contingência. A última coluna compara o valor aprovado com o do ano anterior, já descontada a inflação; no celular, arraste a tabela para o lado.</p>
+        <div class="controles">
+          <label class="campo">Ordenar por <select id="c-ordem">
+            <option value="queda">Maior perda no ano</option>
+            <option value="alta">Maior ganho no ano</option>
+            <option value="tamanho">Tamanho do orçamento</option>
+          </select></label>
+          <button type="button" id="c-csv">Baixar CSV</button>
+        </div>
+        <div class="rolar"><table class="orgaos" id="c-orgaos"></table></div>
+        <button type="button" id="c-mais">Mostrar todos</button>
+      </div>
+      <div class="painel">
+        <h3>Programas que mais perderam e mais ganharam</h3>
+        <fieldset class="grupo" id="c-acoes-f"><legend class="so-leitor">Mostrar</legend></fieldset>
+        <div class="rolar"><table id="c-acoes"></table></div>
+        <p class="nota">Nem toda queda é corte. Em despesas obrigatórias, como aposentadorias, o valor muda porque a previsão foi refeita. Às vezes o dinheiro também passa de um programa para outro.</p>
+        <p class="fonte">Fonte: Portal da Transparência (CGU), orçamento até <span class="d-orcamento"></span>.</p>
+      </div>
+      <div id="orcamento-2027"></div>
+    </section>
+
+    <section id="transparencia" class="secao">
+      <h2>Transparência</h2>
+      <p class="sub">Dois gastos em que saber quem decidiu, e em quê, nem sempre é fácil.</p>
+      <div class="dupla">
+        <div class="painel">
+          <h3>Emendas parlamentares</h3>
+          <p class="nota">Verba que deputados e senadores escolhem onde aplicar. Valor reservado (empenhado) por ano, em bilhões de reais de <span class="mes-ipca"></span>.</p>
+          <div class="grafico" id="t-emendas"></div><ul class="legenda" id="t-legenda"></ul>
+          <p id="t-emendas-leitura"></p>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
+          <p class="fonte">Fonte: Portal da Transparência (CGU), emendas parlamentares.</p>
+        </div>
+        <div class="painel">
+          <h3>Cartão corporativo: quanto é sigiloso</h3>
+          <p class="nota">Parte do gasto no cartão de pagamento do governo federal em que a compra não é divulgada, por ano.</p>
+          <div class="grafico" id="t-cartao"></div>
+          <p id="t-cartao-leitura"></p>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="t-cartao-tabela"></div></details>
+          <p class="fonte">Fonte: Portal da Transparência (CGU), cartão de pagamento até <span class="d-cartao"></span>.</p>
+        </div>
+      </div>
+      <div class="painel">
+        <h3>Onde conferir você mesmo</h3>
+        <ul class="links">
+          <li><a href="https://portaldatransparencia.gov.br/">Portal da Transparência</a>: gastos, salários de servidores, contratos, viagens e emendas do governo federal.</li>
+          <li><a href="https://siconfi.tesouro.gov.br/">Siconfi</a>: contas de cada estado e município, no Tesouro Nacional.</li>
+          <li><a href="https://pncp.gov.br/">Portal Nacional de Contratações Públicas</a>: licitações e contratos da União, dos estados e dos municípios.</li>
+          <li><a href="https://falabr.cgu.gov.br/">Fala.BR</a>: pedido de informação pela Lei de Acesso à Informação. O órgão tem 20 dias para responder, prorrogáveis por mais 10.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="metodo" class="secao">
+      <h2>Como os números são feitos</h2>
+      <div class="painel">
+        <ul class="links">
+          <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O ICMS geral, o IPVA, o ISS e o IPTU mudam em cada estado ou cidade e não estão na lista. As que ainda dependem de decisão estão marcadas como em aberto.</li>
+          <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo. Congresso, Judiciário e Ministério Público ficam de fora.</li>
+          <li><b>Repasses:</b> "Encargos especiais" é uma área do orçamento que mistura dívida e transferências. O site separa juros, amortização, repasses a estados e municípios e o resto.</li>
+          <li><b>Inflação:</b> os gráficos ao longo do tempo estão em reais de <span class="mes-ipca"></span>, corrigidos pelo IPCA médio de cada ano.</li>
+          <li><b>Ano em curso:</b> <span class="ano-atual"></span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
+          <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
+        </ul>
+        <p class="nota">Este site informa, mas não substitui um contador. Antes de decidir com base numa alíquota, leia a norma indicada.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div>Impostos e gastos do Brasil. Código sob licença MIT; dados do projeto sob CC BY 4.0. Veja também <a href="https://segurancapublicabr.vercel.app/">Segurança pública no Brasil</a>.</div></footer>
+  <div class="dica" id="dica" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

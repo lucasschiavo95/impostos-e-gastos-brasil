@@ -1,0 +1,154 @@
+/* Elementos, dica, barras, linhas, colunas e tabelas. */
+import { marcas } from './util.js';
+
+export const $ = (s) => document.querySelector(s);
+export function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  e.append(...filhos.filter((f) => f != null));
+  return e;
+}
+const svg = (tag, attrs = {}, texto) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (texto != null) e.textContent = texto;
+  return e;
+};
+
+export function mostrarDica(ev, titulo, itens) {
+  const d = $('#dica');
+  d.replaceChildren(el('strong', { text: titulo }), ...itens.map(({ cor, texto }) => {
+    const i = cor && el('i'); if (i) i.style.background = cor;
+    return el('div', {}, i, texto);
+  }));
+  d.hidden = false;
+  const { offsetWidth: w, offsetHeight: h } = d;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  d.style.left = `${Math.max(8, x)}px`; d.style.top = `${Math.max(8, y)}px`;
+}
+const esconder = () => { $('#dica').hidden = true; };
+addEventListener('scroll', esconder, { passive: true });
+function ligarDica(no, fn) {
+  no.addEventListener('pointermove', fn);
+  no.addEventListener('pointerdown', fn);
+  no.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') esconder(); });
+}
+
+// Desenha agora e de novo quando a largura muda
+const desenhos = new WeakMap();
+const observador = new ResizeObserver((l) => l.forEach(({ target }) => {
+  const d = desenhos.get(target);
+  if (d && Math.abs(d.w - target.clientWidth) > 3) { d.w = target.clientWidth; d.fn(); }
+}));
+function desenhar(no, fn) {
+  desenhos.set(no, { w: no.clientWidth, fn });
+  observador.observe(no);
+  fn();
+}
+
+// itens: [{nome, valor, cheia, oca, etiqueta}]; cheia e oca na mesma escala
+export function barras(no, itens, { ativo, aoEscolher }) {
+  const max = Math.max(...itens.map((i) => Math.max(i.cheia, i.oca ?? 0)));
+  no.replaceChildren(...itens.map((i) => {
+    const larg = (v) => `width:${Math.max(0, (v / max) * 100).toFixed(2)}%`;
+    return el('li', {}, el('button', { type: 'button', 'aria-pressed': String(i.nome === ativo), title: i.dica, onclick: () => aoEscolher(i.nome) },
+      el('span', { class: 'nome' }, i.nome, i.etiqueta ? el('span', { class: 'etiqueta', text: i.etiqueta }) : null),
+      el('span', { class: 'valor', text: i.valor }),
+      el('span', { class: 'trilho', 'aria-hidden': 'true' },
+        i.oca != null ? el('span', { class: 'oca', style: larg(i.oca) }) : null, el('span', { class: 'cheia', style: larg(i.cheia) }))));
+  }));
+}
+
+function eixos(no, h, m, pontos, max, formato) {
+  const w = no.clientWidth;
+  const s = svg('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img' });
+  const ms = marcas(max), topo = ms.at(-1);
+  const y = (v) => h - m.b - (v / topo) * (h - m.t - m.b);
+  for (const v of ms) {
+    s.append(svg('line', { x1: m.l, x2: w - m.r, y1: y(v), y2: y(v), class: v ? 'grade' : 'base' }));
+    s.append(svg('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, v ? formato(v) : formato(0).replace(/ mi$/, '')));
+  }
+  return { s, w, y };
+}
+const nomeAno = (p, i, n, w) => (w / n < 34 && (n - 1 - i) % 2 ? '' : w / n < 46 && n > 8 ? `’${p.ano.slice(2)}` : p.ano);
+
+// Uma série por ano; o ano em curso, ainda incompleto, sai tracejado
+export function linha(no, pontos, { formato, dica, rotulo, cor = 'var(--serie-2)' }) {
+  desenhar(no, () => {
+    const h = 260, m = { t: 26, r: 26, b: 26, l: 48 };
+    const { s, w, y } = eixos(no, h, m, pontos, Math.max(...pontos.map((p) => p.v)), formato);
+    s.setAttribute('aria-label', rotulo);
+    const x = (i) => m.l + 12 + (i * (w - m.l - m.r - 12)) / Math.max(1, pontos.length - 1);
+    const cam = (l, de = 0) => l.map((p, i) => `${i ? 'L' : 'M'}${x(i + de)},${y(p.v)}`).join('');
+    const cheios = pontos.filter((p) => !p.parcial), n = cheios.length;
+    s.append(svg('path', { d: cam(cheios), fill: 'none', stroke: cor, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    if (n < pontos.length) s.append(svg('path', { d: cam(pontos.slice(n - 1), n - 1), fill: 'none', stroke: cor, 'stroke-width': 2, 'stroke-dasharray': '4 4' }));
+    pontos.forEach((p, i) => {
+      s.append(svg('circle', { cx: x(i), cy: y(p.v), r: 4, fill: p.parcial ? 'var(--painel)' : cor, stroke: p.parcial ? cor : 'var(--painel)', 'stroke-width': 2 }));
+      s.append(svg('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, nomeAno(p, i, pontos.length, w - m.l - m.r)));
+    });
+    for (const i of new Set([0, n - 1])) s.append(svg('text', { x: x(i), y: y(pontos[i].v) - 11, 'text-anchor': i ? 'middle' : 'start', class: 'forte' }, formato(pontos[i].v)));
+    ligarDica(s, (ev) => {
+      const cx = ev.clientX - s.getBoundingClientRect().left;
+      const i = pontos.reduce((a, _, j) => (Math.abs(x(j) - cx) < Math.abs(x(a) - cx) ? j : a), 0);
+      mostrarDica(ev, pontos[i].ano + (pontos[i].parcial ? ' (até agora)' : ''), dica(pontos[i]));
+    });
+    no.replaceChildren(s);
+  });
+}
+
+// Colunas empilhadas. series: [{nome, cor}], pontos: [{ano, partes: {nome: v}, parcial}]
+export function colunas(no, pontos, series, { formato, rotulo, dica, maximo, rotulos }) {
+  desenhar(no, () => {
+    const h = 270, m = { t: 22, r: 4, b: 26, l: 42 };
+    const total = (p) => series.reduce((a, x) => a + (p.partes[x.nome] ?? 0), 0);
+    const { s, w, y } = eixos(no, h, m, pontos, maximo ?? Math.max(...pontos.map(total)), formato);
+    s.setAttribute('aria-label', rotulo);
+    const passo = (w - m.l - m.r) / pontos.length, larg = Math.min(34, passo * 0.68);
+    pontos.forEach((p, i) => {
+      const cx = m.l + passo * (i + 0.5);
+      const g = svg('g');
+      let base = 0;
+      for (const x of series) {
+        const v = p.partes[x.nome] ?? 0;
+        const alt = y(base) - y(base + v);
+        if (alt > 0.3) g.append(svg('rect', { x: cx - larg / 2, width: larg, y: y(base + v) + (base + v < total(p) - 1e-9 ? 1 : 0), height: Math.max(0.5, alt - 1), fill: x.cor, opacity: p.parcial ? 0.6 : 1 }));
+        base += v;
+      }
+      if (rotulos?.(p, i)) g.append(svg('text', { x: cx, y: y(base) - 7, 'text-anchor': 'middle', class: 'forte' }, formato(base)));
+      g.append(svg('text', { x: cx, y: h - 6, 'text-anchor': 'middle' }, nomeAno(p, i, pontos.length, w - m.l - m.r)));
+      g.append(svg('rect', { x: cx - passo / 2, width: passo, y: 0, height: h, fill: 'transparent' }));
+      ligarDica(g, (ev) => mostrarDica(ev, p.ano + (p.parcial ? ' (até agora)' : ''), dica(p)));
+      s.append(g);
+    });
+    no.replaceChildren(s);
+  });
+}
+
+export function tabela(no, cabecalho, linhas, legenda) {
+  const t = no.tagName === 'TABLE' ? no : el('table');
+  t.replaceChildren(
+    ...(legenda ? [el('caption', { class: 'so-leitor', text: legenda })] : []),
+    el('thead', {}, el('tr', {}, ...cabecalho.map((c) => el('th', { scope: 'col', text: c })))),
+    el('tbody', {}, ...linhas.map((l) => el('tr', {}, ...l.map((c, i) => {
+      const cel = el(i ? 'td' : 'th', i ? {} : { scope: 'row' });
+      cel.append(c);
+      return cel;
+    })))));
+  if (t !== no) no.replaceChildren(t);
+}
+
+export function baixarCSV(nome, linhas) {
+  const esc = (v) => (/[";\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const url = URL.createObjectURL(new Blob([`\ufeff${linhas.map((l) => l.map(esc).join(';')).join('\r\n')}`], { type: 'text/csv;charset=utf-8' }));
+  el('a', { href: url, download: nome }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

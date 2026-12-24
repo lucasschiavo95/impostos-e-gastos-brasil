@@ -1,0 +1,597 @@
+{
+ "conferido_em": "2026-12-24",
+ "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos, bets e parte dos investimentos pagam mais. Quem ganha até R$ 60 mil por ano fica livre do imposto de renda na declaração.",
+ "mudancas": [
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "CBS, o novo imposto federal sobre o consumo",
+   "depois": "10,4%",
+   "texto": "Entra no lugar do PIS e da Cofins e incide sobre quase tudo que se compra. A alíquota de referência é 10,5%, menos 0,1 ponto em 2027 e 2028 para abrir espaço ao IBS. Remédios, escola e alimentos têm redução ou alíquota zero, conforme a lista da lei. Combustíveis seguem regra própria.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "Resolução do Senado 61/2026 e LC 214/2025, art. 347",
+   "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html",
+   "placar": [
+    "CBS sobre o consumo",
+    "10,4%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "acaba",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "PIS e Cofins",
+   "antes": "até 9,25% sobre a receita",
+   "depois": "fim",
+   "texto": "As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "LC 214/2025, art. 542",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+   "placar": [
+    "PIS e Cofins",
+    "fim"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "desce",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "IPI",
+   "antes": "varia por produto",
+   "depois": "0% para quase tudo",
+   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm produção incentivada na Zona Franca de Manaus. Cigarros, bebidas e veículos também pagam IPI até o Imposto Seletivo começar.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é regra; a lista de exceções estava em consulta pública até 9 de dezembro",
+   "norma": "Receita Federal, dezembro de 2026",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027",
+   "placar": [
+    "IPI da maioria dos produtos",
+    "0%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
+   "depois": "varia por produto",
+   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, apostas e minérios. O governo calibrou as alíquotas para equivaler ao IPI que esses produtos já pagavam. Loterias pagam 0,5%. Minérios ficam em zero até o fim de 2027.",
+   "quando": "2 de fevereiro de 2027",
+   "situacao": "Já é lei; veio de medida provisória e entrou na Lei 15.588/2026",
+   "norma": "Ministério da Fazenda e MP 1.399/2026",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria"
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "IBS, o novo imposto de estados e municípios",
+   "depois": "0,1%",
+   "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "LC 214/2025, art. 344",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2027,
+   "sentido": "desce",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Imposto de renda na declaração anual",
+   "antes": "pagava acima do limite da tabela",
+   "depois": "zero até R$ 60 mil por ano",
+   "texto": "É a primeira declaração com a nova isenção. Quem ganhou até R$ 60 mil em 2026 não paga; entre R$ 60 mil e R$ 88,2 mil há desconto, que diminui conforme a renda sobe. No desconto em folha, a regra vale desde janeiro de 2026.",
+   "quando": "Declaração entregue em 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.270/2025, art. 11-A",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html",
+   "placar": [
+    "IR de quem ganha até R$ 60 mil/ano",
+    "zero"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "LCI, LCA e outros investimentos isentos",
+   "antes": "isento",
+   "depois": "5% do rendimento",
+   "texto": "Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos até 31 de dezembro de 2026 continuam isentos.",
+   "quando": "Títulos emitidos a partir de 1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.588/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
+   "placar": [
+    "Rendimento de LCI e LCA",
+    "0 → 5%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo"
+   ],
+   "titulo": "ICMS da gasolina",
+   "antes": "R$ 1,57",
+   "depois": "R$ 1,64 por litro",
+   "texto": "O valor é fixo por litro e igual em todo o país. São 7 centavos a mais, se o posto repassar tudo.",
+   "quando": "1º de fevereiro de 2027",
+   "situacao": "Aprovado pelos estados",
+   "norma": "Convênio ICMS, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
+   "placar": [
+    "ICMS da gasolina, por litro",
+    "+ R$ 0,07"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "ICMS do diesel",
+   "antes": "R$ 1,17",
+   "depois": "R$ 1,30 por litro",
+   "texto": "São 13 centavos a mais por litro. Como o diesel move caminhões e ônibus, pode pesar no frete e na passagem.",
+   "quando": "1º de fevereiro de 2027",
+   "situacao": "Aprovado, mas os estados ainda avaliavam um tratamento diferente para o diesel",
+   "norma": "Convênio ICMS, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
+   "placar": [
+    "ICMS do diesel, por litro",
+    "+ R$ 0,13"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo"
+   ],
+   "titulo": "ICMS do gás de cozinha",
+   "antes": "R$ 1,47",
+   "depois": "R$ 1,54 por quilo",
+   "texto": "Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado.",
+   "quando": "1º de fevereiro de 2027",
+   "situacao": "Aprovado pelos estados",
+   "norma": "Convênio ICMS, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
+   "placar": [
+    "ICMS do botijão de 13 kg",
+    "+ R$ 0,91"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "INSS patronal de 17 setores",
+   "antes": "10% da folha",
+   "depois": "15% da folha",
+   "texto": "Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei; mantida pelo STF em abril de 2026",
+   "norma": "Decisão do STF, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027",
+   "placar": [
+    "INSS da folha de 17 setores",
+    "10 → 15%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Bets",
+   "antes": "13%",
+   "depois": "14% da receita",
+   "texto": "É a parte que as casas de apostas entregam ao governo depois de pagar os prêmios. Sobe para 15% em 2028.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "LC 224/2025, art. 9º",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html",
+   "placar": [
+    "Imposto das bets",
+    "13 → 14%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "CSLL dos bancos",
+   "antes": "20%",
+   "depois": "25% do lucro",
+   "texto": "É a contribuição sobre o lucro, cobrada além do imposto de renda da empresa.",
+   "quando": "Abril de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.588/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
+   "placar": [
+    "CSLL dos bancos",
+    "20 → 25%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "CIDE-Digital, sobre as big techs",
+   "depois": "5% da receita no Brasil",
+   "texto": "Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.",
+   "quando": "Abril de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.588/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
+   "placar": [
+    "CIDE das big techs",
+    "5%"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Corte nos benefícios fiscais",
+   "antes": "corte de 10%",
+   "depois": "corte de 20%",
+   "texto": "Empresas com desconto de imposto perdem mais uma parte dele. Na prática, pagam mais. A lei prevê exceções.",
+   "quando": "1º de janeiro de 2027 no imposto de renda; 90 dias depois da lei nas contribuições",
+   "situacao": "Já é lei",
+   "norma": "LC 239/2026, Ministério do Planejamento",
+   "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Quais produtos continuam com IPI",
+   "depois": "lista final não publicada",
+   "texto": "A Receita divulgou listas preliminares dos produtos que manterão IPI para proteger a Zona Franca de Manaus. Até a data desta conferência, a lista definitiva não tinha sido encontrada.",
+   "quando": "Deveria valer em 1º de janeiro de 2027",
+   "situacao": "Consulta pública encerrada em 9 de dezembro",
+   "norma": "Receita Federal, dezembro de 2026",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Tabela mensal do imposto de renda de 2027",
+   "depois": "ainda não publicada",
+   "texto": "Até a data desta conferência, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.",
+   "quando": "Sem data",
+   "situacao": "Sem mudança anunciada",
+   "norma": "Receita Federal, tabelas de 2026",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+   "ano": 2026,
+   "sentido": "desce",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Imposto de renda no salário",
+   "antes": "cobrança bem abaixo de R$ 5 mil",
+   "depois": "zero até R$ 5 mil por mês",
+   "texto": "Quem ganha até R$ 5 mil por mês deixou de pagar. Entre R$ 5 mil e R$ 7.350 há desconto, que diminui conforme o salário sobe.",
+   "quando": "1º de janeiro de 2026",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.270/2025, tabela da Receita",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+   "ano": 2026,
+   "sentido": "novo",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Dividendos acima de R$ 50 mil por mês",
+   "antes": "isento",
+   "depois": "10% na fonte",
+   "texto": "Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior.",
+   "quando": "1º de janeiro de 2026",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.270/2025",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "novo",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Imposto mínimo para renda alta",
+   "depois": "até 10%",
+   "texto": "Quem recebe mais de R$ 600 mil por ano, somando tudo, passa a ter um piso de imposto. Ele começa perto de zero e chega a 10% a partir de R$ 1,2 milhão.",
+   "quando": "Renda de 2026, acertada na declaração de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.270/2025, art. 16-A",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "acaba",
+   "quem": [
+    "pessoas",
+    "consumo"
+   ],
+   "titulo": "\"Taxa das blusinhas\"",
+   "antes": "20%",
+   "depois": "0% até US$ 50",
+   "texto": "O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de 2027, a CBS também incide sobre importados.",
+   "quando": "2026",
+   "situacao": "Já é lei; o governo diz que a taxa não volta em 2027",
+   "norma": "Conversão da MP 1.357/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Juros sobre capital próprio",
+   "antes": "15%",
+   "depois": "17,5%",
+   "texto": "É uma das formas de a empresa distribuir lucro aos sócios e acionistas. O imposto é retido na fonte.",
+   "quando": "1º de janeiro de 2026",
+   "situacao": "Já é lei",
+   "norma": "LC 224/2025, art. 8º",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Bets",
+   "antes": "12%",
+   "depois": "13% da receita",
+   "texto": "É a parte que as casas de apostas entregam ao governo depois de pagar os prêmios. Sobe de novo em 2027 e em 2028.",
+   "quando": "1º de abril de 2026",
+   "situacao": "Já é lei",
+   "norma": "LC 224/2025, art. 9º",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "CSLL das fintechs",
+   "antes": "9%",
+   "depois": "12% do lucro",
+   "texto": "Vale para instituições de pagamento e outras empresas financeiras que pagavam a alíquota comum. Vai a 15% em 2028. As financeiras pagam 17,5% e passam a 20% em 2028.",
+   "quando": "1º de abril de 2026",
+   "situacao": "Já é lei",
+   "norma": "LC 224/2025, art. 7º",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Primeiro corte nos benefícios fiscais",
+   "antes": "benefício inteiro",
+   "depois": "corte de 10%",
+   "texto": "Reduziu descontos de imposto de vários setores. No lucro presumido, aumentou em 10% a margem usada no cálculo, só sobre a receita que passa de R$ 5 milhões por ano.",
+   "quando": "A partir de janeiro de 2026",
+   "situacao": "Já é lei",
+   "norma": "LC 224/2025, art. 4º",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  }
+ ],
+ "contencao": {
+  "texto": "Quando a receita vem abaixo do esperado ou os gastos sobem demais, o governo segura parte da verba. Contingenciar é esperar o dinheiro entrar; bloquear é abrir espaço para despesa obrigatória que cresceu. As duas coisas podem ser desfeitas.",
+  "cartoes": [
+   {
+    "titulo": "Verba segurada em 2026",
+    "numero": "R$ 12,6 bi",
+    "texto": "R$ 12,3 bilhões contingenciados e R$ 0,3 bilhão bloqueado. Eram R$ 3,4 bilhões a mais dois meses antes.",
+    "fonte": "Planejamento, 25/11/2026",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/novembro/governo-reduz-contencao-das-despesas-em-r-3-4-bilhoes-para-r-12-6-bilhoes-em-2026"
+   },
+   {
+    "titulo": "Economia de gastos prevista para 2027",
+    "numero": "R$ 60 bi",
+    "texto": "É a estimativa para o pacote fiscal aprovado no fim de 2026. Outros R$ 10 bilhões viriam de impostos.",
+    "fonte": "Agência Brasil",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/entenda-o-que-muda-com-o-pacote-de-ajuste-fiscal"
+   },
+   {
+    "titulo": "Gatilho se a dívida crescer",
+    "numero": "−30%",
+    "texto": "Se a dívida subir em relação ao PIB, o custeio administrativo e o Fundo Eleitoral perdem 30%. As emendas perdem 10%.",
+    "fonte": "Emenda Constitucional 143",
+    "url": "https://www.gov.br/sri/pt-br/noticias/congresso-nacional-promulga-emenda-constitucional-143-e-fortalece-a-governanca-fiscal-e-o-equilibrio-das-contas-publicas"
+   }
+  ]
+ },
+ "nomes_acoes": {
+  "00SJ": {
+   "nome": "Benefícios do INSS",
+   "obrigatoria": true
+  },
+  "00AF": {
+   "nome": "Minha Casa Minha Vida: fundo para casas de baixa renda"
+  },
+  "0181": {
+   "nome": "Aposentadorias e pensões de servidores civis",
+   "obrigatoria": true
+  },
+  "8581": {
+   "nome": "Estrutura dos postos de saúde"
+  },
+  "0265": {
+   "nome": "Proagro: seguro de pequenos produtores",
+   "obrigatoria": true
+  },
+  "00W2": {
+   "nome": "Pé-de-Meia: poupança do ensino médio"
+  },
+  "0281": {
+   "nome": "Crédito barato para a agricultura familiar (Pronaf)"
+  },
+  "00T1": {
+   "nome": "Obras em ruas e vias urbanas"
+  },
+  "00NY": {
+   "nome": "Subsídio à conta de luz"
+  },
+  "0A84": {
+   "nome": "Financiamento a exportações (Proex)"
+  },
+  "00WY": {
+   "nome": "Polícias e bombeiros do Distrito Federal",
+   "obrigatoria": true
+  },
+  "21BW": {
+   "nome": "Bônus de aposentados da Receita e do Trabalho",
+   "obrigatoria": true
+  },
+  "0023": {
+   "nome": "Garantia de contratos habitacionais"
+  },
+  "00M2": {
+   "nome": "Garantia do crédito estudantil"
+  },
+  "0E53": {
+   "nome": "Caminho da Escola: ônibus escolares"
+  },
+  "0509": {
+   "nome": "Apoio à educação básica"
+  },
+  "00YA": {
+   "nome": "Financiamento de carros para motoristas de app e taxistas"
+  },
+  "00YY": {
+   "nome": "Subsídio ao diesel (MP 1.391)"
+  },
+  "00YO": {
+   "nome": "Subsídio ao diesel (MP 1.363)"
+  },
+  "0A53": {
+   "nome": "Royalties repassados a estados e municípios",
+   "obrigatoria": true
+  },
+  "00XF": {
+   "nome": "Crédito do Minha Casa Minha Vida"
+  },
+  "00XO": {
+   "nome": "Crédito a exportadores (Plano Brasil Soberano)"
+  },
+  "00Y6": {
+   "nome": "Financiamento de caminhões e ônibus"
+  },
+  "00IN": {
+   "nome": "BPC para pessoas com deficiência",
+   "obrigatoria": true
+  },
+  "8585": {
+   "nome": "Hospitais e exames do SUS (média e alta complexidade)"
+  },
+  "00YI": {
+   "nome": "Projetos de tecnologia para produtores rurais"
+  },
+  "00X8": {
+   "nome": "Empréstimo a companhias aéreas"
+  },
+  "0158": {
+   "nome": "Repasse ao BNDES",
+   "obrigatoria": true
+  },
+  "00QU": {
+   "nome": "Subsídio ao diesel (MP 1.340)"
+  },
+  "00YN": {
+   "nome": "Subsídio a combustíveis (MP 1.358)"
+  },
+  "0045": {
+   "nome": "Fundo de Participação dos Municípios",
+   "obrigatoria": true
+  },
+  "00ED": {
+   "nome": "Garantia de crédito a pequenas empresas (FGI-PEAC)"
+  }
+ },
+ "orcamento2027": {
+  "titulo": "O orçamento de 2027",
+  "texto": "O Congresso aprovou o orçamento em 17 de dezembro de 2026. Falta a sanção do presidente, que pode vetar partes. Do total de R$ 7,5 trilhões, R$ 2,2 trilhões são dívida antiga trocada por nova.",
+  "numeros": [
+   {
+    "titulo": "Saúde",
+    "numero": "R$ 283 bi",
+    "texto": "Verba aprovada para o ano."
+   },
+   {
+    "titulo": "Educação",
+    "numero": "R$ 214 bi",
+    "texto": "Verba aprovada para o ano."
+   },
+   {
+    "titulo": "Emendas parlamentares",
+    "numero": "R$ 57,4 bi",
+    "texto": "Mais R$ 11,3 bilhões em ações controladas pelo Executivo."
+   },
+   {
+    "titulo": "Salário mínimo",
+    "numero": "R$ 1.743",
+    "texto": "Valor previsto no orçamento."
+   },
+   {
+    "titulo": "Meta das contas",
+    "numero": "+ R$ 73,2 bi",
+    "texto": "Receita acima da despesa, sem contar os juros. A tolerância é de R$ 36,6 bilhões para mais ou para menos."
+   }
+  ],
+  "fonte": "Agência Brasil, 17/12/2026",
+  "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes"
+ }
+}
