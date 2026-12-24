@@ -61,6 +61,19 @@ def fatores_ipca():
 
 
 # ---------- despesa ----------
+def anos_prontos(anos):
+    """Tira o ano novo enquanto ele está quase vazio: em janeiro ainda não há orçamento aprovado nem gasto."""
+    def totais(ano):
+        t = [0.0, 0.0]
+        for r in ler(BRUTOS / 'orcamento' / f'{ano}.zip'):
+            t[0] += num(r[INICIAL])
+            t[1] += num(r[PAGO])
+        return t
+    novo, anterior = totais(anos[-1]), totais(anos[-2])
+    pronto = novo[0] > 0.5 * anterior[0] and novo[1] > 0.03 * anterior[1]
+    return anos if pronto else anos[:-1]
+
+
 NOMES_FUNCAO = {'Ciência e Tecnologia': 'Ciência e tecnologia'}
 
 
@@ -160,10 +173,16 @@ TIPO_EMENDA = {
 
 
 def emendas(atual):
-    """Por ano e tipo; no ano atual, também por área e por estado: [reservado, pago]."""
+    """Por ano e tipo; no último ano com verba reservada, também por área e por estado: [reservado, pago]."""
     E = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
     areas, estados = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0])
-    for r in ler(BRUTOS / 'emendas.zip'):
+    linhas = [r for r in ler(BRUTOS / 'emendas.zip') if r['Ano da Emenda'] <= str(atual)]
+    def reservado(ano):
+        return sum(num(r['Valor Empenhado']) for r in linhas if r['Ano da Emenda'] == str(ano))
+    if reservado(atual) < 0.02 * reservado(atual - 1):
+        atual -= 1
+    linhas = [r for r in linhas if r['Ano da Emenda'] <= str(atual)]
+    for r in linhas:
         destinos = [E[r['Ano da Emenda']][TIPO_EMENDA[r['Tipo de Emenda']]]]
         if r['Ano da Emenda'] == str(atual):
             destinos += [areas[r['Nome Função']], estados[r['UF'].strip().upper()]]
@@ -209,7 +228,7 @@ def cartao():
 
 
 def main():
-    anos = sorted(int(p.stem) for p in (BRUTOS / 'orcamento').glob('*.zip'))
+    anos = anos_prontos(sorted(int(p.stem) for p in (BRUTOS / 'orcamento').glob('*.zip')))
     atual = anos[-1]
     mes_ipca, fator = fatores_ipca()
     areas, orgaos, acoes, grupos = despesas(anos)
@@ -231,11 +250,13 @@ def main():
     ]
     todas.sort(key=lambda a: a['atual'] - a['inicial'])
 
+    data = data_do_zip(BRUTOS / 'orcamento' / f'{atual}.zip')
     dados = {
-        'atualizado': data_do_zip(BRUTOS / 'orcamento' / f'{atual}.zip'),
+        'atualizado': data,
+        'parcial': data[:4] == str(atual),
         'ultima_receita': ultima_rec,
         'mes_ipca': f'{mes_ipca[:4]}-{mes_ipca[4:]}',
-        'fator': {str(a): round(fator[str(a)], 5) for a in anos},
+        'fator': {str(a): round(fator.get(str(a), 1), 5) for a in anos},
         'anos': anos,
         # [inicial, atual, empenhado, pago], em milhões de reais da época
         'areas': {a: {k: [mi(x) for x in v] for k, v in areas[a].items()} for a in anos},

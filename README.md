@@ -44,13 +44,13 @@ Testes: `cd testes && npm install && npm test`.
 ## Como atualizar as mudanças de impostos
 
 Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
-campos e atualize `conferido_em`. O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
+campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
 GitHub (`.github/workflows/atualizar-dados.yml`).
 
 ## O que revisar todo ano
 
-- **Janeiro:** tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
+- **Janeiro:** sanção do orçamento em `mudancas.json`. Nas duas primeiras semanas o site segue em 2026; o ano novo entra sozinho quando houver orçamento e um mês de gastos. Revise as tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
 - **Março a abril:** carga tributária em `site/dados/contexto.json`, quando o Tesouro publica o boletim.
 - **Setembro:** renúncias fiscais em `site/dados/contexto.json`, com o projeto de orçamento.
 

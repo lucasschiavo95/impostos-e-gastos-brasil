@@ -1,4 +1,4 @@
-import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
+import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
 
@@ -32,7 +32,7 @@ function impostos(m) {
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
-        el('dt', { text: 'Quando' }), el('dd', { text: x.quando }),
+        el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
         el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }))));
   };
@@ -61,7 +61,10 @@ function impostos(m) {
     .map((x) => el('li', {}, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] }))));
   placar('#placar-sobe', GRUPOS.sobe);
   placar('#placar-desce', GRUPOS.desce);
-  $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.`;
+  const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
+  $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
+  $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
+    el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));
 
   const fonte = (x) => [`Fonte: `, el('a', { href: x.url, text: x.fonte }), '.'];
   tabela($('#i-cbs'), ['O que você compra', 'CBS'], m.cbs_faixas.linhas, 'CBS por tipo de compra em 2027');
@@ -97,11 +100,11 @@ function calculadora() {
 
 // Valor em reais do último mês do IPCA
 const real = (d, ano, v) => v * d.fator[ano];
-const ehParcial = (d, ano) => +ano === d.anos.at(-1);
+const ehParcial = (d, ano) => d.parcial && +ano === d.anos.at(-1);
 const bi = (v) => curto(v).replace('R$ ', '');
 
 // ---------- arrecadação ----------
-const FIM = { Cofins: 'acaba em 2027', 'PIS/Pasep': 'acaba em 2027', IPI: 'zera para quase tudo em 2027' };
+const FIM = { Cofins: 'acaba em março de 2027', 'PIS/Pasep': 'acaba em março de 2027', IPI: 'zera para quase tudo em março de 2027' };
 function arrecadacao(d) {
   const anos = Object.keys(d.receitas);
   let escolhido = 'Cofins';
@@ -214,17 +217,19 @@ function cortes(d, m) {
     ...l.map((o) => [o.nome, ...[o.ini, o.atual, o.pago, o.var, o.real].map((v) => (v == null ? '' : v.toFixed(1).replace('.', ',')))])]));
   pintar();
 
-  const acoes = (quais) => tabela($('#c-acoes'), ['Programa', 'Aprovado', 'Agora', 'Diferença'], d[quais].slice(0, 12).map((a) => {
+  // No começo do ano quase nada mudou: só entra diferença de pelo menos R$ 1 milhão
+  const mudou = (quais) => d[quais].filter((a) => (quais === 'quedas' ? a.inicial - a.atual : a.atual - a.inicial) >= 1).slice(0, 12);
+  const acoes = (quais) => { $('#c-acoes-vazio').hidden = mudou(quais).length > 0; $('#c-acoes').hidden = !mudou(quais).length; tabela($('#c-acoes'), ['Programa', 'Aprovado', 'Agora', 'Diferença'], mudou(quais).map((a) => {
     const n = m.nomes_acoes[a.cod];
     const nome = el('span', { title: frase(a.nome) }, n?.nome ?? frase(a.nome), n?.obrigatoria ? el('span', { class: 'etiqueta', text: 'obrigatória' }) : null, el('br'), el('span', { class: 'nota', text: nomeOrgao(a.orgao) }));
     return [nome, a.inicial ? curto(a.inicial) : 'não existia', curto(a.atual), seta(a.atual - a.inicial, curto(Math.abs(a.atual - a.inicial)))];
-  }), 'Programas com maior mudança de verba');
+  }), 'Programas com maior mudança de verba'); };
   botoes($('#c-acoes-f'), [['quedas', '▼ Perderam'], ['altas', '▲ Ganharam']], 'quedas', acoes);
   acoes('quedas');
 
   const o = m.orcamento2027;
   if (o) $('#orcamento-2027').replaceChildren(el('div', { class: 'painel' }, el('h3', { text: o.titulo }), el('p', { text: o.texto }),
-    el('div', { class: 'cartoes' }, ...o.numeros.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), el('p', { class: 'n', text: x.numero }), el('p', { text: x.texto })))),
+    el('div', { class: 'cartoes' }, ...o.numeros.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), el('p', { class: 'n', text: x.numero }), el('p', {}, x.texto, ...(x.url ? [' ', el('a', { href: x.url, text: x.fonte })] : []))))),
     el('p', { class: 'fonte' }, 'Fonte: ', el('a', { href: o.url, text: o.fonte }), '.')));
 }
 
@@ -240,7 +245,7 @@ function transparencia(d) {
     dica: (p) => [{ texto: `Total: ${reais(tot(p))}` }, ...TIPOS.filter((t) => p.partes[t.nome]).map((t) => ({ cor: t.cor, texto: `${t.nome}: ${curto(p.partes[t.nome])}` }))] });
   $('#t-legenda').replaceChildren(...TIPOS.map((t) => el('li', {}, el('i', { style: `background:${t.cor}` }), t.nome)));
   const ult = pts.at(-1), pix = 'Pix (transferências especiais)';
-  $('#t-emendas-leitura').textContent = `Em ${ult.ano}, até agora, foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`;
+  $('#t-emendas-leitura').textContent = `Em ${ult.ano}${ult.parcial ? ', até agora,' : ''} foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`;
   tabela($('#t-tabela'), ['Ano', ...TIPOS.map((t) => t.nome), 'Total'], pts.map((p) => [p.ano, ...TIPOS.map((t) => (p.partes[t.nome] ? curto(p.partes[t.nome]) : '–')), curto(tot(p))]), 'Emendas por ano e tipo');
 
   const naUF = d.emendas_uf, semEstado = ['MÚLTIPLO', 'SEM INFORMAÇÃO'], somaUF = soma(Object.values(naUF).map((v) => v[0]));
@@ -256,8 +261,18 @@ function transparencia(d) {
   colunas($('#t-cartao'), car, [{ nome: 's', cor: 'var(--serie-1)' }], { maximo: 100, formato: (v) => pct(v, 0), rotulo: 'Parte sigilosa do gasto no cartão corporativo por ano', rotulos: () => true,
     dica: (p) => [{ texto: `Sigiloso: ${reais(p.sig)}` }, { texto: `Total: ${reais(p.total)}` }] });
   const u = car.at(-1);
-  $('#t-cartao-leitura').textContent = `De janeiro a ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`;
+  $('#t-cartao-leitura').textContent = `${u.meses > 1 ? 'De janeiro a' : 'Em'} ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`;
   tabela($('#t-cartao-tabela'), ['Ano', 'Total', 'Sigiloso', 'Parte'], car.map((p) => [p.ano, curto(p.total), curto(p.sig), pct(p.partes.s)]), 'Cartão corporativo por ano');
+}
+
+// Tabela mais larga que a tela: dá para rolar também pelo teclado
+function rolaveis() {
+  const ver = (n) => {
+    const passa = n.scrollWidth > n.clientWidth + 1;
+    for (const [k, v] of Object.entries({ tabindex: '0', role: 'region', 'aria-label': n.querySelector('caption')?.textContent ?? 'Tabela' })) passa ? n.setAttribute(k, v) : n.removeAttribute(k);
+  };
+  const obs = new ResizeObserver((l) => l.forEach((e) => ver(e.target)));
+  document.querySelectorAll('.rolar').forEach((n) => obs.observe(n));
 }
 
 try {
@@ -265,7 +280,9 @@ try {
   $('#lede').textContent = m.abertura;
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
+  $('#m-parcial').hidden = !d.parcial;
   impostos(m); calculadora(); arrecadacao(d); peso(c); gastos(d); contas(d); cortes(d, m); transparencia(d);
+  rolaveis();
 } catch (e) {
   console.error(e);
   $('#lede').textContent = 'Não foi possível carregar os dados. Recarregue a página em alguns instantes.';

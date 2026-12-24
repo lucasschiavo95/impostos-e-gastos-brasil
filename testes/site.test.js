@@ -1,6 +1,7 @@
 // Abre o site em três formatos e confere: sem erro, sem rolagem lateral, filtros e gráficos funcionando.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
+const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const RAIZ = path.join(__dirname, '..', 'site'), FOTOS = process.env.FOTOS;
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const servidor = http.createServer((q, r) => {
@@ -47,6 +48,10 @@ const servidor = http.createServer((q, r) => {
     await p.selectOption('#g-ano', '2025'); await p.check('#g-divida');
     assert.match(await p.textContent('#g-barras li:first-child .nome'), /Amortização/);
     await p.click('#c-acoes-f button:nth-of-type(2)');
+    await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });
+    await p.evaluate(axe);
+    const falhas = await p.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`));
+    assert.deepEqual(falhas, [], `${nome}: acessibilidade`);
     assert.ok(!/NaN|undefined|null/.test(await p.innerText('body')), `${nome}: texto quebrado`);
     assert.deepEqual(erros, [], nome);
     if (nome === 'claro') { // Endereço compartilhado abre com os filtros

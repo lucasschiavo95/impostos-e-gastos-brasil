@@ -27,10 +27,11 @@ export -f baixar
   for serie in 13762 5793 5760 5727; do
     echo "https://api.bcb.gov.br/dados/serie/bcdata.sgs.$serie/dados?formato=json&dataInicial=01/01/2010 dados/brutos/bcb_$serie.json"
   done
-  # Conferência: o mesmo gasto e a mesma receita no relatório fiscal do Tesouro (último ano fechado)
-  for anexo in 01 02; do
-    echo "$SICONFI/rreo?an_exercicio=$((ANO - 1))&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%20$anexo&id_ente=1 dados/brutos/rreo_$anexo.json"
-  done
+  # Conferência: o mesmo gasto e a mesma receita no relatório fiscal do Tesouro (último ano publicado:
+  # o de dezembro só sai no fim de janeiro)
+  for ano in $((ANO - 2)) $((ANO - 1)); do for anexo in 01 02; do
+    echo "$SICONFI/rreo?an_exercicio=$ano&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%20$anexo&id_ente=1 dados/brutos/rreo_${ano}_$anexo.json"
+  done; done
 } | xargs -P 6 -L 1 bash -c 'baixar "$0" "$1" || echo "falhou: $0" >&2'
 
 # Cartão corporativo: um arquivo por mês; os meses mais recentes podem ainda não existir

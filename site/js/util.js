@@ -21,6 +21,12 @@ export function dataLonga(iso) { // 2026-12-17 ou 2026-11
   const [a, m, d] = iso.split('-').map(Number);
   return d ? `${d === 1 ? '1º' : d} de ${MESES[m - 1]} de ${a}` : `${MESES[m - 1]} de ${a}`;
 }
+// Quanto falta para uma mudança valer, no calendário de quem lê
+export function prazo(inicio, hoje = new Date()) {
+  const [a, m, d] = inicio.split('-').map(Number);
+  const dias = Math.round((Date.UTC(a, m - 1, d) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
+  return dias <= 0 ? 'já vale' : dias === 1 ? 'é amanhã' : `faltam ${dias} dias`;
+}
 export const soma = (l) => l.reduce((s, v) => s + v, 0);
 
 // Nomes de programas vêm em maiúsculas e sem acento

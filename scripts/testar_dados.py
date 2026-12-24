@@ -20,21 +20,22 @@ def conferir(ok, texto):
         erros.append(texto)
 
 
-def rreo(anexo):
-    return json.loads((RAIZ / f'dados/brutos/rreo_{anexo}.json').read_text())['items']
+def rreo(ano, anexo):
+    arq = RAIZ / f'dados/brutos/rreo_{ano}_{anexo}.json'
+    return json.loads(arq.read_text())['items'] if arq.exists() else []
 
 
-# 1. Despesa contra o relatório fiscal do Tesouro (RREO, anexo 2) do último ano fechado
-ano = str(d['anos'][-2])
+# 1. Despesa contra o relatório fiscal do Tesouro (RREO, anexo 2) do último ano fechado que já saiu
+ano = next((str(a) for a in reversed(d['anos']) if rreo(a, '01') and rreo(a, '02')), str(d['anos'][-2]))
 FUNCOES = {'Saúde': 'Saúde', 'Educação': 'Educação', 'Defesa Nacional': 'Defesa nacional', 'Assistência Social': 'Assistência social'}
 for oficial, nossa in FUNCOES.items():
-    t = sum(i['valor'] for i in rreo('02') if i['conta'] == oficial and i['coluna'].startswith('DESPESAS EMPENHADAS ATÉ')) / 1e6
+    t = sum(i['valor'] for i in rreo(ano, '02') if i['conta'] == oficial and i['coluna'].startswith('DESPESAS EMPENHADAS ATÉ')) / 1e6
     v = d['areas'][ano][nossa][2]
     conferir(t > 0 and abs(v / t - 1) < 0.01, f'{oficial} {ano}: site {v / 1e3:.1f} bi, Tesouro {t / 1e3:.1f} bi')
 
 # 2. Receita contra o RREO, anexo 1. O Portal não traz tudo: aceita até 5% de diferença
 CONTAS = {'ReceitaTributaria', 'ReceitaDeContribuicoes', 'ReceitaTributariaIntra', 'ReceitaDeContribuicoesIntra'}
-t = sum(i['valor'] for i in rreo('01') if i['cod_conta'] in CONTAS and i['coluna'].startswith('Até o Bimestre')) / 1e6
+t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in CONTAS and i['coluna'].startswith('Até o Bimestre')) / 1e6
 v = sum(d['receitas'][ano].values())
 conferir(t > 0 and abs(v / t - 1) < 0.05, f'Tributos {ano}: site {v / 1e3:.0f} bi, Tesouro {t / 1e3:.0f} bi')
 
@@ -48,7 +49,7 @@ for a in map(str, d['anos']):
 conferir(all(0 < c[1] < c[0] for c in d['cartao'].values()), 'Cartão: parte sigilosa menor que o total')
 
 for nome in ('emendas_area', 'emendas_uf'):
-    s1, s2 = sum(v[0] for v in d[nome].values()), sum(v[0] for v in d['emendas'][str(d['anos'][-1])].values())
+    s1, s2 = sum(v[0] for v in d[nome].values()), sum(v[0] for v in d['emendas'][max(d['emendas'])].values())
     conferir(abs(s1 - s2) < 3, f'Emendas do ano: soma de {nome} = soma por tipo')
 
 # 4. Contas públicas: resultado sem juros + juros = resultado final
@@ -71,6 +72,12 @@ for x in m['mudancas']:
     conferir(not faltam, f'{x.get("titulo")}: campos completos {faltam or ""}')
     conferir(x['sentido'] in ('sobe', 'novo', 'desce', 'acaba', 'aberto') and set(x['quem']) <= {'pessoas', 'consumo', 'empresas'}, f'{x["titulo"]}: categorias válidas')
     conferir(OFICIAL.match(x['url']) is not None, f'{x["titulo"]}: fonte oficial')
+for x in m['mudancas']:
+    if x.get('inicio'):
+        i = date.fromisoformat(x['inicio'])
+        mes = ('janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro')[i.month - 1]
+        conferir(x['quando'] == '2027' or mes in x['quando'], f'{x["titulo"]}: data de início bate com o texto')
+conferir(all(OFICIAL.match(u) for _, u in m['aviso']['fontes']), 'Aviso do topo: fontes oficiais')
 titulos = [(x['ano'], x['titulo']) for x in m['mudancas']]
 conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
 for nome in ('cbs_faixas', 'seletivo', 'boatos'):

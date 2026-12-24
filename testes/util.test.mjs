@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reais, curto, comSinal, variacao, dataLonga, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
+import { reais, curto, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
 import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
 test('valores em milhões viram texto', () => {
@@ -64,4 +64,10 @@ test('INSS por faixas, com teto', () => {
 });
 test('leitura do salário digitado', () => {
   for (const [t, v] of [['5000', 5000], ['5.000', 5000], ['R$ 5.000,50', 5000.5], ['5000.50', 5000.5], ['12.345.678', 12345678], ['abc', null], ['', null], ['-10', null]]) assert.equal(lerReais(t), v, t);
+});
+
+test('prazo até a mudança valer', () => {
+  assert.equal(prazo('2027-03-01', new Date(2026, 11, 24, 23, 50)), 'faltam 67 dias');
+  assert.equal(prazo('2027-03-01', new Date(2027, 1, 28, 0, 5)), 'é amanhã');
+  assert.equal(prazo('2027-03-01', new Date(2027, 2, 1)), 'já vale');
 });

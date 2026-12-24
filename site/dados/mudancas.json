@@ -1,6 +1,6 @@
 {
  "conferido_em": "2026-12-24",
- "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda recebem parte da CBS de volta.",
+ "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.",
  "mudancas": [
   {
    "ano": 2027,
@@ -12,14 +12,15 @@
    "titulo": "CBS, o novo imposto federal sobre o consumo",
    "depois": "10,4%",
    "texto": "Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O relator no Senado estima que as famílias paguem, em média, 7,1%.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já é lei",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Resolução do Senado 61/2026 e LC 214/2025, art. 347",
    "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html",
    "placar": [
     "CBS sobre o consumo",
     "10,4%"
-   ]
+   ],
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -32,14 +33,15 @@
    "antes": "até 9,25% sobre a receita",
    "depois": "fim",
    "texto": "As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já é lei",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "LC 214/2025, art. 542",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
    "placar": [
     "PIS e Cofins",
     "fim"
-   ]
+   ],
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -51,15 +53,16 @@
    "titulo": "IPI",
    "antes": "varia por produto",
    "depois": "0% para quase tudo",
-   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos também pagam IPI até o Imposto Seletivo começar, em 2 de fevereiro.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já é lei",
+   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
     "IPI da maioria dos produtos",
     "0%"
-   ]
+   ],
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -73,14 +76,15 @@
    "antes": "cobrado sobre o preço do seguro",
    "depois": "fim",
    "texto": "O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já está na Constituição",
+   "quando": "1º de março de 2027",
+   "situacao": "Já está na Constituição; acordo no STF adiou de janeiro para março",
    "norma": "EC 132/2023, em estudo publicado pela Fazenda",
    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf",
    "placar": [
     "IOF dos seguros",
     "fim"
-   ]
+   ],
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -93,14 +97,15 @@
    "titulo": "Cashback da CBS para famílias de baixa renda",
    "depois": "100% da CBS de volta em luz, água e gás",
    "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
-   "quando": "Compras feitas a partir de 1º de janeiro de 2027",
-   "situacao": "Já é lei",
+   "quando": "Compras feitas a partir de 1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
     "CBS da luz para baixa renda",
     "devolvida"
-   ]
+   ],
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -138,7 +143,8 @@
    "placar": [
     "Rendimento de LCI e LCA",
     "0 → 5%"
-   ]
+   ],
+   "inicio": "2027-01-01"
   },
   {
    "ano": 2027,
@@ -157,7 +163,8 @@
    "placar": [
     "ICMS da gasolina, por litro",
     "+ R$ 0,07"
-   ]
+   ],
+   "inicio": "2027-02-01"
   },
   {
    "ano": 2027,
@@ -177,7 +184,8 @@
    "placar": [
     "ICMS do diesel, por litro",
     "+ R$ 0,13"
-   ]
+   ],
+   "inicio": "2027-02-01"
   },
   {
    "ano": 2027,
@@ -196,7 +204,8 @@
    "placar": [
     "ICMS do botijão de 13 kg",
     "+ R$ 0,91"
-   ]
+   ],
+   "inicio": "2027-02-01"
   },
   {
    "ano": 2027,
@@ -208,10 +217,11 @@
    "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
    "depois": "varia por produto",
    "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. As de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
-   "quando": "2 de fevereiro de 2027",
-   "situacao": "Já é lei; veio da MP 1.399/2026 e entrou na Lei 15.588/2026",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março",
    "norma": "Ministério da Fazenda e MP 1.399/2026",
-   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria"
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria",
+   "inicio": "2027-03-01"
   },
   {
    "ano": 2027,
@@ -232,7 +242,8 @@
    "placar": [
     "Limite do MEI, por ano",
     "81 → 110 mil"
-   ]
+   ],
+   "inicio": "2027-01-01"
   },
   {
    "ano": 2027,
@@ -252,7 +263,8 @@
    "placar": [
     "INSS do MEI, por mês",
     "+ R$ 6,10"
-   ]
+   ],
+   "inicio": "2027-01-01"
   },
   {
    "ano": 2027,
@@ -264,10 +276,27 @@
    "titulo": "IBS, o novo imposto de estados e municípios",
    "depois": "0,1%",
    "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já é lei",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "LC 214/2025, art. 344",
-   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+   "inicio": "2027-03-01"
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Aluguel de quem tem quatro imóveis ou mais",
+   "antes": "só imposto de renda",
+   "depois": "mais 3,12% de CBS",
+   "texto": "Só paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Os outros donos seguem só no imposto de renda. O aluguel residencial tem 70% de desconto na CBS; os 3,12% são conta deste site. No aluguel por temporada, o desconto é menor.",
+   "quando": "1º de março de 2027",
+   "inicio": "2027-03-01",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "norma": "Receita Federal, guia do CNPJ para pessoas físicas",
+   "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
   },
   {
    "ano": 2027,
@@ -286,7 +315,8 @@
    "placar": [
     "INSS da folha de 17 setores",
     "10 → 15%"
-   ]
+   ],
+   "inicio": "2027-01-01"
   },
   {
    "ano": 2027,
@@ -349,10 +379,10 @@
    ],
    "titulo": "Imposto federal da gasolina, do etanol e do diesel",
    "antes": "zerado até 31 de dezembro",
-   "depois": "deve voltar, como CBS",
-   "texto": "O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura e R$ 0,32 de diesel. O PIS e a Cofins acabam, e a CBS dos combustíveis tem valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel a partir de 1º de março (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.",
+   "depois": "pode voltar em janeiro",
+   "texto": "O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura e R$ 0,32 de diesel. Como o PIS e a Cofins agora continuam até fevereiro, eles podem voltar em janeiro se não houver novo decreto. Em março entra a CBS, com valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.",
    "quando": "A isenção vai até 31 de dezembro de 2026",
-   "situacao": "Sem anúncio de prorrogação até a data desta conferência",
+   "situacao": "Sem anúncio sobre janeiro até a data desta conferência",
    "norma": "Desoneração, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
   },
@@ -427,8 +457,8 @@
    "titulo": "Quais produtos continuam com IPI",
    "depois": "lista final não publicada",
    "texto": "A Receita divulgou listas preliminares dos produtos que manterão IPI para proteger a Zona Franca de Manaus: os que têm fabricação incentivada lá e são feitos fora dela. Até a data desta conferência, a lista definitiva não tinha sido encontrada.",
-   "quando": "Deveria valer em 1º de janeiro de 2027",
-   "situacao": "Consulta pública encerrada em 9 de dezembro",
+   "quando": "Deveria valer em 1º de março de 2027",
+   "situacao": "A Receita recebeu sugestões em dezembro",
    "norma": "Receita Federal, dezembro de 2026",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
   },
@@ -446,6 +476,21 @@
    "situacao": "Já é lei",
    "norma": "Lei 15.270/2025, tabela da Receita",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+   "ano": 2026,
+   "sentido": "acaba",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "IPVA de carro com 20 anos ou mais",
+   "antes": "dependia do estado",
+   "depois": "fim em todo o país",
+   "texto": "Vale para carros de passeio, caminhonetes e veículos de uso misto. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.",
+   "quando": "Desde dezembro de 2025; vale no IPVA de 2026",
+   "situacao": "Já está na Constituição",
+   "norma": "EC 137/2025, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2025-12/congresso-isenta-ipva-de-veiculos-com-mais-de-20-anos"
   },
   {
    "ano": 2026,
@@ -518,7 +563,7 @@
    "titulo": "\"Taxa das blusinhas\"",
    "antes": "20%",
    "depois": "0% até US$ 50",
-   "texto": "O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de 2027, a CBS também incide sobre importados.",
+   "texto": "O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.",
    "quando": "2026",
    "situacao": "Já é lei; o governo diz que a taxa não volta em 2027",
    "norma": "Conversão da MP 1.357/2026, na Agência Brasil",
@@ -747,6 +792,13 @@
     "titulo": "Meta das contas",
     "numero": "+ R$ 73,2 bi",
     "texto": "Receita acima da despesa, sem contar os juros. A tolerância é de R$ 36,6 bilhões para mais ou para menos."
+   },
+   {
+    "titulo": "Perda com o adiamento da reforma",
+    "numero": "até R$ 16,9 bi",
+    "texto": "Receita de janeiro e fevereiro que pode faltar, segundo a Advocacia-Geral da União.",
+    "fonte": "Agência Brasil, 21/12/2026",
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria"
    }
   ],
   "fonte": "Agência Brasil, 17/12/2026",
@@ -847,15 +899,15 @@
  "calendario": [
   [
    "1º de janeiro",
-   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste e o cashback. O IPI zera para quase tudo."
+   "Começa o imposto sobre novas LCI e LCA. Sobem o limite e a mensalidade do MEI e o INSS da folha de 17 setores. As notas mostram a CBS só como teste."
   ],
   [
    "1º de fevereiro",
    "Sobe o ICMS da gasolina, do diesel e do gás de cozinha."
   ],
   [
-   "2 de fevereiro",
-   "Começa o Imposto Seletivo sobre cigarro, bebida e veículos."
+   "1º de março",
+   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. O IPI zera para quase tudo."
   ],
   [
    "Começo de março",
@@ -867,7 +919,7 @@
   ],
   [
    "Abril",
-   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Sai a primeira devolução do cashback em dinheiro."
+   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Estava prevista a primeira devolução do cashback; a Receita não confirmou se o adiamento muda a data."
   ],
   [
    "2029 a 2032",
@@ -888,7 +940,7 @@
    ],
    [
     "Tudo vai ficar 10,5% mais caro em janeiro",
-    "Falso. A CBS não se soma ao preço de hoje: ela entra no lugar do PIS e da Cofins, que já estavam embutidos."
+    "Falso. A CBS não se soma ao preço de hoje: ela entra no lugar do PIS e da Cofins, que já estavam embutidos. E a cobrança foi adiada para março."
    ],
    [
     "O arroz e o feijão vão ser taxados",
@@ -905,6 +957,20 @@
    [
     "Pedreiro e diarista vão ter que abrir empresa",
     "Falso. Quem trabalha por conta própria e fatura menos de R$ 55 mil por ano não paga CBS nem IBS."
+   ]
+  ]
+ },
+ "aviso": {
+  "titulo": "A reforma ficou para 1º de março",
+  "texto": "CBS, IBS e Imposto Seletivo não serão cobrados em janeiro e fevereiro. Até 28 de fevereiro continuam o PIS, a Cofins, o IPI e o IOF dos seguros, como hoje. As notas fiscais já podem mostrar a CBS nesses dois meses, mas só como teste. O acordo foi homologado pelo ministro Dias Toffoli em 21 de dezembro e está valendo. O plenário do STF ainda vai julgá-lo, sem data marcada.",
+  "fontes": [
+   [
+    "Receita Federal e Comitê Gestor do IBS",
+    "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs"
+   ],
+   [
+    "Agência Brasil, 22/12/2026",
+    "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-destaque-e-stf-levara-reforma-tributaria-ao-plenario-fisico"
    ]
   ]
  }
