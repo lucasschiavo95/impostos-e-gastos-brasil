@@ -33,6 +33,11 @@ for oficial, nossa in FUNCOES.items():
     v = d['areas'][ano][nossa][2]
     conferir(t > 0 and abs(v / t - 1) < 0.01, f'{oficial} {ano}: site {v / 1e3:.1f} bi, Tesouro {t / 1e3:.1f} bi')
 
+for conta, nossa in {('JurosEEncargosDaDivida',): 'Juros da dívida', ('AmortizacaoDaDivida', 'AmortizacaoRefinanciamentoDaDivida'): 'Amortização da dívida'}.items():
+    t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in conta and i['coluna'].startswith('DESPESAS PAGAS')) / 1e6
+    v = d['areas'][ano][nossa][3]
+    conferir(t > 0 and abs(v / t - 1) < 0.01, f'{nossa} {ano}: site {v / 1e3:.1f} bi pagos, Tesouro {t / 1e3:.1f} bi')
+
 # 2. Receita contra o RREO, anexo 1. O Tesouro desconta restituições e a Receita Federal não: aceita até 8% de diferença
 CONTAS = {'ReceitaTributaria', 'ReceitaDeContribuicoes', 'ReceitaTributariaIntra', 'ReceitaDeContribuicoesIntra'}
 t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in CONTAS and i['coluna'].startswith('Até o Bimestre')) / 1e6

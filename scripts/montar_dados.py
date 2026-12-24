@@ -82,7 +82,8 @@ def area(r):
     """Área em linguagem comum. 'Encargos especiais' junta coisas muito diferentes: aqui ela é aberta."""
     grupo, funcao, sub = r['CÓDIGO GRUPO DE DESPESA'], r['NOME FUNÇÃO'], r['CÓDIGO SUBFUNÇÃO']
     if funcao == 'Encargos especiais':
-        if sub in ('841', '842', '843', '844'):
+        # Pelo grupo, e não pela subfunção: a cobertura do prejuízo do Banco Central também é dívida
+        if grupo in ('2', '6'):
             return 'Juros da dívida' if grupo == '2' else 'Amortização da dívida'
         if sub in ('845', '847'):
             return 'Repasses a estados e municípios'
