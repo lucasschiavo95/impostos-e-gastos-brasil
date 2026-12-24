@@ -25,7 +25,7 @@ const servidor = http.createServer((q, r) => {
     if (FOTOS) await p.screenshot({ path: `${FOTOS}/${nome}.png`, fullPage: true });
     const larg = await p.evaluate(() => document.documentElement.scrollWidth) - opc.viewport.width; // innerWidth cresce junto no celular
     assert.ok(larg <= 0, `${nome}: rolagem lateral de ${larg}px`);
-    for (const s of ['#r-grafico', '#p-carga', '#g-grafico', '#v-divida', '#v-deficit', '#t-emendas', '#t-cartao']) assert.ok(await p.locator(`${s} svg`).count(), `${nome}: ${s}`);
+    for (const s of ['#r-grafico', '#p-carga', '#g-grafico', '#v-divida', '#v-deficit', '#o-grafico', '#t-emendas', '#t-cartao']) assert.ok(await p.locator(`${s} svg`).count(), `${nome}: ${s}`);
     for (const s of ['#i-cbs tr', '#i-seletivo tr', '#i-calendario li', '#i-boatos dt', '#p-bases li', '#n-barras li', '#e-areas li', '#s-cartoes .cartao']) assert.ok(await p.locator(s).count() > 3, `${nome}: ${s}`);
     assert.equal(await p.locator('#lista > li').count(), 9, `${nome}: começa com 9 cartões`);
     await p.click('#lista-mais');
@@ -53,6 +53,16 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#g-barras li:first-child .nome'), /Amortização/);
     assert.ok(await p.locator('#x-partes details').count() >= 6, `${nome}: encargos abertos`);
     await p.click('#x-partes summary'); assert.ok(await p.locator('#x-partes li').first().isVisible(), `${nome}: itens dos encargos`);
+    // Estados
+    assert.equal(await p.locator('#u-tabela tbody tr').count(), 27, `${nome}: 27 estados`);
+    await p.selectOption('#u-uf', 'SE'); assert.match(await p.textContent('#u-cartoes'), /19% → 20,5%/);
+    await p.selectOption('#u-uf', 'RJ'); assert.match(await p.textContent('#u-cartoes'), /22%.*fundo.*R\$\s2\.000 por ano/);
+    await p.selectOption('#u-ordem', 'icms'); assert.match(await p.textContent('#u-tabela tbody tr'), /Maranhão23%/);
+    // Outros Poderes
+    await p.selectOption('#o-ano', '2025'); assert.equal(await p.locator('#o-barras li').count(), 14, `${nome}: 14 órgãos`);
+    assert.match(await p.textContent('#o-leitura'), /Em 2025, custaram R\$\s86,5 bilhões/);
+    await p.click('#o-barras li:first-child button'); assert.equal(await p.textContent('#o-titulo'), 'Justiça do Trabalho');
+    await p.click('#o-todos'); assert.ok(await p.locator('#o-tipos li').count() >= 6 && !(await p.isVisible('#o-todos')), `${nome}: todos juntos`);
     await p.click('#c-acoes-f button:nth-of-type(2)');
     await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });
     await p.evaluate(axe);

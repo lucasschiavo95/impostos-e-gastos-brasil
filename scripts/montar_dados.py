@@ -12,6 +12,8 @@ import re
 import unicodedata
 import zipfile
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from html import unescape
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -286,7 +288,108 @@ def cartao():
     return f'{ultimo[:4]}-{ultimo[4:]}', {a: [mi(t), mi(s), n] for a, (t, s, n) in C.items()}
 
 
+# ---------- outros Poderes (Tesouro, valor pago) ----------
+PODERES = {
+    'CD': 'Câmara dos Deputados', 'SF': 'Senado', 'TCU': 'Tribunal de Contas (TCU)',
+    'STF': 'Supremo (STF)', 'STJ': 'Superior Tribunal de Justiça (STJ)', 'CNJ': 'Conselho Nacional de Justiça (CNJ)',
+    'JF': 'Justiça Federal', 'JT': 'Justiça do Trabalho', 'JE': 'Justiça Eleitoral', 'JM': 'Justiça Militar',
+    'JDFT': 'Justiça do Distrito Federal', 'MPU': 'Ministério Público da União', 'CNMP': 'Conselho do Ministério Público (CNMP)',
+    'DPU': 'Defensoria Pública da União',
+}
+CONTRIBUICAO_PATRONAL = '09HB'
+
+
+def tipo_de_gasto(grupo, acao):
+    if acao == '0181':
+        return 'Aposentadorias e pensões'
+    if grupo.startswith('PESSOAL'):
+        return 'Salários'
+    if acao in ('2004', '212B'):
+        return 'Plano de saúde e auxílios'
+    if acao in ('0413', '4269'):
+        return 'Partidos e eleições'
+    return 'Obras e equipamentos' if grupo.startswith('INVEST') else 'Funcionamento'
+
+
+def linhas_grandes(caminho):
+    """Linhas da maior aba, como {título: valor}. A aba tem quase 200 MB: é lida aos pedaços."""
+    with zipfile.ZipFile(caminho) as z:
+        texto = z.read('xl/sharedStrings.xml').decode()
+        textos = [unescape(''.join(re.findall(r'<t[^>]*>(.*?)</t>', s, re.S))) for s in re.findall(r'<si>(.*?)</si>', texto, re.S)]
+        aba = max((i for i in z.infolist() if i.filename.startswith('xl/worksheets/sheet')), key=lambda i: i.file_size)
+        celula = re.compile(r'<c r="([A-Z]+)\d+"([^>]*)>(?:<f[^>]*>.*?</f>|<f[^>]*/>)?<v>(.*?)</v>')
+        titulos, resto = None, b''
+        with z.open(aba) as f:
+            while pedaco := f.read(1 << 22):
+                *prontas, resto = (resto + pedaco).split(b'</row>')
+                for linha in prontas:
+                    c = {col: textos[int(v)] if 't="s"' in a else v for col, a, v in celula.findall(linha.decode())}
+                    if titulos:
+                        yield {titulos[k]: v for k, v in c.items() if k in titulos}
+                    elif 'NO_ACAO' in c.values():
+                        titulos = {k: v.strip() for k, v in c.items()}
+
+
+def pago_no_ano(arq, ate):
+    """{órgão: {tipo: reais}}, sentenças pagas e meses com pagamento, só até o mês pedido."""
+    gasto, sentencas, meses = {}, 0.0, set()
+    for r in linhas_grandes(arq):
+        pago, mes = float(r.get('PAGAMENTOS_TOTAIS') or 0), int(r.get('ID_MES') or 0)
+        if not pago or not 1 <= mes <= ate:
+            continue
+        orgao, acao = PODERES.get(r.get('PODER') or r.get('Poder_Orgao')), r.get('ACAO', '')
+        if re.search('SENTENCA|PRECATORIO', r.get('NO_ACAO', '')):
+            sentencas += pago
+        elif orgao and acao != CONTRIBUICAO_PATRONAL:
+            tipo = tipo_de_gasto(r['NO_GRUPO_DESPESA_NADE'], acao)
+            gasto.setdefault(orgao, defaultdict(float))[tipo] += pago
+            meses.add(mes)
+    return gasto, sentencas, meses
+
+
+def outros_poderes(anteriores):
+    """Pago por ano, órgão e tipo de gasto, e o que saiu em sentenças contra a União.
+
+    Ano sem planilha baixada continua como estava no contas.json. Mês ainda incompleto não entra.
+    """
+    P = anteriores or {'mes': '', 'anos': {}, 'sentencas': {}}
+    catalogo, titulo = BRUTOS / 'pago' / 'catalogo.json', 'Despesas e Transferências da União - '
+    if not catalogo.exists():
+        return P
+    publicado = {r['name'].strip()[-4:]: r['last_modified'][:7] for r in json.loads(catalogo.read_text())['result']['resources'] if r['name'].startswith(titulo)}
+    arqs = sorted((BRUTOS / 'pago').glob('*.xlsx'))
+    ate = [12 if publicado[a.stem][:4] > a.stem else int(publicado[a.stem][5:]) - 1 for a in arqs]
+    with ProcessPoolExecutor() as varios:
+        lidos = list(varios.map(pago_no_ano, arqs, ate))
+    for arq, (gasto, sentencas, meses) in zip(arqs, lidos):
+        if not meses:  # ano novo sem nenhum mês fechado
+            continue
+        if len(gasto) != len(PODERES) or meses != set(range(1, max(meses) + 1)):
+            raise SystemExit(f'{arq.name}: faltam órgãos ou meses')
+        P['anos'][arq.stem] = {o: {t: mi(v) for t, v in sorted(d.items(), key=lambda i: -i[1])} for o, d in gasto.items()}
+        P['sentencas'][arq.stem] = mi(sentencas)
+        P['mes'] = max(P['mes'], f'{arq.stem}-{max(meses):02d}')
+    return P | {k: dict(sorted(P[k].items())) for k in ('anos', 'sentencas')}
+
+
+# ---------- arrecadação dos estados (Siconfi, RREO anexo 3) ----------
+def estados(anteriores):
+    """ICMS, IPVA e imposto sobre herança em 12 meses, e a população. Só troca quando os 27 já publicaram."""
+    periodos = defaultdict(dict)
+    for arq in (BRUTOS / 'estados').glob('*.json'):
+        ano, bim, _ = arq.stem.split('_')
+        itens = [i for i in json.loads(arq.read_text())['items'] if i['coluna'] == 'TOTAL (ÚLTIMOS 12 MESES)']
+        valor = {c: next((i['valor'] for i in itens if i['conta'] == c), 0) or 0 for c in ('ICMS', 'IPVA', 'ITCD')}
+        if valor['ICMS'] > 0 and valor['IPVA'] > 0:
+            periodos[f'{ano}-{int(bim) * 2:02d}'][itens[0]['uf']] = [*(mi(v) for v in valor.values()), itens[0]['populacao']]
+    prontos = [p for p, d in periodos.items() if len(d) == 27]
+    if not prontos or (anteriores and max(prontos) < anteriores['mes']):
+        return anteriores
+    return {'mes': max(prontos), 'uf': dict(sorted(periodos[max(prontos)].items()))}
+
+
 def main():
+    publicado = json.loads(SAIDA.read_text()) if SAIDA.exists() else {}
     anos = anos_prontos(sorted(int(p.stem) for p in (BRUTOS / 'orcamento').glob('*.zip')))
     atual = anos[-1]
     mes_ipca, fator = fatores_ipca()
@@ -330,6 +433,8 @@ def main():
         'contas_publicas': contas_publicas(),
         'mes_cartao': mes_cartao,
         'cartao': cart,
+        'poderes': outros_poderes(publicado.get('poderes')),
+        'estados': estados(publicado.get('estados')),
     }
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(dados, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

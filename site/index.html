@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impostos e gastos do Brasil</title>
-  <meta name="description" content="Que impostos sobem e descem em 2027, quanto cada um arrecada, para onde vai o dinheiro do governo federal e o que foi cortado do orçamento. Dados oficiais, com a fonte de cada número.">
+  <meta name="description" content="Que impostos sobem e descem em 2027, quanto cada um arrecada, ICMS e IPVA de cada estado, para onde vai o dinheiro do governo federal e o que foi cortado do orçamento. Dados oficiais, com a fonte de cada número.">
   <meta property="og:title" content="Impostos e gastos do Brasil">
   <meta property="og:description" content="Que impostos sobem e descem, para onde vai o dinheiro e o que foi cortado. Com a fonte de cada número.">
   <meta property="og:type" content="website">
@@ -20,7 +20,9 @@
       <a href="#impostos">O que muda</a>
       <a href="#salario">Seu salário</a>
       <a href="#arrecadacao">Arrecadação</a>
+      <a href="#estados">Estados</a>
       <a href="#gastos">Gastos</a>
+      <a href="#poderes">Justiça e Congresso</a>
       <a href="#divida">Dívida</a>
       <a href="#cortes">Cortes</a>
       <a href="#transparencia">Transparência</a>
@@ -101,7 +103,7 @@
 
     <section id="arrecadacao" class="secao">
       <h2>Quanto cada imposto arrecada</h2>
-      <p class="sub">Só tributos federais. ICMS, IPVA, ISS e IPTU vão para estados e municípios e não aparecem aqui. Toque num imposto para ver a evolução.</p>
+      <p class="sub">Só tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem. Toque num imposto para ver a evolução.</p>
       <div class="dupla">
         <div class="painel">
           <label class="campo">Ano <select id="r-ano"></select></label>
@@ -136,6 +138,32 @@
       </div>
     </section>
 
+    <section id="estados" class="secao">
+      <h2>ICMS e IPVA no seu estado</h2>
+      <p class="sub">O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</p>
+      <div class="painel">
+        <label class="campo">Estado <select id="u-uf"></select></label>
+        <div aria-live="polite"><div class="cartoes" id="u-cartoes"></div><p id="u-nota"></p></div>
+        <p class="fonte" id="u-fonte"></p>
+      </div>
+      <div class="painel">
+        <h3>Os 27 lado a lado</h3>
+        <p class="leitura" id="u-leitura"></p>
+        <div class="controles">
+          <label class="campo">Ordenar por <select id="u-ordem">
+            <option value="nome">Nome</option>
+            <option value="icms">Maior ICMS</option>
+            <option value="ipva">Maior IPVA</option>
+            <option value="hab">Mais imposto por habitante</option>
+          </select></label>
+          <button type="button" id="u-csv">Baixar CSV</button>
+        </div>
+        <div class="rolar"><table class="estados" id="u-tabela"></table></div>
+        <p class="nota">O ICMS é a alíquota geral, para produtos sem regra própria. Comida, remédio, energia e bebida costumam ter outra, e combustível paga um valor fixo por litro, igual no país todo. O IPVA é o de carro de passeio comum; moto, caminhão, táxi e elétrico têm regras à parte. "Por habitante" soma ICMS e IPVA; 25% do ICMS e metade do IPVA vão para as prefeituras.</p>
+        <p class="fonte">Alíquotas conferidas à mão em <span id="u-conferido"></span>, na fonte de cada estado. Arrecadação: Tesouro Nacional, <a href="https://siconfi.tesouro.gov.br/">Siconfi</a>, relatório fiscal dos estados, 12 meses até <span class="mes-uf"></span>.</p>
+      </div>
+    </section>
+
     <section id="gastos" class="secao">
       <h2>Para onde vai o dinheiro</h2>
       <p class="sub">Despesas do Poder Executivo federal por área. A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento.</p>
@@ -162,7 +190,29 @@
         <p class="nota">O orçamento junta tudo isso sob o nome "encargos especiais". Aqui está aberto. Toque numa linha para ver os maiores itens. A cor cheia é o que já foi pago; a clara, o autorizado.</p>
         <p id="x-leitura"></p>
         <div class="partes" id="x-partes"></div>
-        <p class="fonte">Fontes: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
+        <p class="fonte">Fontes: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>; sentenças pagas, <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
+      </div>
+    </section>
+
+    <section id="poderes" class="secao">
+      <h2>Quanto custam a Justiça, o Congresso e o Ministério Público</h2>
+      <p class="sub">Só os órgãos federais. Tribunais, assembleias e promotorias dos estados e as câmaras de vereadores têm orçamento próprio e não entram. Toque num órgão para ver a evolução.</p>
+      <div class="dupla">
+        <div class="painel">
+          <label class="campo">Ano <select id="o-ano"></select></label>
+          <p class="leitura" id="o-leitura"></p>
+          <ul class="barras" id="o-barras"></ul>
+          <button type="button" id="o-todos">Ver a evolução de todos juntos</button>
+        </div>
+        <div class="painel">
+          <h3 id="o-titulo"></h3><p class="nota" id="o-sub"></p>
+          <div class="grafico" id="o-grafico"></div>
+          <h4 id="o-tipos-titulo"></h4>
+          <ul class="barras" id="o-tipos"></ul>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="o-tabela"></div></details>
+          <p class="nota">Não entra a contribuição que cada órgão paga à previdência dos servidores: esse dinheiro sai de um bolso do governo para outro, e as aposentadorias já estão contadas. O fundo das campanhas eleitorais fica no orçamento da Presidência; o fundo partidário está na Justiça Eleitoral.</p>
+          <p class="fonte">Fonte: <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional, despesas pagas pela União</a>, até <span class="mes-poderes"></span>.</p>
+        </div>
       </div>
     </section>
 
@@ -263,9 +313,11 @@
       <div class="painel">
         <ul class="links">
           <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O cartão diz o tipo de fonte. Quando só a imprensa confirma parte da informação, o texto avisa. As que ainda dependem de decisão estão marcadas como em aberto.</li>
-          <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo. Congresso, Judiciário e Ministério Público ficam de fora.</li>
+          <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo.</li>
+          <li><b>Justiça, Congresso e Ministério Público:</b> vêm de outra base, a planilha do Tesouro com tudo o que a União pagou. Ela conta também contas de anos anteriores pagas agora. Por isso esses valores não devem ser somados aos do Executivo.</li>
+          <li><b>ICMS e IPVA:</b> não existe uma lista oficial única e atualizada. Cada alíquota foi conferida numa página pública, quase sempre do próprio estado, e o site mostra de que ano ela é. Alguns estados não deixam robôs abrirem a página; nesses, lemos o trecho mostrado pelo buscador.</li>
           <li><b>Repasses:</b> "Encargos especiais" é uma área do orçamento que mistura dívida e transferências. O site separa cada parte pelo nome do programa. As pensões militares mudaram para essa área em 2025; aqui elas seguem na Previdência, para a comparação entre anos valer.</li>
-          <li><b>Sentenças judiciais:</b> o Executivo repassa quase toda a verba aos tribunais, que pagam as pessoas. Por isso o valor pago aparece perto de zero nos gráficos, embora o dinheiro saia.</li>
+          <li><b>Sentenças judiciais:</b> o Executivo repassa quase toda a verba aos tribunais, que pagam as pessoas. Por isso o valor pago aparece perto de zero nos gráficos por área. O total que saiu de fato está no quadro dos encargos, pela planilha do Tesouro.</li>
           <li><b>Carga tributária e renúncias:</b> saem uma vez por ano, em relatórios do Tesouro e da Receita, e são digitadas à mão. As renúncias são uma estimativa de quanto entraria se o desconto não existisse; acabar com ele não traria necessariamente o mesmo valor.</li>
           <li><b>Dívida e déficit:</b> séries mensais do Banco Central, no conceito usado no Brasil. O FMI calcula de outro jeito e chega a uma dívida maior.</li>
           <li><b>Calculadora:</b> segue os exemplos publicados pela Receita Federal, que são refeitos nos testes do site.</li>
@@ -278,9 +330,8 @@
         <div class="painel">
           <h3>O que ainda não está aqui</h3>
           <ul class="links">
-            <li><b>Impostos do seu estado e da sua cidade:</b> ICMS de cada estado, IPVA, ISS, IPTU e taxas locais. Só entram as regras nacionais e um caso de ICMS que encontramos.</li>
-            <li><b>Gastos de estados e municípios:</b> os números são só do governo federal.</li>
-            <li><b>Congresso, Judiciário e Ministério Público:</b> a base usada não cobre esses gastos.</li>
+            <li><b>Impostos da sua cidade:</b> ISS, IPTU e taxas locais. Dos estados entram a alíquota geral do ICMS e o IPVA, sem as exceções produto a produto.</li>
+            <li><b>Gastos de estados e municípios:</b> os números de despesa são só da União.</li>
             <li><b>Produtos importados, um a um:</b> o governo muda a lista quase todo mês. Aqui estão os que mais aparecem no dia a dia.</li>
             <li><b>Quanto cada preço vai mudar:</b> depende de quanto as empresas repassam, e ninguém publica isso.</li>
           </ul>

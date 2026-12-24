@@ -216,19 +216,94 @@ const PARTES = {
   'Compensações e indenizações': 'Inclui o fundo que vai compensar empresas quando acabarem os descontos de ICMS, na reforma tributária.',
   'Fundos garantidores e capital de empresas': 'Dinheiro que cobre calotes, para o banco aceitar emprestar a quem tem pouca garantia, e a parte da União em bancos e empresas.',
   'Outros subsídios e seguros': 'Seguro da agricultura familiar, casas na área rural e garantias de contratos.',
-  'Sentenças judiciais': 'Causas que o governo perdeu na Justiça, como revisões de aposentadoria. O pago parece quase zero porque o dinheiro vai aos tribunais, que pagam as pessoas, e essa etapa não aparece nesta base.',
+  'Sentenças judiciais': 'Causas que o governo perdeu na Justiça, como revisões de aposentadoria. O pago parece quase zero porque o dinheiro vai aos tribunais, que pagam as pessoas; o total que saiu está no texto acima.',
   'Outros encargos': 'O que sobra. O fundo das campanhas eleitorais é pago pela Justiça Eleitoral e também não aparece como pago.',
 };
+// Todas as causas perdidas pela União e pelo INSS, pagas pelos tribunais. Vem da planilha do Tesouro
+const sentencas = ({ poderes: { sentencas: s, mes } }) => { const [ano, v] = Object.entries(s).at(-1); return `Em sentenças judiciais, contando as do INSS, saíram ${reais(v)} ${mes.endsWith('-12') ? `em ${ano}` : `de janeiro a ${dataLonga(mes)}`}.`; };
 function encargos(d, m) {
   const ano = String(d.anos.at(-1)), A = d.areas[ano], v = (k) => A[k] ?? [0, 0, 0, 0];
   document.querySelectorAll('.ano-atual').forEach((n) => { n.textContent = ano; });
-  $('#x-leitura').textContent = `${ehParcial(d, ano) ? `Até ${dataLonga(d.atualizado)}` : `Em ${ano}`}, o governo emprestou ${reais(v('Empréstimos do governo')[3])} e pagou ${reais(v('Subsídio aos combustíveis')[3])} para segurar o preço dos combustíveis. As sentenças judiciais têm ${reais(v('Sentenças judiciais')[1])} autorizados.`;
+  $('#x-leitura').textContent = `${ehParcial(d, ano) ? `Até ${dataLonga(d.atualizado)}` : `Em ${ano}`}, o governo emprestou ${reais(v('Empréstimos do governo')[3])} e pagou ${reais(v('Subsídio aos combustíveis')[3])} para segurar o preço dos combustíveis. ${sentencas(d)}`;
   const partes = Object.keys(PARTES).filter((k) => d.encargos[k]);
   $('#x-partes').replaceChildren(...partes.map((k) => {
     const lista = el('ul', { class: 'barras' });
     barras(lista, d.encargos[k].map(([cod, nome, autorizado, pago]) => ({ nome: m.nomes_acoes[cod]?.nome ?? frase(nome), valor: `${pago < 0.5 ? 'zero' : curto(pago)} de ${curto(autorizado)}`, cheia: pago, oca: autorizado, dica: frase(nome) })));
     return el('details', {}, el('summary', {}, el('span', { text: k }), el('span', { class: 'valor', text: `${curto(v(k)[3])} de ${curto(v(k)[1])}` })), el('p', { class: 'nota', text: PARTES[k] }), lista);
   }));
+}
+
+// ---------- ICMS e IPVA por estado ----------
+const aliquota = (v) => `${String(v).replace('.', ',')}%`;
+function estados(d, e) {
+  const geral = (u, i) => u.icms[i] + (u.fundo ?? 0);
+  const l = Object.entries(e.ufs).map(([sigla, u]) => { const [icms, ipva, , pop] = d.estados.uf[sigla]; return { ...u, sigla, icmsMi: icms, ipvaMi: ipva, hab: (icms + ipva) / pop * 1e6 }; }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  por('mes-uf', dataLonga(d.estados.mes));
+  $('#u-conferido').textContent = dataLonga(e.conferido_em);
+  const troca = (u) => (geral(u, 0) === geral(u, 1) ? aliquota(geral(u, 1)) : `${aliquota(geral(u, 0))} → ${aliquota(geral(u, 1))}`);
+  const porPessoa = (v) => dinheiro(v).replace(/,\d+$/, '');
+  opcoes($('#u-uf'), l.map((u) => [u.sigla, u.nome]), 'SP');
+  const mostrar = () => {
+    const u = l.find((x) => x.sigla === $('#u-uf').value), cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
+    $('#u-cartoes').replaceChildren(
+      cartao('ICMS geral', troca(u), `${u.fundo ? `Já com ${aliquota(u.fundo)} do fundo de combate à pobreza. ` : ''}${u.icms[0] === u.icms[1] ? 'Não achamos mudança para 2027.' : 'Sobe em 2027.'}`),
+      cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}.`}${u.ipva_ano < 2027 ? ' Não achamos página que confirme 2027.' : ''}`),
+      cartao('ICMS e IPVA por habitante', porPessoa(u.hab), `Em 12 meses, o estado arrecadou ${reais(u.icmsMi)} de ICMS e ${reais(u.ipvaMi)} de IPVA.`));
+    $('#u-nota').textContent = u.nota ?? '';
+    $('#u-nota').hidden = !u.nota;
+    $('#u-fonte').replaceChildren('Fontes: ICMS, ', el('a', { href: u.icms_fonte[1], text: u.icms_fonte[0] }), '; IPVA, ', el('a', { href: u.ipva_fonte[1], text: u.ipva_fonte[0] }), '.');
+  };
+  $('#u-uf').addEventListener('change', mostrar);
+  mostrar();
+
+  const icms = l.map((u) => geral(u, 1)), sobe = l.filter((u) => u.icms[1] > u.icms[0]);
+  const quem = (v) => { const n = l.filter((u) => geral(u, 1) === v); return n.length > 1 ? `${n.length} estados` : n[0].nome; };
+  const max = Math.max(...icms), min = Math.min(...icms);
+  $('#u-leitura').textContent = `Em 2027 o ICMS geral vai de ${aliquota(min)} (${quem(min)}) a ${aliquota(max)} (${quem(max)}). ${sobe.length ? `Achamos aumento em ${sobe.map((u) => u.nome).join(' e ')}.` : ''}`;
+  const pintar = () => {
+    const f = { nome: () => 0, icms: (a, b) => geral(b, 1) - geral(a, 1), ipva: (a, b) => b.ipva_menor - a.ipva_menor, hab: (a, b) => b.hab - a.hab }[$('#u-ordem').value];
+    // No quadro cabe só a faixa; o detalhe está no cartão do estado
+    const faixa = (t) => { const n = t.match(/[\d,]+%/g); return n.length > 1 ? `${n[0]} a ${n.at(-1)}` : n[0]; };
+    const marca = (sobe, t) => (sobe ? el('span', { class: 'sobe', text: `▲ ${t}` }) : t);
+    tabela($('#u-tabela'), ['Estado', 'ICMS geral', 'IPVA', 'Por habitante'],
+      l.toSorted(f).map((u) => [u.nome, marca(u.icms[1] > u.icms[0], troca(u)), marca(u.muda === 'ipva-geral', faixa(u.ipva)), porPessoa(u.hab)]), 'ICMS e IPVA em cada estado em 2027');
+  };
+  $('#u-ordem').addEventListener('change', pintar);
+  $('#u-csv').addEventListener('click', () => baixarCSV('icms-e-ipva-por-estado.csv', [['Estado', 'ICMS geral 2026 (%)', 'ICMS geral 2027 (%)', 'Fundo de pobreza incluído (%)', 'IPVA de carro comum', 'Ano da fonte do IPVA', 'Observação', 'ICMS em 12 meses (R$ mi)', 'IPVA em 12 meses (R$ mi)', 'Por habitante (R$)', 'Fonte do ICMS', 'Fonte do IPVA'],
+    ...l.map((u) => [u.nome, ...[geral(u, 0), geral(u, 1), u.fundo ?? 0].map((v) => String(v).replace('.', ',')), u.ipva, u.ipva_ano, u.nota ?? '', ...[u.icmsMi, u.ipvaMi, u.hab].map((v) => v.toFixed(1).replace('.', ',')), u.icms_fonte[1], u.ipva_fonte[1]])]));
+  pintar();
+}
+
+// ---------- Justiça, Congresso e Ministério Público ----------
+function poderes(d) {
+  const P = d.poderes, anos = Object.keys(P.anos).filter((a) => d.fator[a]);
+  const parcial = (a) => a === P.mes.slice(0, 4) && !P.mes.endsWith('-12'), total = (o) => soma(Object.values(o ?? {}));
+  const TODOS = 'Todos juntos', de = (a, o) => (o === TODOS ? soma(Object.values(P.anos[a]).map(total)) : total(P.anos[a][o]));
+  const tipos = (a, o) => { const r = {}; for (const [k, v] of Object.entries(P.anos[a])) if (o === TODOS || o === k) for (const [t, x] of Object.entries(v)) r[t] = (r[t] ?? 0) + x; return r; };
+  const habitantes = soma(Object.values(d.estados.uf).map((v) => v[3]));
+  por('mes-poderes', dataLonga(P.mes));
+  let escolhido = TODOS;
+  const evolucao = () => {
+    const ano = $('#o-ano').value, t = tipos(ano, escolhido), tot = de(ano, escolhido);
+    const pts = anos.map((a) => ({ ano: a, nominal: de(a, escolhido), v: real(d, a, de(a, escolhido)), parcial: parcial(a) }));
+    $('#o-titulo').textContent = escolhido;
+    $('#o-sub').textContent = `Valor pago por ano, em reais de ${dataLonga(d.mes_ipca)}.${parcial(anos.at(-1)) ? ' Tracejado: ano ainda em curso.' : ''}`;
+    linha($('#o-grafico'), pts, { formato: bi, rotulo: `Gasto por ano: ${escolhido}`, dica: (p) => [{ texto: `${reais(p.v)}, já com a inflação` }, { texto: `${reais(p.nominal)} na época` }] });
+    $('#o-tipos-titulo').textContent = `Em que foi gasto, em ${ano}${parcial(ano) ? ', até agora' : ''}`;
+    barras($('#o-tipos'), Object.entries(t).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100, 0)}`, cheia: v })));
+    tabela($('#o-tabela'), ['Ano', 'Na época', 'Com inflação'], pts.map((p) => [p.ano, curto(p.nominal), curto(p.v)]), `Gasto por ano: ${escolhido}`);
+  };
+  const pintar = () => {
+    const ano = $('#o-ano').value, tot = de(ano, TODOS), t = tipos(ano, TODOS);
+    $('#o-leitura').textContent = `${parcial(ano) ? `De janeiro a ${dataLonga(P.mes)}` : `Em ${ano}`}, custaram ${reais(tot)}, ou ${dinheiro(tot * 1e6 / habitantes).replace(/,\d+$/, '')} por habitante. De cada R$ 100, R$ ${Math.round(t['Salários'] / tot * 100)} foram para salários e R$ ${Math.round(t['Aposentadorias e pensões'] / tot * 100)} para aposentadorias e pensões.`;
+    barras($('#o-barras'), Object.keys(P.anos[ano]).map((o) => [o, de(ano, o)]).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100)}`, cheia: v })), { ativo: escolhido, aoEscolher: escolher });
+    $('#o-todos').hidden = escolhido === TODOS;
+  };
+  const escolher = (n) => { escolhido = n; pintar(); evolucao(); };
+  $('#o-todos').addEventListener('click', () => escolher(TODOS));
+  opcoes($('#o-ano'), anos.toReversed().map((a) => [a, parcial(a) ? `${a} (até ${dataLonga(P.mes).split(' ')[0]})` : a]), anos.at(-1));
+  $('#o-ano').addEventListener('change', () => { pintar(); evolucao(); });
+  pintar(); evolucao();
 }
 
 // ---------- cortes ----------
@@ -317,12 +392,12 @@ function rolaveis() {
 }
 
 try {
-  const [d, m, c] = await Promise.all(['contas', 'mudancas', 'contexto'].map((n) => buscar(`dados/${n}.json`)));
+  const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`)));
   $('#lede').textContent = m.abertura;
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
-  impostos(m); calculadora(); arrecadacao(d); peso(c); gastos(d); encargos(d, m); contas(d); cortes(d, m); transparencia(d);
+  impostos(m); calculadora(); arrecadacao(d); peso(c); estados(d, e); gastos(d); poderes(d); encargos(d, m); contas(d); cortes(d, m); transparencia(d);
   rolaveis();
 } catch (e) {
   console.error(e);

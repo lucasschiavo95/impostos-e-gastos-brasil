@@ -9,6 +9,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 d = json.loads((RAIZ / 'site/dados/contas.json').read_text())
 m = json.loads((RAIZ / 'site/dados/mudancas.json').read_text())
+e = json.loads((RAIZ / 'site/dados/estados.json').read_text())
 c = json.loads((RAIZ / 'site/dados/contexto.json').read_text())
 OFICIAL = re.compile(r'https://([\w.-]+\.(gov|leg|jus)\.br|agenciabrasil\.ebc\.com\.br)/')
 erros = []
@@ -107,6 +108,39 @@ conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções compl
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:
     print(f'AVISO  mudancas.json foi conferido há {dias} dias: revise as normas')
+
+# 7. Outros Poderes: 14 órgãos por ano, sem salto que indique linha perdida, e valores de 2025 lidos à mão
+anteriores = None
+for a, orgaos in d['poderes']['anos'].items():
+    total = sum(sum(t.values()) for t in orgaos.values())
+    parcial = d['poderes']['mes'].startswith(a) and not d['poderes']['mes'].endswith('-12')
+    conferir(len(orgaos) == 14 and all(sum(t.values()) > 50 for t in orgaos.values() if not parcial), f'Outros Poderes {a}: 14 órgãos, {total / 1e3:.1f} bi')
+    if anteriores and not parcial:
+        conferir(0.9 < total / anteriores < 1.25, f'Outros Poderes {a}: {total / anteriores - 1:+.1%} sobre o ano anterior')
+    anteriores = total
+# O Tesouro publica a despesa por função, sem aposentadorias, liquidada: a soma sem elas tem de ficar perto
+if (t := {n: sum(i['valor'] for i in rreo('2025', '02') if i['conta'] == n and i['coluna'].startswith('DESPESAS LIQUIDADAS ATÉ')) / 1e6 for n in ('Legislativa', 'Judiciária')})['Judiciária']:
+    for funcao, nomes in {'Legislativa': ('Câmara', 'Senado', 'Tribunal de Contas'), 'Judiciária': ('Supremo', 'Superior', 'Conselho Nacional', 'Justiça')}.items():
+        v = sum(x for o, tipos in d['poderes']['anos']['2025'].items() if o.startswith(nomes) for k, x in tipos.items() if k not in ('Aposentadorias e pensões', 'Partidos e eleições'))
+        conferir(abs(v / t[funcao] - 1) < 0.12, f'{funcao} 2025: site {v / 1e3:.1f} bi sem aposentadorias, Tesouro {t[funcao] / 1e3:.1f} bi')
+conferir(all(20e3 < v < 200e3 for v in d['poderes']['sentencas'].values()), 'Sentenças pagas: valores plausíveis')
+
+# 8. Estados: os 27, com fonte pública, alíquota possível e arrecadação do Siconfi
+CAMPOS_UF = ('nome', 'icms', 'icms_fonte', 'ipva', 'ipva_menor', 'ipva_ano', 'ipva_fonte')
+conferir(len(e['ufs']) == 27 and set(e['ufs']) == set(d['estados']['uf']), 'Estados: 27 com alíquota e arrecadação')
+for uf, u in e['ufs'].items():
+    ok = all(u.get(k) for k in CAMPOS_UF) and all(17 <= a <= 23 for a in u['icms']) and 1.5 <= u['ipva_menor'] <= 4
+    ok = ok and all(re.match(r'https?://[\w.-]+\.(gov|leg)\.br/', x[1]) for x in (u['icms_fonte'], u['ipva_fonte']))
+    conferir(ok and f"{u['ipva_menor']}%".replace('.', ',') in u['ipva'], f"{u['nome']}: ICMS {u['icms']}, IPVA {u['ipva']}, fontes públicas")
+    icms, ipva, _, pop = d['estados']['uf'][uf]
+    conferir(1000 < icms * 1e6 / pop < 12000 and 100 < ipva * 1e6 / pop < 1500, f"{u['nome']}: R$ {icms * 1e6 / pop:.0f} de ICMS e R$ {ipva * 1e6 / pop:.0f} de IPVA por habitante")
+conferir(195e6 < sum(v[3] for v in d['estados']['uf'].values()) < 235e6, 'Estados: população somada')
+# Quem muda o ICMS geral em 2027 precisa ter cartão, e o contrário também
+muda = {u['nome'] for u in e['ufs'].values() if u['icms'][0] != u['icms'][1]}
+cartoes = {x['titulo'].split(' em ')[1] for x in m['mudancas'] if x['ano'] == 2027 and x['titulo'].startswith('ICMS geral em ')}
+conferir(muda == cartoes, f'ICMS geral que muda em 2027: {sorted(muda)} na tabela e nos cartões')
+if (date.today() - date.fromisoformat(e['conferido_em'])).days > 90:
+    print('AVISO  estados.json foi conferido há mais de 90 dias: revise as alíquotas')
 
 print(f'\n{len(erros)} erro(s)')
 sys.exit(bool(erros))

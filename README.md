@@ -6,7 +6,9 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
   Traz também a CBS e o Imposto Seletivo por produto, uma conta da CBS por compra, o calendário da reforma e os boatos desmentidos pela Receita.
 - **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
 - **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
+- **Estados:** ICMS geral e IPVA de carro comum nos 27, o que muda em 2027 e quanto cada estado arrecada por habitante.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
+- **Justiça e Congresso:** quanto custam os tribunais federais, a Câmara, o Senado, o TCU, o Ministério Público e a Defensoria, desde 2019.
 - **Dívida:** dívida bruta e déficit, em % do PIB, desde 2010.
 - **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
 - **Transparência:** emendas parlamentares, por tipo, área e estado, e a parte sigilosa do cartão corporativo.
@@ -35,6 +37,9 @@ Testes: `cd testes && npm install && npm test`.
 |---|---|
 | Orçamento, emendas e cartão | Portal da Transparência (CGU) |
 | Arrecadação de cada tributo | Receita Federal, anexo do relatório mensal (tabela IV) |
+| Justiça, Congresso, Ministério Público e sentenças pagas | Tesouro Nacional, despesas e transferências da União (valor pago) |
+| ICMS e IPVA arrecadados | Siconfi, relatório fiscal dos estados (RREO, anexo 3) |
+| Alíquotas de ICMS e IPVA | Página de cada estado, conferidas à mão |
 | Inflação (IPCA) | IBGE, tabela 1737 do Sidra |
 | Dívida, juros e déficit | Banco Central, séries 13762, 5793, 5760 e 5727 |
 | Carga tributária e renúncias fiscais | Tesouro Nacional e Receita Federal, relatórios anuais |
@@ -49,15 +54,21 @@ campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `i
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
 GitHub (`.github/workflows/atualizar-dados.yml`).
 
+As alíquotas dos estados ficam em `site/dados/estados.json`: `icms` traz o ano atual e o seguinte, e `ipva_ano` diz de que ano é a
+fonte. Estado que muda o ICMS geral precisa ter também um cartão em `mudancas.json`; o teste confere.
+
+Das planilhas do Tesouro só são baixados o ano corrente e o anterior. Os anos mais antigos são mantidos a partir do próprio
+`site/dados/contas.json`: não apague esse arquivo.
+
 ## O que revisar todo ano
 
-- **Janeiro:** sanção do orçamento em `mudancas.json`. Nas duas primeiras semanas o site segue em 2026; o ano novo entra sozinho quando houver orçamento e um mês de gastos. Revise as tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
+- **Janeiro:** sanção do orçamento em `mudancas.json` e do ICMS de Sergipe e do IPVA do Acre; IPVA dos estados com fonte anterior a 2027. Nas duas primeiras semanas o site segue em 2026; o ano novo entra sozinho quando houver orçamento e um mês de gastos. Revise as tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
 - **Março a abril:** carga tributária em `site/dados/contexto.json`, quando o Tesouro publica o boletim.
 - **Setembro:** renúncias fiscais em `site/dados/contexto.json`, com o projeto de orçamento.
 
 ## Cuidados na leitura
 
-- Os gastos cobrem o Poder Executivo federal. Congresso, Judiciário e Ministério Público ficam de fora.
+- Os gastos por área cobrem o Poder Executivo federal. Justiça, Congresso e Ministério Público vêm de outra base, que inclui contas de anos anteriores pagas no ano: não some os dois.
 - A amortização da dívida fica separada: quase toda ela é dívida antiga trocada por nova.
 - Verba que cai ao longo do ano nem sempre é corte: pode ser previsão refeita ou dinheiro que mudou de programa.
 - A arrecadação é a bruta, como a Receita Federal divulga. O Tesouro desconta restituições e por isso mostra cerca de 4% menos em 2025. Os arquivos do Portal da Transparência e os dados abertos por estado da Receita têm meses incompletos: não use para tributo.

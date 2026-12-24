@@ -2,7 +2,7 @@
 # Baixa as bases públicas para dados/brutos/. Anos fechados já baixados não são baixados de novo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p dados/brutos/{orcamento,cartao}
+mkdir -p dados/brutos/{orcamento,cartao,pago,estados}
 PORTAL=https://portaldatransparencia.gov.br/download-de-dados
 SICONFI=https://apidatalake.tesouro.gov.br/ords/siconfi/tt
 ANO=${ANO:-$(date +%Y)}
@@ -26,7 +26,32 @@ relatorio_receita() {
   echo "falhou: relatório da Receita Federal não encontrado" >&2
 }
 
+# Planilha do Tesouro com o valor pago por todos os Poderes. O endereço muda todo mês: sai do catálogo.
+# Só o ano corrente e o anterior; os mais antigos já estão em site/dados/contas.json e são mantidos
+CATALOGO=dados/brutos/pago/catalogo.json
+baixar "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=despesas-e-transferencias-totais" "$CATALOGO" || echo "falhou: catálogo do Tesouro" >&2
+pago() {
+  python3 -c '
+import json, re, sys
+for r in json.load(open(sys.argv[1]))["result"]["resources"]:
+    m = re.fullmatch(r"Despesas e Transferências da União - (\d{4})", r["name"].strip())
+    if m and int(m[1]) >= int(sys.argv[2]) - 1:
+        print(r["url"], f"dados/brutos/pago/{m[1]}.xlsx")' "$CATALOGO" "$ANO" || echo "falhou: planilhas do Tesouro" >&2
+}
+
+# Arrecadação de cada estado nos 12 meses até o bimestre: os dois mais recentes que já podem ter saído
+estados() {
+  local fim=$(( (10#$(date -d '-35 days' +%Y) * 12 + 10#$(date -d '-35 days' +%m) - 1) / 2 )) b uf
+  for b in $((fim - 1)) $((fim - 2)); do
+    for uf in 11 12 13 14 15 16 17 21 22 23 24 25 26 27 28 29 31 32 33 35 41 42 43 50 51 52 53; do
+      echo "$SICONFI/rreo?an_exercicio=$((b / 6))&nr_periodo=$((b % 6 + 1))&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2003&id_ente=$uf dados/brutos/estados/$((b / 6))_$((b % 6 + 1))_$uf.json"
+    done
+  done
+}
+
 {
+  pago
+  estados
   for ano in $(seq 2014 "$ANO"); do
     arq=dados/brutos/orcamento/$ano.zip
     # O ano corrente e o anterior ainda mudam
