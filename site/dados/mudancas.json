@@ -1,6 +1,6 @@
 {
  "conferido_em": "2026-12-24",
- "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganha até R$ 60 mil por ano fica livre do imposto de renda na declaração.",
+ "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda recebem parte da CBS de volta.",
  "mudancas": [
   {
    "ano": 2027,
@@ -11,7 +11,7 @@
    ],
    "titulo": "CBS, o novo imposto federal sobre o consumo",
    "depois": "10,4%",
-   "texto": "Entra no lugar do PIS e da Cofins e incide sobre quase tudo que se compra. A alíquota de referência é 10,5%, menos 0,1 ponto em 2027 e 2028 para abrir espaço ao IBS. Remédios, escola e alimentos têm redução ou alíquota zero, conforme a lista da lei. Combustíveis seguem regra própria.",
+   "texto": "Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O relator no Senado estima que as famílias paguem, em média, 7,1%.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "Resolução do Senado 61/2026 e LC 214/2025, art. 347",
@@ -53,9 +53,9 @@
    "depois": "0% para quase tudo",
    "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos também pagam IPI até o Imposto Seletivo começar, em 2 de fevereiro.",
    "quando": "1º de janeiro de 2027",
-   "situacao": "Já é regra; a lista de exceções estava em consulta pública até 9 de dezembro",
-   "norma": "Receita Federal, dezembro de 2026",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027",
+   "situacao": "Já é lei",
+   "norma": "Cartilha da CBS, Receita Federal",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
     "IPI da maioria dos produtos",
     "0%"
@@ -63,33 +63,44 @@
   },
   {
    "ano": 2027,
-   "sentido": "novo",
+   "sentido": "acaba",
    "quem": [
+    "pessoas",
     "consumo",
     "empresas"
    ],
-   "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
-   "depois": "varia por produto",
-   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios. O governo calibrou as alíquotas para equivaler ao IPI que esses produtos já pagavam. Loterias pagam 0,5%. Minérios ficam em zero até o fim de 2027.",
-   "quando": "2 de fevereiro de 2027",
-   "situacao": "Já é lei; veio de medida provisória e entrou na Lei 15.588/2026",
-   "norma": "Ministério da Fazenda e MP 1.399/2026",
-   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria"
+   "titulo": "IOF dos seguros",
+   "antes": "cobrado sobre o preço do seguro",
+   "depois": "fim",
+   "texto": "O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já está na Constituição",
+   "norma": "EC 132/2023, em estudo publicado pela Fazenda",
+   "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf",
+   "placar": [
+    "IOF dos seguros",
+    "fim"
+   ]
   },
   {
    "ano": 2027,
-   "sentido": "novo",
+   "sentido": "desce",
    "quem": [
-    "consumo",
-    "empresas"
+    "pessoas",
+    "consumo"
    ],
-   "titulo": "IBS, o novo imposto de estados e municípios",
-   "depois": "0,1%",
-   "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
-   "quando": "1º de janeiro de 2027",
+   "rotulo": "▼ Dinheiro de volta",
+   "titulo": "Cashback da CBS para famílias de baixa renda",
+   "depois": "100% da CBS de volta em luz, água e gás",
+   "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
+   "quando": "Compras feitas a partir de 1º de janeiro de 2027",
    "situacao": "Já é lei",
-   "norma": "LC 214/2025, art. 344",
-   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+   "norma": "Cartilha da CBS, Receita Federal",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
+   "placar": [
+    "CBS da luz para baixa renda",
+    "devolvida"
+   ]
   },
   {
    "ano": 2027,
@@ -160,7 +171,7 @@
    "depois": "R$ 1,30 por litro",
    "texto": "São 13 centavos a mais por litro. Como o diesel move caminhões e ônibus, pode pesar no frete e na passagem.",
    "quando": "1º de fevereiro de 2027",
-   "situacao": "Aprovado, mas os estados ainda avaliavam um tratamento diferente para o diesel",
+   "situacao": "Aprovado pelos estados; em outubro eles ainda discutiam o tratamento do diesel",
    "norma": "Convênio ICMS, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
    "placar": [
@@ -189,6 +200,77 @@
   },
   {
    "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
+   "depois": "varia por produto",
+   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. As de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
+   "quando": "2 de fevereiro de 2027",
+   "situacao": "Já é lei; veio da MP 1.399/2026 e entrou na Lei 15.588/2026",
+   "norma": "Ministério da Fazenda e MP 1.399/2026",
+   "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria"
+  },
+  {
+   "ano": 2027,
+   "sentido": "desce",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "rotulo": "▼ Mais gente paga menos",
+   "titulo": "Limite do MEI",
+   "antes": "R$ 81 mil",
+   "depois": "R$ 110 mil por ano",
+   "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.",
+   "quando": "2027",
+   "situacao": "Já é lei",
+   "norma": "LC 238/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei",
+   "placar": [
+    "Limite do MEI, por ano",
+    "81 → 110 mil"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Mensalidade do MEI",
+   "antes": "R$ 81,05",
+   "depois": "R$ 87,15 por mês",
+   "texto": "A parte do INSS é 5% do salário mínimo, que passa de R$ 1.621 para R$ 1.743. O valor de 2027 é conta deste site. Comércio, indústria e serviços pagam alguns reais a mais de ICMS ou ISS.",
+   "quando": "A partir da competência de janeiro de 2027",
+   "situacao": "Decorre do novo salário mínimo, já publicado",
+   "norma": "Salário mínimo de 2027, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado",
+   "placar": [
+    "INSS do MEI, por mês",
+    "+ R$ 6,10"
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "IBS, o novo imposto de estados e municípios",
+   "depois": "0,1%",
+   "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "LC 214/2025, art. 344",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2027,
    "sentido": "sobe",
    "quem": [
     "empresas"
@@ -205,22 +287,6 @@
     "INSS da folha de 17 setores",
     "10 → 15%"
    ]
-  },
-  {
-   "ano": 2027,
-   "sentido": "aberto",
-   "quem": [
-    "pessoas",
-    "empresas"
-   ],
-   "titulo": "Bets: proibidas, por enquanto",
-   "antes": "13% da receita",
-   "depois": "proibidas desde setembro",
-   "texto": "Uma medida provisória de 25 de setembro de 2026 proibiu as apostas online, e por isso o imposto delas deixou de ser cobrado na prática. Se o Congresso não aprovar a medida, ela perde a validade no começo de março. Nesse caso, a lei anterior prevê 14% sobre a receita das casas de apostas em 2027.",
-   "quando": "O Congresso tem até o começo de março de 2027",
-   "situacao": "Proibição em vigor, à espera do Congresso e do STF",
-   "norma": "MP 1.394/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line"
   },
   {
    "ano": 2027,
@@ -281,13 +347,61 @@
     "consumo",
     "empresas"
    ],
-   "titulo": "Quais produtos continuam com IPI",
-   "depois": "lista final não publicada",
-   "texto": "A Receita divulgou listas preliminares dos produtos que manterão IPI para proteger a Zona Franca de Manaus. Até a data desta conferência, a lista definitiva não tinha sido encontrada.",
-   "quando": "Deveria valer em 1º de janeiro de 2027",
-   "situacao": "Consulta pública encerrada em 9 de dezembro",
-   "norma": "Receita Federal, dezembro de 2026",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
+   "titulo": "Imposto federal da gasolina, do etanol e do diesel",
+   "antes": "zerado até 31 de dezembro",
+   "depois": "deve voltar, como CBS",
+   "texto": "O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura e R$ 0,32 de diesel. O PIS e a Cofins acabam, e a CBS dos combustíveis tem valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel a partir de 1º de março (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.",
+   "quando": "A isenção vai até 31 de dezembro de 2026",
+   "situacao": "Sem anúncio de prorrogação até a data desta conferência",
+   "norma": "Desoneração, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Bets: proibidas, por enquanto",
+   "antes": "13% da receita",
+   "depois": "proibidas desde setembro",
+   "texto": "Uma medida provisória de 25 de setembro de 2026 proibiu as apostas online, e por isso o imposto delas deixou de ser cobrado na prática. Se o Congresso não aprovar a medida, ela perde a validade no começo de março. Nesse caso, a lei anterior prevê 14% sobre a receita das casas de apostas em 2027.",
+   "quando": "O Congresso tem até o começo de março de 2027",
+   "situacao": "Proibição em vigor, à espera do Congresso e do STF",
+   "norma": "MP 1.394/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Imposto de exportação do petróleo",
+   "antes": "acabaria em 31 de dezembro",
+   "depois": "12% por mais 60 dias",
+   "texto": "Foi criado em março de 2026 para compensar o imposto zerado dos combustíveis. O governo prorroga em prazos curtos, enquanto o petróleo está caro.",
+   "quando": "Prorrogado até cerca do começo de março de 2027",
+   "situacao": "Depende de nova decisão do governo",
+   "norma": "Decisão do Gecex, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Tabela do INSS de 2027",
+   "antes": "teto de R$ 8.475,55",
+   "depois": "ainda não publicada",
+   "texto": "As alíquotas do trabalhador vão de 7,5% a 14%, por faixa de salário. As faixas são corrigidas todo começo de ano pela inflação, e a primeira acompanha o salário mínimo.",
+   "quando": "Costuma sair em janeiro",
+   "situacao": "Alíquotas sem mudança anunciada",
+   "norma": "Tabela de 2026, INSS",
+   "url": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
   },
   {
    "ano": 2027,
@@ -304,6 +418,21 @@
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
   },
   {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Quais produtos continuam com IPI",
+   "depois": "lista final não publicada",
+   "texto": "A Receita divulgou listas preliminares dos produtos que manterão IPI para proteger a Zona Franca de Manaus: os que têm fabricação incentivada lá e são feitos fora dela. Até a data desta conferência, a lista definitiva não tinha sido encontrada.",
+   "quando": "Deveria valer em 1º de janeiro de 2027",
+   "situacao": "Consulta pública encerrada em 9 de dezembro",
+   "norma": "Receita Federal, dezembro de 2026",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
+  },
+  {
    "ano": 2026,
    "sentido": "desce",
    "quem": [
@@ -317,6 +446,38 @@
    "situacao": "Já é lei",
    "norma": "Lei 15.270/2025, tabela da Receita",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "ICMS dos combustíveis",
+   "antes": "gasolina R$ 1,47",
+   "depois": "R$ 1,57 por litro",
+   "texto": "O diesel subiu de R$ 1,12 para R$ 1,17 por litro, e o gás de cozinha, de R$ 1,39 para R$ 1,47 por quilo. O valor é igual em todo o país.",
+   "quando": "1º de janeiro de 2026",
+   "situacao": "Em vigor até 31 de janeiro de 2027",
+   "norma": "Comsefaz, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais"
+  },
+  {
+   "ano": 2026,
+   "sentido": "desce",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Imposto federal dos combustíveis",
+   "antes": "R$ 0,89 na gasolina",
+   "depois": "zero, temporariamente",
+   "texto": "O governo zerou PIS e Cofins do diesel em março, por causa da alta do petróleo. Gasolina e etanol também tiveram os tributos federais zerados, em decretos renovados até o fim do ano.",
+   "quando": "Diesel desde março de 2026",
+   "situacao": "Vai até 31 de dezembro de 2026",
+   "norma": "Desoneração, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
   },
   {
    "ano": 2026,
@@ -408,6 +569,21 @@
    "situacao": "Já é lei",
    "norma": "LC 224/2025, art. 4º",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "novo",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Exportação de petróleo bruto",
+   "antes": "sem imposto",
+   "depois": "12%",
+   "texto": "Criado junto com o corte dos tributos do diesel, para compensar a perda de receita.",
+   "quando": "Março de 2026",
+   "situacao": "Em vigor; prorrogado por mais 60 dias em dezembro",
+   "norma": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
   }
  ],
  "contencao": {
@@ -565,7 +741,7 @@
    {
     "titulo": "Salário mínimo",
     "numero": "R$ 1.743",
-    "texto": "Valor previsto no orçamento."
+    "texto": "Já publicado em decreto. Sobe R$ 122, ou 7,5%."
    },
    {
     "titulo": "Meta das contas",
@@ -575,5 +751,161 @@
   ],
   "fonte": "Agência Brasil, 17/12/2026",
   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes"
+ },
+ "cbs_faixas": {
+  "fonte": "Cartilha da CBS, Receita Federal",
+  "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
+  "linhas": [
+   [
+    "Cesta básica: arroz, feijão, carnes, leite, pão francês, café, açúcar",
+    "zero"
+   ],
+   [
+    "Frutas, verduras e ovos da lista da lei",
+    "zero"
+   ],
+   [
+    "Remédios para câncer, diabetes, HIV e coração, e os do Farmácia Popular",
+    "zero"
+   ],
+   [
+    "Absorventes e coletores menstruais",
+    "zero"
+   ],
+   [
+    "Consultas, exames e hospitais",
+    "4,16%"
+   ],
+   [
+    "Escola e faculdade",
+    "4,16%"
+   ],
+   [
+    "Os demais remédios",
+    "4,16%"
+   ],
+   [
+    "Produtos de higiene e limpeza da lista da lei",
+    "4,16%"
+   ],
+   [
+    "Todo o resto, salvo regras próprias",
+    "10,4%"
+   ]
+  ]
+ },
+ "seletivo": {
+  "fonte": "MP 1.399/2026, na Agência Brasil",
+  "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/imposto-do-pecado-entenda-cobranca-sobre-cigarros-bebidas-e-veiculos",
+  "linhas": [
+   [
+    "Cigarros",
+    "66,7% sobre 15% do preço + R$ 3,50 por maço"
+   ],
+   [
+    "Refrigerantes e outras bebidas açucaradas",
+    "2,6%"
+   ],
+   [
+    "Cerveja",
+    "4,2%"
+   ],
+   [
+    "Vinho",
+    "8%"
+   ],
+   [
+    "Uísque, gin, vodca e outros destilados",
+    "24%"
+   ],
+   [
+    "Carros de passeio",
+    "6,3%, com ajustes por eficiência"
+   ],
+   [
+    "Picapes e utilitários leves",
+    "3,9%, com ajustes"
+   ],
+   [
+    "Barcos a motor",
+    "12%"
+   ],
+   [
+    "Aviões e helicópteros",
+    "6,8%"
+   ],
+   [
+    "Loterias",
+    "0,5%"
+   ],
+   [
+    "Minérios e petróleo",
+    "zero em 2027"
+   ]
+  ]
+ },
+ "calendario": [
+  [
+   "1º de janeiro",
+   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste e o cashback. O IPI zera para quase tudo."
+  ],
+  [
+   "1º de fevereiro",
+   "Sobe o ICMS da gasolina, do diesel e do gás de cozinha."
+  ],
+  [
+   "2 de fevereiro",
+   "Começa o Imposto Seletivo sobre cigarro, bebida e veículos."
+  ],
+  [
+   "Começo de março",
+   "Vence a medida provisória que proíbe as bets, se o Congresso não votar. Termina a prorrogação do imposto de exportação do petróleo."
+  ],
+  [
+   "Março a maio",
+   "Declaração do imposto de renda, a primeira com isenção até R$ 60 mil por ano. A Receita ainda não divulgou as datas."
+  ],
+  [
+   "Abril",
+   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Sai a primeira devolução do cashback em dinheiro."
+  ],
+  [
+   "2029 a 2032",
+   "ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais, ano a ano, enquanto o IBS cresce."
+  ],
+  [
+   "2033",
+   "ICMS e ISS deixam de existir, e o sistema novo fica completo."
+  ]
+ ],
+ "boatos": {
+  "fonte": "Cartilha da CBS, Receita Federal",
+  "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
+  "itens": [
+   [
+    "Vão cobrar imposto no Pix",
+    "Falso. A CBS incide sobre a venda de bens e serviços, não sobre transferência de dinheiro nem sobre salário."
+   ],
+   [
+    "Tudo vai ficar 10,5% mais caro em janeiro",
+    "Falso. A CBS não se soma ao preço de hoje: ela entra no lugar do PIS e da Cofins, que já estavam embutidos."
+   ],
+   [
+    "O arroz e o feijão vão ser taxados",
+    "Falso. Os alimentos da cesta básica nacional têm alíquota zero, e a lista está na lei."
+   ],
+   [
+    "A CBS vai ser de 26,5%",
+    "Falso. Esse é o teto previsto para a soma de CBS e IBS em 2033. Em 2027 são 10,4% e 0,1%."
+   ],
+   [
+    "É preciso se cadastrar num link para receber o cashback",
+    "É golpe. A inclusão é automática para quem está no Cadastro Único e cumpre as condições."
+   ],
+   [
+    "Pedreiro e diarista vão ter que abrir empresa",
+    "Falso. Quem trabalha por conta própria e fatura menos de R$ 55 mil por ano não paga CBS nem IBS."
+   ]
+  ]
  }
 }

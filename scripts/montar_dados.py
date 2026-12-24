@@ -2,7 +2,8 @@
 """Monta site/dados/contas.json a partir das bases em dados/brutos/ (veja baixar.sh).
 
 Usa só a biblioteca padrão do Python. As mudanças de impostos não saem daqui: ficam em
-site/dados/mudancas.json, escritas à mão a partir das leis, com a fonte de cada uma.
+site/dados/mudancas.json, escritas à mão a partir das leis, com a fonte de cada uma. A carga
+tributária e as renúncias, que saem uma vez por ano em PDF e planilha, ficam em contexto.json.
 """
 import csv
 import io
@@ -158,13 +159,38 @@ TIPO_EMENDA = {
 }
 
 
-def emendas():
+def emendas(atual):
+    """Por ano e tipo; no ano atual, também por área e por estado: [reservado, pago]."""
     E = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+    areas, estados = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0])
     for r in ler(BRUTOS / 'emendas.zip'):
-        e = E[r['Ano da Emenda']][TIPO_EMENDA[r['Tipo de Emenda']]]
-        e[0] += num(r['Valor Empenhado'])
-        e[1] += num(r['Valor Pago']) + num(r['Valor Restos A Pagar Pagos'])
-    return {a: {t: [mi(x) for x in v] for t, v in d.items()} for a, d in sorted(E.items())}
+        destinos = [E[r['Ano da Emenda']][TIPO_EMENDA[r['Tipo de Emenda']]]]
+        if r['Ano da Emenda'] == str(atual):
+            destinos += [areas[r['Nome Função']], estados[r['UF'].strip().upper()]]
+        empenhado, pago = num(r['Valor Empenhado']), num(r['Valor Pago']) + num(r['Valor Restos A Pagar Pagos'])
+        for e in destinos:
+            e[0] += empenhado
+            e[1] += pago
+    def em_milhoes(d):
+        return {k: [mi(x) for x in v] for k, v in sorted(d.items(), key=lambda i: -i[1][0])}
+    return {a: {t: [mi(x) for x in v] for t, v in d.items()} for a, d in sorted(E.items())}, em_milhoes(areas), em_milhoes(estados)
+
+
+# ---------- contas públicas (Banco Central, % do PIB) ----------
+def contas_publicas():
+    """Valor de dezembro de cada ano e o último mês publicado: [dívida, resultado sem juros, juros, resultado final].
+
+    No Banco Central, resultado positivo é déficit. O sinal original é mantido.
+    """
+    series = []
+    for cod in (13762, 5793, 5760, 5727):
+        linhas = json.loads((BRUTOS / f'bcb_{cod}.json').read_text())
+        series.append({f"{l['data'][6:]}-{l['data'][3:5]}": float(l['valor']) for l in linhas})
+    meses = sorted(set.intersection(*(set(s) for s in series)))
+    escolhidos = [m for m in meses if m.endswith('-12')]
+    if meses[-1] not in escolhidos:
+        escolhidos.append(meses[-1])
+    return {'mes': meses[-1], 'anos': {m[:4]: [s[m] for s in series] for m in escolhidos}}
 
 
 def cartao():
@@ -190,6 +216,7 @@ def main():
     anos_rec = [a for a in anos if a >= 2019]
     rec, ultima_rec = receitas(anos_rec)
     mes_cartao, cart = cartao()
+    emendas_ano, emendas_area, emendas_uf = emendas(atual)
 
     antes, agora = orgaos[atual - 1], orgaos[atual]
     lista_orgaos = [
@@ -217,7 +244,10 @@ def main():
         'quedas': todas[:40],
         'altas': todas[-40:][::-1],
         'receitas': {a: {k: mi(v) for k, v in rec[a].items()} for a in anos_rec},
-        'emendas': emendas(),
+        'emendas': emendas_ano,
+        'emendas_area': emendas_area,
+        'emendas_uf': emendas_uf,
+        'contas_publicas': contas_publicas(),
         'mes_cartao': mes_cartao,
         'cartao': cart,
     }

@@ -18,8 +18,10 @@
     <a class="marca" href="#">Impostos e gastos do Brasil</a>
     <nav aria-label="Seções">
       <a href="#impostos">O que muda</a>
+      <a href="#salario">Seu salário</a>
       <a href="#arrecadacao">Arrecadação</a>
       <a href="#gastos">Gastos</a>
+      <a href="#divida">Dívida</a>
       <a href="#cortes">Cortes</a>
       <a href="#transparencia">Transparência</a>
       <a href="#metodo">Método</a>
@@ -45,9 +47,49 @@
         <fieldset class="grupo" id="f-ano"><legend>Quando</legend></fieldset>
         <fieldset class="grupo" id="f-sentido"><legend>Direção</legend></fieldset>
         <label class="campo">Quem sente <select id="f-quem"></select></label>
+        <label class="campo">Buscar <input type="search" id="f-busca" maxlength="60" placeholder="gasolina, MEI, IPI…"></label>
       </div>
       <p class="nota" id="contagem" role="status"></p>
       <ul class="mudancas" id="lista"></ul>
+      <div class="controles"><button type="button" id="lista-mais">Mostrar todas</button><button type="button" id="f-csv">Baixar CSV</button></div>
+      <div class="dupla">
+        <div class="painel">
+          <h3>Quanto é a CBS em cada compra</h3>
+          <p class="nota">Alíquota de 2027, calculada sobre o preço sem imposto.</p>
+          <div class="rolar quebra" id="i-cbs"></div>
+          <p class="fonte" id="i-cbs-fonte"></p>
+        </div>
+        <div class="painel">
+          <h3>Quanto é o Imposto Seletivo</h3>
+          <p class="nota">Cobrado uma vez só no caminho até a loja, a partir de 2 de fevereiro de 2027. A CBS vem além dele.</p>
+          <div class="rolar quebra" id="i-seletivo"></div>
+          <p class="fonte" id="i-seletivo-fonte"></p>
+        </div>
+        <div class="painel">
+          <h3>Calendário</h3>
+          <ol class="calendario" id="i-calendario"></ol>
+        </div>
+        <div class="painel">
+          <h3>Boatos que a Receita desmentiu</h3>
+          <dl class="boatos" id="i-boatos"></dl>
+          <p class="fonte" id="i-boatos-fonte"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="salario" class="secao">
+      <h2>Quanto sai do seu salário</h2>
+      <p class="sub">A isenção até R$ 5 mil vale desde janeiro de 2026. Veja quanto você paga hoje e quanto pagaria com a regra de 2025.</p>
+      <div class="painel">
+        <div class="controles">
+          <label class="campo">Salário bruto por mês, em reais <input type="text" id="s-valor" inputmode="decimal" autocomplete="off" value="6.000" aria-describedby="s-erro"></label>
+          <label class="campo">Dependentes <select id="s-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        </div>
+        <p class="erro" id="s-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
+        <div id="s-saida" aria-live="polite"><div class="cartoes" id="s-cartoes"></div></div>
+        <p class="nota">Vale para quem tem carteira assinada e uma só fonte de renda. Pensão, previdência privada e outras deduções não entram. A conta usa a tabela do INSS de 2026 nos dois casos e é feita no seu aparelho: nada é enviado.</p>
+        <p class="fonte">Fontes: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">tabelas de 2026 da Receita Federal</a> e <a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">tabela do INSS</a>. As de 2027 ainda não saíram.</p>
+      </div>
     </section>
 
     <section id="arrecadacao" class="secao">
@@ -64,6 +106,25 @@
           <div class="grafico" id="r-grafico"></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="r-tabela"></div></details>
           <p class="fonte">Fonte: Portal da Transparência (CGU), receitas do governo federal até <span class="d-receita"></span>.</p>
+        </div>
+      </div>
+      <div class="dupla">
+        <div class="painel">
+          <h3>O Brasil paga muito imposto?</h3>
+          <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
+          <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
+          <p id="p-leitura"></p>
+          <h4>De onde vem</h4>
+          <ul class="barras" id="p-bases"></ul>
+          <details><summary>Ver em tabela</summary><div class="rolar" id="p-tabela"></div></details>
+          <p class="fonte" id="p-fonte"></p>
+        </div>
+        <div class="painel">
+          <h3>O que o governo deixa de cobrar</h3>
+          <p class="nota">Descontos e isenções dados por lei a setores, empresas e pessoas. Os 12 maiores grupos.</p>
+          <p id="n-leitura"></p>
+          <ul class="barras" id="n-barras"></ul>
+          <p class="fonte" id="n-fonte"></p>
         </div>
       </div>
     </section>
@@ -88,6 +149,29 @@
           <p class="nota">A amortização fica de fora porque, na maior parte, é dívida antiga trocada por dívida nova: não é dinheiro novo saindo. Os juros entram.</p>
           <p class="fonte">Fonte: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="divida" class="secao">
+      <h2>Dívida e contas no vermelho</h2>
+      <p class="sub">Quando gasta mais do que recebe, o governo pega emprestado, e a dívida cresce. Os números somam União, estados e municípios e são comparados ao PIB.</p>
+      <div class="dupla">
+        <div class="painel">
+          <h3>Tamanho da dívida</h3>
+          <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb"></span>.</p>
+          <div class="grafico" id="v-divida"></div>
+          <p id="v-divida-leitura"></p>
+        </div>
+        <div class="painel">
+          <h3>Quanto faltou no ano</h3>
+          <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb"></span>.</p>
+          <div class="grafico" id="v-deficit"></div>
+          <p id="v-deficit-leitura"></p>
+        </div>
+      </div>
+      <div class="painel">
+        <details><summary>Ver em tabela</summary><div class="rolar" id="v-tabela"></div><p class="nota">Em porcentagem do PIB. Resultado negativo quer dizer que faltou dinheiro.</p></details>
+        <p class="fonte">Fonte: <a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central, estatísticas fiscais</a> (séries 13762, 5793, 5760 e 5727).</p>
       </div>
     </section>
 
@@ -141,6 +225,14 @@
         </div>
       </div>
       <div class="painel">
+        <h3>Para onde foram as emendas de <span id="e-ano"></span></h3>
+        <p class="nota">A cor cheia é o que já foi pago; a clara, o que está reservado (empenhado).</p>
+        <ul class="barras" id="e-areas"></ul>
+        <p id="e-leitura"></p>
+        <details><summary>Ver por estado</summary><div class="rolar" id="e-tabela"></div></details>
+        <p class="fonte">Fonte: Portal da Transparência (CGU), emendas parlamentares. O valor pago inclui restos a pagar.</p>
+      </div>
+      <div class="painel">
         <h3>Onde conferir você mesmo</h3>
         <ul class="links">
           <li><a href="https://portaldatransparencia.gov.br/">Portal da Transparência</a>: gastos, salários de servidores, contratos, viagens e emendas do governo federal.</li>
@@ -158,6 +250,9 @@
           <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O ICMS geral, o IPVA, o ISS e o IPTU mudam em cada estado ou cidade e não estão na lista. As que ainda dependem de decisão estão marcadas como em aberto.</li>
           <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo. Congresso, Judiciário e Ministério Público ficam de fora.</li>
           <li><b>Repasses:</b> "Encargos especiais" é uma área do orçamento que mistura dívida e transferências. O site separa juros, amortização, repasses a estados e municípios e o resto.</li>
+          <li><b>Carga tributária e renúncias:</b> saem uma vez por ano, em relatórios do Tesouro e da Receita, e são digitadas à mão. As renúncias são uma estimativa de quanto entraria se o desconto não existisse; acabar com ele não traria necessariamente o mesmo valor.</li>
+          <li><b>Dívida e déficit:</b> séries mensais do Banco Central, no conceito usado no Brasil. O FMI calcula de outro jeito e chega a uma dívida maior.</li>
+          <li><b>Calculadora:</b> segue os exemplos publicados pela Receita Federal, que são refeitos nos testes do site.</li>
           <li><b>Inflação:</b> os gráficos ao longo do tempo estão em reais de <span class="mes-ipca"></span>, corrigidos pelo IPCA médio de cada ano.</li>
           <li><b>Ano em curso:</b> <span class="ano-atual"></span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>

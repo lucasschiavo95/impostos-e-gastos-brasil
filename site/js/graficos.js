@@ -2,16 +2,18 @@
 import { marcas } from './util.js';
 
 export const $ = (s) => document.querySelector(s);
+// Não deixa o R$ se separar do número no fim da linha
+const juntar = (t) => (typeof t === 'string' ? t.replace(/R\$ (?=\d)/g, 'R$\u00a0') : t);
 export function el(tag, attrs = {}, ...filhos) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null) continue;
     if (k === 'class') e.className = v;
-    else if (k === 'text') e.textContent = v;
+    else if (k === 'text') e.textContent = juntar(v);
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v);
   }
-  e.append(...filhos.filter((f) => f != null));
+  e.append(...filhos.filter((f) => f != null).map(juntar));
   return e;
 }
 const svg = (tag, attrs = {}, texto) => {
@@ -55,11 +57,12 @@ function desenhar(no, fn) {
 }
 
 // itens: [{nome, valor, cheia, oca, etiqueta}]; cheia e oca na mesma escala
-export function barras(no, itens, { ativo, aoEscolher }) {
+export function barras(no, itens, { ativo, aoEscolher } = {}) {
   const max = Math.max(...itens.map((i) => Math.max(i.cheia, i.oca ?? 0)));
   no.replaceChildren(...itens.map((i) => {
     const larg = (v) => `width:${Math.max(0, (v / max) * 100).toFixed(2)}%`;
-    return el('li', {}, el('button', { type: 'button', 'aria-pressed': String(i.nome === ativo), title: i.dica, onclick: () => aoEscolher(i.nome) },
+    const [tag, attrs] = aoEscolher ? ['button', { type: 'button', 'aria-pressed': String(i.nome === ativo), onclick: () => aoEscolher(i.nome) }] : ['div', { class: 'item' }];
+    return el('li', {}, el(tag, { ...attrs, title: i.dica },
       el('span', { class: 'nome' }, i.nome, i.etiqueta ? el('span', { class: 'etiqueta', text: i.etiqueta }) : null),
       el('span', { class: 'valor', text: i.valor }),
       el('span', { class: 'trilho', 'aria-hidden': 'true' },
@@ -81,7 +84,7 @@ function eixos(no, h, m, pontos, max, formato) {
 const nomeAno = (p, i, n, w) => (w / n < 34 && (n - 1 - i) % 2 ? '' : w / n < 46 && n > 8 ? `’${p.ano.slice(2)}` : p.ano);
 
 // Uma série por ano; o ano em curso, ainda incompleto, sai tracejado
-export function linha(no, pontos, { formato, dica, rotulo, cor = 'var(--serie-2)' }) {
+export function linha(no, pontos, { formato, dica, rotulo, fim = false, cor = 'var(--serie-2)' }) {
   desenhar(no, () => {
     const h = 260, m = { t: 26, r: 26, b: 26, l: 48 };
     const { s, w, y } = eixos(no, h, m, pontos, Math.max(...pontos.map((p) => p.v)), formato);
@@ -95,12 +98,49 @@ export function linha(no, pontos, { formato, dica, rotulo, cor = 'var(--serie-2)
       s.append(svg('circle', { cx: x(i), cy: y(p.v), r: 4, fill: p.parcial ? 'var(--painel)' : cor, stroke: p.parcial ? cor : 'var(--painel)', 'stroke-width': 2 }));
       s.append(svg('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, nomeAno(p, i, pontos.length, w - m.l - m.r)));
     });
-    for (const i of new Set([0, n - 1])) s.append(svg('text', { x: x(i), y: y(pontos[i].v) - 11, 'text-anchor': i ? 'middle' : 'start', class: 'forte' }, formato(pontos[i].v)));
+    // Rótulo no começo e no último ano fechado (ou no último ponto, com fim); vai para baixo quando a linha sobe em seguida
+    for (const i of new Set([0, fim ? pontos.length - 1 : n - 1])) {
+      const sobe = pontos[i + 1]?.v > pontos[i].v;
+      s.append(svg('text', { x: x(i), y: y(pontos[i].v) + (sobe ? 20 : -11), 'text-anchor': i ? 'middle' : 'start', class: 'forte' }, formato(pontos[i].v)));
+    }
     ligarDica(s, (ev) => {
       const cx = ev.clientX - s.getBoundingClientRect().left;
       const i = pontos.reduce((a, _, j) => (Math.abs(x(j) - cx) < Math.abs(x(a) - cx) ? j : a), 0);
       mostrarDica(ev, pontos[i].ano + (pontos[i].parcial ? ' (até agora)' : ''), dica(pontos[i]));
     });
+    no.replaceChildren(s);
+  });
+}
+
+// Várias séries no mesmo eixo. series: [{nome, cor, valores}]; valores pode ser mais curto que anos
+export function linhas(no, anos, series, { formato, rotulo }) {
+  desenhar(no, () => {
+    const h = 270, m = { t: 16, r: 44, b: 26, l: 42 };
+    const { s, w, y } = eixos(no, h, m, anos, Math.max(...series.flatMap((x) => x.valores)), (v) => formato(v, 0));
+    s.setAttribute('aria-label', rotulo);
+    const x = (i) => m.l + 8 + (i * (w - m.l - m.r - 8)) / (anos.length - 1);
+    anos.forEach((a, i) => s.append(svg('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, nomeAno({ ano: a }, i, anos.length, w - m.l - m.r))));
+    const guia = svg('line', { y1: m.t, y2: h - m.b, class: 'base', visibility: 'hidden' });
+    s.append(guia);
+    for (const { cor, valores } of series) {
+      s.append(svg('path', { d: valores.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(''), fill: 'none', stroke: cor, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      const n = valores.length - 1;
+      s.append(svg('circle', { cx: x(n), cy: y(valores[n]), r: 4, fill: cor, stroke: 'var(--painel)', 'stroke-width': 2 }));
+    }
+    // Rótulos do fim, afastados quando ficam perto demais
+    let ultimo = -Infinity;
+    for (const { valores } of series.toSorted((a, b) => b.valores.at(-1) - a.valores.at(-1))) {
+      const n = valores.length - 1;
+      ultimo = Math.max(ultimo + 14, y(valores[n]) + 4);
+      s.append(svg('text', { x: x(anos.length - 1) + 8, y: ultimo, class: 'forte' }, formato(valores[n], 0)));
+    }
+    ligarDica(s, (ev) => {
+      const cx = ev.clientX - s.getBoundingClientRect().left;
+      const i = anos.reduce((a, _, j) => (Math.abs(x(j) - cx) < Math.abs(x(a) - cx) ? j : a), 0);
+      guia.setAttribute('x1', x(i)); guia.setAttribute('x2', x(i)); guia.setAttribute('visibility', 'visible');
+      mostrarDica(ev, anos[i], series.filter((k) => k.valores[i] != null).map((k) => ({ cor: k.cor, texto: `${k.nome}: ${formato(k.valores[i], 1)}` })));
+    });
+    s.addEventListener('pointerleave', () => guia.setAttribute('visibility', 'hidden'));
     no.replaceChildren(s);
   });
 }

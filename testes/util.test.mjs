@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reais, curto, comSinal, variacao, dataLonga, frase, marcas, filtrar } from '../site/js/util.js';
+import { reais, curto, comSinal, variacao, dataLonga, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
+import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
 test('valores em milhões viram texto', () => {
   assert.equal(reais(12600), 'R$ 12,6 bilhões');
@@ -26,7 +27,41 @@ test('eixo cobre o máximo', () => {
   for (const v of [3, 97, 1056, 24.4]) assert.ok(marcas(v).at(-1) >= v && marcas(v).length <= 7, String(v));
 });
 test('filtro das mudanças', () => {
-  const l = [{ ano: 2027, sentido: 'sobe', quem: ['pessoas'] }, { ano: 2026, sentido: 'sobe', quem: ['empresas'] }];
+  const l = [{ ano: 2027, sentido: 'sobe', quem: ['pessoas'], titulo: '', texto: '', depois: '' }, { ano: 2026, sentido: 'sobe', quem: ['empresas'], titulo: '', texto: '', depois: '' }];
   assert.equal(filtrar(l, { ano: 2027, sentido: 'tudo', quem: 'todos' }).length, 1);
   assert.equal(filtrar(l, { ano: 2026, sentido: 'sobe', quem: 'pessoas' }).length, 0);
+});
+test('busca ignora acento e exige todas as palavras', () => {
+  const l = [{ ano: 2027, sentido: 'novo', quem: ['consumo'], titulo: 'Gás de cozinha', texto: 'botijão', depois: 'x' }];
+  const f = { ano: 2027, sentido: 'sobe', quem: 'todos' };
+  assert.equal(filtrar(l, { ...f, busca: 'GAS botijao' }).length, 1);
+  assert.equal(filtrar(l, { ...f, busca: 'gas diesel' }).length, 0);
+});
+test('filtros vão e voltam pelo endereço', () => {
+  const f = { ano: 2026, sentido: 'desce', quem: 'pessoas', busca: 'imposto de renda' };
+  assert.deepEqual(lerFiltro(escreverFiltro(f)), f);
+  assert.equal(escreverFiltro(lerFiltro('')), '');
+  assert.deepEqual(lerFiltro('?ano=1999&direcao=__proto__&quem=<b>'), { ano: 2027, sentido: 'tudo', quem: 'todos', busca: '' });
+});
+// Exemplos publicados pela Receita em "Exemplos de Aplicação da Lei 15.270/2025"
+test('imposto de renda igual ao dos exemplos da Receita', () => {
+  for (const [salario, previdencia, antes, agora] of [[3036, 257.73, 0, 0], [4000, 373.41, 114.76, 0], [5000, 509.60, 312.89, 0], [6000, 649.60, 562.63, 382.88], [7607.20, 0, 1016.27, 1016.27]]) {
+    const r = irMensal(salario, { previdencia });
+    assert.deepEqual([r.antes, r.agora], [antes, agora], String(salario));
+  }
+});
+test('imposto não dá salto nas bordas e para de cair em R$ 7.350', () => {
+  assert.equal(irMensal(5000).agora, 0);
+  assert.ok(irMensal(5001).agora < 1);
+  assert.ok(Math.abs(irMensal(7350).agora - irMensal(7351).agora) < 1);
+  assert.equal(irMensal(9000).antes, irMensal(9000).agora);
+  assert.ok(irMensal(9000, { dependentes: 2 }).agora < irMensal(9000).agora);
+});
+test('INSS por faixas, com teto', () => {
+  assert.equal(inss(1621), 121.58);
+  assert.equal(inss(8475.55), inss(50000));
+  assert.ok(inss(4000) > inss(3999));
+});
+test('leitura do salário digitado', () => {
+  for (const [t, v] of [['5000', 5000], ['5.000', 5000], ['R$ 5.000,50', 5000.5], ['5000.50', 5000.5], ['12.345.678', 12345678], ['abc', null], ['', null], ['-10', null]]) assert.equal(lerReais(t), v, t);
 });

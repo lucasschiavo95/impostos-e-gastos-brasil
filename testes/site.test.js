@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), assert
 const RAIZ = path.join(__dirname, '..', 'site'), FOTOS = process.env.FOTOS;
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const servidor = http.createServer((q, r) => {
-  const arq = path.join(RAIZ, q.url === '/' ? 'index.html' : q.url.split('?')[0]);
+  const arq = path.join(RAIZ, q.url.split('?')[0].replace(/\/$/, '/index.html'));
   if (!arq.startsWith(RAIZ) || !fs.existsSync(arq)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': TIPOS[path.extname(arq)] || 'application/octet-stream' }); fs.createReadStream(arq).pipe(r);
 });
@@ -22,15 +22,26 @@ const servidor = http.createServer((q, r) => {
     p.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
     await p.goto(url); await p.waitForSelector('#t-cartao svg');
     if (FOTOS) await p.screenshot({ path: `${FOTOS}/${nome}.png`, fullPage: true });
-    const larg = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    const larg = await p.evaluate(() => document.documentElement.scrollWidth) - opc.viewport.width; // innerWidth cresce junto no celular
     assert.ok(larg <= 0, `${nome}: rolagem lateral de ${larg}px`);
-    for (const s of ['#r-grafico', '#g-grafico', '#t-emendas', '#t-cartao']) assert.ok(await p.locator(`${s} svg`).count(), `${nome}: ${s}`);
+    for (const s of ['#r-grafico', '#p-carga', '#g-grafico', '#v-divida', '#v-deficit', '#t-emendas', '#t-cartao']) assert.ok(await p.locator(`${s} svg`).count(), `${nome}: ${s}`);
+    for (const s of ['#i-cbs tr', '#i-seletivo tr', '#i-calendario li', '#i-boatos dt', '#p-bases li', '#n-barras li', '#e-areas li', '#s-cartoes .cartao']) assert.ok(await p.locator(s).count() > 3, `${nome}: ${s}`);
+    assert.equal(await p.locator('#lista > li').count(), 9, `${nome}: começa com 9 cartões`);
+    await p.click('#lista-mais');
     const total = await p.locator('#lista > li').count();
     await p.click('#f-sentido button:nth-of-type(2)');
     const sobe = await p.locator('#lista > li').count();
     assert.ok(sobe > 0 && sobe < total, `${nome}: filtro de direção`);
     await p.click('#f-ano button:nth-of-type(2)');
     assert.ok(await p.locator('#lista > li').count(), `${nome}: 2026`);
+    assert.match(p.url(), /ano=2026&direcao=sobe/);
+    await p.fill('#f-busca', 'combustíveis'); assert.ok(await p.locator('#lista > li').count(), `${nome}: busca`);
+    await p.fill('#f-busca', 'xyz'); assert.match(await p.textContent('#contagem'), /Nenhuma/);
+    await p.fill('#s-valor', '5.000'); assert.match(await p.textContent('#s-cartoes .n'), /R\$\s0,00/);
+    await p.fill('#s-valor', 'abc'); assert.ok(await p.isVisible('#s-erro') && !(await p.isVisible('#s-saida')), `${nome}: valor inválido`);
+    await p.fill('#s-valor', '6.000'); assert.match(await p.textContent('#s-cartoes'), /179,75/);
+    const caixa = await p.locator('#p-carga svg').boundingBox();
+    await p.locator('#p-carga svg').hover({ position: { x: caixa.width / 2, y: 60 } }); assert.match(await p.textContent('#dica'), /OCDE/);
     await p.click('#r-barras li:nth-child(3) button');
     assert.equal(await p.textContent('#r-titulo'), (await p.locator('#r-barras button[aria-pressed=true] .nome').evaluate((n) => n.firstChild.textContent)));
     await p.selectOption('#g-ano', '2025'); await p.check('#g-divida');
@@ -38,6 +49,11 @@ const servidor = http.createServer((q, r) => {
     await p.click('#c-acoes-f button:nth-of-type(2)');
     assert.ok(!/NaN|undefined|null/.test(await p.innerText('body')), `${nome}: texto quebrado`);
     assert.deepEqual(erros, [], nome);
+    if (nome === 'claro') { // Endereço compartilhado abre com os filtros
+      await p.goto(`${url}?ano=2026&direcao=desce&quem=pessoas`); await p.waitForSelector('#t-cartao svg');
+      assert.equal(await p.locator('#f-ano [aria-pressed=true]').textContent(), 'Já mudou em 2026');
+      assert.ok(await p.locator('#lista .desce').count() && !(await p.locator('#lista .sobe').count()));
+    }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
   }

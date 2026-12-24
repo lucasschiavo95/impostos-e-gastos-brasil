@@ -1,0 +1,128 @@
+{
+ "carga": {
+  "fonte": "Tesouro Nacional, Estimativa da Carga Tributária Bruta de 2025",
+  "url": "https://www.gov.br/cgu/pt-br/assuntos/auditoria-e-fiscalizacao/avaliacao-da-gestao-dos-administradores/prestacao-de-contas-do-presidente-da-republica/2025/AnexoEstimativadaCargaTributriaBoletim_CTB_20251.pdf",
+  "inicio": 2010,
+  "Brasil": [
+   30.32,
+   31.0,
+   30.6,
+   30.3,
+   29.53,
+   29.69,
+   29.79,
+   29.93,
+   30.4,
+   30.39,
+   29.15,
+   30.88,
+   31.24,
+   30.26,
+   32.22,
+   32.4
+  ],
+  "OCDE": [
+   31.53,
+   31.91,
+   32.35,
+   32.61,
+   32.83,
+   32.89,
+   33.54,
+   33.3,
+   33.45,
+   33.37,
+   33.46,
+   34.02,
+   33.96,
+   33.73,
+   34.06
+  ],
+  "América Latina": [
+   19.99,
+   20.38,
+   20.61,
+   20.71,
+   20.85,
+   21.3,
+   21.16,
+   21.18,
+   21.49,
+   21.65,
+   20.82,
+   21.01,
+   21.42,
+   21.26
+  ],
+  "esferas": {
+   "Governo federal": 21.6,
+   "Estados": 8.38,
+   "Municípios": 2.42
+  },
+  "bases": {
+   "Compras de bens e serviços": 13.78,
+   "Renda, lucro e ganhos": 9.16,
+   "Contribuições sociais": 6.72,
+   "Propriedade": 1.73,
+   "Comércio exterior": 0.71,
+   "Folha de pagamento": 0.31
+  }
+ },
+ "renuncias": {
+  "ano": 2026,
+  "total": 612840,
+  "pib": 4.43,
+  "fonte": "Receita Federal, gastos tributários do projeto de orçamento de 2026",
+  "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-quadros.xlsx/view",
+  "itens": [
+   [
+    "Simples Nacional",
+    134290
+   ],
+   [
+    "Agricultura e agroindústria",
+    79250
+   ],
+   [
+    "Rendimentos isentos no imposto de renda",
+    63170
+   ],
+   [
+    "Entidades sem fins lucrativos",
+    55920
+   ],
+   [
+    "Deduções do imposto de renda",
+    41690
+   ],
+   [
+    "Poupança, LCI, LCA e títulos parecidos",
+    36880
+   ],
+   [
+    "Zona Franca de Manaus",
+    35990
+   ],
+   [
+    "Desenvolvimento regional",
+    27080
+   ],
+   [
+    "Benefícios do trabalhador",
+    24310
+   ],
+   [
+    "Remédios e equipamentos médicos",
+    22370
+   ],
+   [
+    "MEI",
+    11280
+   ],
+   [
+    "Pesquisa e inovação",
+    10700
+   ]
+  ]
+ }
+}

@@ -23,6 +23,10 @@ export -f baixar
   done
   echo "$PORTAL/emendas-parlamentares/UNICO dados/brutos/emendas.zip"
   echo "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all dados/brutos/ipca.json"
+  # Contas públicas em % do PIB, no Banco Central: dívida bruta, resultado sem juros, juros e resultado final
+  for serie in 13762 5793 5760 5727; do
+    echo "https://api.bcb.gov.br/dados/serie/bcdata.sgs.$serie/dados?formato=json&dataInicial=01/01/2010 dados/brutos/bcb_$serie.json"
+  done
   # Conferência: o mesmo gasto e a mesma receita no relatório fiscal do Tesouro (último ano fechado)
   for anexo in 01 02; do
     echo "$SICONFI/rreo?an_exercicio=$((ANO - 1))&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%20$anexo&id_ente=1 dados/brutos/rreo_$anexo.json"

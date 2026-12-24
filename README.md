@@ -3,10 +3,13 @@
 Site gratuito e de código aberto que mostra, em linguagem comum:
 
 - **O que muda nos impostos:** as alíquotas que subiram e desceram em 2026 e as que sobem e descem em 2027, com a norma e o link de cada uma.
-- **Arrecadação:** quanto cada tributo federal rende, desde 2019.
+  Traz também a CBS e o Imposto Seletivo por produto, o calendário da reforma e os boatos desmentidos pela Receita.
+- **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
+- **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
+- **Dívida:** dívida bruta e déficit, em % do PIB, desde 2010.
 - **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
-- **Transparência:** emendas parlamentares e a parte sigilosa do cartão corporativo.
+- **Transparência:** emendas parlamentares, por tipo, área e estado, e a parte sigilosa do cartão corporativo.
 
 O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build.
 
@@ -32,6 +35,9 @@ Testes: `cd testes && npm install && npm test`.
 |---|---|
 | Orçamento, receitas, emendas e cartão | Portal da Transparência (CGU) |
 | Inflação (IPCA) | IBGE, tabela 1737 do Sidra |
+| Dívida, juros e déficit | Banco Central, séries 13762, 5793, 5760 e 5727 |
+| Carga tributária e renúncias fiscais | Tesouro Nacional e Receita Federal, relatórios anuais |
+| Tabelas do imposto de renda e do INSS | Receita Federal e INSS |
 | Conferência dos totais | Tesouro Nacional, relatório fiscal (RREO) no Siconfi |
 | Mudanças de impostos | Texto das leis, páginas oficiais e Agência Brasil, conferidos à mão |
 
@@ -41,6 +47,12 @@ Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site of
 campos e atualize `conferido_em`. O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
 GitHub (`.github/workflows/atualizar-dados.yml`).
+
+## O que revisar todo ano
+
+- **Janeiro:** tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
+- **Março a abril:** carga tributária em `site/dados/contexto.json`, quando o Tesouro publica o boletim.
+- **Setembro:** renúncias fiscais em `site/dados/contexto.json`, com o projeto de orçamento.
 
 ## Cuidados na leitura
 

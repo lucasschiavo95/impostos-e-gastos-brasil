@@ -9,6 +9,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 d = json.loads((RAIZ / 'site/dados/contas.json').read_text())
 m = json.loads((RAIZ / 'site/dados/mudancas.json').read_text())
+c = json.loads((RAIZ / 'site/dados/contexto.json').read_text())
+OFICIAL = re.compile(r'https://([\w.-]+\.(gov|leg|jus)\.br|agenciabrasil\.ebc\.com\.br)/')
 erros = []
 
 
@@ -45,13 +47,35 @@ for a in map(str, d['anos']):
     conferir(abs(s1 - s2) < 5, f'Despesa paga {a}: soma por área = soma por grupo')
 conferir(all(0 < c[1] < c[0] for c in d['cartao'].values()), 'Cartão: parte sigilosa menor que o total')
 
-# 4. Mudanças de impostos: campos, fontes e validade da conferência
+for nome in ('emendas_area', 'emendas_uf'):
+    s1, s2 = sum(v[0] for v in d[nome].values()), sum(v[0] for v in d['emendas'][str(d['anos'][-1])].values())
+    conferir(abs(s1 - s2) < 3, f'Emendas do ano: soma de {nome} = soma por tipo')
+
+# 4. Contas públicas: resultado sem juros + juros = resultado final
+for a, (divida, sem_juros, juros, final) in d['contas_publicas']['anos'].items():
+    conferir(abs(sem_juros + juros - final) < 0.05 and 30 < divida < 150, f'Contas públicas {a}: {sem_juros} + {juros} = {final}% do PIB; dívida {divida}%')
+
+# 5. Carga tributária e renúncias (digitadas à mão)
+carga, ren = c['carga'], c['renuncias']
+ultima = carga['Brasil'][-1]
+for parte in ('esferas', 'bases'):
+    conferir(abs(sum(carga[parte].values()) - ultima) < 0.05, f'Carga tributária: soma de {parte} = {ultima}% do PIB')
+conferir(sum(v for _, v in ren['itens']) < ren['total'], 'Renúncias: os maiores itens cabem no total')
+conferir([v for _, v in ren['itens']] == sorted((v for _, v in ren['itens']), reverse=True), 'Renúncias em ordem')
+conferir(OFICIAL.match(carga['url']) and OFICIAL.match(ren['url']), 'Carga e renúncias: fonte oficial')
+
+# 6. Mudanças de impostos: campos, fontes e validade da conferência
 CAMPOS = ('ano', 'sentido', 'quem', 'titulo', 'depois', 'texto', 'quando', 'situacao', 'norma', 'url')
 for x in m['mudancas']:
     faltam = [c for c in CAMPOS if not x.get(c)]
     conferir(not faltam, f'{x.get("titulo")}: campos completos {faltam or ""}')
     conferir(x['sentido'] in ('sobe', 'novo', 'desce', 'acaba', 'aberto') and set(x['quem']) <= {'pessoas', 'consumo', 'empresas'}, f'{x["titulo"]}: categorias válidas')
-    conferir(re.match(r'https://([\w.-]+\.(gov|leg|jus)\.br|agenciabrasil\.ebc\.com\.br)/', x['url']) is not None, f'{x["titulo"]}: fonte oficial')
+    conferir(OFICIAL.match(x['url']) is not None, f'{x["titulo"]}: fonte oficial')
+titulos = [(x['ano'], x['titulo']) for x in m['mudancas']]
+conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
+for nome in ('cbs_faixas', 'seletivo', 'boatos'):
+    linhas = m[nome].get('linhas') or m[nome]['itens']
+    conferir(OFICIAL.match(m[nome]['url']) and all(len(l) == 2 and all(l) for l in linhas), f'{nome}: {len(linhas)} linhas completas, com fonte oficial')
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:
     print(f'AVISO  mudancas.json foi conferido há {dias} dias: revise as normas')

@@ -1,5 +1,6 @@
-import { reais, curto, pct, comSinal, variacao, dataLonga, soma, frase, filtrar } from './util.js';
-import { $, el, barras, linha, colunas, tabela, baixarCSV } from './graficos.js';
+import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
+import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
+import { irMensal, lerReais } from './ir.js';
 
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
@@ -21,11 +22,13 @@ const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' 
 
 // ---------- impostos ----------
 function impostos(m) {
-  const filtro = { ano: 2027, sentido: 'tudo', quem: 'todos' };
+  const filtro = lerFiltro(location.search);
+  const VISIVEIS = 9;
+  let todas = false;
   const cartao = (x) => {
     const [nome, classe] = SENTIDO[x.sentido];
     return el('li', { class: 'mudanca' },
-      el('p', { class: `sentido ${classe}`, text: nome }), el('h3', { text: x.titulo }),
+      el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), el('h3', { text: x.titulo }),
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
@@ -33,26 +36,63 @@ function impostos(m) {
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
         el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }))));
   };
-  const grupo = { sobe: ['sobe', 'novo'], desce: ['desce', 'acaba'], aberto: ['aberto'] };
   const pintar = () => {
-    const base = filtrar(m.mudancas, { ...filtro, sentido: 'tudo' });
-    const l = filtro.sentido === 'tudo' ? base : base.filter((x) => grupo[filtro.sentido].includes(x.sentido));
-    $('#lista').replaceChildren(...l.map(cartao));
-    $('#contagem').textContent = l.length ? `${l.length} ${l.length === 1 ? 'mudança' : 'mudanças'}` : 'Nenhuma mudança com esses filtros.';
+    const l = filtrar(m.mudancas, filtro);
+    $('#lista').replaceChildren(...(todas ? l : l.slice(0, VISIVEIS)).map(cartao));
+    $('#contagem').textContent = l.length ? `${l.length} ${l.length === 1 ? 'mudança' : 'mudanças'}` : 'Nenhuma mudança com esses filtros. Tente outra palavra ou volte para "Tudo".';
+    $('#lista-mais').hidden = l.length <= VISIVEIS;
+    $('#lista-mais').textContent = todas ? 'Mostrar menos' : `Mostrar todas (${l.length})`;
+    try { history.replaceState(null, '', location.pathname + escreverFiltro(filtro) + location.hash); } catch { /* página incorporada em outra: o endereço não muda */ }
   };
-  const mudar = (k) => (v) => { filtro[k] = v; pintar(); };
-  botoes($('#f-ano'), [[2027, 'Em 2027'], [2026, 'Já mudou em 2026']], 2027, mudar('ano'));
-  botoes($('#f-sentido'), [['tudo', 'Tudo'], ['sobe', '▲ Sobe'], ['desce', '▼ Desce'], ['aberto', '◆ Em aberto']], 'tudo', mudar('sentido'));
-  opcoes($('#f-quem'), [['todos', 'Todos'], ...Object.entries(QUEM)], 'todos');
+  const mudar = (k) => (v) => { filtro[k] = v; todas = false; pintar(); };
+  botoes($('#f-ano'), [[2027, 'Em 2027'], [2026, 'Já mudou em 2026']], filtro.ano, mudar('ano'));
+  botoes($('#f-sentido'), [['tudo', 'Tudo'], ['sobe', '▲ Sobe'], ['desce', '▼ Desce'], ['aberto', '◆ Em aberto']], filtro.sentido, mudar('sentido'));
+  opcoes($('#f-quem'), [['todos', 'Todos'], ...Object.entries(QUEM)], filtro.quem);
   $('#f-quem').addEventListener('change', (ev) => mudar('quem')(ev.target.value));
+  $('#f-busca').value = filtro.busca;
+  $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
+  $('#lista-mais').addEventListener('click', () => { todas = !todas; pintar(); });
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Situação', 'Fonte', 'Endereço'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, x.situacao, x.norma, x.url])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
     .filter((x) => x.ano === 2027 && x.placar && sentidos.includes(x.sentido))
     .map((x) => el('li', {}, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] }))));
-  placar('#placar-sobe', grupo.sobe);
-  placar('#placar-desce', grupo.desce);
+  placar('#placar-sobe', GRUPOS.sobe);
+  placar('#placar-desce', GRUPOS.desce);
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.`;
+
+  const fonte = (x) => [`Fonte: `, el('a', { href: x.url, text: x.fonte }), '.'];
+  tabela($('#i-cbs'), ['O que você compra', 'CBS'], m.cbs_faixas.linhas, 'CBS por tipo de compra em 2027');
+  $('#i-cbs-fonte').replaceChildren(...fonte(m.cbs_faixas));
+  tabela($('#i-seletivo'), ['Produto', 'Imposto Seletivo'], m.seletivo.linhas, 'Imposto Seletivo por produto em 2027');
+  $('#i-seletivo-fonte').replaceChildren(...fonte(m.seletivo));
+  $('#i-calendario').replaceChildren(...m.calendario.map(([quando, oque]) => el('li', {}, el('b', { text: quando }), el('span', { text: oque }))));
+  $('#i-boatos').replaceChildren(...m.boatos.itens.flatMap(([b, r]) => [el('dt', { text: `"${b}"` }), el('dd', { text: r })]));
+  $('#i-boatos-fonte').replaceChildren(...fonte(m.boatos));
+}
+
+// ---------- calculadora ----------
+function calculadora() {
+  const conta = () => {
+    const v = lerReais($('#s-valor').value), dependentes = Number($('#s-dep').value);
+    const ok = v != null && v > 0 && v < 1e7;
+    $('#s-erro').hidden = ok || !$('#s-valor').value.trim();
+    $('#s-valor').setAttribute('aria-invalid', String(!$('#s-erro').hidden));
+    $('#s-saida').hidden = !ok;
+    if (!ok) return;
+    const r = irMensal(v, { dependentes }), menos = r.antes - r.agora;
+    const cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
+    $('#s-cartoes').replaceChildren(
+      cartao('Imposto de renda por mês', dinheiro(r.agora), r.agora ? `${pct(r.agora / v * 100)} do salário.` : 'Nada é descontado.'),
+      cartao('Quanto seria com a regra de 2025', dinheiro(r.antes), menos ? `São ${dinheiro(menos)} a menos por mês.` : 'O valor não mudou.'),
+      cartao('Diferença em um ano', dinheiro(menos * 13), menos ? 'Contando 12 salários e o 13º.' : r.antes ? 'O desconto vai só até R$ 7.350 por mês.' : 'Você já não pagava.'),
+      cartao('Salário depois dos descontos', dinheiro(v - r.inss - r.agora), `Tirando também ${dinheiro(r.inss)} de INSS.`));
+  };
+  $('#s-valor').addEventListener('input', conta);
+  $('#s-dep').addEventListener('change', conta);
+  conta();
 }
 
 // Valor em reais do último mês do IPCA
@@ -83,6 +123,41 @@ function arrecadacao(d) {
   $('#r-ano').addEventListener('change', pintar);
   pintar(); evolucao();
 }
+
+// ---------- carga tributária e renúncias ----------
+function peso(c) {
+  const { carga, renuncias } = c, pp = (v, casas = 1) => pct(v, casas);
+  const series = [['Brasil', 2], ['OCDE', 1], ['América Latina', 3]].map(([nome, cor]) => ({ nome, cor: `var(--serie-${cor})`, valores: carga[nome] }));
+  const anos = carga.Brasil.map((_, i) => String(carga.inicio + i));
+  linhas($('#p-carga'), anos, series, { formato: pp, rotulo: 'Impostos em porcentagem do PIB no Brasil, na OCDE e na América Latina' });
+  $('#p-legenda').replaceChildren(...series.map((s) => el('li', {}, el('i', { style: `background:${s.cor}` }), s.nome === 'OCDE' ? 'Média da OCDE (38 países, a maioria ricos)' : s.nome === 'Brasil' ? 'Brasil' : 'Média da América Latina')));
+  const maior = Math.max(...carga.Brasil), ult = carga.Brasil.at(-1);
+  $('#p-leitura').textContent = `Somando União, estados e municípios, os impostos foram ${pp(ult)} do PIB em ${anos.at(-1)}${ult === maior ? `, o maior valor desde ${carga.inicio}` : ''}. De cada R$ 100 de imposto, R$ ${Math.round(carga.esferas['Governo federal'] / ult * 100)} são federais, R$ ${Math.round(carga.esferas.Estados / ult * 100)} estaduais e R$ ${Math.round(carga.esferas['Municípios'] / ult * 100)} municipais.`;
+  tabela($('#p-tabela'), ['Ano', ...series.map((s) => s.nome)], anos.map((a, i) => [a, ...series.map((s) => (s.valores[i] == null ? '–' : pp(s.valores[i])))]), 'Carga tributária por ano, em % do PIB');
+  barras($('#p-bases'), Object.entries(carga.bases).map(([nome, v]) => ({ nome, valor: `${pp(v)} do PIB`, cheia: v })));
+  $('#p-fonte').replaceChildren('Fonte: ', el('a', { href: carga.url, text: carga.fonte }), '. Os dados de 2025 são preliminares.');
+
+  $('#n-leitura').textContent = `O governo deixa de cobrar ${reais(renuncias.total)} em ${renuncias.ano}, ou ${pct(renuncias.pib)} do PIB. Esse dinheiro não aparece na lista de gastos do orçamento.`;
+  barras($('#n-barras'), renuncias.itens.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / renuncias.total * 100)}`, cheia: v })));
+  $('#n-fonte').replaceChildren('Fonte: ', el('a', { href: renuncias.url, text: renuncias.fonte }), '.');
+}
+
+// ---------- dívida e resultado ----------
+function contas(d) {
+  const { mes, anos } = d.contas_publicas, chaves = Object.keys(anos), ult = anos[chaves.at(-1)];
+  const parcial = (a) => a === mes.slice(0, 4) && !mes.endsWith('-12');
+  const p1 = (v) => pct(v), p0 = (v) => pct(v, 0);
+  linha($('#v-divida'), chaves.map((a) => ({ ano: a, v: anos[a][0], parcial: parcial(a) })), { formato: p0, fim: true, rotulo: 'Dívida bruta do governo em porcentagem do PIB, no fim de cada ano', dica: (p) => [{ texto: `${p1(p.v)} do PIB` }] });
+  $('#v-divida-leitura').textContent = `Em ${dataLonga(mes)} a dívida era de ${p1(ult[0])} do PIB. No fim de ${chaves.at(-2)} era ${p1(anos[chaves.at(-2)][0])}, e no de ${chaves[0]}, ${p1(anos[chaves[0]][0])}.`;
+  const pts = chaves.map((a) => ({ ano: a, v: anos[a], parcial: parcial(a), partes: { t: anos[a][3] } }));
+  const primario = (v) => (v > 0 ? `Faltaram ${p1(v)} antes dos juros` : `Sobraram ${p1(-v)} antes dos juros`);
+  const maior = pts.reduce((a, p) => (p.v[3] > a.v[3] ? p : a));
+  colunas($('#v-deficit'), pts, [{ nome: 't', cor: 'var(--serie-1)' }], { formato: p0, rotulo: 'Déficit do setor público, com juros, em porcentagem do PIB por ano', rotulos: (p, i) => i === 0 || p === maior || i === pts.length - 1,
+    dica: (p) => [{ texto: `Faltaram ${p1(p.v[3])} do PIB` }, { texto: primario(p.v[1]) }, { texto: `Juros: ${p1(p.v[2])}` }] });
+  $('#v-deficit-leitura').textContent = `Nos 12 meses até ${dataLonga(mes)}, governos e estatais gastaram ${p1(ult[3])} do PIB a mais do que receberam. Os juros foram ${p1(ult[2])}. ${ult[1] > 0 ? `Antes deles, já faltavam ${p1(ult[1])}` : `Antes deles, sobravam ${p1(-ult[1])}`}.`;
+  tabela($('#v-tabela'), ['Ano', 'Dívida', 'Antes dos juros', 'Juros', 'Resultado'], chaves.map((a) => { const [dv, pr, j, f] = anos[a]; return [parcial(a) ? `${a} (até ${dataLonga(mes).split(' ')[0]})` : a, p1(dv), saldo(pr), p1(j), saldo(f)]; }), 'Dívida e resultado das contas públicas, em % do PIB');
+}
+const saldo = (deficit) => (Math.abs(deficit) < 0.05 ? '0,0%' : `${deficit > 0 ? '−' : '+'}${pct(Math.abs(deficit))}`);
 
 // ---------- gastos ----------
 const DIVIDA = 'Amortização da dívida';
@@ -154,6 +229,7 @@ function cortes(d, m) {
 }
 
 // ---------- transparência ----------
+const nomeUF = (s) => ({ 'MÚLTIPLO': 'Vários estados', 'SEM INFORMAÇÃO': 'Sem informação' })[s] ?? s.toLowerCase().replace(/(^|\s)(?!d[eo]s?\s)\S/g, (c) => c.toUpperCase());
 const TIPOS = [['Individuais', 1], ['Pix (transferências especiais)', 2], ['De bancada', 3], ['De comissão', 4], ['De relator', 5]].map(([nome, i]) => ({ nome, cor: `var(--serie-${i})` }));
 function transparencia(d) {
   const pts = Object.entries(d.emendas).map(([ano, t]) => ({ ano, parcial: ehParcial(d, ano), partes: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, real(d, ano, v[0])])) }));
@@ -167,6 +243,15 @@ function transparencia(d) {
   $('#t-emendas-leitura').textContent = `Em ${ult.ano}, até agora, foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`;
   tabela($('#t-tabela'), ['Ano', ...TIPOS.map((t) => t.nome), 'Total'], pts.map((p) => [p.ano, ...TIPOS.map((t) => (p.partes[t.nome] ? curto(p.partes[t.nome]) : '–')), curto(tot(p))]), 'Emendas por ano e tipo');
 
+  const naUF = d.emendas_uf, semEstado = ['MÚLTIPLO', 'SEM INFORMAÇÃO'], somaUF = soma(Object.values(naUF).map((v) => v[0]));
+  const vago = soma(semEstado.map((k) => naUF[k]?.[0] ?? 0));
+  $('#e-ano').textContent = ult.ano;
+  $('#e-leitura').textContent = `Em ${pct(vago / somaUF * 100, 0)} do valor de ${ult.ano}, a base não aponta um estado só: a verba aparece como "múltiplo" ou "sem informação".`;
+  const area = Object.entries(d.emendas_area), totArea = soma(area.map(([, v]) => v[0]));
+  const NOME_AREA = { 'Encargos especiais': 'Dinheiro direto para prefeituras e estados' };
+  barras($('#e-areas'), area.slice(0, 8).map(([nome, v]) => ({ nome: NOME_AREA[nome] ?? nome, valor: `${curto(v[0])} · ${pct(v[0] / totArea * 100, 0)}`, cheia: v[1], oca: v[0], dica: `Pago: ${reais(v[1])}` })));
+  tabela($('#e-tabela'), ['Estado', 'Reservado', 'Pago'], Object.entries(naUF).map(([k, v]) => [nomeUF(k), curto(v[0]), curto(v[1])]), `Emendas por estado em ${ult.ano}`);
+
   const car = Object.entries(d.cartao).map(([ano, [total, sig, meses]]) => ({ ano, total, sig, meses, parcial: meses < 12, partes: { s: sig / total * 100 } }));
   colunas($('#t-cartao'), car, [{ nome: 's', cor: 'var(--serie-1)' }], { maximo: 100, formato: (v) => pct(v, 0), rotulo: 'Parte sigilosa do gasto no cartão corporativo por ano', rotulos: () => true,
     dica: (p) => [{ texto: `Sigiloso: ${reais(p.sig)}` }, { texto: `Total: ${reais(p.total)}` }] });
@@ -176,11 +261,11 @@ function transparencia(d) {
 }
 
 try {
-  const [d, m] = await Promise.all([buscar('dados/contas.json'), buscar('dados/mudancas.json')]);
+  const [d, m, c] = await Promise.all(['contas', 'mudancas', 'contexto'].map((n) => buscar(`dados/${n}.json`)));
   $('#lede').textContent = m.abertura;
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
-  por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
-  impostos(m); arrecadacao(d); gastos(d); cortes(d, m); transparencia(d);
+  por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
+  impostos(m); calculadora(); arrecadacao(d); peso(c); gastos(d); contas(d); cortes(d, m); transparencia(d);
 } catch (e) {
   console.error(e);
   $('#lede').textContent = 'Não foi possível carregar os dados. Recarregue a página em alguns instantes.';

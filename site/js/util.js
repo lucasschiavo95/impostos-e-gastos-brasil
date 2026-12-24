@@ -12,6 +12,7 @@ export function reais(mi) {
   return `${s}R$ ${N0.format(a)} ${Math.round(a) === 1 ? 'milhão' : 'milhões'}`;
 }
 export const curto = (mi) => reais(mi).replace(/ trilh(ão|ões)/, ' tri').replace(/ bilh(ão|ões)/, ' bi').replace(/ milh(ão|ões)/, ' mi');
+export const dinheiro = (v) => `${v < 0 ? '−' : ''}R$ ${N2.format(Math.abs(v))}`; // em reais, com centavos
 export const pct = (v, casas = 1) => `${nf(casas).format(v)}%`;
 export const comSinal = (v) => (Math.abs(v) < 0.05 ? '0,0%' : `${v > 0 ? '+' : '−'}${pct(Math.abs(v))}`);
 export const variacao = (antes, depois) => (antes > 0 ? (depois / antes - 1) * 100 : null);
@@ -37,6 +38,24 @@ export function marcas(max, n = 4) {
   for (let v = 0; v < max + passo * 0.999; v += passo) l.push(+v.toPrecision(12));
   return l;
 }
-export function filtrar(lista, { ano, sentido, quem }) {
-  return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || m.sentido === sentido) && (quem === 'todos' || m.quem.includes(quem)));
+const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Direção na tela → sentidos nos dados
+export const GRUPOS = { sobe: ['sobe', 'novo'], desce: ['desce', 'acaba'], aberto: ['aberto'] };
+export function filtrar(lista, { ano, sentido, quem, busca = '' }) {
+  const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
+  return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || GRUPOS[sentido].includes(m.sentido)) && (quem === 'todos' || m.quem.includes(quem))
+    && palavras.every((p) => semAcento(`${m.titulo} ${m.texto} ${m.depois}`).includes(p)));
+}
+// Filtros no endereço da página, para compartilhar. Valor desconhecido vira o padrão
+export function lerFiltro(consulta) {
+  const q = new URLSearchParams(consulta), um = (k, ok, padrao) => (ok.includes(q.get(k)) ? q.get(k) : padrao);
+  return { ano: Number(um('ano', ['2026', '2027'], '2027')), sentido: um('direcao', Object.keys(GRUPOS), 'tudo'), quem: um('quem', ['pessoas', 'consumo', 'empresas'], 'todos'), busca: (q.get('busca') ?? '').slice(0, 60) };
+}
+export function escreverFiltro({ ano, sentido, quem, busca }) {
+  const q = new URLSearchParams();
+  if (ano !== 2027) q.set('ano', ano);
+  if (sentido !== 'tudo') q.set('direcao', sentido);
+  if (quem !== 'todos') q.set('quem', quem);
+  if (busca.trim()) q.set('busca', busca.trim());
+  return q.size ? `?${q}` : '';
 }
