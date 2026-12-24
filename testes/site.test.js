@@ -38,6 +38,10 @@ const servidor = http.createServer((q, r) => {
     assert.match(p.url(), /ano=2026&direcao=sobe/);
     await p.fill('#f-busca', 'combustíveis'); assert.ok(await p.locator('#lista > li').count(), `${nome}: busca`);
     await p.fill('#f-busca', 'xyz'); assert.match(await p.textContent('#contagem'), /Nenhuma/);
+    assert.match(await p.textContent('#k-saida'), /10,40 de CBS e R\$\s0,10 de IBS.*110,50/);
+    await p.selectOption('#k-tipo', '0'); assert.match(await p.textContent('#k-saida'), /Nada de CBS/);
+    await p.fill('#k-valor', 'abc'); assert.match(await p.textContent('#k-saida'), /Digite/);
+    assert.ok(await p.locator('#m-correcoes dt').count() > 3, `${nome}: correções`);
     await p.fill('#s-valor', '5.000'); assert.match(await p.textContent('#s-cartoes .n'), /R\$\s0,00/);
     await p.fill('#s-valor', 'abc'); assert.ok(await p.isVisible('#s-erro') && !(await p.isVisible('#s-saida')), `${nome}: valor inválido`);
     await p.fill('#s-valor', '6.000'); assert.match(await p.textContent('#s-cartoes'), /179,75/);

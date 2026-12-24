@@ -3,7 +3,7 @@
 Site gratuito e de código aberto que mostra, em linguagem comum:
 
 - **O que muda nos impostos:** as alíquotas que subiram e desceram em 2026 e as que sobem e descem em 2027, com a norma e o link de cada uma.
-  Traz também a CBS e o Imposto Seletivo por produto, o calendário da reforma e os boatos desmentidos pela Receita.
+  Traz também a CBS e o Imposto Seletivo por produto, uma conta da CBS por compra, o calendário da reforma e os boatos desmentidos pela Receita.
 - **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
 - **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.

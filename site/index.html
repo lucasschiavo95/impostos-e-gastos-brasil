@@ -57,6 +57,12 @@
         <div class="painel">
           <h3>Quanto é a CBS em cada compra</h3>
           <p class="nota">Alíquota a partir de 1º de março de 2027, calculada sobre o preço sem imposto.</p>
+          <div class="controles">
+            <label class="campo">Preço sem imposto, em reais <input type="text" id="k-valor" inputmode="decimal" autocomplete="off" value="100" aria-describedby="k-saida"></label>
+            <label class="campo cheio">O que você compra <select id="k-tipo"></select></label>
+          </div>
+          <p id="k-saida" aria-live="polite"></p>
+          <p class="nota">Não é o aumento do preço: a CBS entra no lugar do PIS e da Cofins, que já estavam embutidos. MEI e empresas do Simples seguem regras próprias.</p>
           <div class="rolar quebra" id="i-cbs"></div>
           <p class="fonte" id="i-cbs-fonte"></p>
         </div>
@@ -256,7 +262,7 @@
       <h2>Como os números são feitos</h2>
       <div class="painel">
         <ul class="links">
-          <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O ICMS geral, o ISS e o IPTU mudam em cada estado ou cidade e não estão na lista; do IPVA, só entra a regra nacional. As que ainda dependem de decisão estão marcadas como em aberto.</li>
+          <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O cartão diz o tipo de fonte. Quando só a imprensa confirma parte da informação, o texto avisa. As que ainda dependem de decisão estão marcadas como em aberto.</li>
           <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo. Congresso, Judiciário e Ministério Público ficam de fora.</li>
           <li><b>Repasses:</b> "Encargos especiais" é uma área do orçamento que mistura dívida e transferências. O site separa cada parte pelo nome do programa. As pensões militares mudaram para essa área em 2025; aqui elas seguem na Previdência, para a comparação entre anos valer.</li>
           <li><b>Sentenças judiciais:</b> o Executivo repassa quase toda a verba aos tribunais, que pagam as pessoas. Por isso o valor pago aparece perto de zero nos gráficos, embora o dinheiro saia.</li>
@@ -267,6 +273,25 @@
           <li id="m-parcial"><b>Ano em curso:</b> <span class="ano-atual"></span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
         </ul>
+      </div>
+      <div class="dupla">
+        <div class="painel">
+          <h3>O que ainda não está aqui</h3>
+          <ul class="links">
+            <li><b>Impostos do seu estado e da sua cidade:</b> ICMS de cada estado, IPVA, ISS, IPTU e taxas locais. Só entram as regras nacionais e um caso de ICMS que encontramos.</li>
+            <li><b>Gastos de estados e municípios:</b> os números são só do governo federal.</li>
+            <li><b>Congresso, Judiciário e Ministério Público:</b> a base usada não cobre esses gastos.</li>
+            <li><b>Produtos importados, um a um:</b> o governo muda a lista quase todo mês. Aqui estão os que mais aparecem no dia a dia.</li>
+            <li><b>Quanto cada preço vai mudar:</b> depende de quanto as empresas repassam, e ninguém publica isso.</li>
+          </ul>
+        </div>
+        <div class="painel">
+          <h3>O que já corrigimos</h3>
+          <dl class="boatos" id="m-correcoes"></dl>
+          <p class="fonte">Cada alteração fica registrada no <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/commits/main">histórico do projeto</a>.</p>
+        </div>
+      </div>
+      <div class="painel">
         <p class="nota">Este site informa, mas não substitui um contador. Antes de decidir com base numa alíquota, leia a norma indicada.</p>
       </div>
     </section>

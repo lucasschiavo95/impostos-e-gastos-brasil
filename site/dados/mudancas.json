@@ -274,6 +274,188 @@
   },
   {
    "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "pessoas",
+    "consumo"
+   ],
+   "titulo": "Passagem aérea em voo nacional",
+   "antes": "zero de PIS e Cofins",
+   "depois": "10,4% de CBS",
+   "texto": "O imposto zero das passagens vale até 31 de dezembro de 2026, e a CBS começa em março. O governo não disse como ficam janeiro e fevereiro. Conta a alíquota do dia em que o bilhete é emitido, mesmo que o voo seja depois. Empresas aéreas regionais pagam 6,24%. O preço pode subir menos que isso, porque a empresa desconta o imposto do que compra.",
+   "quando": "1º de março de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 14.592/2023, art. 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm",
+   "placar": [
+    "CBS na passagem aérea",
+    "0 → 10,4%"
+   ],
+   "inicio": "2027-03-01",
+   "mais": [
+    [
+     "regra da emissão, na LC 242/2026",
+     "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm"
+    ]
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Carro elétrico ou híbrido montado aqui com peças importadas",
+   "antes": "14%",
+   "depois": "35%",
+   "texto": "É o imposto de importação dos carros que chegam desmontados. Os que chegam prontos ou quase prontos já pagam 35% desde julho de 2026. A cota que entrava sem imposto acaba em 31 de dezembro.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Em vigor, com data marcada",
+   "norma": "Ministério do Desenvolvimento, junho de 2026",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes",
+   "placar": [
+    "Importação de elétrico desmontado",
+    "14 → 35%"
+   ],
+   "inicio": "2027-01-01"
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Uso da rede por quem tem energia solar",
+   "antes": "60%",
+   "depois": "75% do custo de distribuição",
+   "texto": "Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 14.300/2022, arts. 26 e 27",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm",
+   "placar": [
+    "Rede para quem tem energia solar",
+    "60 → 75%"
+   ],
+   "inicio": "2027-01-01"
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Encargo sobre descontos na conta de luz",
+   "depois": "desconto 52,9% menor na energia solar",
+   "texto": "A lei pôs um teto no que todos pagam para bancar esses descontos. O que passa do teto sai de quem recebe o desconto: 52,9% dele para quem gera a própria energia e 15,7% para quem compra de fontes incentivadas. A Aneel não informou quanto isso muda em cada conta.",
+   "quando": "Contas a partir de janeiro de 2027",
+   "situacao": "Aprovado pela Aneel",
+   "norma": "Aneel, 16/12/2026",
+   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel",
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "regras de cobrança",
+     "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/regras-operacionais-e-de-faturamento-do-encargo-complementar-de-recursos-ecr-sao-aprovadas-pela-aneel"
+    ],
+    [
+     "Lei 15.269/2025",
+     "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15269.htm"
+    ]
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "pessoas",
+    "consumo",
+    "empresas"
+   ],
+   "rotulo": "▲ Depende da região",
+   "titulo": "Encargo que todos pagam na conta de luz",
+   "depois": "+ 0,67% no Norte e Nordeste",
+   "texto": "No Sul, Sudeste e Centro-Oeste, cai 0,71%. É só o efeito da CDE, o fundo que paga descontos e programas do setor elétrico, para casas e pequenos comércios. O reajuste completo de cada distribuidora sai em outra data.",
+   "quando": "2027",
+   "situacao": "Aprovado pela Aneel",
+   "norma": "Aneel, 16/12/2026",
+   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel"
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Papel sulfite e drywall importados",
+   "antes": "14,4% e 9%",
+   "depois": "25% e 20%",
+   "texto": "Imposto de importação maior por 12 meses, para proteger a produção nacional. Na mesma reunião, o governo manteve por mais um ano o imposto maior de copos, taças e outros itens de vidro.",
+   "quando": "Do fim de dezembro de 2026 ao fim de 2027",
+   "situacao": "Aprovado pela Camex",
+   "norma": "Decisões da 243ª reunião do Gecex",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/outros-documentos/deliberacoes/deliberacoes-da-243a-reuniao-ordinaria-do-comite-executivo-de-gestao-gecex"
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "ICMS geral em Mato Grosso do Sul",
+   "antes": "17%",
+   "depois": "19%",
+   "texto": "Vale para produtos sem alíquota própria. A Assembleia divulgou a proposta. A aprovação, a sanção e a data saíram na imprensa local; não conseguimos abrir o texto final da lei. É o único aumento do ICMS geral que encontramos para 2027, mas a busca não cobriu cada estado.",
+   "quando": "Março de 2027, segundo a imprensa",
+   "situacao": "Sancionado, segundo a imprensa",
+   "norma": "Assembleia Legislativa de MS, sobre o projeto",
+   "url": "https://al.ms.gov.br/Noticias/146116/projeto-altera-aliquota-do-icms-reduz-multas-e-preve-isencao-de-taxas-estaduais"
+  },
+  {
+   "ano": 2027,
+   "sentido": "sobe",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Sistema S: parte que fica com o governo",
+   "antes": "3,5%",
+   "depois": "7% do arrecadado",
+   "texto": "É o que a Receita retém por cobrar as contribuições de Sesi, Senai, Sesc, Senac, Sest, Senat, Senar e Sescoop. As empresas pagam o mesmo, e as entidades recebem menos.",
+   "quando": "2027",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.588/2026, art. 35",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm",
+   "mais": [
+    [
+     "Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai"
+    ]
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "desce",
+   "quem": [
+    "pessoas",
+    "empresas"
+   ],
+   "titulo": "Dinheiro recebido para projetos culturais",
+   "antes": "podia entrar no imposto de renda",
+   "depois": "fora do imposto",
+   "texto": "Vale para verbas de fomento, Lei Rouanet e projetos aprovados pela Ancine. O cachê do próprio artista continua pagando.",
+   "quando": "1º de janeiro de 2027",
+   "situacao": "Já é lei",
+   "norma": "LC 242/2026, art. 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm",
+   "inicio": "2027-01-01"
+  },
+  {
+   "ano": 2027,
    "sentido": "novo",
    "quem": [
     "consumo",
@@ -407,6 +589,27 @@
     [
      "diesel, na Agência Brasil",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+    ]
+   ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "Imposto sobre herança e doação",
+   "antes": "cada estado escolhia",
+   "depois": "quanto maior o valor, maior a alíquota",
+   "texto": "A lei nacional obriga os estados a cobrar mais de heranças maiores, até o teto de 8%, e a usar o valor de mercado dos bens. Mas cada estado precisa mudar a própria lei, e um aumento só vale no ano seguinte. Previdência privada fica fora.",
+   "quando": "Depende de cada estado",
+   "situacao": "A lei nacional já vale; faltam leis estaduais",
+   "norma": "LC 227/2026, arts. 146 a 159",
+   "url": "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-normaatualizada-pl.html",
+   "mais": [
+    [
+     "Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-07/reforma-tributaria-impulsiona-doacoes-de-imoveis-herdeiros"
     ]
    ]
   },
@@ -665,6 +868,32 @@
    "situacao": "Em vigor; prorrogado por mais 60 dias em dezembro",
    "norma": "Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+  },
+  {
+   "ano": 2026,
+   "sentido": "sobe",
+   "quem": [
+    "consumo",
+    "empresas"
+   ],
+   "titulo": "Pneus de carro e panelas de alumínio importados",
+   "antes": "25% e 14,4%",
+   "depois": "30% e 25%",
+   "texto": "É o imposto de importação. O aumento dura um ano: até 9 de novembro de 2027 nos pneus e 28 de outubro de 2027 nas panelas.",
+   "quando": "Outubro e novembro de 2026",
+   "situacao": "Em vigor",
+   "norma": "Resolução Gecex 978/2026, pneus",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/resolucoes/gecex/resolucoes/resolucao-gecex-no-978-de-6-de-novembro-de-2026",
+   "mais": [
+    [
+     "Resolução Gecex 976/2026, panelas",
+     "https://www.gov.br/mdic/pt-br/assuntos/camex/resolucoes/gecex/resolucoes/resolucao-gecex-no-976-de-26-de-outubro-de-2026-1"
+    ],
+    [
+     "alíquotas anteriores",
+     "https://www.gov.br/mdic/pt-br/assuntos/camex/outros-documentos/deliberacoes/deliberacoes-da-241a-reuniao-ordinaria-do-comite-executivo-de-gestao-gecex"
+    ]
+   ]
   }
  ],
  "contencao": {
@@ -972,6 +1201,10 @@
     "zero"
    ],
    [
+    "Ônibus urbano e metrô",
+    "zero"
+   ],
+   [
     "Consultas, exames e hospitais",
     "4,16%"
    ],
@@ -988,8 +1221,42 @@
     "4,16%"
    ],
    [
-    "Todo o resto, salvo regras próprias",
+    "Plano de saúde",
+    "4,16%"
+   ],
+   [
+    "Teatro, show, cinema e jornalismo nacionais; jogo de clube",
+    "4,16%"
+   ],
+   [
+    "Restaurante, bar e lanchonete",
+    "6,24%"
+   ],
+   [
+    "Hotel e parque de diversão",
+    "6,24%"
+   ],
+   [
+    "Ônibus entre cidades ou estados e avião de empresa regional",
+    "6,24%"
+   ],
+   [
+    "Advogado, contador, arquiteto, engenheiro, veterinário e outros com conselho",
+    "7,28%"
+   ],
+   [
+    "Imóvel novo de construtora, com desconto de R$ 100 mil na base",
+    "5,2%"
+   ],
+   [
+    "Roupa, eletrônico, internet, streaming, luz e o resto, salvo regras próprias",
     "10,4%"
+   ]
+  ],
+  "mais": [
+   [
+    "LC 214/2025, artigos 127 a 141, 157, 237, 261, 275 a 287",
+    "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
    ]
   ]
  },
@@ -1058,7 +1325,7 @@
  "calendario": [
   [
    "1º de janeiro",
-   "Começa o imposto sobre novas LCI e LCA. Sobem o limite e a mensalidade do MEI e o INSS da folha de 17 setores. O corte nos benefícios fiscais vai a 20% no imposto de renda. As notas mostram a CBS só como teste."
+   "Começa o imposto sobre novas LCI e LCA. Sobem o limite e a mensalidade do MEI e o INSS da folha de 17 setores. Vai a 35% a importação de elétrico desmontado. Quem tem energia solar paga mais pela rede. O corte nos benefícios fiscais vai a 20% no imposto de renda. As notas mostram a CBS só como teste."
   ],
   [
    "1º de fevereiro",
@@ -1066,7 +1333,7 @@
   ],
   [
    "1º de março",
-   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. O IPI zera para quase tudo. O corte maior nos benefícios fiscais chega às contribuições das empresas."
+   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. A passagem aérea passa a pagar CBS. O IPI zera para quase tudo. O corte maior nos benefícios fiscais chega às contribuições das empresas."
   ],
   [
    "Começo de março",
@@ -1132,5 +1399,27 @@
     "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-destaque-e-stf-levara-reforma-tributaria-ao-plenario-fisico"
    ]
   ]
- }
+ },
+ "correcoes": [
+  [
+   "24/12/2026",
+   "Quanto cada imposto arrecada",
+   "A base usada antes tinha meses incompletos: a Cofins de 2025 aparecia com R$ 367 bilhões, e o certo é R$ 452 bilhões. Agora os números vêm do relatório mensal da Receita."
+  ],
+  [
+   "24/12/2026",
+   "Outros encargos de 2025",
+   "O valor aparecia como R$ 251 bilhões porque incluía a cobertura de uma perda do Banco Central, que é dívida. Sem ela, eram R$ 122 bilhões."
+  ],
+  [
+   "24/12/2026",
+   "Previdência em 2025 e 2026",
+   "As pensões militares tinham mudado de lugar no orçamento e sumido da Previdência, cerca de R$ 27 bilhões por ano. Voltaram, para a comparação valer."
+  ],
+  [
+   "24/12/2026",
+   "Data da reforma tributária",
+   "O site dizia janeiro. Com o acordo homologado no STF, CBS, IBS e Imposto Seletivo passaram para 1º de março de 2027."
+  ]
+ ]
 }

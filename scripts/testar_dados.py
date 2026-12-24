@@ -101,6 +101,9 @@ conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
 for nome in ('cbs_faixas', 'seletivo', 'boatos'):
     linhas = m[nome].get('linhas') or m[nome]['itens']
     conferir(OFICIAL.match(m[nome]['url']) and all(len(l) == 2 and all(l) for l in linhas), f'{nome}: {len(linhas)} linhas completas, com fonte oficial')
+for nome, a in m['cbs_faixas']['linhas']:
+    conferir(a in ('zero', '4,16%', '5,2%', '6,24%', '7,28%', '10,4%'), f'CBS de {nome}: {a} é a alíquota-padrão com um desconto da lei')
+conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções completas')
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:
     print(f'AVISO  mudancas.json foi conferido há {dias} dias: revise as normas')

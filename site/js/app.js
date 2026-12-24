@@ -18,6 +18,8 @@ const SENTIDO = {
   desce: ['▼ Desce', 'desce'], acaba: ['▼ Acaba', 'desce'],
   aberto: ['◆ Em aberto', 'aberto'],
 };
+// Que tipo de fonte é, pelo endereço
+const tipoFonte = (u) => (u.includes('agenciabrasil') ? 'notícia pública' : /planalto\.gov|camara\.leg/.test(u) ? 'texto da lei' : 'página oficial');
 const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' };
 
 // ---------- impostos ----------
@@ -34,7 +36,7 @@ function impostos(m) {
       el('dl', {},
         el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
-        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
+        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
   };
   const pintar = () => {
     const l = filtrar(m.mudancas, filtro);
@@ -52,8 +54,8 @@ function impostos(m) {
   $('#f-busca').value = filtro.busca;
   $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
   $('#lista-mais').addEventListener('click', () => { todas = !todas; pintar(); });
-  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Situação', 'Fonte', 'Endereço'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, x.situacao, x.norma, x.url])]));
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
@@ -66,9 +68,23 @@ function impostos(m) {
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
     el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));
 
-  const fonte = (x) => [`Fonte: `, el('a', { href: x.url, text: x.fonte }), '.'];
+  const fonte = (x) => [`Fonte: `, el('a', { href: x.url, text: x.fonte }), ...(x.mais ?? []).flatMap(([t, u]) => ['; ', el('a', { href: u, text: t })]), '.'];
   tabela($('#i-cbs'), ['O que você compra', 'CBS'], m.cbs_faixas.linhas, 'CBS por tipo de compra em 2027');
   $('#i-cbs-fonte').replaceChildren(...fonte(m.cbs_faixas));
+  // Conta de uma compra. O IBS de 0,1% cai na mesma proporção da CBS. Quem tem desconto na base fica fora
+  const faixas = m.cbs_faixas.linhas.filter(([n]) => !n.includes('na base'));
+  opcoes($('#k-tipo'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
+  const compra = () => {
+    const v = lerReais($('#k-valor').value), a = parseFloat(faixas[$('#k-tipo').value][1].replace(',', '.')) || 0;
+    const ok = v != null && v > 0 && v < 1e9;
+    $('#k-valor').setAttribute('aria-invalid', String(!ok && !!$('#k-valor').value.trim()));
+    const cbs = v * a / 100, ibs = cbs / 104;
+    $('#k-saida').textContent = !ok ? 'Digite só o valor, como 100 ou 99,90.' : a ? `${dinheiro(cbs)} de CBS e ${dinheiro(ibs)} de IBS. Na nota: ${dinheiro(v + cbs + ibs)}.` : `Nada de CBS nem de IBS. Na nota: ${dinheiro(v)}.`;
+  };
+  $('#k-valor').addEventListener('input', compra);
+  $('#k-tipo').addEventListener('change', compra);
+  compra();
+  $('#m-correcoes').replaceChildren(...m.correcoes.flatMap(([dia, t, x]) => [el('dt', { text: `${t} (${dia})` }), el('dd', { text: x })]));
   tabela($('#i-seletivo'), ['Produto', 'Imposto Seletivo'], m.seletivo.linhas, 'Imposto Seletivo por produto em 2027');
   $('#i-seletivo-fonte').replaceChildren(...fonte(m.seletivo));
   $('#i-calendario').replaceChildren(...m.calendario.map(([quando, oque]) => el('li', {}, el('b', { text: quando }), el('span', { text: oque }))));
