@@ -1,6 +1,6 @@
 {
  "conferido_em": "2026-12-24",
- "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos, bets e parte dos investimentos pagam mais. Quem ganha até R$ 60 mil por ano fica livre do imposto de renda na declaração.",
+ "abertura": "Em janeiro de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganha até R$ 60 mil por ano fica livre do imposto de renda na declaração.",
  "mudancas": [
   {
    "ano": 2027,
@@ -51,7 +51,7 @@
    "titulo": "IPI",
    "antes": "varia por produto",
    "depois": "0% para quase tudo",
-   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm produção incentivada na Zona Franca de Manaus. Cigarros, bebidas e veículos também pagam IPI até o Imposto Seletivo começar.",
+   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos também pagam IPI até o Imposto Seletivo começar, em 2 de fevereiro.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é regra; a lista de exceções estava em consulta pública até 9 de dezembro",
    "norma": "Receita Federal, dezembro de 2026",
@@ -70,7 +70,7 @@
    ],
    "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
    "depois": "varia por produto",
-   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, apostas e minérios. O governo calibrou as alíquotas para equivaler ao IPI que esses produtos já pagavam. Loterias pagam 0,5%. Minérios ficam em zero até o fim de 2027.",
+   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios. O governo calibrou as alíquotas para equivaler ao IPI que esses produtos já pagavam. Loterias pagam 0,5%. Minérios ficam em zero até o fim de 2027.",
    "quando": "2 de fevereiro de 2027",
    "situacao": "Já é lei; veio de medida provisória e entrou na Lei 15.588/2026",
    "norma": "Ministério da Fazenda e MP 1.399/2026",
@@ -208,22 +208,19 @@
   },
   {
    "ano": 2027,
-   "sentido": "sobe",
+   "sentido": "aberto",
    "quem": [
+    "pessoas",
     "empresas"
    ],
-   "titulo": "Bets",
-   "antes": "13%",
-   "depois": "14% da receita",
-   "texto": "É a parte que as casas de apostas entregam ao governo depois de pagar os prêmios. Sobe para 15% em 2028.",
-   "quando": "1º de janeiro de 2027",
-   "situacao": "Já é lei",
-   "norma": "LC 224/2025, art. 9º",
-   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html",
-   "placar": [
-    "Imposto das bets",
-    "13 → 14%"
-   ]
+   "titulo": "Bets: proibidas, por enquanto",
+   "antes": "13% da receita",
+   "depois": "proibidas desde setembro",
+   "texto": "Uma medida provisória de 25 de setembro de 2026 proibiu as apostas online, e por isso o imposto delas deixou de ser cobrado na prática. Se o Congresso não aprovar a medida, ela perde a validade no começo de março. Nesse caso, a lei anterior prevê 14% sobre a receita das casas de apostas em 2027.",
+   "quando": "O Congresso tem até o começo de março de 2027",
+   "situacao": "Proibição em vigor, à espera do Congresso e do STF",
+   "norma": "MP 1.394/2026, na Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line"
   },
   {
    "ano": 2027,
@@ -380,21 +377,6 @@
    "quando": "1º de janeiro de 2026",
    "situacao": "Já é lei",
    "norma": "LC 224/2025, art. 8º",
-   "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
-  },
-  {
-   "ano": 2026,
-   "sentido": "sobe",
-   "quem": [
-    "empresas"
-   ],
-   "titulo": "Bets",
-   "antes": "12%",
-   "depois": "13% da receita",
-   "texto": "É a parte que as casas de apostas entregam ao governo depois de pagar os prêmios. Sobe de novo em 2027 e em 2028.",
-   "quando": "1º de abril de 2026",
-   "situacao": "Já é lei",
-   "norma": "LC 224/2025, art. 9º",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
   },
   {
