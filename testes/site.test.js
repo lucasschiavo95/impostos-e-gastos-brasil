@@ -47,6 +47,8 @@ const servidor = http.createServer((q, r) => {
     assert.equal(await p.textContent('#r-titulo'), (await p.locator('#r-barras button[aria-pressed=true] .nome').evaluate((n) => n.firstChild.textContent)));
     await p.selectOption('#g-ano', '2025'); await p.check('#g-divida');
     assert.match(await p.textContent('#g-barras li:first-child .nome'), /Amortização/);
+    assert.ok(await p.locator('#x-partes details').count() >= 6, `${nome}: encargos abertos`);
+    await p.click('#x-partes summary'); assert.ok(await p.locator('#x-partes li').first().isVisible(), `${nome}: itens dos encargos`);
     await p.click('#c-acoes-f button:nth-of-type(2)');
     await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });
     await p.evaluate(axe);

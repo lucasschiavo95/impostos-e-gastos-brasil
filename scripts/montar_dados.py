@@ -75,6 +75,20 @@ def anos_prontos(anos):
     return anos if pronto else anos[:-1]
 
 
+# "Encargos especiais" aberto pelo nome da ação. A ordem importa: a primeira regra que serve fica com a linha.
+ENCARGOS = [(n, re.compile(p)) for n, p in [
+    ('Sentenças judiciais', r'SENTENCA|PRECATORIO|ART\. 100 DA CONSTITUICAO'),
+    ('Repasses a estados e municípios', r'^TRANSFERENCIA A ESTADOS'),
+    # Mudaram de função em 2025. Aqui ficam sempre na Previdência, para a série não quebrar
+    ('Previdência social', r'^PENSOES MILITARES'),
+    ('Subsídio aos combustíveis', r'SUBVENCAO.*(DIESEL|COMBUSTIVEIS|GAS LIQUEFEITO)'),
+    ('Crédito para Norte, Nordeste e Centro-Oeste', r'SETORES PRODUTIVOS D|FUNDO DE DESENVOLVIMENTO D[AO] (NORDESTE|AMAZONIA|CENTRO)'),
+    ('Outros subsídios e seguros', r'SUBVENCAO|PROAGRO|GARANTIA DA ATIVIDADE AGROPECUARIA|^AUXILIO A CONTA|SEGURO DE CREDITO|FINANCIAMENTO HABITACIONAL|SISTEMA FINANCEIRO DA HAB|VARIACOES SALARIAIS'),
+    ('Fundos garantidores e capital de empresas', r'INTEGRALIZACAO|PARTICIPACAO DA UNIAO|FUNDO SOCIAL - FS'),
+    ('Compensações e indenizações', r'COMPENSACAO|INDENIZAC|RESSARCIMENTO|PETROLEO BRASILEIRO|ATUALIZACAO MONETARIA DOS RECURSOS DO FUNDO DE GARANTIA|BENEFICIOS DE LEGISLACAO ESPECIAL'),
+    ('Outros encargos', r'CAMPANHA ELEITORAL'),
+    ('Empréstimos do governo', r'^FINANCIAMENTO|EMPRESTIMO|CONCESSAO DE FINANCIAMENTOS'),
+]]
 NOMES_FUNCAO = {'Ciência e Tecnologia': 'Ciência e tecnologia'}
 
 
@@ -87,7 +101,8 @@ def area(r):
             return 'Juros da dívida' if grupo == '2' else 'Amortização da dívida'
         if sub in ('845', '847'):
             return 'Repasses a estados e municípios'
-        return 'Outros encargos'
+        nome = sem_acento(r['NOME AÇÃO'])
+        return next((n for n, p in ENCARGOS if p.search(nome)), 'Outros encargos')
     return NOMES_FUNCAO.get(funcao, funcao)
 
 
@@ -95,6 +110,20 @@ def dono_principal(por_orgao):
     """Órgão que responde pela ação, ou 'Vários órgãos' se nenhum tem 80% dela."""
     maior = max(por_orgao, key=por_orgao.get)
     return maior if por_orgao[maior] >= 0.8 * sum(por_orgao.values()) else 'Vários órgãos'
+
+
+def itens_dos_encargos(ano):
+    """As maiores ações de cada parte de 'Encargos especiais' no ano: código, nome, autorizado e pago."""
+    partes = {n for n, _ in ENCARGOS} - {'Repasses a estados e municípios', 'Previdência social'}
+    P = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+    nomes = {}
+    for r in ler(BRUTOS / 'orcamento' / f'{ano}.zip'):
+        if r['NOME FUNÇÃO'] == 'Encargos especiais' and (parte := area(r)) in partes:
+            v = P[parte][r['CÓDIGO AÇÃO']]
+            nomes[r['CÓDIGO AÇÃO']] = r['NOME AÇÃO']
+            v[0] += num(r[ATUAL])
+            v[1] += num(r[PAGO])
+    return {p: [[c, nomes[c], mi(v[0]), mi(v[1])] for c, v in sorted(X.items(), key=lambda i: -max(i[1]))[:6]] for p, X in P.items()}
 
 
 def despesas(anos):
@@ -290,6 +319,7 @@ def main():
         # [inicial, atual, empenhado, pago], em milhões de reais da época
         'areas': {a: {k: [mi(x) for x in v] for k, v in areas[a].items()} for a in anos},
         'grupos': {a: {k: [mi(x) for x in v] for k, v in grupos[a].items()} for a in anos},
+        'encargos': itens_dos_encargos(atual),
         'orgaos': lista_orgaos,
         'quedas': todas[:40],
         'altas': todas[-40:][::-1],

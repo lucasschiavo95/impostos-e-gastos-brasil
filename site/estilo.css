@@ -144,6 +144,13 @@ th:first-child, td:first-child { text-align: left; }
 thead th { color: var(--texto-2); font-weight: 600; font-size: .85rem; }
 tbody th { font-weight: 400; }
 details { margin-top: .8rem; } summary { cursor: pointer; min-height: 32px; color: var(--destaque); }
+.partes { margin-top: .8rem; border-top: 1px solid var(--linha); }
+.partes details { margin: 0; padding: .35rem 0; border-bottom: 1px solid var(--linha); }
+.partes summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .8rem; min-height: 40px; color: inherit; font-weight: 600; }
+.partes summary::before { content: "▸"; color: var(--destaque); } .partes [open] > summary::before { content: "▾"; }
+.partes summary span:first-child { flex: 1; min-width: 9rem; }
+.partes .valor { font-weight: 400; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .partes .barras .item { grid-template-columns: 1fr; } .partes summary .valor { width: 100%; padding-left: 1.4rem; } }
 .cresce { white-space: nowrap; }
 
 .cartoes { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin-top: 1rem; }

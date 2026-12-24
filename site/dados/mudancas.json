@@ -798,6 +798,117 @@
   },
   "00ED": {
    "nome": "Garantia de crédito a pequenas empresas (FGI-PEAC)"
+  },
+  "00WU": {
+   "nome": "Precatórios acima do limite anual"
+  },
+  "0625": {
+   "nome": "Causas de pequeno valor"
+  },
+  "0EC7": {
+   "nome": "Precatórios do Fundef, da educação"
+  },
+  "0005": {
+   "nome": "Outros precatórios"
+  },
+  "00G5": {
+   "nome": "Previdência de servidores sobre precatórios"
+  },
+  "0022": {
+   "nome": "Sentenças contra estatais"
+  },
+  "0EB8": {
+   "nome": "Fundo das campanhas eleitorais"
+  },
+  "00M4": {
+   "nome": "Pagamento a bancos por serviços ao governo"
+  },
+  "00SA": {
+   "nome": "Peritos em ações contra o INSS"
+  },
+  "00XC": {
+   "nome": "Instalação do Comitê Gestor do IBS"
+  },
+  "00QY": {
+   "nome": "Acordos de previdência de estatais"
+  },
+  "00UX": {
+   "nome": "Outras aposentadorias e complementos"
+  },
+  "00X6": {
+   "nome": "Obras de infraestrutura social"
+  },
+  "00OP": {
+   "nome": "Capital de bancos internacionais"
+  },
+  "00EE": {
+   "nome": "Garantia do Pronampe, crédito a pequenas empresas"
+  },
+  "00VE": {
+   "nome": "Garantia da habitação popular"
+  },
+  "00Y7": {
+   "nome": "Garantia do comércio exterior"
+  },
+  "00VR": {
+   "nome": "Participação em concessões de rodovias"
+  },
+  "00XB": {
+   "nome": "Fundo que compensa o fim dos descontos de ICMS"
+  },
+  "0536": {
+   "nome": "Benefícios criados por leis especiais"
+  },
+  "0739": {
+   "nome": "Anistiados políticos"
+  },
+  "00OM": {
+   "nome": "Servidores em regiões de fronteira"
+  },
+  "00V3": {
+   "nome": "Devolução das contas antigas do PIS/Pasep"
+  },
+  "00YV": {
+   "nome": "Roraima, pela crise migratória"
+  },
+  "00CX": {
+   "nome": "Minha Casa Minha Vida na área rural"
+  },
+  "0617": {
+   "nome": "Contratos habitacionais antigos (FCVS)"
+  },
+  "0027": {
+   "nome": "Seguro de crédito à exportação"
+  },
+  "00Y4": {
+   "nome": "Subsídio à importação de gás de cozinha"
+  },
+  "00YX": {
+   "nome": "Subsídio aos biocombustíveis"
+  },
+  "00Y3": {
+   "nome": "Subsídio à importação de diesel (MP 1.349)"
+  },
+  "0030": {
+   "nome": "Semiárido do Nordeste"
+  },
+  "0031": {
+   "nome": "Nordeste em geral"
+  },
+  "0029": {
+   "nome": "Centro-Oeste"
+  },
+  "0534": {
+   "nome": "Norte"
+  },
+  "0355": {
+   "nome": "Fundo de Desenvolvimento do Nordeste"
+  },
+  "0353": {
+   "nome": "Fundo de Desenvolvimento da Amazônia"
+  },
+  "00YJ": {
+   "nome": "Subsídio a produtores de cana do Nordeste"
   }
  },
  "orcamento2027": {

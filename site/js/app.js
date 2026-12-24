@@ -192,6 +192,29 @@ function gastos(d) {
   pintar(); evolucao();
 }
 
+// ---------- encargos especiais, abertos ----------
+const PARTES = {
+  'Empréstimos do governo': 'Dinheiro emprestado, que deve voltar com o tempo. Sai do caixa agora, mas não é gasto como um salário ou uma obra.',
+  'Subsídio aos combustíveis': 'Pago a produtores e importadores para segurar o preço na bomba depois da alta do petróleo.',
+  'Crédito para Norte, Nordeste e Centro-Oeste': 'Parte do imposto de renda e do IPI vai por lei para fundos que emprestam a empresas e produtores dessas regiões.',
+  'Compensações e indenizações': 'Inclui o fundo que vai compensar empresas quando acabarem os descontos de ICMS, na reforma tributária.',
+  'Fundos garantidores e capital de empresas': 'Dinheiro que cobre calotes, para o banco aceitar emprestar a quem tem pouca garantia, e a parte da União em bancos e empresas.',
+  'Outros subsídios e seguros': 'Seguro da agricultura familiar, casas na área rural e garantias de contratos.',
+  'Sentenças judiciais': 'Causas que o governo perdeu na Justiça, como revisões de aposentadoria. O pago parece quase zero porque o dinheiro vai aos tribunais, que pagam as pessoas, e essa etapa não aparece nesta base.',
+  'Outros encargos': 'O que sobra. O fundo das campanhas eleitorais é pago pela Justiça Eleitoral e também não aparece como pago.',
+};
+function encargos(d, m) {
+  const ano = String(d.anos.at(-1)), A = d.areas[ano], v = (k) => A[k] ?? [0, 0, 0, 0];
+  document.querySelectorAll('.ano-atual').forEach((n) => { n.textContent = ano; });
+  $('#x-leitura').textContent = `${ehParcial(d, ano) ? `Até ${dataLonga(d.atualizado)}` : `Em ${ano}`}, o governo emprestou ${reais(v('Empréstimos do governo')[3])} e pagou ${reais(v('Subsídio aos combustíveis')[3])} para segurar o preço dos combustíveis. As sentenças judiciais têm ${reais(v('Sentenças judiciais')[1])} autorizados.`;
+  const partes = Object.keys(PARTES).filter((k) => d.encargos[k]);
+  $('#x-partes').replaceChildren(...partes.map((k) => {
+    const lista = el('ul', { class: 'barras' });
+    barras(lista, d.encargos[k].map(([cod, nome, autorizado, pago]) => ({ nome: m.nomes_acoes[cod]?.nome ?? frase(nome), valor: `${pago < 0.5 ? 'zero' : curto(pago)} de ${curto(autorizado)}`, cheia: pago, oca: autorizado, dica: frase(nome) })));
+    return el('details', {}, el('summary', {}, el('span', { text: k }), el('span', { class: 'valor', text: `${curto(v(k)[3])} de ${curto(v(k)[1])}` })), el('p', { class: 'nota', text: PARTES[k] }), lista);
+  }));
+}
+
 // ---------- cortes ----------
 const seta = (v, t = comSinal(v)) => (v == null ? '–' : el('span', { class: `cresce ${Math.abs(v) < 0.05 ? '' : v > 0 ? 'sobe' : 'desce'}`, text: `${Math.abs(v) < 0.05 ? '' : v > 0 ? '▲ ' : '▼ '}${t}` }));
 const nomeOrgao = (n) => n.replace(/^Ministério d[aeo]s? /, '').replace(/ - Orçamento Fiscal.*/, '').replace(', Família e Combate à Fome', '').replace(/^Empreendedorismo.*/, 'Empreendedorismo');
@@ -283,7 +306,7 @@ try {
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
-  impostos(m); calculadora(); arrecadacao(d); peso(c); gastos(d); contas(d); cortes(d, m); transparencia(d);
+  impostos(m); calculadora(); arrecadacao(d); peso(c); gastos(d); encargos(d, m); contas(d); cortes(d, m); transparencia(d);
   rolaveis();
 } catch (e) {
   console.error(e);

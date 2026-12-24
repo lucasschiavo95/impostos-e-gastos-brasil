@@ -61,6 +61,15 @@ for nome in ('emendas_area', 'emendas_uf'):
     s1, s2 = sum(v[0] for v in d[nome].values()), sum(v[0] for v in d['emendas'][max(d['emendas'])].values())
     conferir(abs(s1 - s2) < 3, f'Emendas do ano: soma de {nome} = soma por tipo')
 
+# "Encargos especiais" aberto: o que sobra sem explicação precisa ser pouco, e as partes não passam da área
+for a in map(str, d['anos']):
+    resto = d['areas'][a].get('Outros encargos', [0] * 4)[3]
+    total = sum(v[3] for k, v in d['areas'][a].items() if k != 'Amortização da dívida')
+    conferir(resto / total < 0.005, f'Outros encargos {a}: {resto / 1e3:.1f} bi, {resto / total:.2%} do gasto')
+for parte, itens in d['encargos'].items():
+    area = d['areas'][str(d['anos'][-1])][parte]
+    conferir(sum(i[2] for i in itens) <= area[1] + 1 and sum(i[3] for i in itens) <= area[3] + 1, f'{parte}: itens cabem no total')
+
 # 4. Contas públicas: resultado sem juros + juros = resultado final
 for a, (divida, sem_juros, juros, final) in d['contas_publicas']['anos'].items():
     conferir(abs(sem_juros + juros - final) < 0.05 and 30 < divida < 150, f'Contas públicas {a}: {sem_juros} + {juros} = {final}% do PIB; dívida {divida}%')
