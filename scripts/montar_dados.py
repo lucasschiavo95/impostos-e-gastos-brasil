@@ -13,6 +13,7 @@ import unicodedata
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+from xml.etree import ElementTree
 
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTOS = RAIZ / 'dados' / 'brutos'
@@ -124,42 +125,70 @@ def despesas(anos):
 
 
 # ---------- receita ----------
-# A ordem importa: a primeira regra que serve fica com a linha. Vale para os nomes usados desde 2019.
-TRIBUTOS = [
-    ('Imposto de Renda das empresas', r'^IRPJ'),
-    ('Imposto de Renda retido sobre salários', r'^IRRF-TRABALHO'),
-    ('Imposto de Renda das pessoas (declaração)', r'^IRPF'),
-    ('Imposto de Renda sobre investimentos, remessas e outros', r'^IRRF|^ADICIONAL.*IMPOSTO.*RENDA'),
-    ('IPI', r'^IPI|^IMP.*PRODUTOS INDUSTRIALIZADOS'),
-    ('IOF', r'^IOF'),
-    ('Imposto de Importação', r'^IMPOSTO SOBRE A IMPORT'),
-    ('Imposto de Exportação', r'^IMPOSTO SOBRE A EXPORT'),
-    ('Cofins', r'COFINS'),
-    ('PIS/Pasep', r'PIS/PASEP|PIS-PASEP|PASEP'),
-    ('CSLL', r'CSLL|SOCIAL SOBRE (O )?LUCRO'),
-    ('Contribuição ao INSS', r'CONT[A-Z]*\.? ?PREV|P/O RGPS|RGPS'),
-    ('Salário-educação', r'SALARIO-EDUCACAO'),
-    ('CIDE', r'CIDE'),
-    ('Contribuição de servidores e militares', r'SERVIDOR|CPSSS|SERV\.|PENS\.MILIT|RPPS|PENSAO MILITAR|PENSOES MILITARES|CIVIL'),
-]
-REGRAS = [(n, re.compile(p)) for n, p in TRIBUTOS]
+# Tabela IV do relatório mensal da Receita Federal: arrecadação por tributo em cada ano, em milhões.
+# Cada linha da tabela que entra na página, na grafia do relatório (basta o começo).
+TRIBUTOS = {
+    'IMPOSTO SOBRE IMPORTACAO': 'Imposto de Importação',
+    'I.P.I-TOTAL': 'IPI',
+    'I.RENDA-PESSOA FISICA': 'Imposto de Renda das pessoas (declaração)',
+    'I.RENDA-PESSOA JURIDICA': 'Imposto de Renda das empresas',
+    'I.R.R.F-RENDIMENTOS DO TRABALHO': 'Imposto de Renda retido sobre salários',
+    'I.R.R.F-RENDIMENTOS DE CAPITAL': 'Imposto de Renda sobre investimentos, remessas e outros',
+    'I.R.R.F-RENDIMENTOS DE RESIDENTES': 'Imposto de Renda sobre investimentos, remessas e outros',
+    'I.R.R.F-OUTROS': 'Imposto de Renda sobre investimentos, remessas e outros',
+    'IOF': 'IOF',
+    'ITR': 'Outros tributos e taxas',
+    'COFINS': 'Cofins',
+    'CONTRIBUICAO PARA O PIS': 'PIS/Pasep',
+    'CSLL': 'CSLL',
+    'CIDE': 'CIDE dos combustíveis',
+    'CONTRIBUICAO PARA O FUNDAF': 'Outros tributos e taxas',
+    'PSS': 'Contribuição de servidores',
+    'OUTRAS RECEITAS ADMINISTRADAS': 'Outros tributos e taxas',
+    'RECEITA PREVIDENCIARIA': 'Contribuição ao INSS',
+}
+TOTAL_RECEITA = 'ADMINISTRADAS PELA RFB'
+MESES = ('JANEIRO', 'FEVEREIRO', 'MARCO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO')
+X = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+
+
+def planilha(caminho, titulo):
+    """Linhas da aba que tem o título pedido, cada uma como {coluna: valor em texto}."""
+    with zipfile.ZipFile(caminho) as z:
+        textos = [''.join(t.text or '' for t in s.iter(X + 't')) for s in ElementTree.fromstring(z.read('xl/sharedStrings.xml'))]
+        for aba in (n for n in z.namelist() if n.startswith('xl/worksheets/sheet')):
+            linhas = []
+            for r in ElementTree.fromstring(z.read(aba)).iter(X + 'row'):
+                celulas = {}
+                for c in r.iter(X + 'c'):
+                    v = c.find(X + 'v')
+                    if v is not None:
+                        celulas[re.sub(r'\d', '', c.get('r'))] = (textos[int(v.text)] if c.get('t') == 's' else v.text).strip()
+                linhas.append(celulas)
+            if any(titulo in l.values() for l in linhas[:6]):
+                return linhas
+    raise SystemExit(f'{caminho.name}: não achei a {titulo}')
 
 
 def receitas(anos):
-    saida, ultima = {}, ''
-    for ano in anos:
-        T = defaultdict(float)
-        for r in ler(BRUTOS / 'receitas' / f'{ano}.zip'):
-            v = num(r['VALOR REALIZADO'])
-            d = r['DATA LANÇAMENTO']
-            if len(d) == 10 and v:
-                ultima = max(ultima, f'{d[6:]}-{d[3:5]}-{d[:2]}')
-            origem = r['ORIGEM RECEITA']
-            if r['CATEGORIA ECONÔMICA'].startswith('Receitas Correntes') and origem.startswith(('Impostos', 'Contribui')):
-                nome = sem_acento(r['DETALHAMENTO'])
-                T[next((n for n, p in REGRAS if p.search(nome)), 'Outros tributos e taxas')] += v
-        saida[ano] = T
-    return saida, ultima
+    """Por ano e tributo, em reais, e o último mês publicado. Para se a soma não der o total da Receita."""
+    linhas = planilha(BRUTOS / 'arrecadacao.xlsx', 'TABELA IV')
+    titulos = next(l for l in linhas if '2019' in l.values())
+    coluna = {int(v[:4]): c for c, v in titulos.items() if v[:4].isdigit() and int(v[:4]) in anos}
+    saida, total = {a: defaultdict(float) for a in coluna}, {}
+    for l in linhas:
+        nome = sem_acento(l.get('A', ''))
+        tributo = next((t for inicio, t in TRIBUTOS.items() if nome.startswith(inicio)), None)
+        for a, c in coluna.items():
+            if tributo:
+                saida[a][tributo] += float(l.get(c) or 0) * 1e6
+            elif nome.startswith(TOTAL_RECEITA):
+                total[a] = float(l[c]) * 1e6
+    for a in coluna:
+        if abs(sum(saida[a].values()) / total[a] - 1) > 0.001:
+            raise SystemExit(f'Receitas de {a}: a soma dos tributos não bate com o total da Receita Federal')
+    nota = next((m[1] for l in linhas for v in l.values() if (m := re.match(r'\(\*\) ATE (\w+)', sem_acento(v)))), 'DEZEMBRO')
+    return saida, f'{max(coluna)}-{MESES.index(nota) + 1:02d}'
 
 
 # ---------- transparência ----------
@@ -232,8 +261,7 @@ def main():
     atual = anos[-1]
     mes_ipca, fator = fatores_ipca()
     areas, orgaos, acoes, grupos = despesas(anos)
-    anos_rec = [a for a in anos if a >= 2019]
-    rec, ultima_rec = receitas(anos_rec)
+    rec, ultima_rec = receitas([a for a in anos if a >= 2019])
     mes_cartao, cart = cartao()
     emendas_ano, emendas_area, emendas_uf = emendas(atual)
 
@@ -264,7 +292,7 @@ def main():
         'orgaos': lista_orgaos,
         'quedas': todas[:40],
         'altas': todas[-40:][::-1],
-        'receitas': {a: {k: mi(v) for k, v in rec[a].items()} for a in anos_rec},
+        'receitas': {a: {k: mi(v) for k, v in rec[a].items()} for a in sorted(rec)},
         'emendas': emendas_ano,
         'emendas_area': emendas_area,
         'emendas_uf': emendas_uf,

@@ -34,7 +34,7 @@ function impostos(m) {
       el('dl', {},
         el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
-        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }))));
+        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
   };
   const pintar = () => {
     const l = filtrar(m.mudancas, filtro);
@@ -101,6 +101,8 @@ function calculadora() {
 // Valor em reais do último mês do IPCA
 const real = (d, ano, v) => v * d.fator[ano];
 const ehParcial = (d, ano) => d.parcial && +ano === d.anos.at(-1);
+// A arrecadação sai um mês depois: o ano fica em curso até a Receita publicar dezembro
+const receitaParcial = (d, ano) => ano === d.ultima_receita.slice(0, 4) && !d.ultima_receita.endsWith('-12');
 const bi = (v) => curto(v).replace('R$ ', '');
 
 // ---------- arrecadação ----------
@@ -109,7 +111,7 @@ function arrecadacao(d) {
   const anos = Object.keys(d.receitas);
   let escolhido = 'Cofins';
   const evolucao = () => {
-    const pts = anos.map((a) => ({ ano: a, nominal: d.receitas[a][escolhido] ?? 0, v: real(d, a, d.receitas[a][escolhido] ?? 0), parcial: ehParcial(d, a) }));
+    const pts = anos.map((a) => ({ ano: a, nominal: d.receitas[a][escolhido] ?? 0, v: real(d, a, d.receitas[a][escolhido] ?? 0), parcial: receitaParcial(d, a) }));
     $('#r-titulo').textContent = escolhido;
     $('#r-sub').textContent = `Arrecadação por ano, em reais de ${dataLonga(d.mes_ipca)}. Tracejado: ano ainda em curso.`;
     linha($('#r-grafico'), pts, { formato: bi, rotulo: `Arrecadação de ${escolhido} por ano`, dica: (p) => [{ texto: `${reais(p.v)}, já com a inflação` }, { texto: `${reais(p.nominal)} na época` }] });
@@ -119,10 +121,10 @@ function arrecadacao(d) {
     const ano = $('#r-ano').value, r = d.receitas[ano], total = soma(Object.values(r));
     const l = Object.entries(r).filter(([, v]) => v > 50).sort((a, b) => (a[0].startsWith('Outros') - b[0].startsWith('Outros')) || b[1] - a[1]);
     const consumo = (r.Cofins ?? 0) + (r['PIS/Pasep'] ?? 0);
-    $('#r-leitura').textContent = `O governo federal arrecadou ${reais(total)} em tributos ${ehParcial(d, ano) ? `em ${ano}, até ${dataLonga(d.ultima_receita)}` : `em ${ano}`}. PIS e Cofins, que a CBS substitui em 2027, foram ${pct(consumo / total * 100, 0)} disso.`;
+    $('#r-leitura').textContent = `O governo federal arrecadou ${reais(total)} em tributos ${receitaParcial(d, ano) ? `de janeiro a ${dataLonga(d.ultima_receita)}` : `em ${ano}`}. PIS e Cofins, que a CBS substitui em 2027, foram ${pct(consumo / total * 100, 0)} disso.`;
     barras($('#r-barras'), l.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / total * 100)}`, cheia: v, etiqueta: FIM[nome] })), { ativo: escolhido, aoEscolher: (n) => { escolhido = n; pintar(); evolucao(); } });
   };
-  opcoes($('#r-ano'), anos.toReversed().map((a) => [a, ehParcial(d, a) ? `${a} (até agora)` : a]), anos.at(-1));
+  opcoes($('#r-ano'), anos.toReversed().map((a) => [a, receitaParcial(d, a) ? `${a} (até agora)` : a]), anos.at(-1));
   $('#r-ano').addEventListener('change', pintar);
   pintar(); evolucao();
 }

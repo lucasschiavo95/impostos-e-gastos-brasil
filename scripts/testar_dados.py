@@ -33,16 +33,20 @@ for oficial, nossa in FUNCOES.items():
     v = d['areas'][ano][nossa][2]
     conferir(t > 0 and abs(v / t - 1) < 0.01, f'{oficial} {ano}: site {v / 1e3:.1f} bi, Tesouro {t / 1e3:.1f} bi')
 
-# 2. Receita contra o RREO, anexo 1. O Portal não traz tudo: aceita até 5% de diferença
+# 2. Receita contra o RREO, anexo 1. O Tesouro desconta restituições e a Receita Federal não: aceita até 8% de diferença
 CONTAS = {'ReceitaTributaria', 'ReceitaDeContribuicoes', 'ReceitaTributariaIntra', 'ReceitaDeContribuicoesIntra'}
 t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in CONTAS and i['coluna'].startswith('Até o Bimestre')) / 1e6
 v = sum(d['receitas'][ano].values())
-conferir(t > 0 and abs(v / t - 1) < 0.05, f'Tributos {ano}: site {v / 1e3:.0f} bi, Tesouro {t / 1e3:.0f} bi')
+conferir(t > 0 and abs(v / t - 1) < 0.08, f'Tributos {ano}: site {v / 1e3:.0f} bi, Tesouro {t / 1e3:.0f} bi')
+# Valores de 2025 lidos à mão no relatório da Receita Federal: pega linha trocada ou mês faltando
+for nome, bi in {'Cofins': 451.7, 'PIS/Pasep': 122.2, 'CSLL': 184.7, 'IOF': 85.4, 'Contribuição ao INSS': 727.8}.items():
+    v = d['receitas']['2025'][nome] / 1e3
+    conferir(abs(v / bi - 1) < 0.01, f'{nome} 2025: site {v:.1f} bi, Receita Federal {bi} bi')
 
 # 3. Coerência interna
 for a, r in d['receitas'].items():
     outros = r['Outros tributos e taxas'] / sum(r.values())
-    conferir(outros < 0.03, f'Receitas {a}: {outros:.1%} sem imposto identificado')
+    conferir(outros < 0.04, f'Receitas {a}: {outros:.1%} em outros tributos e taxas')
 for a in map(str, d['anos']):
     s1, s2 = (sum(x[3] for x in d[k][a].values()) for k in ('areas', 'grupos'))
     conferir(abs(s1 - s2) < 5, f'Despesa paga {a}: soma por área = soma por grupo')
@@ -71,7 +75,7 @@ for x in m['mudancas']:
     faltam = [c for c in CAMPOS if not x.get(c)]
     conferir(not faltam, f'{x.get("titulo")}: campos completos {faltam or ""}')
     conferir(x['sentido'] in ('sobe', 'novo', 'desce', 'acaba', 'aberto') and set(x['quem']) <= {'pessoas', 'consumo', 'empresas'}, f'{x["titulo"]}: categorias válidas')
-    conferir(OFICIAL.match(x['url']) is not None, f'{x["titulo"]}: fonte oficial')
+    conferir(all(OFICIAL.match(u) for u in [x['url'], *(u for _, u in x.get('mais', []))]), f'{x["titulo"]}: fonte oficial')
 for x in m['mudancas']:
     if x.get('inicio'):
         i = date.fromisoformat(x['inicio'])

@@ -33,7 +33,8 @@ Testes: `cd testes && npm install && npm test`.
 
 | Dado | Fonte |
 |---|---|
-| Orçamento, receitas, emendas e cartão | Portal da Transparência (CGU) |
+| Orçamento, emendas e cartão | Portal da Transparência (CGU) |
+| Arrecadação de cada tributo | Receita Federal, anexo do relatório mensal (tabela IV) |
 | Inflação (IPCA) | IBGE, tabela 1737 do Sidra |
 | Dívida, juros e déficit | Banco Central, séries 13762, 5793, 5760 e 5727 |
 | Carga tributária e renúncias fiscais | Tesouro Nacional e Receita Federal, relatórios anuais |
@@ -59,7 +60,7 @@ GitHub (`.github/workflows/atualizar-dados.yml`).
 - Os gastos cobrem o Poder Executivo federal. Congresso, Judiciário e Ministério Público ficam de fora.
 - A amortização da dívida fica separada: quase toda ela é dívida antiga trocada por nova.
 - Verba que cai ao longo do ano nem sempre é corte: pode ser previsão refeita ou dinheiro que mudou de programa.
-- A arrecadação do Portal da Transparência fica cerca de 3% abaixo da publicada pelo Tesouro em 2025.
+- A arrecadação é a bruta, como a Receita Federal divulga. O Tesouro desconta restituições e por isso mostra cerca de 4% menos em 2025. Os arquivos do Portal da Transparência e os dados abertos por estado da Receita têm meses incompletos: não use para tributo.
 
 ## Licença
 

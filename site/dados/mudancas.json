@@ -20,7 +20,13 @@
     "CBS sobre o consumo",
     "10,4%"
    ],
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "mais": [
+    [
+     "média de 7,1%, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -296,7 +302,13 @@
    "inicio": "2027-03-01",
    "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Receita Federal, guia do CNPJ para pessoas físicas",
-   "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf"
+   "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf",
+   "mais": [
+    [
+     "desconto de 70%, LC 214/2025, art. 261",
+     "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -365,10 +377,16 @@
    "antes": "corte de 10%",
    "depois": "corte de 20%",
    "texto": "Empresas com desconto de imposto perdem mais uma parte dele. Na prática, pagam mais. A lei prevê exceções.",
-   "quando": "1º de janeiro de 2027 no imposto de renda; 90 dias depois da lei nas contribuições",
+   "quando": "1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições",
    "situacao": "Já é lei",
-   "norma": "LC 239/2026, Ministério do Planejamento",
-   "url": "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas"
+   "norma": "LC 239/2026, arts. 4º e 15",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm",
+   "mais": [
+    [
+     "resumo do Ministério do Planejamento",
+     "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -384,7 +402,13 @@
    "quando": "A isenção vai até 31 de dezembro de 2026",
    "situacao": "Sem anúncio sobre janeiro até a data desta conferência",
    "norma": "Desoneração, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano",
+   "mais": [
+    [
+     "diesel, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -400,7 +424,13 @@
    "quando": "O Congresso tem até o começo de março de 2027",
    "situacao": "Proibição em vigor, à espera do Congresso e do STF",
    "norma": "MP 1.394/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line"
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line",
+   "mais": [
+    [
+     "alíquota de 2027, LC 224/2025",
+     "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -522,7 +552,13 @@
    "quando": "Diesel desde março de 2026",
    "situacao": "Vai até 31 de dezembro de 2026",
    "norma": "Desoneração, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano",
+   "mais": [
+    [
+     "diesel, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -867,7 +903,15 @@
     "8%"
    ],
    [
-    "Uísque, gin, vodca e outros destilados",
+    "Vermute",
+    "12%"
+   ],
+   [
+    "Rum de cana-de-açúcar",
+    "20%"
+   ],
+   [
+    "Uísque, gin, vodca e outras bebidas destiladas",
     "24%"
    ],
    [
@@ -881,6 +925,10 @@
    [
     "Barcos a motor",
     "12%"
+   ],
+   [
+    "Outros barcos de lazer a motor",
+    "7,8%"
    ],
    [
     "Aviões e helicópteros",

@@ -2,7 +2,7 @@
 # Baixa as bases públicas para dados/brutos/. Anos fechados já baixados não são baixados de novo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p dados/brutos/{orcamento,receitas,cartao}
+mkdir -p dados/brutos/{orcamento,cartao}
 PORTAL=https://portaldatransparencia.gov.br/download-de-dados
 SICONFI=https://apidatalake.tesouro.gov.br/ords/siconfi/tt
 ANO=${ANO:-$(date +%Y)}
@@ -13,14 +13,26 @@ baixar() { # url destino
 }
 export -f baixar
 
-{
-  for ano in $(seq 2014 "$ANO"); do
-    for par in orcamento:orcamento-despesa receitas:receitas; do
-      arq=dados/brutos/${par%%:*}/$ano.zip
-      # O ano corrente e o anterior ainda mudam
-      if [ ! -s "$arq" ] || [ "$ano" -ge $((ANO - 1)) ]; then echo "$PORTAL/${par##*:}/$ano $arq"; fi
+# O nome do arquivo da Receita Federal muda todo mês: procura o mais recente no índice de cada ano
+relatorio_receita() {
+  local base=https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal ano mes achado links
+  for ano in "$ANO" $((ANO - 1)); do
+    links=$(for inicio in 0 20; do curl -sSL --retry 4 --retry-all-errors -m 60 "$base/$ano?b_start:int=$inicio"; done | grep -oE "$base/$ano/[^\"/]*anexo[^\"/]*\.xlsx" || true)
+    for mes in dez nov out set ago jul jun mai abr mar fev jan; do
+      achado=$(grep -m1 -E -- "-$mes-?$ano" <<< "$links" || true)
+      if [ -n "$achado" ]; then echo "$achado"; return; fi
     done
   done
+  echo "falhou: relatório da Receita Federal não encontrado" >&2
+}
+
+{
+  for ano in $(seq 2014 "$ANO"); do
+    arq=dados/brutos/orcamento/$ano.zip
+    # O ano corrente e o anterior ainda mudam
+    if [ ! -s "$arq" ] || [ "$ano" -ge $((ANO - 1)) ]; then echo "$PORTAL/orcamento-despesa/$ano $arq"; fi
+  done
+  echo "$(relatorio_receita)/@@download/file dados/brutos/arrecadacao.xlsx"
   echo "$PORTAL/emendas-parlamentares/UNICO dados/brutos/emendas.zip"
   echo "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all dados/brutos/ipca.json"
   # Contas públicas em % do PIB, no Banco Central: dívida bruta, resultado sem juros, juros e resultado final
