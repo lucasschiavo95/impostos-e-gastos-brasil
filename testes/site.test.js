@@ -58,6 +58,7 @@ const servidor = http.createServer((q, r) => {
     await p.selectOption('#u-uf', 'SE'); assert.match(await p.textContent('#u-cartoes'), /19% → 20,5%/);
     await p.selectOption('#u-uf', 'RJ'); assert.match(await p.textContent('#u-cartoes'), /22%.*fundo.*R\$\s2\.000 por ano/);
     await p.selectOption('#u-ordem', 'icms'); assert.match(await p.textContent('#u-tabela tbody tr'), /Maranhão23%/);
+    assert.ok(await p.locator('#u-tabela').evaluate((n) => n.parentElement.scrollWidth <= n.parentElement.clientWidth + 12), `${nome}: quadro dos estados cabe na tela`);
     // Outros Poderes
     await p.selectOption('#o-ano', '2025'); assert.equal(await p.locator('#o-barras li').count(), 14, `${nome}: 14 órgãos`);
     assert.match(await p.textContent('#o-leitura'), /Em 2025, custaram R\$\s86,5 bilhões/);

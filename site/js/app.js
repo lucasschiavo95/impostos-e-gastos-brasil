@@ -263,10 +263,10 @@ function estados(d, e) {
   const pintar = () => {
     const f = { nome: () => 0, icms: (a, b) => geral(b, 1) - geral(a, 1), ipva: (a, b) => b.ipva_menor - a.ipva_menor, hab: (a, b) => b.hab - a.hab }[$('#u-ordem').value];
     // No quadro cabe só a faixa; o detalhe está no cartão do estado
-    const faixa = (t) => { const n = t.match(/[\d,]+%/g); return n.length > 1 ? `${n[0]} a ${n.at(-1)}` : n[0]; };
-    const marca = (sobe, t) => (sobe ? el('span', { class: 'sobe', text: `▲ ${t}` }) : t);
-    tabela($('#u-tabela'), ['Estado', 'ICMS geral', 'IPVA', 'Por habitante'],
-      l.toSorted(f).map((u) => [u.nome, marca(u.icms[1] > u.icms[0], troca(u)), marca(u.muda === 'ipva-geral', faixa(u.ipva)), porPessoa(u.hab)]), 'ICMS e IPVA em cada estado em 2027');
+    const faixa = (t) => { const n = t.match(/[\d,]+%/g); return n.length > 1 ? `${n[0].slice(0, -1)} a ${n.at(-1)}` : n[0]; };
+    const marca = (sobe, t, antes) => (sobe ? el('span', { class: 'sobe' }, '▲ ', antes ? el('span', { class: 'antes', text: `${antes} → ` }) : null, t) : t);
+    tabela($('#u-tabela'), ['Estado', 'ICMS geral', 'IPVA', 'R$ por pessoa'],
+      l.toSorted(f).map((u) => [u.nome, marca(u.icms[1] > u.icms[0], aliquota(geral(u, 1)), aliquota(geral(u, 0))), marca(u.muda === 'ipva-geral', faixa(u.ipva)), porPessoa(u.hab).slice(3)]), 'ICMS e IPVA em cada estado em 2027');
   };
   $('#u-ordem').addEventListener('change', pintar);
   $('#u-csv').addEventListener('click', () => baixarCSV('icms-e-ipva-por-estado.csv', [['Estado', 'ICMS geral 2026 (%)', 'ICMS geral 2027 (%)', 'Fundo de pobreza incluído (%)', 'IPVA de carro comum', 'Ano da fonte do IPVA', 'Observação', 'ICMS em 12 meses (R$ mi)', 'IPVA em 12 meses (R$ mi)', 'Por habitante (R$)', 'Fonte do ICMS', 'Fonte do IPVA'],

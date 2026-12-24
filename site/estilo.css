@@ -192,3 +192,5 @@ td:first-child, tbody th { white-space: normal; }
 .quebra :is(th, td):last-child { width: 38%; }
 @media (max-width: 420px) { .calendario li { grid-template-columns: 1fr; } }
 #u-nota { margin: .9rem 0 0; }
+.estados thead th:not(:first-child) { white-space: normal; }
+@media (max-width: 560px) { .estados .antes { display: none; } .rolar .estados { font-size: .8rem; } .rolar .estados :is(th, td) { padding-inline: .1rem; } }
