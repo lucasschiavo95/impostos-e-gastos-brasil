@@ -57,7 +57,8 @@ estados() {
     # O ano corrente e o anterior ainda mudam
     if [ ! -s "$arq" ] || [ "$ano" -ge $((ANO - 1)) ]; then echo "$PORTAL/orcamento-despesa/$ano $arq"; fi
   done
-  echo "$(relatorio_receita)/@@download/file dados/brutos/arrecadacao.xlsx"
+  receita=$(relatorio_receita)
+  if [ -n "$receita" ]; then echo "$receita/@@download/file dados/brutos/arrecadacao.xlsx"; fi
   echo "$PORTAL/emendas-parlamentares/UNICO dados/brutos/emendas.zip"
   echo "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all dados/brutos/ipca.json"
   # Contas públicas em % do PIB, no Banco Central: dívida bruta, resultado sem juros, juros e resultado final
