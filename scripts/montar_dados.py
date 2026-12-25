@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta site/dados/contas.json a partir das bases em dados/brutos/ (veja baixar.sh).
+"""Monta contas.json, emendas.json e cidades/ em site/dados/ a partir das bases em dados/brutos/ (veja baixar.sh).
 
 Usa só a biblioteca padrão do Python. As mudanças de impostos não saem daqui: ficam em
 site/dados/mudancas.json, escritas à mão a partir das leis, com a fonte de cada uma. A carga
@@ -256,6 +256,125 @@ def emendas(atual):
     return {a: {t: [mi(x) for x in v] for t, v in d.items()} for a, d in sorted(E.items())}, em_milhoes(areas), em_milhoes(estados)
 
 
+# ---------- quem mandou e quem recebeu cada emenda ----------
+COMISSOES = {
+    'COM. AGRICULTURA E REFORMA AGRARIA': 'Agricultura',
+    'COM. AGRICULTURA PEC ABAST D. RURAL': 'Agricultura',
+    'COM. DA SAUDE': 'Saúde',
+    'COM. DE INTEGRACAO NACIONAL E DES. REGIONAL': 'Integração Nacional',
+    'COM. DE PREVI., ASSIS. SOCI, INFAN., ADOL. E FAMIL': 'Previdência e Família',
+    'COM. DESENV REGIONAL E TURISMO': 'Desenvolvimento Regional',
+    'COM. DESENV. URBANO': 'Desenvolvimento Urbano',
+}
+MINUSCULAS = {'da', 'das', 'de', 'do', 'dos', 'e', 'em', 'para', 'a', 'o'}
+
+
+def titulo(s):
+    palavras = re.sub(r'\s+', ' ', s.strip()).lower().split(' ')
+    return ' '.join(p if i and p in MINUSCULAS else re.sub(r"(^|[-('])(\w)", lambda m: m[1] + m[2].upper(), p) for i, p in enumerate(palavras))
+
+
+def nome_do_autor(cod, nomes, ufs):
+    """Nome legível. Quando a vaga trocou de dono, a base traz os dois nomes: mostra ambos."""
+    n = max(nomes, key=lambda x: ('(' in x, len(x), x))
+    if n.startswith('BANCADA '):
+        return next(f'Bancada: {u}' for u in ufs if re.fullmatch(r'BANCADA D[AEO] ' + sem_acento(u), n))
+    if n.startswith('COM. '):
+        casa = {'5': ' (Câmara)', '6': ' (Senado)'}.get(cod[0], '')
+        return f'Comissão de {COMISSOES.get(n, titulo(n[5:]))}{casa}'
+    if m := re.match(r'(.+?) \(EX-PARLAMENTAR (.+?),', n):
+        return f'{titulo(m[1])} (antes, {titulo(m[2])})'
+    return titulo(n)
+
+
+def quem_recebeu(r):
+    """Tipo de recebedor em palavras simples. Nome de pessoa física não vai para o site."""
+    nat, nome = r['Natureza Jurídica'], sem_acento(r['Favorecido'])
+    if r['Tipo Favorecido'].startswith('Pessoa F'):
+        return 'Pessoas físicas'
+    if nat.startswith('Empresário (Individual)'):
+        return 'Empresários individuais'
+    if nat.startswith('Fundo Público'):
+        return 'Fundo de saúde' if 'SAUDE' in nome else 'Fundo de assistência social' if 'ASSIS' in nome or 'SOCIAL' in nome else titulo(r['Favorecido'])
+    if nat == 'Município':
+        return 'Prefeitura'
+    if nat == 'Estado ou Distrito Federal':
+        return 'Governo, caixa geral'
+    return titulo(r['Favorecido'])
+
+
+def emendas_detalhe(atual):
+    """emendas.json: cada autor, quanto reservou e onde. cidades/UF.json: cada cidade, quanto recebeu e de quem.
+
+    Valores em milhares de reais da época, por ano da emenda: o último e o anterior."""
+    anos = [str(atual - 1), str(atual)]
+    ufs = [u['nome'] for u in json.loads((SAIDA.parent / 'estados.json').read_text())['ufs'].values()]
+    mil = lambda v: round(v / 1e3)
+    maiores = lambda d, n: [[k, mil(v)] for k, v in sorted(d.items(), key=lambda i: (-i[1], str(i[0])))[:n] if v >= 500]
+    nomes, valores = defaultdict(set), defaultdict(lambda: {a: [0.0] * 3 for a in anos})
+    areas = defaultdict(lambda: defaultdict(float))
+    for r in ler(BRUTOS / 'emendas.zip'):
+        a, cod = r['Ano da Emenda'], r['Código do Autor da Emenda']
+        if a not in anos:
+            continue
+        nomes[cod].add(r['Nome do Autor da Emenda'])
+        empenhado = num(r['Valor Empenhado'])
+        v = valores[cod][a]
+        v[0] += empenhado
+        v[1] += num(r['Valor Pago']) + num(r['Valor Restos A Pagar Pagos'])
+        v[2] += empenhado if 'Especiais' in r['Tipo de Emenda'] else 0
+        areas[cod][r['Nome Função']] += empenhado
+    destinos = defaultdict(lambda: defaultdict(float))
+    total, de, para = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: defaultdict(float)), defaultdict(lambda: defaultdict(float))
+    membro = next(i for i, n in enumerate(zipfile.ZipFile(BRUTOS / 'emendas.zip').namelist()) if 'PorFavorecido' in n)
+    for r in ler(BRUTOS / 'emendas.zip', membro):
+        a = r['Código da Emenda'][:4]
+        if a not in anos:
+            continue
+        v, uf, cod = num(r['Valor Recebido']), r['UF Favorecido'].strip(), r['Código do Autor da Emenda']
+        cidade = titulo(r['Município Favorecido'])
+        if len(uf) != 2 or uf == '-1' or not cidade:
+            uf, cidade = '', 'Sem informação'
+        elif re.search(r'Estad(o ou|ual)', r['Natureza Jurídica']):
+            cidade = 'Governo do estado' if uf != 'DF' else 'Governo do Distrito Federal'
+        lugar = (uf, cidade)
+        total[lugar][anos.index(a)] += v
+        de[lugar][cod] += v
+        para[lugar][quem_recebeu(r)] += v
+        destinos[cod][lugar] += v
+    rotulo = {cod: nome_do_autor(cod, n, ufs) for cod, n in nomes.items()}
+    if len(set(rotulo.values())) != len(rotulo):
+        raise SystemExit('emendas: dois autores com o mesmo nome')
+    tipo = lambda n: 'bancada' if n.startswith('Bancada: ') else 'comissao' if n.startswith('Comissão') else 'parlamentar'
+    autores = {
+        rotulo[c]: {'tipo': tipo(rotulo[c]), 'anos': [[mil(x) for x in valores[c][a]] for a in anos], 'areas': maiores(areas[c], 4),
+                    'destinos': [[*k, v] for k, v in maiores(destinos[c], 6)]}
+        for c in sorted(nomes, key=lambda c: sem_acento(rotulo[c]))
+    }
+    escrever(SAIDA.parent / 'emendas.json', {
+        'anos': [int(a) for a in anos], 'autores': autores,
+        'recebido': [mil(sum(v[i] for v in total.values())) for i in (0, 1)],
+        'sem_lugar': [mil(x) for x in total[('', 'Sem informação')]],
+    })
+    for uf in sorted({k[0] for k in total if k[0]}):
+        lugares = sorted((k for k in total if k[0] == uf), key=lambda k: (not k[1].startswith('Governo'), sem_acento(k[1])))
+        escrever(SAIDA.parent / 'cidades' / f'{uf}.json', {
+            k[1]: {'anos': [mil(x) for x in total[k]], 'autores': len(de[k]), 'de': [[rotulo[c], v] for c, v in maiores(de[k], 6)], 'para': maiores(para[k], 4)}
+            for k in lugares if sum(total[k]) >= 500
+        })
+
+
+def emendas_completo(atual):
+    resumo = emendas(atual)
+    emendas_detalhe(int(max(resumo[0])))
+    return resumo
+
+
+def escrever(caminho, dados):
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+
 # ---------- contas públicas (Banco Central, % do PIB) ----------
 def contas_publicas():
     """Valor de dezembro de cada ano e o último mês publicado: [dívida, resultado sem juros, juros, resultado final].
@@ -392,11 +511,12 @@ def main():
     publicado = json.loads(SAIDA.read_text()) if SAIDA.exists() else {}
     anos = anos_prontos(sorted(int(p.stem) for p in (BRUTOS / 'orcamento').glob('*.zip')))
     atual = anos[-1]
+    executor = ProcessPoolExecutor(1)
+    futuro = executor.submit(emendas_completo, atual)  # a parte mais lenta corre ao lado das outras
     mes_ipca, fator = fatores_ipca()
     areas, orgaos, acoes, grupos = despesas(anos)
     rec, ultima_rec = receitas([a for a in anos if a >= 2019])
     mes_cartao, cart = cartao()
-    emendas_ano, emendas_area, emendas_uf = emendas(atual)
 
     antes, agora = orgaos[atual - 1], orgaos[atual]
     lista_orgaos = [
@@ -411,6 +531,7 @@ def main():
     ]
     todas.sort(key=lambda a: a['atual'] - a['inicial'])
 
+    emendas_ano, emendas_area, emendas_uf = futuro.result()
     data = data_do_zip(BRUTOS / 'orcamento' / f'{atual}.zip')
     dados = {
         'atualizado': data,
@@ -436,8 +557,7 @@ def main():
         'poderes': outros_poderes(publicado.get('poderes')),
         'estados': estados(publicado.get('estados')),
     }
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(json.dumps(dados, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    escrever(SAIDA, dados)
     print(f'{SAIDA.relative_to(RAIZ)}: {SAIDA.stat().st_size / 1024:.0f} KB, orçamento até {dados["atualizado"]}')
 
 

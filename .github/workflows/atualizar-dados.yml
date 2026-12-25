@@ -32,7 +32,7 @@ jobs:
       - name: Voltar aos dados salvos
         if: steps.bases.outcome == 'failure'
         run: |
-          git checkout -- site/dados/contas.json
+          git checkout -- site/dados
           echo "::warning::Alguma fonte do governo não respondeu. Os dados não foram conferidos nesta rodada, só o site."
       - name: Testar o site
         working-directory: testes
@@ -43,7 +43,7 @@ jobs:
       - name: Publicar se algo mudou
         if: github.event_name != 'push'
         run: |
-          git add site/dados/contas.json
+          git add site/dados
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

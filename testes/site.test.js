@@ -64,6 +64,22 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#o-leitura'), /Em 2025, custaram R\$\s86,5 bilhões/);
     await p.click('#o-barras li:first-child button'); assert.equal(await p.textContent('#o-titulo'), 'Justiça do Trabalho');
     await p.click('#o-todos'); assert.ok(await p.locator('#o-tipos li').count() >= 6 && !(await p.isVisible('#o-todos')), `${nome}: todos juntos`);
+    // Emendas por cidade e por autor
+    await p.selectOption('#q-uf', 'SP'); await p.waitForSelector('#q-cidade:not([disabled])');
+    assert.ok(await p.locator('#q-cidade option').count() > 600, `${nome}: cidades de SP`);
+    await p.selectOption('#q-cidade', 'Campinas'); await p.waitForSelector('#q-cidade-saida li');
+    assert.match(await p.textContent('#q-cidade-saida .leitura'), /^Campinas recebeu R\$\s\d+ mi de emendas/);
+    await p.locator('#q-autor').scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => document.querySelectorAll('#q-autor option').length > 500);
+    await p.selectOption('#q-autor', 'Bancada: Ceará'); await p.waitForSelector('#q-autor-saida li');
+    assert.match(await p.textContent('#q-autor-saida'), /reservados em \d{4}.*Fortaleza \(CE\)/);
+    // Fontes, certeza e tabela de conferência
+    assert.ok(await p.locator('.fontes tbody tr').count() >= 10 && await p.locator('#m-comparacao tbody tr').count() >= 8, `${nome}: fontes e conferência`);
+    assert.equal(await p.locator('#m-certeza li').count(), 3);
+    assert.ok(await p.locator('details > .rolar + button').count() >= 8, `${nome}: CSV nas tabelas`);
+    await p.fill('#f-busca', ''); await p.click('#f-ano button:nth-of-type(1)'); await p.click('#f-sentido button:nth-of-type(1)'); await p.check('#f-certo');
+    assert.equal(await p.locator('#lista .selo:not(.definido)').count(), 0, `${nome}: só o definido`); assert.match(p.url(), /certo=1/);
+    await p.selectOption('#u-uf', 'MA'); assert.match(await p.textContent('#u-fonte'), /não abriu para nós/);
     await p.click('#c-acoes-f button:nth-of-type(2)');
     await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });
     await p.evaluate(axe);

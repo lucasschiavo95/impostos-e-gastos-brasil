@@ -1,4 +1,4 @@
-import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
+import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
 
@@ -20,6 +20,11 @@ const SENTIDO = {
 };
 // Que tipo de fonte é, pelo endereço
 const tipoFonte = (u) => (u.includes('agenciabrasil') ? 'notícia pública' : /planalto\.gov|camara\.leg/.test(u) ? 'texto da lei' : 'página oficial');
+const CERTEZA = {
+  definido: ['Definido', 'a lei ou a decisão já foi publicada'],
+  pendente: ['Falta confirmar', 'falta a sanção, ou só a imprensa mostrou parte da informação'],
+  aberto: ['Em aberto', 'ainda depende de decisão'],
+};
 const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' };
 
 // ---------- impostos ----------
@@ -35,8 +40,8 @@ function impostos(m) {
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
         el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
-        el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
-        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
+        el('dt', { text: 'Situação' }), el('dd', {}, el('b', { class: `selo ${certeza(x)}`, text: CERTEZA[certeza(x)][0] }), ` ${x.situacao}`),
+        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)}${x.trecho ? '; a página não abriu para nós, lemos o trecho do buscador' : ''})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
   };
   const pintar = () => {
     const l = filtrar(m.mudancas, filtro);
@@ -53,9 +58,11 @@ function impostos(m) {
   $('#f-quem').addEventListener('change', (ev) => mudar('quem')(ev.target.value));
   $('#f-busca').value = filtro.busca;
   $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
+  $('#f-certo').checked = filtro.certo;
+  $('#f-certo').addEventListener('change', (ev) => mudar('certo')(ev.target.checked));
   $('#lista-mais').addEventListener('click', () => { todas = !todas; pintar(); });
-  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0], x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
@@ -64,6 +71,9 @@ function impostos(m) {
   placar('#placar-sobe', GRUPOS.sobe);
   placar('#placar-desce', GRUPOS.desce);
   const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
+  por('d-normas', dataLonga(m.conferido_em));
+  const conta = (k) => m.mudancas.filter((x) => certeza(x) === k).length;
+  $('#m-certeza').replaceChildren(...Object.entries(CERTEZA).map(([k, [nome, oque]]) => el('li', {}, el('b', { class: `selo ${k}`, text: nome }), ` ${conta(k)} mudanças: ${oque}.`)));
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
     el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));
@@ -196,7 +206,7 @@ function gastos(d) {
     const l = Object.entries(d.areas[ano]).filter(([k]) => k !== 'Reserva de contingência' && (comDivida || k !== DIVIDA)).sort((a, b) => b[1][3] - a[1][3]);
     const total = soma(l.map(([, v]) => v[3]));
     const p = (k) => Math.round((d.areas[ano][k]?.[3] ?? 0) / total * 100);
-    $('#g-leitura').textContent = `De cada R$ 100 pagos em ${ano}${ehParcial(d, ano) ? ' até agora' : ''}, R$ ${p('Previdência social')} foram para a Previdência, R$ ${p('Juros da dívida')} para juros da dívida, R$ ${p('Saúde')} para saúde e R$ ${p('Educação')} para educação.`;
+    $('#g-leitura').textContent = `De cada R$ 100 pagos em ${ano}${ehParcial(d, ano) ? ' até agora' : ''}, R$ ${p('Previdência social')} foram para a Previdência, R$ ${p('Juros da dívida')} para juros da dívida, R$ ${p('Saúde')} para saúde e R$ ${p('Educação')} para educação.${d.estados ? ` Tudo somado, são ${dinheiro(total * 1e6 / soma(Object.values(d.estados.uf).map((v) => v[3]))).replace(/,\d+$/, '')} por habitante.` : ''}`;
     const vis = todas ? l.filter(([, v]) => v[3] > 0.5) : l.slice(0, 12);
     barras($('#g-barras'), vis.map(([nome, v]) => ({ nome, valor: `${curto(v[3])} · ${pct(v[3] / total * 100)}`, cheia: v[3], oca: v[1], dica: `Autorizado: ${reais(v[1])}` })), { ativo: escolhida, aoEscolher: (n) => { escolhida = n; pintar(); evolucao(); } });
     $('#g-mais').textContent = todas ? 'Mostrar só as maiores' : 'Mostrar todas as áreas';
@@ -240,6 +250,9 @@ function estados(d, e) {
   const l = Object.entries(e.ufs).map(([sigla, u]) => { const [icms, ipva, , pop] = d.estados.uf[sigla]; return { ...u, sigla, icmsMi: icms, ipvaMi: ipva, hab: (icms + ipva) / pop * 1e6 }; }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   por('mes-uf', dataLonga(d.estados.mes));
   $('#u-conferido').textContent = dataLonga(e.conferido_em);
+  por('d-estados', dataLonga(e.conferido_em));
+  const semLer = l.filter((u) => u.trecho);
+  $('#m-trecho').textContent = `Em ${semLer.length} estados (${semLer.map((u) => u.nome).join(', ')}), a página do ICMS ou do IPVA não abriu para nós, e usamos o trecho mostrado pelo buscador. O site avisa quando você escolhe um deles.`;
   const troca = (u) => (geral(u, 0) === geral(u, 1) ? aliquota(geral(u, 1)) : `${aliquota(geral(u, 0))} → ${aliquota(geral(u, 1))}`);
   const porPessoa = (v) => dinheiro(v).replace(/,\d+$/, '');
   opcoes($('#u-uf'), l.map((u) => [u.sigla, u.nome]), 'SP');
@@ -251,7 +264,8 @@ function estados(d, e) {
       cartao('ICMS e IPVA por habitante', porPessoa(u.hab), `Em 12 meses, o estado arrecadou ${reais(u.icmsMi)} de ICMS e ${reais(u.ipvaMi)} de IPVA.`));
     $('#u-nota').textContent = u.nota ?? '';
     $('#u-nota').hidden = !u.nota;
-    $('#u-fonte').replaceChildren('Fontes: ICMS, ', el('a', { href: u.icms_fonte[1], text: u.icms_fonte[0] }), '; IPVA, ', el('a', { href: u.ipva_fonte[1], text: u.ipva_fonte[0] }), '.');
+    $('#u-fonte').replaceChildren('Fontes: ICMS, ', el('a', { href: u.icms_fonte[1], text: u.icms_fonte[0] }), '; IPVA, ', el('a', { href: u.ipva_fonte[1], text: u.ipva_fonte[0] }), '.',
+      u.trecho ? ` A página do ${u.trecho.join(' e a do ')} não abriu para nós; usamos o trecho mostrado pelo buscador. Vale conferir no link.` : '');
   };
   $('#u-uf').addEventListener('change', mostrar);
   mostrar();
@@ -269,8 +283,8 @@ function estados(d, e) {
       l.toSorted(f).map((u) => [u.nome, marca(u.icms[1] > u.icms[0], aliquota(geral(u, 1)), aliquota(geral(u, 0))), marca(u.muda === 'ipva-geral', faixa(u.ipva)), porPessoa(u.hab).slice(3)]), 'ICMS e IPVA em cada estado em 2027');
   };
   $('#u-ordem').addEventListener('change', pintar);
-  $('#u-csv').addEventListener('click', () => baixarCSV('icms-e-ipva-por-estado.csv', [['Estado', 'ICMS geral 2026 (%)', 'ICMS geral 2027 (%)', 'Fundo de pobreza incluído (%)', 'IPVA de carro comum', 'Ano da fonte do IPVA', 'Observação', 'ICMS em 12 meses (R$ mi)', 'IPVA em 12 meses (R$ mi)', 'Por habitante (R$)', 'Fonte do ICMS', 'Fonte do IPVA'],
-    ...l.map((u) => [u.nome, ...[geral(u, 0), geral(u, 1), u.fundo ?? 0].map((v) => String(v).replace('.', ',')), u.ipva, u.ipva_ano, u.nota ?? '', ...[u.icmsMi, u.ipvaMi, u.hab].map((v) => v.toFixed(1).replace('.', ',')), u.icms_fonte[1], u.ipva_fonte[1]])]));
+  $('#u-csv').addEventListener('click', () => baixarCSV('icms-e-ipva-por-estado.csv', [['Estado', 'ICMS geral 2026 (%)', 'ICMS geral 2027 (%)', 'Fundo de pobreza incluído (%)', 'IPVA de carro comum', 'Ano da fonte do IPVA', 'Observação', 'ICMS em 12 meses (R$ mi)', 'IPVA em 12 meses (R$ mi)', 'Por habitante (R$)', 'Fonte do ICMS', 'Fonte do IPVA', 'Página que não conseguimos abrir'],
+    ...l.map((u) => [u.nome, ...[geral(u, 0), geral(u, 1), u.fundo ?? 0].map((v) => String(v).replace('.', ',')), u.ipva, u.ipva_ano, u.nota ?? '', ...[u.icmsMi, u.ipvaMi, u.hab].map((v) => v.toFixed(1).replace('.', ',')), u.icms_fonte[1], u.ipva_fonte[1], (u.trecho ?? []).join(' e ')])]));
   pintar();
 }
 
@@ -352,6 +366,7 @@ function cortes(d, m) {
 // ---------- transparência ----------
 const nomeUF = (s) => ({ 'MÚLTIPLO': 'Vários estados', 'SEM INFORMAÇÃO': 'Sem informação' })[s] ?? s.toLowerCase().replace(/(^|\s)(?!d[eo]s?\s)\S/g, (c) => c.toUpperCase());
 const TIPOS = [['Individuais', 1], ['Pix (transferências especiais)', 2], ['De bancada', 3], ['De comissão', 4], ['De relator', 5]].map(([nome, i]) => ({ nome, cor: `var(--serie-${i})` }));
+const NOME_AREA = { 'Encargos especiais': 'Dinheiro direto para prefeituras e estados' };
 function transparencia(d) {
   const pts = Object.entries(d.emendas).map(([ano, t]) => ({ ano, parcial: ehParcial(d, ano), partes: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, real(d, ano, v[0])])) }));
   const tot = (p) => soma(Object.values(p.partes));
@@ -369,7 +384,6 @@ function transparencia(d) {
   $('#e-ano').textContent = ult.ano;
   $('#e-leitura').textContent = `Em ${pct(vago / somaUF * 100, 0)} do valor de ${ult.ano}, a base não aponta um estado só: a verba aparece como "múltiplo" ou "sem informação".`;
   const area = Object.entries(d.emendas_area), totArea = soma(area.map(([, v]) => v[0]));
-  const NOME_AREA = { 'Encargos especiais': 'Dinheiro direto para prefeituras e estados' };
   barras($('#e-areas'), area.slice(0, 8).map(([nome, v]) => ({ nome: NOME_AREA[nome] ?? nome, valor: `${curto(v[0])} · ${pct(v[0] / totArea * 100, 0)}`, cheia: v[1], oca: v[0], dica: `Pago: ${reais(v[1])}` })));
   tabela($('#e-tabela'), ['Estado', 'Reservado', 'Pago'], Object.entries(naUF).map(([k, v]) => [nomeUF(k), curto(v[0]), curto(v[1])]), `Emendas por estado em ${ult.ano}`);
 
@@ -382,6 +396,74 @@ function transparencia(d) {
 }
 
 // Tabela mais larga que a tela: dá para rolar também pelo teclado
+// Emendas por cidade e por autor. Os arquivos só são baixados quando alguém procura
+const guardado = {};
+const trazer = (u) => (guardado[u] ??= buscar(u).catch((erro) => { delete guardado[u]; throw erro; }));
+function procurarEmendas(e) {
+  const falhou = (no) => (erro) => { console.error(erro); no.replaceChildren(el('p', { class: 'erro', text: 'Não foi possível carregar. Tente de novo em alguns instantes.' })); };
+  const vazio = (texto) => new Option(texto, '');
+  const lista = (no, titulo, itens) => { const ul = el('ul', { class: 'barras' }); no.append(el('h4', { text: titulo }), ul); barras(ul, itens.map(([nome, v]) => ({ nome, valor: mil(v), cheia: v }))); };
+  const saidaC = $('#q-cidade-saida'), saidaA = $('#q-autor-saida');
+  const ufs = Object.entries(e.ufs ?? {}).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+  $('#q-uf').replaceChildren(vazio('Escolha o estado'), ...ufs.map(([k, u]) => new Option(u.nome, k)));
+
+  const mostrarCidade = async (uf, nome) => {
+    const [cidades, em] = await Promise.all([trazer(`dados/cidades/${uf}.json`), trazer('dados/emendas.json')]);
+    if ($('#q-uf').value !== uf || $('#q-cidade').value !== nome) return;
+    const c = cidades[nome], [a0, a1] = em.anos;
+    saidaC.replaceChildren(el('p', { class: 'leitura', text: `${nome} recebeu ${mil(c.anos[1])} de emendas de ${a1} até agora e ${mil(c.anos[0])} de ${a0}. ${c.autores === 1 ? 'Veio de um autor só.' : `Veio de ${c.autores} autores.`}` }));
+    lista(saidaC, 'Quem mais mandou, nos dois anos', c.de);
+    lista(saidaC, 'Quem recebeu', c.para);
+  };
+  $('#q-uf').addEventListener('change', async () => {
+    const uf = $('#q-uf').value, s = $('#q-cidade');
+    saidaC.replaceChildren(); s.disabled = true;
+    if (!uf) { s.replaceChildren(vazio('Escolha o estado antes')); return; }
+    s.replaceChildren(vazio('Carregando…'));
+    try {
+      const cidades = await trazer(`dados/cidades/${uf}.json`);
+      if ($('#q-uf').value !== uf) return;
+      s.replaceChildren(vazio('Escolha a cidade'), ...Object.keys(cidades).map((n) => new Option(n, n)));
+      s.disabled = false;
+    } catch (erro) { s.replaceChildren(vazio('Não carregou')); falhou(saidaC)(erro); }
+  });
+  $('#q-cidade').addEventListener('change', (ev) => (ev.target.value ? mostrarCidade($('#q-uf').value, ev.target.value).catch(falhou(saidaC)) : saidaC.replaceChildren()));
+
+  // A lista de autores é grande: chega quando o quadro se aproxima da tela
+  const autor = $('#q-autor'), GRUPO = { parlamentar: 'Deputados e senadores', bancada: 'Bancadas dos estados', comissao: 'Comissões' };
+  autor.replaceChildren(vazio('Carregando…'));
+  const encher = async () => {
+    const em = await trazer('dados/emendas.json');
+    autor.replaceChildren(vazio('Escolha um nome'), ...Object.entries(GRUPO).map(([k, t]) => el('optgroup', { label: t }, ...Object.entries(em.autores).filter(([, x]) => x.tipo === k).map(([n]) => new Option(n, n)))));
+  };
+  const chegou = () => { olho.disconnect(); autor.removeEventListener('focus', chegou); encher().catch((erro) => { autor.replaceChildren(vazio('Não carregou')); falhou(saidaA)(erro); }); };
+  const olho = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) chegou(); }, { rootMargin: '1200px' });
+  olho.observe(autor);
+  autor.addEventListener('focus', chegou);
+  autor.addEventListener('change', async () => {
+    const n = autor.value;
+    if (!n) { saidaA.replaceChildren(); return; }
+    const em = await trazer('dados/emendas.json'), x = em.autores[n], [antes, agora] = x.anos;
+    const pix = agora[2] + antes[2];
+    saidaA.replaceChildren(el('p', { class: 'leitura', text: `${n}: ${mil(agora[0])} reservados em ${em.anos[1]} até agora, ${mil(agora[1])} já pagos. Em ${em.anos[0]}, foram ${mil(antes[0])} reservados e ${mil(antes[1])} pagos.${pix ? ` Nos dois anos, ${mil(pix)} foram em emendas Pix, que caem direto no caixa de quem recebe.` : ''}` }));
+    lista(saidaA, 'Lugares que mais receberam, nos dois anos', x.destinos.map(([uf, lugar, v]) => [uf ? `${lugar} (${uf})` : lugar, v]));
+    lista(saidaA, 'Em quê', x.areas.map(([k, v]) => [NOME_AREA[k] ?? k, v]));
+  });
+}
+
+function conferencia(l) {
+  tabela($('#m-comparacao'), ['Em reais', 'Este site', 'Outra fonte', 'Diferença'], l.map(([item, nosso, oficial, fonte]) => [el('span', {}, item, el('small', { text: fonte })), curto(nosso).slice(3), curto(oficial).slice(3), comSinal((nosso / oficial - 1) * 100)]), 'Comparação dos totais do site com outra fonte oficial');
+}
+
+// Toda tabela fechada em "Ver em tabela" ganha um botão para baixar
+function botoesCSV() {
+  document.querySelectorAll('details > .rolar').forEach((n) => {
+    const b = el('button', { type: 'button', text: 'Baixar CSV' });
+    b.addEventListener('click', () => baixarCSV(`${n.querySelector('caption').textContent.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '-')}.csv`, [...n.querySelectorAll('tr')].map((tr) => [...tr.cells].map((c) => c.textContent))));
+    n.after(b);
+  });
+}
+
 function rolaveis() {
   const ver = (n) => {
     const passa = n.scrollWidth > n.clientWidth + 1;
@@ -398,10 +480,12 @@ try {
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
   // Se uma parte falhar, as outras continuam de pé
-  const partes = { impostos: () => impostos(m), salario: calculadora, arrecadacao: () => { arrecadacao(d); peso(c); }, estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => transparencia(d) };
+  const partes = { impostos: () => impostos(m), salario: calculadora, arrecadacao: () => { arrecadacao(d); peso(c); }, estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => { transparencia(d); procurarEmendas(e); } };
   for (const [id, fn] of Object.entries(partes)) {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
+  buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
+  botoesCSV();
   rolaveis();
 } catch (e) {
   console.error(e);

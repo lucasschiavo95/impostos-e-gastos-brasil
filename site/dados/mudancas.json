@@ -1,5 +1,5 @@
 {
- "conferido_em": "2026-12-24",
+ "conferido_em": "2026-12-25",
  "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.",
  "mudancas": [
   {
@@ -350,7 +350,7 @@
    ],
    "titulo": "Encargo sobre descontos na conta de luz",
    "depois": "desconto 52,9% menor na energia solar",
-   "texto": "A lei pôs um teto no que todos pagam para bancar esses descontos. O que passa do teto sai de quem recebe o desconto: 52,9% dele para quem gera a própria energia e 15,7% para quem compra de fontes incentivadas. A Aneel não informou quanto isso muda em cada conta.",
+   "texto": "A lei pôs um teto no que todos pagam para bancar esses descontos. O que passa do teto sai de quem recebe o desconto: 52,9% dele para quem gera a própria energia e 15,7% para quem compra de fontes incentivadas. Nem todo mundo que gera a própria energia paga: depende do tipo de ligação. A Aneel não informou quanto isso muda em cada conta.",
    "quando": "Contas a partir de janeiro de 2027",
    "situacao": "Aprovado pela Aneel",
    "norma": "Aneel, 16/12/2026",
@@ -414,7 +414,8 @@
    "quando": "Março de 2027, segundo a imprensa",
    "situacao": "Sancionado, segundo a imprensa",
    "norma": "Assembleia Legislativa de MS, sobre o projeto",
-   "url": "https://al.ms.gov.br/Noticias/146116/projeto-altera-aliquota-do-icms-reduz-multas-e-preve-isencao-de-taxas-estaduais"
+   "url": "https://al.ms.gov.br/Noticias/146116/projeto-altera-aliquota-do-icms-reduz-multas-e-preve-isencao-de-taxas-estaduais",
+   "pendente": true
   },
   {
    "ano": 2027,
@@ -430,7 +431,8 @@
    "quando": "1º de abril de 2027, segundo a imprensa",
    "situacao": "Aprovado pela Assembleia em 22 de dezembro, segundo a imprensa; não encontramos a sanção",
    "norma": "Assembleia de Sergipe, sobre os 19%",
-   "url": "https://al.se.leg.br/por-unanimidade-deputados-aprovam-reducao-do-icms-para-19/"
+   "url": "https://al.se.leg.br/por-unanimidade-deputados-aprovam-reducao-do-icms-para-19/",
+   "pendente": true
   },
   {
    "ano": 2027,
@@ -441,28 +443,13 @@
    "titulo": "IPVA no Amazonas",
    "antes": "1,5% ou 2%",
    "depois": "3% ou 4%",
-   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos vão a 2%. O imposto tinha caído pela metade em 2026 e volta ao nível de 2025. Ainda se discute se o carro usado paga mais já em 2027 ou só em 2028.",
+   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos vão a 2%. O imposto tinha caído pela metade em 2026 e volta ao nível de 2025. Ainda não está claro se o carro usado paga mais já em 2027 ou só em 2028; segundo a imprensa, a Justiça pediu explicações ao estado.",
    "quando": "11 de março de 2027, segundo a imprensa",
    "situacao": "Aprovado pela Assembleia; sancionado em 11 de dezembro, segundo a imprensa",
    "norma": "Nota do governo do Amazonas",
    "url": "https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/",
-   "inicio": "2027-03-11"
-  },
-  {
-   "ano": 2027,
-   "sentido": "sobe",
-   "quem": [
-    "pessoas"
-   ],
-   "titulo": "IPVA no Acre",
-   "antes": "2%",
-   "depois": "3%",
-   "texto": "Em 2027 a alta só pega carro novo. Para o usado, começa em janeiro de 2028. Motorista de aplicativo continua com 2%, se comprovar a atividade.",
-   "quando": "1º de abril de 2027",
-   "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
-   "norma": "Governo do Acre",
-   "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/",
-   "inicio": "2027-04-01"
+   "inicio": "2027-03-11",
+   "pendente": true
   },
   {
    "ano": 2027,
@@ -478,7 +465,8 @@
    "situacao": "Em lei desde 2024",
    "norma": "Lei 18.065/2024, de São Paulo",
    "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx",
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "trecho": true
   },
   {
    "ano": 2027,
@@ -774,6 +762,21 @@
    "situacao": "A Receita recebeu sugestões em dezembro",
    "norma": "Receita Federal, dezembro de 2026",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
+  },
+  {
+   "ano": 2027,
+   "sentido": "aberto",
+   "quem": [
+    "pessoas"
+   ],
+   "titulo": "IPVA no Acre em 2028",
+   "antes": "2%",
+   "depois": "3% para carro usado",
+   "texto": "Em 2027 nada muda para quem já tem carro. A alíquota de 3% só chega ao usado em janeiro de 2028. A compra de carro novo pelo consumidor, os táxis e os motoristas de aplicativo continuam em 2%.",
+   "quando": "1º de janeiro de 2028 para carro usado",
+   "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
+   "norma": "Governo do Acre",
+   "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/"
   },
   {
    "ano": 2026,
@@ -1471,7 +1474,11 @@
   ],
   [
    "Abril",
-   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Estava prevista a primeira devolução do cashback; a Receita não confirmou se o adiamento muda a data. Sobem o ICMS geral de Sergipe e o IPVA de carro novo no Acre, se os governadores sancionarem."
+   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Estava prevista a primeira devolução do cashback; a Receita não confirmou se o adiamento muda a data. Sobe o ICMS geral de Sergipe, se o governador sancionar."
+  ],
+  [
+   "2028",
+   "O limite do MEI vai a R$ 140 mil por ano. O INSS da folha dos 17 setores volta aos 20%. Quem tem energia solar passa a pagar 90% do custo da rede. O IPVA de carro usado no Acre vai a 3%, se a governadora sancionar."
   ],
   [
    "2029 a 2032",
@@ -1527,6 +1534,11 @@
   ]
  },
  "correcoes": [
+  [
+   "25/12/2026",
+   "IPVA no Acre",
+   "O site dizia que carro novo pagaria 3% em 2027. É o contrário: carro novo comprado pelo consumidor continua em 2%, e a alta só chega ao carro usado em 2028. Depois desse erro, relemos a fonte das outras mudanças, menos as poucas que não abrem para nós."
+  ],
   [
    "24/12/2026",
    "Sentenças judiciais",

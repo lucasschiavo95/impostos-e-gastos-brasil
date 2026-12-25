@@ -12,13 +12,19 @@ m = json.loads((RAIZ / 'site/dados/mudancas.json').read_text())
 e = json.loads((RAIZ / 'site/dados/estados.json').read_text())
 c = json.loads((RAIZ / 'site/dados/contexto.json').read_text())
 OFICIAL = re.compile(r'https://([\w.-]+\.(gov|leg|jus)\.br|agenciabrasil\.ebc\.com\.br)/')
-erros = []
+erros, conferencia = [], []
 
 
 def conferir(ok, texto):
     print(('ok    ' if ok else 'ERRO  ') + texto)
     if not ok:
         erros.append(texto)
+
+
+def comparar(ok, item, site, oficial, fonte):
+    """Compara com outra fonte oficial e guarda o resultado, que a página mostra."""
+    conferir(ok, f'{item}: site {site / 1e3:.1f} bi, {fonte} {oficial / 1e3:.1f} bi')
+    conferencia.append([item, round(site), round(oficial), fonte])
 
 
 def rreo(ano, anexo):
@@ -32,18 +38,18 @@ FUNCOES = {'Saúde': 'Saúde', 'Educação': 'Educação', 'Defesa Nacional': 'D
 for oficial, nossa in FUNCOES.items():
     t = sum(i['valor'] for i in rreo(ano, '02') if i['conta'] == oficial and i['coluna'].startswith('DESPESAS EMPENHADAS ATÉ')) / 1e6
     v = d['areas'][ano][nossa][2]
-    conferir(t > 0 and abs(v / t - 1) < 0.01, f'{oficial} {ano}: site {v / 1e3:.1f} bi, Tesouro {t / 1e3:.1f} bi')
+    comparar(t > 0 and abs(v / t - 1) < 0.01, f'{nossa} em {ano}, reservado', v, t, 'Tesouro, relatório fiscal')
 
 for conta, nossa in {('JurosEEncargosDaDivida',): 'Juros da dívida', ('AmortizacaoDaDivida', 'AmortizacaoRefinanciamentoDaDivida'): 'Amortização da dívida'}.items():
     t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in conta and i['coluna'].startswith('DESPESAS PAGAS')) / 1e6
     v = d['areas'][ano][nossa][3]
-    conferir(t > 0 and abs(v / t - 1) < 0.01, f'{nossa} {ano}: site {v / 1e3:.1f} bi pagos, Tesouro {t / 1e3:.1f} bi')
+    comparar(t > 0 and abs(v / t - 1) < 0.01, f'{nossa} em {ano}, pago', v, t, 'Tesouro, relatório fiscal')
 
 # 2. Receita contra o RREO, anexo 1. O Tesouro desconta restituições e a Receita Federal não: aceita até 8% de diferença
 CONTAS = {'ReceitaTributaria', 'ReceitaDeContribuicoes', 'ReceitaTributariaIntra', 'ReceitaDeContribuicoesIntra'}
 t = sum(i['valor'] for i in rreo(ano, '01') if i['cod_conta'] in CONTAS and i['coluna'].startswith('Até o Bimestre')) / 1e6
 v = sum(d['receitas'][ano].values())
-conferir(t > 0 and abs(v / t - 1) < 0.08, f'Tributos {ano}: site {v / 1e3:.0f} bi, Tesouro {t / 1e3:.0f} bi')
+comparar(t > 0 and abs(v / t - 1) < 0.08, f'Impostos em {ano}', v, t, 'Tesouro, relatório fiscal')
 # Valores de 2025 lidos à mão no relatório da Receita Federal: pega linha trocada ou mês faltando
 for nome, bi in {'Cofins': 451.7, 'PIS/Pasep': 122.2, 'CSLL': 184.7, 'IOF': 85.4, 'Contribuição ao INSS': 727.8}.items():
     v = d['receitas']['2025'][nome] / 1e3
@@ -122,7 +128,7 @@ for a, orgaos in d['poderes']['anos'].items():
 if (t := {n: sum(i['valor'] for i in rreo('2025', '02') if i['conta'] == n and i['coluna'].startswith('DESPESAS LIQUIDADAS ATÉ')) / 1e6 for n in ('Legislativa', 'Judiciária')})['Judiciária']:
     for funcao, nomes in {'Legislativa': ('Câmara', 'Senado', 'Tribunal de Contas'), 'Judiciária': ('Supremo', 'Superior', 'Conselho Nacional', 'Justiça')}.items():
         v = sum(x for o, tipos in d['poderes']['anos']['2025'].items() if o.startswith(nomes) for k, x in tipos.items() if k not in ('Aposentadorias e pensões', 'Partidos e eleições'))
-        conferir(abs(v / t[funcao] - 1) < 0.12, f'{funcao} 2025: site {v / 1e3:.1f} bi sem aposentadorias, Tesouro {t[funcao] / 1e3:.1f} bi')
+        comparar(abs(v / t[funcao] - 1) < 0.12, {'Legislativa': 'Congresso e TCU', 'Judiciária': 'Justiça'}[funcao] + ' em 2025, sem aposentadorias', v, t[funcao], 'Tesouro, relatório fiscal')
 conferir(all(20e3 < v < 200e3 for v in d['poderes']['sentencas'].values()), 'Sentenças pagas: valores plausíveis')
 
 # 8. Estados: os 27, com fonte pública, alíquota possível e arrecadação do Siconfi
@@ -142,5 +148,23 @@ conferir(muda == cartoes, f'ICMS geral que muda em 2027: {sorted(muda)} na tabel
 if (date.today() - date.fromisoformat(e['conferido_em'])).days > 90:
     print('AVISO  estados.json foi conferido há mais de 90 dias: revise as alíquotas')
 
+# 9. Emendas por autor e por cidade: tudo precisa somar o mesmo que o total por tipo
+em = json.loads((RAIZ / 'site/dados/emendas.json').read_text())
+cidades = {f.stem: json.loads(f.read_text()) for f in (RAIZ / 'site/dados/cidades').glob('*.json')}
+conferir(set(cidades) == set(e['ufs']) and sum(map(len, cidades.values())) > 5400, f'Emendas: {sum(map(len, cidades.values()))} cidades e governos, nos 27 estados')
+for i, a in enumerate(em['anos']):
+    reservado, pago = (sum(v[k] for v in d['emendas'][str(a)].values()) for k in (0, 1))
+    por_autor = sum(x['anos'][i][0] for x in em['autores'].values()) / 1e3
+    conferir(abs(por_autor / reservado - 1) < 0.001, f'Emendas {a}: soma dos {len(em["autores"])} autores = {reservado / 1e3:.1f} bi reservados')
+    por_cidade = (sum(x['anos'][i] for c in cidades.values() for x in c.values()) + em['sem_lugar'][i]) / 1e3
+    conferir(abs(por_cidade * 1e3 / em['recebido'][i] - 1) < 0.001, f'Emendas {a}: soma das cidades = total recebido')
+    comparar(abs(por_cidade / pago - 1) < 0.02, f'Emendas de {a}, soma das cidades', por_cidade, pago, 'CGU, total pago')
+nomes = {n for c in cidades.values() for x in c.values() for n, _ in x['de']}
+conferir(nomes <= set(em['autores']), 'Emendas: todo autor citado numa cidade está na lista')
+conferir(not any(re.search(r'\d{3}\.?\d{3}\.?\d{3}-?\d{2}', n) for c in cidades.values() for x in c.values() for n, _ in x['para']), 'Emendas: nenhum CPF nos nomes')
+
+# A página mostra as comparações com outras fontes oficiais. Sem os relatórios do Tesouro, fica a última
+if not erros:
+    (RAIZ / 'site/dados/conferencia.json').write_text(json.dumps(conferencia, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(f'\n{len(erros)} erro(s)')
 sys.exit(bool(erros))

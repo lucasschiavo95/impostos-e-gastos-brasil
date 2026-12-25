@@ -26,7 +26,7 @@
       <a href="#divida">Dívida</a>
       <a href="#cortes">Cortes</a>
       <a href="#transparencia">Transparência</a>
-      <a href="#metodo">Método</a>
+      <a href="#metodo">Fontes</a>
     </nav>
   </div></header>
 
@@ -37,7 +37,7 @@
       <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"></ul></div>
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"></ul></div>
     </div>
-    <p class="nota">Projeto independente, sem vínculo com o governo. Cada mudança traz a fonte e o link para conferir. <span id="conferido"></span></p>
+    <p class="nota">Projeto independente, sem vínculo com o governo. Cada mudança traz a fonte e o link para conferir. <a href="#metodo">Veja de onde vem cada número</a>. <span id="conferido"></span></p>
     <noscript><p>Os números precisam de JavaScript, que está desligado neste navegador.</p></noscript>
   </div></section>
 
@@ -51,6 +51,7 @@
         <fieldset class="grupo" id="f-sentido"><legend>Direção</legend></fieldset>
         <label class="campo">Quem sente <select id="f-quem"></select></label>
         <label class="campo">Buscar <input type="search" id="f-busca" maxlength="60" placeholder="gasolina, MEI, IPI…"></label>
+        <label class="caixa"><input type="checkbox" id="f-certo"> Só o que já está definido</label>
       </div>
       <p class="nota" id="contagem" role="status"></p>
       <ul class="mudancas" id="lista"></ul>
@@ -182,7 +183,7 @@
           <div class="grafico" id="g-grafico"></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="g-tabela"></div></details>
           <p class="nota">A amortização fica de fora porque, na maior parte, é dívida antiga trocada por dívida nova: não é dinheiro novo saindo. Os juros entram.</p>
-          <p class="fonte">Fonte: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento"></span>.</p>
         </div>
       </div>
       <div class="painel">
@@ -190,7 +191,7 @@
         <p class="nota">O orçamento junta tudo isso sob o nome "encargos especiais". Aqui está aberto. Toque numa linha para ver os maiores itens. A cor cheia é o que já foi pago; a clara, o autorizado.</p>
         <p id="x-leitura"></p>
         <div class="partes" id="x-partes"></div>
-        <p class="fonte">Fontes: Portal da Transparência (CGU), execução do orçamento até <span class="d-orcamento"></span>; sentenças pagas, <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
+        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento"></span>; sentenças pagas, <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
       </div>
     </section>
 
@@ -263,14 +264,33 @@
         <div class="rolar"><table id="c-acoes"></table></div>
         <p id="c-acoes-vazio" hidden>Nenhum programa mudou de verba neste ano até agora.</p>
         <p class="nota">Nem toda queda é corte. Em despesas obrigatórias, como aposentadorias, o valor muda porque a previsão foi refeita. Às vezes o dinheiro também passa de um programa para outro.</p>
-        <p class="fonte">Fonte: Portal da Transparência (CGU), orçamento até <span class="d-orcamento"></span>.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, orçamento até <span class="d-orcamento"></span>.</p>
       </div>
       <div id="orcamento-2027"></div>
     </section>
 
     <section id="transparencia" class="secao">
       <h2>Transparência</h2>
-      <p class="sub">Dois gastos em que saber quem decidiu, e em quê, nem sempre é fácil.</p>
+      <p class="sub">Quem mandou dinheiro para a sua cidade, e o que o governo ainda não mostra.</p>
+      <div class="painel">
+        <h3>Emendas: quem mandou e quem recebeu</h3>
+        <p class="nota">Emenda é a verba que deputados e senadores escolhem onde aplicar. Procure a sua cidade ou um parlamentar.</p>
+        <div class="dupla dentro">
+          <div>
+            <div class="controles">
+              <label class="campo">Estado <select id="q-uf"></select></label>
+              <label class="campo">Cidade <select id="q-cidade" disabled><option value="">Escolha o estado antes</option></select></label>
+            </div>
+            <div id="q-cidade-saida" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="controles"><label class="campo cheio">Parlamentar, bancada ou comissão <select id="q-autor"></select></label></div>
+            <div id="q-autor-saida" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="nota">Valores da época, pelo ano da emenda. Dinheiro que entra no caixa do estado aparece como "Governo do estado", mesmo quando é gasto numa cidade. Cada parlamentar tem quase a mesma cota por ano, então valor maior não quer dizer mais trabalho; quem assumiu ou saiu no meio do mandato tem menos. Nas emendas de comissão, a planilha não traz o nome de quem fez o pedido. Os nomes vêm sem acento da base.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas por favorecido. Pessoas físicas aparecem somadas, sem nome.</p>
+      </div>
       <div class="dupla">
         <div class="painel">
           <h3>Emendas parlamentares</h3>
@@ -278,7 +298,7 @@
           <div class="grafico" id="t-emendas"></div><ul class="legenda" id="t-legenda"></ul>
           <p id="t-emendas-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
-          <p class="fonte">Fonte: Portal da Transparência (CGU), emendas parlamentares.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares.</p>
         </div>
         <div class="painel">
           <h3>Cartão corporativo: quanto é sigiloso</h3>
@@ -286,7 +306,7 @@
           <div class="grafico" id="t-cartao"></div>
           <p id="t-cartao-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-cartao-tabela"></div></details>
-          <p class="fonte">Fonte: Portal da Transparência (CGU), cartão de pagamento até <span class="d-cartao"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência (CGU)</a>, cartão de pagamento até <span class="d-cartao"></span>.</p>
         </div>
       </div>
       <div class="painel">
@@ -295,7 +315,7 @@
         <ul class="barras" id="e-areas"></ul>
         <p id="e-leitura"></p>
         <details><summary>Ver por estado</summary><div class="rolar" id="e-tabela"></div></details>
-        <p class="fonte">Fonte: Portal da Transparência (CGU), emendas parlamentares. O valor pago inclui restos a pagar.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares. O valor pago inclui restos a pagar.</p>
       </div>
       <div class="painel">
         <h3>Onde conferir você mesmo</h3>
@@ -309,9 +329,53 @@
     </section>
 
     <section id="metodo" class="secao">
-      <h2>Como os números são feitos</h2>
+      <h2>De onde vem cada número</h2>
+      <p class="sub">Tudo sai de uma base ou página pública que você também pode abrir. Quando a conta é nossa, o texto diz.</p>
       <div class="painel">
-        <ul class="links">
+        <div class="rolar"><table class="fontes">
+          <caption class="so-leitor">Fonte, data e forma de atualização de cada assunto</caption>
+          <thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th><th scope="col">Dados até</th><th scope="col">Atualização</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">O que muda nos impostos</th><td>leis, órgãos públicos e Agência Brasil; o link está em cada cartão</td><td data-c="Dados até"><span class="d-normas"></span></td><td data-c="Atualização">à mão</td></tr>
+            <tr><th scope="row">ICMS e IPVA de cada estado</th><td>fazendas, assembleias e governos estaduais; o link aparece ao escolher o estado</td><td data-c="Dados até"><span class="d-estados"></span></td><td data-c="Atualização">à mão</td></tr>
+            <tr><th scope="row">Impostos federais arrecadados</th><td><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a></td><td data-c="Dados até"><span class="d-receita"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Gastos por área, ministérios e cortes</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Emendas</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Cartão corporativo</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-cartao"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Justiça, Congresso, Ministério Público e sentenças</th><td><a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-poderes"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Arrecadação dos estados</th><td><a href="https://siconfi.tesouro.gov.br/">Siconfi, Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-uf"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Dívida e déficit</th><td><a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central</a></td><td data-c="Dados até"><span class="mes-bcb"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Inflação</th><td><a href="https://sidra.ibge.gov.br/tabela/1737">IBGE, IPCA</a></td><td data-c="Dados até"><span class="mes-ipca"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Carga tributária e descontos de imposto</th><td>relatórios do Tesouro e da Receita; o link está em cada quadro</td><td data-c="Dados até">último relatório anual</td><td data-c="Atualização">à mão</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Quanto confiar em cada mudança de imposto</h3>
+        <ul class="links certeza" id="m-certeza"></ul>
+        <p class="nota" id="m-trecho"></p>
+      </div>
+      <div class="painel" id="m-conferencia">
+        <h3>Nossos números contra outra fonte oficial</h3>
+        <p class="nota">A cada atualização, o site compara seus totais com um segundo relatório do governo. Se a diferença passa do limite, a atualização para e nada é trocado.</p>
+        <div class="rolar" id="m-comparacao"></div>
+        <p class="nota">Nos impostos, o Tesouro desconta as restituições e a Receita não. Na Justiça, os dois relatórios separam as aposentadorias de jeitos diferentes. Nas emendas, uma parte do pagamento ainda não tem o recebedor na base.</p>
+      </div>
+      <div class="painel">
+        <details><summary>O que quer dizer cada palavra</summary><dl class="boatos">
+          <dt>Alíquota</dt><dd>A porcentagem, ou o valor fixo, que se cobra de imposto.</dd>
+          <dt>CBS e IBS</dt><dd>Os impostos novos sobre o consumo. A CBS é federal e entra no lugar do PIS e da Cofins. O IBS é de estados e municípios e vai substituir o ICMS e o ISS até 2033.</dd>
+          <dt>ICMS</dt><dd>Imposto estadual que já vem no preço de quase tudo que se compra.</dd>
+          <dt>Orçamento autorizado</dt><dd>O máximo que o governo pode gastar naquele item no ano. Não quer dizer que vai gastar.</dd>
+          <dt>Empenhado, ou reservado</dt><dd>O governo separou o dinheiro para uma compra ou repasse, mas ainda não pagou.</dd>
+          <dt>Pago</dt><dd>O dinheiro saiu.</dd>
+          <dt>Restos a pagar</dt><dd>Contas de um ano que ficaram para pagar nos anos seguintes.</dd>
+          <dt>Contingenciar e bloquear</dt><dd>Segurar parte da verba durante o ano. Pode ser desfeito.</dd>
+          <dt>Emenda parlamentar</dt><dd>Verba do orçamento que deputados e senadores escolhem onde aplicar.</dd>
+          <dt>Renúncia</dt><dd>Imposto que o governo deixa de cobrar por causa de um desconto ou isenção.</dd>
+          <dt>Déficit</dt><dd>O que faltou quando se gasta mais do que se arrecada.</dd>
+          <dt>PIB</dt><dd>Tudo o que o país produz em um ano. Serve de régua para comparar anos diferentes.</dd>
+          <dt>Sanção</dt><dd>A assinatura do presidente ou governador que transforma em lei o que foi votado.</dd>
+        </dl></details>
+        <details><summary>Cuidados ao ler os números</summary><ul class="links">
           <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O cartão diz o tipo de fonte. Quando só a imprensa confirma parte da informação, o texto avisa. As que ainda dependem de decisão estão marcadas como em aberto.</li>
           <li><b>Gastos e cortes:</b> planilhas do orçamento no Portal da Transparência, que cobrem o Poder Executivo.</li>
           <li><b>Justiça, Congresso e Ministério Público:</b> vêm de outra base, a planilha do Tesouro com tudo o que a União pagou. Ela conta também contas de anos anteriores pagas agora. Por isso esses valores não devem ser somados aos do Executivo.</li>
@@ -324,7 +388,10 @@
           <li><b>Inflação:</b> os gráficos ao longo do tempo estão em reais de <span class="mes-ipca"></span>, corrigidos pelo IPCA médio de cada ano.</li>
           <li id="m-parcial"><b>Ano em curso:</b> <span class="ano-atual"></span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
-        </ul>
+        </ul></details>
+        <details><summary>Baixar todos os dados</summary>
+          <p>Os quadros têm um botão "Baixar CSV", que abre no Excel. Quem programa pode usar os arquivos completos: <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/site/dados">dados</a> e <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/scripts">scripts que montam tudo</a>. O uso é livre, com a citação deste projeto.</p>
+        </details>
       </div>
       <div class="dupla">
         <div class="painel">
@@ -340,6 +407,7 @@
           <h3>O que já corrigimos</h3>
           <dl class="boatos" id="m-correcoes"></dl>
           <p class="fonte">Cada alteração fica registrada no <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/commits/main">histórico do projeto</a>.</p>
+          <p><b>Achou um erro?</b> <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new">Avise aqui</a>, de preferência com o link da fonte certa. É preciso ter conta gratuita no GitHub.</p>
         </div>
       </div>
       <div class="painel">

@@ -12,6 +12,7 @@ export function reais(mi) {
   return `${s}R$ ${N0.format(a)} ${Math.round(a) === 1 ? 'milhão' : 'milhões'}`;
 }
 export const curto = (mi) => reais(mi).replace(/ trilh(ão|ões)/, ' tri').replace(/ bilh(ão|ões)/, ' bi').replace(/ milh(ão|ões)/, ' mi');
+export const mil = (v) => (v >= 999.5 ? curto(v / 1e3) : v >= 0.5 ? `R$ ${N0.format(v)} mil` : 'R$ 0'); // de milhares de reais
 export const dinheiro = (v) => `${v < 0 ? '−' : ''}R$ ${N2.format(Math.abs(v))}`; // em reais, com centavos
 export const pct = (v, casas = 1) => `${nf(casas).format(v)}%`;
 export const comSinal = (v) => (Math.abs(v) < 0.05 ? '0,0%' : `${v > 0 ? '+' : '−'}${pct(Math.abs(v))}`);
@@ -47,21 +48,24 @@ export function marcas(max, n = 4) {
 const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // Direção na tela → sentidos nos dados
 export const GRUPOS = { sobe: ['sobe', 'novo'], desce: ['desce', 'acaba'], aberto: ['aberto'] };
-export function filtrar(lista, { ano, sentido, quem, busca = '' }) {
+// Quanto dá para confiar: norma publicada e lida, falta um passo (sanção ou lei que só a imprensa mostrou) ou sem decisão
+export const certeza = (x) => (x.sentido === 'aberto' ? 'aberto' : x.pendente ? 'pendente' : 'definido');
+export function filtrar(lista, { ano, sentido, quem, busca = '', certo = false }) {
   const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
-  return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || GRUPOS[sentido].includes(m.sentido)) && (quem === 'todos' || m.quem.includes(quem))
+  return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || GRUPOS[sentido].includes(m.sentido)) && (quem === 'todos' || m.quem.includes(quem)) && (!certo || certeza(m) === 'definido')
     && palavras.every((p) => semAcento(`${m.titulo} ${m.texto} ${m.depois}`).includes(p)));
 }
 // Filtros no endereço da página, para compartilhar. Valor desconhecido vira o padrão
 export function lerFiltro(consulta) {
   const q = new URLSearchParams(consulta), um = (k, ok, padrao) => (ok.includes(q.get(k)) ? q.get(k) : padrao);
-  return { ano: Number(um('ano', ['2026', '2027'], '2027')), sentido: um('direcao', Object.keys(GRUPOS), 'tudo'), quem: um('quem', ['pessoas', 'consumo', 'empresas'], 'todos'), busca: (q.get('busca') ?? '').slice(0, 60) };
+  return { ano: Number(um('ano', ['2026', '2027'], '2027')), sentido: um('direcao', Object.keys(GRUPOS), 'tudo'), quem: um('quem', ['pessoas', 'consumo', 'empresas'], 'todos'), busca: (q.get('busca') ?? '').slice(0, 60), certo: q.get('certo') === '1' };
 }
-export function escreverFiltro({ ano, sentido, quem, busca }) {
+export function escreverFiltro({ ano, sentido, quem, busca, certo }) {
   const q = new URLSearchParams();
   if (ano !== 2027) q.set('ano', ano);
   if (sentido !== 'tudo') q.set('direcao', sentido);
   if (quem !== 'todos') q.set('quem', quem);
   if (busca.trim()) q.set('busca', busca.trim());
+  if (certo) q.set('certo', '1');
   return q.size ? `?${q}` : '';
 }

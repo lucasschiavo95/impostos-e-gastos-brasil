@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reais, curto, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
+import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
 import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
 test('valores em milhões viram texto', () => {
@@ -38,10 +38,10 @@ test('busca ignora acento e exige todas as palavras', () => {
   assert.equal(filtrar(l, { ...f, busca: 'gas diesel' }).length, 0);
 });
 test('filtros vão e voltam pelo endereço', () => {
-  const f = { ano: 2026, sentido: 'desce', quem: 'pessoas', busca: 'imposto de renda' };
+  const f = { ano: 2026, sentido: 'desce', quem: 'pessoas', busca: 'imposto de renda', certo: true };
   assert.deepEqual(lerFiltro(escreverFiltro(f)), f);
   assert.equal(escreverFiltro(lerFiltro('')), '');
-  assert.deepEqual(lerFiltro('?ano=1999&direcao=__proto__&quem=<b>'), { ano: 2027, sentido: 'tudo', quem: 'todos', busca: '' });
+  assert.deepEqual(lerFiltro('?ano=1999&direcao=__proto__&quem=<b>'), { ano: 2027, sentido: 'tudo', quem: 'todos', busca: '', certo: false });
 });
 // Exemplos publicados pela Receita em "Exemplos de Aplicação da Lei 15.270/2025"
 test('imposto de renda igual ao dos exemplos da Receita', () => {
@@ -70,4 +70,12 @@ test('prazo até a mudança valer', () => {
   assert.equal(prazo('2027-03-01', new Date(2026, 11, 24, 23, 50)), 'faltam 67 dias');
   assert.equal(prazo('2027-03-01', new Date(2027, 1, 28, 0, 5)), 'é amanhã');
   assert.equal(prazo('2027-03-01', new Date(2027, 2, 1)), 'já vale');
+});
+
+test('valores em milhares e grau de certeza', () => {
+  assert.deepEqual([0, 0.4, 350, 999.4, 1500, 3751436].map((v) => mil(v).replace(/\s/g, ' ')), ['R$ 0', 'R$ 0', 'R$ 350 mil', 'R$ 999 mil', 'R$ 2 mi', 'R$ 3,8 bi']);
+  assert.equal(certeza({ sentido: 'aberto', pendente: true }), 'aberto');
+  assert.equal(certeza({ sentido: 'sobe', pendente: true }), 'pendente');
+  const l = [{ ano: 2027, sentido: 'sobe', quem: [], titulo: 'a', texto: '', depois: '' }, { ano: 2027, sentido: 'sobe', quem: [], titulo: 'b', texto: '', depois: '', pendente: true }];
+  assert.deepEqual(filtrar(l, { ano: 2027, sentido: 'tudo', quem: 'todos', certo: true }).map((x) => x.titulo), ['a']);
 });

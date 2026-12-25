@@ -11,7 +11,8 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 - **Justiça e Congresso:** quanto custam os tribunais federais, a Câmara, o Senado, o TCU, o Ministério Público e a Defensoria, desde 2019.
 - **Dívida:** dívida bruta e déficit, em % do PIB, desde 2010.
 - **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
-- **Transparência:** emendas parlamentares, por tipo, área e estado, e a parte sigilosa do cartão corporativo.
+- **Transparência:** emendas parlamentares, por tipo, área, estado, cidade e parlamentar, e a parte sigilosa do cartão corporativo.
+- **Fontes:** de onde vem cada número e até que data, quanto confiar em cada mudança, a comparação com outra fonte oficial, glossário e erros já corrigidos.
 
 O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build.
 
@@ -53,6 +54,10 @@ Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site of
 campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
 GitHub (`.github/workflows/atualizar-dados.yml`).
+
+Em `mudancas.json` e `estados.json`, dois campos dizem quanto confiar: `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou, e `trecho` marca a página que não abriu e foi lida só pelo trecho do buscador.
+
+`emendas.json` e `cidades/` saem do `montar_dados.py`; `conferencia.json` sai do `testar_dados.py`. Nenhum deles deve ser editado à mão.
 
 As alíquotas dos estados ficam em `site/dados/estados.json`: `icms` traz o ano atual e o seguinte, e `ipva_ano` diz de que ano é a
 fonte. Estado que muda o ICMS geral precisa ter também um cartão em `mudancas.json`; o teste confere.
