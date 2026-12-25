@@ -362,7 +362,7 @@ function transparencia(d) {
   $('#t-legenda').replaceChildren(...TIPOS.map((t) => el('li', {}, el('i', { style: `background:${t.cor}` }), t.nome)));
   const ult = pts.at(-1), pix = 'Pix (transferências especiais)';
   $('#t-emendas-leitura').textContent = `Em ${ult.ano}${ult.parcial ? ', até agora,' : ''} foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`;
-  tabela($('#t-tabela'), ['Ano', ...TIPOS.map((t) => t.nome), 'Total'], pts.map((p) => [p.ano, ...TIPOS.map((t) => (p.partes[t.nome] ? curto(p.partes[t.nome]) : '–')), curto(tot(p))]), 'Emendas por ano e tipo');
+  tabela($('#t-tabela'), ['Ano', ...TIPOS.map((t) => t.nome.replace(/ \(.*/, '')), 'Total'], pts.map((p) => [p.ano, ...TIPOS.map((t) => (p.partes[t.nome] ? curto(p.partes[t.nome]).slice(3) : '–')), curto(tot(p)).slice(3)]), 'Emendas por ano e tipo, em reais');
 
   const naUF = d.emendas_uf, semEstado = ['MÚLTIPLO', 'SEM INFORMAÇÃO'], somaUF = soma(Object.values(naUF).map((v) => v[0]));
   const vago = soma(semEstado.map((k) => naUF[k]?.[0] ?? 0));
@@ -392,12 +392,16 @@ function rolaveis() {
 }
 
 try {
-  const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`)));
+  const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`).catch((erro) => { if (n === 'contas' || n === 'mudancas') throw erro; console.error(erro); return {}; })));
   $('#lede').textContent = m.abertura;
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
-  impostos(m); calculadora(); arrecadacao(d); peso(c); estados(d, e); gastos(d); poderes(d); encargos(d, m); contas(d); cortes(d, m); transparencia(d);
+  // Se uma parte falhar, as outras continuam de pé
+  const partes = { impostos: () => impostos(m), salario: calculadora, arrecadacao: () => { arrecadacao(d); peso(c); }, estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => transparencia(d) };
+  for (const [id, fn] of Object.entries(partes)) {
+    try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
+  }
   rolaveis();
 } catch (e) {
   console.error(e);

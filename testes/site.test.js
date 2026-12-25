@@ -76,6 +76,10 @@ const servidor = http.createServer((q, r) => {
       assert.equal(await p.locator('#f-ano [aria-pressed=true]').textContent(), 'Já mudou em 2026');
       assert.ok(await p.locator('#lista .desce').count() && !(await p.locator('#lista .sobe').count()));
     }
+    if (nome === 'claro') { // Um arquivo que falha derruba só a seção dele
+      await p.route('**/estados.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#t-cartao svg');
+      assert.match(await p.textContent('#estados .sub'), /não carregou/); assert.ok(await p.locator('#o-barras li').count() === 14);
+    }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
   }

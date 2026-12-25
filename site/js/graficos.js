@@ -163,7 +163,8 @@ export function colunas(no, pontos, series, { formato, rotulo, dica, maximo, rot
         if (alt > 0.3) g.append(svg('rect', { x: cx - larg / 2, width: larg, y: y(base + v) + (base + v < total(p) - 1e-9 ? 1 : 0), height: Math.max(0.5, alt - 1), fill: x.cor, opacity: p.parcial ? 0.6 : 1 }));
         base += v;
       }
-      if (rotulos?.(p, i)) g.append(svg('text', { x: cx, y: y(base) - 7, 'text-anchor': 'middle', class: 'forte' }, formato(base)));
+      // Coluna estreita: rótulo ano sim, ano não, contando do último
+      if (rotulos?.(p, i) && (passo > 34 || (pontos.length - 1 - i) % 2 === 0)) g.append(svg('text', { x: cx, y: y(base) - 7, 'text-anchor': 'middle', class: 'forte' }, formato(base)));
       g.append(svg('text', { x: cx, y: h - 6, 'text-anchor': 'middle' }, nomeAno(p, i, pontos.length, w - m.l - m.r)));
       g.append(svg('rect', { x: cx - passo / 2, width: passo, y: 0, height: h, fill: 'transparent' }));
       ligarDica(g, (ev) => mostrarDica(ev, p.ano + (p.parcial ? ' (até agora)' : ''), dica(p)));
