@@ -1,7 +1,7 @@
 import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV, baixarImagem } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
-import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, buscarItens } from './conta.js';
+import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, buscarItens } from './conta.js';
 
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
@@ -74,7 +74,7 @@ function impostos(m) {
   const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
   por('d-normas', dataLonga(m.conferido_em));
   const conta = (k) => m.mudancas.filter((x) => certeza(x) === k).length;
-  $('#m-certeza').replaceChildren(...Object.entries(CERTEZA).map(([k, [nome, oque]]) => el('li', {}, el('b', { class: `selo ${k}`, text: nome }), ` ${conta(k)} mudanças: ${oque}.`)));
+  $('#m-certeza').replaceChildren(...Object.entries(CERTEZA).map(([k, [nome, oque]]) => el('li', {}, el('b', { class: `selo ${k}`, text: nome }), ` ${conta(k)} ${conta(k) === 1 ? 'mudança' : 'mudanças'}: ${oque}.`)));
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
     el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));
@@ -86,7 +86,9 @@ function impostos(m) {
   const faixas = m.cbs_faixas.linhas.filter(([n]) => !n.includes('na base'));
   opcoes($('#k-tipo'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
   const compra = () => {
-    const v = lerReais($('#k-valor').value), a = parseFloat(faixas[$('#k-tipo').value][1].replace(',', '.')) || 0;
+    const faixa = faixas[$('#k-tipo').value];
+    $('#k-tipo-nome').textContent = faixa ? `${faixa[0]} (${faixa[1]})` : '';
+    const v = lerReais($('#k-valor').value), a = parseFloat(faixa[1].replace(',', '.')) || 0;
     const ok = v != null && v > 0 && v < 1e9;
     $('#k-valor').setAttribute('aria-invalid', String(!ok && !!$('#k-valor').value.trim()));
     const cbs = v * a / 100, ibs = cbs / 104;
@@ -346,6 +348,14 @@ function cortes(d, m) {
   $('#c-mais').addEventListener('click', () => { todos = !todos; pintar(); });
   $('#c-csv').addEventListener('click', () => baixarCSV(`orcamento-ministerios-${ano}.csv`, [['Ministério', 'Aprovado (R$ mi)', 'Atual (R$ mi)', 'Pago (R$ mi)', 'Variação no ano (%)', `Aprovado contra ${ant}, real (%)`],
     ...l.map((o) => [o.nome, ...[o.ini, o.atual, o.pago, o.var, o.real].map((v) => (v == null ? '' : v.toFixed(1).replace('.', ',')))])]));
+  document.addEventListener('mostrar-ministerio', (ev) => {
+    todos = true; pintar();
+    const linha = [...$('#c-orgaos').querySelectorAll('tbody tr')].find((tr) => tr.cells[0].textContent === ev.detail);
+    $('#c-orgaos').querySelectorAll('tr.destaque').forEach((tr) => tr.classList.remove('destaque'));
+    if (!linha) return;
+    linha.classList.add('destaque');
+    linha.scrollIntoView({ block: 'center' });
+  });
   pintar();
 
   // No começo do ano quase nada mudou: só entra diferença de pelo menos R$ 1 milhão
@@ -461,14 +471,22 @@ function contaPerfil(m, e) {
   const faixas = (m.cbs_faixas?.linhas ?? []).filter(([n]) => !n.includes('na base'));
   if (faixas.length) opcoes($('#p-cbs'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
   const lerCampo = (id) => { const t = $(id).value.trim(); return t ? lerReais(t) : 0; };
+  const valido = (v) => v != null && v >= 0 && v < 1e8;
   const pintar = () => {
-    const salario = lerCampo('#p-salario'), carro = lerCampo('#p-carro'), compras = lerCampo('#p-compras');
-    const invalido = [salario, carro, compras].some((v) => v == null || v < 0 || v >= 1e8);
-    $('#p-erro').hidden = !invalido;
-    ['#p-salario', '#p-carro', '#p-compras'].forEach((id) => $(id).setAttribute('aria-invalid', String(invalido && !!$(id).value.trim() && lerReais($(id).value) == null)));
-    if (invalido) { $('#p-saida').replaceChildren(); $('#p-perfil').replaceChildren(); $('#p-perfil-vazio').hidden = false; return; }
+    const bruto = { salario: lerCampo('#p-salario'), carro: lerCampo('#p-carro'), compras: lerCampo('#p-compras') };
+    const ruim = ['#p-salario', '#p-carro', '#p-compras'].find((id) => $(id).value.trim() && lerReais($(id).value) == null);
+    const erro = $('#p-erro');
+    erro.hidden = !ruim;
+    if (ruim) $(ruim).closest('label').after(erro);
+    else $('#conta .controles').after(erro);
+    ['#p-salario', '#p-carro', '#p-compras'].forEach((id) => $(id).setAttribute('aria-invalid', String(id === ruim)));
+    const salario = valido(bruto.salario) ? bruto.salario : 0;
+    const carro = valido(bruto.carro) ? bruto.carro : 0;
+    const compras = valido(bruto.compras) ? bruto.compras : 0;
     const estado = ufs.find((u) => u.sigla === $('#p-uf').value);
-    const cbs = faixas.length ? aliquotaCbs(faixas[$('#p-cbs').value]?.[1]) : null;
+    const faixaCbs = faixas[$('#p-cbs').value];
+    $('#p-cbs-nome').textContent = faixaCbs ? `${faixaCbs[0]} (${faixaCbs[1]})` : '';
+    const cbs = faixas.length ? aliquotaCbs(faixaCbs?.[1]) : null;
     const r = contaPessoal({ salario, dependentes: Number($('#p-dep').value), estado, carro, compras, cbs });
     const cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
     const cartoes = [];
@@ -484,7 +502,7 @@ function contaPerfil(m, e) {
     const lista = mudancasDoPerfil(m.mudancas ?? [], perfil, nomes);
     $('#p-perfil-vazio').hidden = lista.length > 0 || !(salario || estado || carro || compras);
     $('#p-perfil-vazio').textContent = lista.length ? '' : (salario || estado || carro || compras) ? 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.' : 'Preencha o salário, o estado, o carro ou as compras para ver as mudanças.';
-    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${x.depois}. ${x.quando}.`)));
+    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.`)));
     $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
       const busca = $('#f-busca');
       if (!busca) return;
@@ -520,14 +538,14 @@ function buscaGlobal(d, m, e) {
   const itens = [];
   for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: x.titulo, texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
   for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
-  for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio() });
+  for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
   const carregarExtra = async () => {
     if (extra) return extra;
     const [em, ...cidades] = await Promise.all([trazer('dados/emendas.json'), ...Object.keys(e.ufs ?? {}).map((uf) => trazer(`dados/cidades/${uf}.json`).then((c) => [uf, c]))]);
     extra = [];
     for (const [n, x] of Object.entries(em.autores ?? {})) extra.push({ tipo: x.tipo === 'parlamentar' ? 'Parlamentar' : x.tipo === 'bancada' ? 'Bancada' : 'Comissão', nome: n, texto: n, ir: () => irAutor(n) });
-    for (const [uf, mapa] of cidades) for (const nome of Object.keys(mapa)) if (nome !== 'Governo do estado') extra.push({ tipo: 'Cidade', nome, texto: `${nome} ${e.ufs[uf].nome} ${uf}`, ir: () => irCidade(uf, nome) });
+    for (const [uf, mapa] of cidades) for (const nome of Object.keys(mapa)) if (nome !== 'Governo do estado') extra.push({ tipo: 'Cidade', nome, detalhe: e.ufs[uf].nome, texto: `${nome} ${e.ufs[uf].nome} ${uf}`, ir: () => irCidade(uf, nome) });
     return extra;
   };
   const fechar = () => { lista.hidden = true; lista.replaceChildren(); };
@@ -540,7 +558,7 @@ function buscaGlobal(d, m, e) {
     location.hash = '#impostos';
   };
   const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); location.hash = '#estados'; };
-  const irMinisterio = () => { location.hash = '#cortes'; };
+  const irMinisterio = (nome) => { location.hash = '#cortes'; document.dispatchEvent(new CustomEvent('mostrar-ministerio', { detail: nome })); };
   const irAutor = async (n) => {
     const autor = $('#q-autor');
     autor.dispatchEvent(new Event('focus'));
@@ -562,12 +580,25 @@ function buscaGlobal(d, m, e) {
     try { todos = itens.concat(await carregarExtra()); } catch (erro) { console.error(erro); }
     if (campo.value.trim() !== q) return;
     const achados = buscarItens(todos, q);
-    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => { fechar(); campo.value = item.nome; item.ir(); } }, item.nome, el('small', { text: item.tipo })))) : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado com essa palavra.' }))]));
+    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => { fechar(); campo.value = item.nome; item.ir(); } }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })))) : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado com essa palavra.' }))]));
     lista.hidden = false;
   };
   campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(pintar, 160); });
   campo.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); if (ev.key === 'Enter') lista.querySelector('button')?.click(); });
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
+}
+
+function menuCelular() {
+  const botao = $('#menu-btn'), nav = $('#menu-secoes');
+  if (!botao || !nav) return;
+  const fechar = () => { nav.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); };
+  botao.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', String(aberto));
+  });
+  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fechar(); });
+  addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.topo')) fechar(); });
 }
 
 function botoesImagem() {
@@ -613,6 +644,7 @@ try {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
   try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
+  menuCelular();
   buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
   botoesImagem();

@@ -16,7 +16,8 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo"><div class="topo-dentro">
     <a class="marca" href="#">Impostos e gastos do Brasil</a>
-    <nav aria-label="Seções">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-secoes">Seções</button>
+    <nav id="menu-secoes" aria-label="Seções">
       <a href="#impostos">O que muda</a>
       <a href="#salario">Seu salário</a>
       <a href="#conta">Sua conta</a>
@@ -39,6 +40,7 @@
   <section class="capa" aria-label="Resumo"><div class="capa-dentro">
     <h1>O que muda nos impostos em 2027 e para onde vai o dinheiro</h1>
     <p class="lede" id="lede">Carregando os dados…</p>
+    <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
     <div class="placar">
       <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"></ul></div>
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"></ul></div>
@@ -68,7 +70,7 @@
           <p class="nota">Alíquota a partir de 1º de março de 2027, calculada sobre o preço sem imposto.</p>
           <div class="controles">
             <label class="campo">Preço sem imposto, em reais <input type="text" id="k-valor" inputmode="decimal" autocomplete="off" value="100" aria-describedby="k-saida"></label>
-            <label class="campo cheio">O que você compra <select id="k-tipo"></select></label>
+            <label class="campo cheio">O que você compra <select id="k-tipo" aria-describedby="k-tipo-nome"></select><span class="nota" id="k-tipo-nome"></span></label>
           </div>
           <p id="k-saida" aria-live="polite"></p>
           <p class="nota">Não é o aumento do preço: a CBS entra no lugar do PIS e da Cofins, que já estavam embutidos. MEI e empresas do Simples seguem regras próprias.</p>
@@ -113,12 +115,12 @@
       <p class="sub">Junte salário, estado, carro e compras. A conta usa as tabelas e alíquotas que o site já mostra. Não é o total de imposto da sua vida: aluguel, escola e cada produto têm regra própria.</p>
       <div class="painel">
         <div class="controles">
-          <label class="campo">Salário bruto por mês <input type="text" id="p-salario" inputmode="decimal" autocomplete="off" placeholder="6.000"></label>
+          <label class="campo">Salário bruto por mês <input type="text" id="p-salario" inputmode="decimal" autocomplete="off" placeholder="ex.: 6.000"></label>
           <label class="campo">Dependentes <select id="p-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
           <label class="campo">Estado <select id="p-uf"></select></label>
-          <label class="campo">Valor do carro <input type="text" id="p-carro" inputmode="decimal" autocomplete="off" placeholder="50.000"></label>
-          <label class="campo">Compras no mês, na alíquota geral <input type="text" id="p-compras" inputmode="decimal" autocomplete="off" placeholder="2.000"></label>
-          <label class="campo cheio">Tipo de compra, para a CBS de 2027 <select id="p-cbs"></select></label>
+          <label class="campo">Valor do carro <input type="text" id="p-carro" inputmode="decimal" autocomplete="off" placeholder="ex.: 50.000"></label>
+          <label class="campo">Compras no mês, na alíquota geral <input type="text" id="p-compras" inputmode="decimal" autocomplete="off" placeholder="ex.: 2.000"></label>
+          <label class="campo cheio">Tipo de compra, para a CBS de 2027 <select id="p-cbs" aria-describedby="p-cbs-nome"></select><span class="nota" id="p-cbs-nome"></span></label>
         </div>
         <p class="erro" id="p-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
         <div id="p-saida" aria-live="polite"></div>

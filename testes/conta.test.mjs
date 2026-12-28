@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, estadoNoTitulo, buscarItens, GOVERNOS } from '../site/js/conta.js';
+import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, GOVERNOS } from '../site/js/conta.js';
 import { irMensal } from '../site/js/ir.js';
 
 test('gasto do governo deixa de fora dívida amortizada e reserva', () => {
@@ -42,8 +42,11 @@ test('resumo de 2027 respeita o estado e o que foi preenchido', () => {
     { ano: 2027, quem: ['pessoas'], titulo: 'Tabela mensal do imposto de renda de 2027' },
     { ano: 2027, quem: ['pessoas', 'empresas'], titulo: 'Limite do MEI' },
     { ano: 2027, quem: ['consumo'], titulo: 'CBS, o novo imposto federal sobre o consumo' },
+    { ano: 2027, quem: ['pessoas'], titulo: 'Cashback da CBS para famílias de baixa renda' },
+    { ano: 2027, quem: ['consumo'], titulo: 'Carro elétrico ou híbrido montado aqui com peças importadas' },
     { ano: 2027, quem: ['pessoas'], titulo: 'IPVA no Amazonas' },
     { ano: 2027, quem: ['consumo'], titulo: 'ICMS geral em Mato Grosso do Sul' },
+    { ano: 2027, quem: ['pessoas'], titulo: 'Encargo que todos pagam na conta de luz', depois: '+ 0,67% no Norte e Nordeste' },
     { ano: 2026, quem: ['pessoas'], titulo: 'Já mudou' },
   ];
   const sp = mudancasDoPerfil(mudancas, { salario: 6000, estado: { nome: 'São Paulo' }, carro: 0, compras: 0 }, nomes).map((x) => x.titulo);
@@ -52,6 +55,12 @@ test('resumo de 2027 respeita o estado e o que foi preenchido', () => {
   assert.ok(am.includes('IPVA no Amazonas'));
   assert.ok(!am.includes('ICMS geral em Mato Grosso do Sul'));
   assert.ok(!am.includes('Limite do MEI'));
+  const compras = mudancasDoPerfil(mudancas, { salario: 5500, estado: { nome: 'São Paulo' }, carro: 70000, compras: 2500 }, nomes).map((x) => x.titulo);
+  assert.ok(compras.includes('CBS, o novo imposto federal sobre o consumo'));
+  assert.ok(!compras.includes('Cashback da CBS para famílias de baixa renda'));
+  assert.ok(!compras.includes('Carro elétrico ou híbrido montado aqui com peças importadas'));
+  assert.equal(depoisDoPerfil({ titulo: 'Encargo que todos pagam na conta de luz', depois: '+ 0,67% no Norte e Nordeste' }, { nome: 'Minas Gerais' }), 'cai 0,71% (Minas Gerais)');
+  assert.equal(depoisDoPerfil({ titulo: 'Encargo que todos pagam na conta de luz', depois: '+ 0,67% no Norte e Nordeste' }, { nome: 'Bahia' }), 'sobe 0,67% (Bahia)');
 });
 
 test('busca ignora acento e prefere o nome', () => {

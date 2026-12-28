@@ -56,7 +56,9 @@ const servidor = http.createServer((q, r) => {
     assert.ok(await p.locator('#p-perfil li').count() > 2, `${nome}: resumo de 2027`);
     assert.ok(!(await p.locator('#p-perfil').textContent()).includes('Limite do MEI'), `${nome}: resumo sem item fora do perfil`);
     assert.match(await p.textContent('#p-perfil'), /IPVA de carro híbrido em São Paulo/);
+    assert.ok(!(await p.locator('#p-perfil').textContent()).includes('Cashback'), `${nome}: cashback fora do perfil de R$ 6 mil`);
     await p.fill('#p-salario', 'abc'); assert.ok(await p.isVisible('#p-erro'), `${nome}: perfil inválido`);
+    assert.match(await p.textContent('#p-saida'), /R\$\s2\.000,00/);
     await p.fill('#p-salario', '6.000');
     assert.equal(await p.locator('#v-governos-tabela tbody tr').count(), 4, `${nome}: quatro governos`);
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
@@ -71,6 +73,12 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#g-busca', 'xyzxyz');
     await p.waitForFunction(() => document.querySelector('#g-resultados')?.textContent.includes('Nada encontrado'));
     await p.keyboard.press('Escape');
+    await p.fill('#g-busca', 'Saude');
+    await p.waitForSelector('#g-resultados:not([hidden]) button');
+    await p.click('#g-resultados button');
+    await p.waitForSelector('#c-orgaos tr.destaque');
+    assert.match(await p.textContent('#c-orgaos tr.destaque'), /Saúde/);
+    assert.match(await p.textContent('#m-certeza'), /1 mudança:/);
     const caixa = await p.locator('#p-carga svg').boundingBox();
     await p.locator('#p-carga svg').hover({ position: { x: caixa.width / 2, y: 60 } }); assert.match(await p.textContent('#dica'), /OCDE/);
     await p.click('#r-barras li:nth-child(3) button');

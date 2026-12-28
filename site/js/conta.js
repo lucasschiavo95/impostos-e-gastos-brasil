@@ -56,8 +56,8 @@ export function estadoNoTitulo(titulo, nomes) {
 }
 
 const DO_SALARIO = /imposto de renda|tabela do INSS|tabela mensal do imposto/i;
-const DAS_COMPRAS = /CBS|PIS|Cofins|\bIPI\b|\bIBS\b|ICMS d[oa]|Imposto Seletivo|gasolina|diesel|gás de cozinha|Passagem aérea|conta de luz/i;
-const DO_CARRO = /IPVA|carro elétrico|híbrido/i;
+const DAS_COMPRAS = /^(CBS|PIS e Cofins|IPI|IBS)|ICMS d[oa]|Imposto Seletivo|gasolina|diesel|gás de cozinha|Passagem aérea|produtos continuam com IPI/i;
+const NORTE_NORDESTE = new Set(['Acre', 'Alagoas', 'Amapá', 'Amazonas', 'Bahia', 'Ceará', 'Maranhão', 'Pará', 'Paraíba', 'Pernambuco', 'Piauí', 'Rio Grande do Norte', 'Rondônia', 'Roraima', 'Sergipe', 'Tocantins']);
 
 export function mudancasDoPerfil(mudancas, { salario, estado, carro, compras }, nomes = []) {
   const nome = estado?.nome ?? '';
@@ -73,9 +73,16 @@ export function mudancasDoPerfil(mudancas, { salario, estado, carro, compras }, 
     if (salario > 0 && DO_SALARIO.test(x.titulo)) return true;
     if (salario > 0 && salario <= 5000 && /Cashback/.test(x.titulo)) return true;
     if (compras > 0 && DAS_COMPRAS.test(x.titulo)) return true;
-    if (carro > 0 && DO_CARRO.test(x.titulo)) return true;
+    if (compras > 0 && x.titulo === 'Encargo que todos pagam na conta de luz') return true;
+    if (carro > 0 && /^IPVA/.test(x.titulo)) return true;
     return false;
   });
+}
+
+// O cartão fala do Norte e do Nordeste. No resto do país, o mesmo encargo cai.
+export function depoisDoPerfil(x, estado) {
+  if (x.titulo !== 'Encargo que todos pagam na conta de luz' || !estado?.nome) return x.depois;
+  return NORTE_NORDESTE.has(estado.nome) ? `sobe 0,67% (${estado.nome})` : `cai 0,71% (${estado.nome})`;
 }
 
 export function combina(texto, busca) {

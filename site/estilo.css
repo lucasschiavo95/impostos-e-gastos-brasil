@@ -46,6 +46,7 @@ p { margin: 0 0 .75rem; }
 .topo nav { display: flex; gap: 1rem; font-size: .92rem; overflow-x: auto; max-width: 100%; }
 .topo nav a { flex: none; padding: .35rem 0; color: var(--texto-2); text-decoration: none; }
 .topo nav a:hover { color: var(--texto); text-decoration: underline; }
+.menu-btn { display: none; }
 .busca-global { position: relative; flex: 1 1 14rem; max-width: 22rem; }
 .busca-global .campo { width: 100%; }
 .busca-global input { width: 100%; }
@@ -84,6 +85,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 
 .controles { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: .9rem 0; }
 .campo { display: grid; justify-items: start; gap: .2rem; font-size: .85rem; color: var(--texto-2); }
+.campo.cheio { flex: 1 1 100%; width: 100%; }
+.campo.cheio select, .campo.cheio input { width: 100%; }
+.campo .nota { display: none; justify-self: stretch; }
+@media (max-width: 700px) { .campo .nota { display: block; } }
 select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--eixo); border-radius: 7px; background: var(--painel); color: var(--texto); max-width: 100%; }
 button { cursor: pointer; }
 button:hover, select:hover { border-color: var(--texto-2); }
@@ -175,11 +180,22 @@ details { margin-top: .8rem; } summary { cursor: pointer; min-height: 32px; colo
 footer { border-top: 1px solid var(--linha); margin-top: 3rem; }
 footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; color: var(--texto-2); font-size: .92rem; }
 [hidden] { display: none !important; }
+#c-orgaos tr.destaque { outline: 2px solid var(--destaque); outline-offset: -2px; }
+#c-orgaos tr.destaque th { font-weight: 750; }
+@media (max-width: 700px) {
+  html { scroll-padding-top: 8.8rem; }
+  .topo-dentro { gap: .45rem .8rem; }
+  .menu-btn { display: inline-flex; align-items: center; margin-left: auto; }
+  .topo nav { display: none; width: 100%; flex-wrap: wrap; overflow: visible; row-gap: 0; }
+  .topo nav.aberto { display: flex; }
+  .topo nav.aberto a { min-height: 44px; padding: .65rem .2rem; display: inline-flex; align-items: center; }
+  .busca-global { max-width: none; width: 100%; flex-basis: 100%; }
+  .controles .campo { width: 100%; }
+  .controles .campo input, .controles .campo select { width: 100%; }
+  .controles > .erro { flex: 1 1 100%; }
+}
 @media (max-width: 600px) {
-  html { scroll-padding-top: 17.5rem; }
   .orgaos td:nth-child(2), .orgaos th:nth-child(2) { display: none; }
-  .topo nav { width: 100%; flex-wrap: wrap; overflow: visible; row-gap: 0; }
-  .busca-global { max-width: none; width: 100%; }
 }
 @media print { .topo, .controles { display: none; } }
 
