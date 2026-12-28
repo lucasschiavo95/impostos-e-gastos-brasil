@@ -1,5 +1,5 @@
 {
- "conferido_em": "2026-12-25",
+ "conferido_em": "2026-12-28",
  "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.",
  "mudancas": [
   {
@@ -410,12 +410,12 @@
    "titulo": "ICMS geral em Mato Grosso do Sul",
    "antes": "17%",
    "depois": "19%",
-   "texto": "Vale para produtos sem alíquota própria. A Assembleia divulgou a proposta. A aprovação, a sanção e a data saíram na imprensa local; não conseguimos abrir o texto final da lei.",
-   "quando": "Março de 2027, segundo a imprensa",
-   "situacao": "Sancionado, segundo a imprensa",
-   "norma": "Assembleia Legislativa de MS, sobre o projeto",
-   "url": "https://al.ms.gov.br/Noticias/146116/projeto-altera-aliquota-do-icms-reduz-multas-e-preve-isencao-de-taxas-estaduais",
-   "pendente": true
+   "texto": "Vale para produtos sem alíquota própria. A lei foi publicada no Diário Oficial em 11 de dezembro de 2026.",
+   "quando": "11 de março de 2027",
+   "situacao": "Sancionada em 10 de dezembro e publicada em 11 de dezembro de 2026",
+   "norma": "Lei 6.666/2026, de Mato Grosso do Sul",
+   "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument=",
+   "inicio": "2027-03-11"
   },
   {
    "ano": 2027,
@@ -427,12 +427,13 @@
    "titulo": "ICMS geral em Sergipe",
    "antes": "19%",
    "depois": "20,5%",
-   "texto": "Vale para produtos sem alíquota própria. Cesta básica e remédios ficam de fora. A votação e a data saíram na imprensa local; a página oficial indicada confirma só os 19% de hoje.",
-   "quando": "1º de abril de 2027, segundo a imprensa",
-   "situacao": "Aprovado pela Assembleia em 22 de dezembro, segundo a imprensa; não encontramos a sanção",
-   "norma": "Assembleia de Sergipe, sobre os 19%",
-   "url": "https://al.se.leg.br/por-unanimidade-deputados-aprovam-reducao-do-icms-para-19/",
-   "pendente": true
+   "texto": "Vale para produtos sem alíquota própria. A Assembleia aprovou o projeto em 22 de dezembro. Ainda não encontramos a sanção nem a publicação no Diário Oficial.",
+   "quando": "1º de abril de 2027",
+   "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
+   "norma": "Assembleia de Sergipe, sobre a alta para 20,5%",
+   "url": "https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/",
+   "pendente": true,
+   "inicio": "2027-04-01"
   },
   {
    "ano": 2027,
@@ -443,13 +444,23 @@
    "titulo": "IPVA no Amazonas",
    "antes": "1,5% ou 2%",
    "depois": "3% ou 4%",
-   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos vão a 2%. O imposto tinha caído pela metade em 2026 e volta ao nível de 2025. Ainda não está claro se o carro usado paga mais já em 2027 ou só em 2028; segundo a imprensa, a Justiça pediu explicações ao estado.",
-   "quando": "11 de março de 2027, segundo a imprensa",
-   "situacao": "Aprovado pela Assembleia; sancionado em 11 de dezembro, segundo a imprensa",
-   "norma": "Nota do governo do Amazonas",
-   "url": "https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/",
+   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o fato gerador é 1º de janeiro: ainda não está claro se a alta vale em 2027 ou só em 2028.",
+   "quando": "11 de março de 2027",
+   "situacao": "Em lei desde 11 de dezembro de 2026",
+   "norma": "Lei Complementar 294/2026, do Amazonas",
+   "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf",
    "inicio": "2027-03-11",
-   "pendente": true
+   "trecho": true,
+   "mais": [
+    [
+     "ficha da lei na Assembleia",
+     "https://sapl.al.am.leg.br/norma/15309"
+    ],
+    [
+     "nota do governo do Amazonas",
+     "https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -460,13 +471,18 @@
    "titulo": "IPVA de carro híbrido em São Paulo",
    "antes": "isento",
    "depois": "1%",
-   "texto": "Vale para híbridos que rodam com etanol e custam até cerca de R$ 260 mil. A alíquota sobe um ponto por ano: 2% em 2028, 3% em 2029 e 4% a partir de 2030.",
+   "texto": "Vale para híbridos que rodam com etanol e para carros só a hidrogênio, até R$ 273.732,36 em 2027. A alíquota sobe um ponto por ano: 2% em 2028, 3% em 2029 e 4% a partir de 2030.",
    "quando": "1º de janeiro de 2027",
-   "situacao": "Em lei desde 2024",
+   "situacao": "Em lei; o limite de 2027 foi publicado pela Fazenda",
    "norma": "Lei 18.065/2024, de São Paulo",
    "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx",
    "inicio": "2027-01-01",
-   "trecho": true
+   "mais": [
+    [
+     "limite de 2027, na Fazenda de São Paulo",
+     "https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -775,6 +791,7 @@
    "texto": "Em 2027 nada muda para quem já tem carro. A alíquota de 3% só chega ao usado em janeiro de 2028. A compra de carro novo pelo consumidor, os táxis e os motoristas de aplicativo continuam em 2%.",
    "quando": "1º de janeiro de 2028 para carro usado",
    "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
+   "pendente": true,
    "norma": "Governo do Acre",
    "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/"
   },
@@ -1271,7 +1288,7 @@
  },
  "orcamento2027": {
   "titulo": "O orçamento de 2027",
-  "texto": "O Congresso aprovou o orçamento em 17 de dezembro de 2026. Falta a sanção do presidente, que pode vetar partes. Do total de R$ 7,5 trilhões, R$ 2,2 trilhões são dívida antiga trocada por nova.",
+  "texto": "O Congresso aprovou o orçamento em 17 de dezembro de 2026 e o enviou à sanção em 22 de dezembro. Até 28 de dezembro a página do Senado ainda mostrava a matéria como remetida à sanção; o presidente pode vetar partes. Do total de R$ 7,5 trilhões, R$ 2,2 trilhões são dívida antiga trocada por nova.",
   "numeros": [
    {
     "titulo": "Saúde",
@@ -1306,8 +1323,8 @@
     "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria"
    }
   ],
-  "fonte": "Agência Brasil, 17/12/2026",
-  "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes"
+  "fonte": "Senado Federal, tramitação da LOA 2027",
+  "url": "https://www25.senado.leg.br/web/orcamento/acompanhe/orcamento-anual/-/loa/2027"
  },
  "cbs_faixas": {
   "fonte": "Cartilha da CBS, Receita Federal",
@@ -1462,7 +1479,7 @@
   ],
   [
    "1º de março",
-   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. A passagem aérea passa a pagar CBS. O IPI zera para quase tudo. O corte maior nos benefícios fiscais chega às contribuições das empresas. No mesmo mês, sobem o ICMS geral de Mato Grosso do Sul e o IPVA do Amazonas."
+   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. A passagem aérea passa a pagar CBS. O IPI zera para quase tudo. O corte maior nos benefícios fiscais chega às contribuições das empresas. Em 11 de março sobem o ICMS geral de Mato Grosso do Sul e o IPVA do Amazonas."
   ],
   [
    "Começo de março",
@@ -1474,7 +1491,7 @@
   ],
   [
    "Abril",
-   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Estava prevista a primeira devolução do cashback; a Receita não confirmou se o adiamento muda a data. Sobe o ICMS geral de Sergipe, se o governador sancionar."
+   "Sobe a CSLL dos bancos e começa a CIDE das big techs. Estava prevista a primeira devolução do cashback; a Receita não confirmou se o adiamento muda a data. Em 1º de abril sobe o ICMS geral de Sergipe, se o governador sancionar."
   ],
   [
    "2028",
@@ -1534,6 +1551,11 @@
   ]
  },
  "correcoes": [
+  [
+   "28/12/2026",
+   "IPVA de híbrido em São Paulo",
+   "O site dizia que o limite era cerca de R$ 260 mil. Em 2027 a Fazenda fixou R$ 273.732,36. Também entram os carros movidos só a hidrogênio."
+  ],
   [
    "25/12/2026",
    "IPVA no Acre",
