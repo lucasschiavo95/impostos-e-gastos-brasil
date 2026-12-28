@@ -5,6 +5,9 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 - **O que muda nos impostos:** as alíquotas que subiram e desceram em 2026 e as que sobem e descem em 2027, com a norma e o link de cada uma.
   Traz também a CBS e o Imposto Seletivo por produto, uma conta da CBS por compra, o calendário da reforma e os boatos desmentidos pela Receita.
 - **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
+- **Sua conta:** salário, estado, carro e compras na mesma conta, com as mudanças de 2027 que cabem nesse perfil.
+- **Governos:** média anual de gastos e de impostos federais, já com a inflação, nos anos inteiros de cada presidente.
+- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no campo do alto da página. Os gráficos podem ser baixados como imagem.
 - **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
 - **Estados:** ICMS geral e IPVA de carro comum nos 27, o que muda em 2027 e quanto cada estado arrecada por habitante.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
@@ -75,6 +78,8 @@ Das planilhas do Tesouro só são baixados o ano corrente e o anterior. Os anos 
 
 - Os gastos por área cobrem o Poder Executivo federal. Justiça, Congresso e Ministério Público vêm de outra base, que inclui contas de anos anteriores pagas no ano: não some os dois.
 - A amortização da dívida fica separada: quase toda ela é dívida antiga trocada por nova.
+- A conta do perfil mostra cada imposto em separado. Não some imposto de renda, INSS, IPVA, ICMS e CBS num único total: cada um tem base e momento diferentes.
+- A comparação entre governos usa só anos inteiros. 2016 teve dois presidentes e 2026 ainda não fechou. A arrecadação federal desta base começa em 2019.
 - Verba que cai ao longo do ano nem sempre é corte: pode ser previsão refeita ou dinheiro que mudou de programa.
 - A arrecadação é a bruta, como a Receita Federal divulga. O Tesouro desconta restituições e por isso mostra cerca de 4% menos em 2025. Os arquivos do Portal da Transparência e os dados abertos por estado da Receita têm meses incompletos: não use para tributo.
 

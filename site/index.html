@@ -19,7 +19,9 @@
     <nav aria-label="Seções">
       <a href="#impostos">O que muda</a>
       <a href="#salario">Seu salário</a>
+      <a href="#conta">Sua conta</a>
       <a href="#arrecadacao">Arrecadação</a>
+      <a href="#governos">Governos</a>
       <a href="#estados">Estados</a>
       <a href="#gastos">Gastos</a>
       <a href="#poderes">Justiça e Congresso</a>
@@ -28,6 +30,10 @@
       <a href="#transparencia">Transparência</a>
       <a href="#metodo">Fontes</a>
     </nav>
+    <div class="busca-global">
+      <label class="campo">Buscar no site <input type="search" id="g-busca" maxlength="60" placeholder="IPVA, Campinas, Saúde…" autocomplete="off"></label>
+      <ul id="g-resultados" hidden></ul>
+    </div>
   </div></header>
 
   <section class="capa" aria-label="Resumo"><div class="capa-dentro">
@@ -102,6 +108,29 @@
       </div>
     </section>
 
+    <section id="conta" class="secao">
+      <h2>Uma conta com o seu perfil</h2>
+      <p class="sub">Junte salário, estado, carro e compras. A conta usa as tabelas e alíquotas que o site já mostra. Não é o total de imposto da sua vida: aluguel, escola e cada produto têm regra própria.</p>
+      <div class="painel">
+        <div class="controles">
+          <label class="campo">Salário bruto por mês <input type="text" id="p-salario" inputmode="decimal" autocomplete="off" placeholder="6.000"></label>
+          <label class="campo">Dependentes <select id="p-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="campo">Estado <select id="p-uf"></select></label>
+          <label class="campo">Valor do carro <input type="text" id="p-carro" inputmode="decimal" autocomplete="off" placeholder="50.000"></label>
+          <label class="campo">Compras no mês, na alíquota geral <input type="text" id="p-compras" inputmode="decimal" autocomplete="off" placeholder="2.000"></label>
+          <label class="campo cheio">Tipo de compra, para a CBS de 2027 <select id="p-cbs"></select></label>
+        </div>
+        <p class="erro" id="p-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
+        <div id="p-saida" aria-live="polite"></div>
+        <p class="nota">O imposto de renda e o INSS são os de 2026, por mês e em 12 meses, sem o 13º. O IPVA usa a menor alíquota de carro comum do estado. O ICMS é a alíquota geral de 2026 sobre o valor informado, e já vem dentro do preço. A CBS e o IBS entram a partir de março de 2027 e, na maior parte, substituem impostos que já existem.</p>
+      </div>
+      <div class="painel">
+        <h3>O que muda em 2027 para esse perfil</h3>
+        <p class="nota" id="p-perfil-vazio">Preencha o salário, o estado, o carro ou as compras para ver as mudanças.</p>
+        <ul class="links" id="p-perfil"></ul>
+      </div>
+    </section>
+
     <section id="arrecadacao" class="secao">
       <h2>Quanto cada imposto arrecada</h2>
       <p class="sub">Só tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem. Toque num imposto para ver a evolução.</p>
@@ -136,6 +165,22 @@
           <ul class="barras" id="n-barras"></ul>
           <p class="fonte" id="n-fonte"></p>
         </div>
+      </div>
+    </section>
+
+    <section id="governos" class="secao">
+      <h2>Gastos e impostos em cada governo</h2>
+      <p class="sub">Média por ano dos anos inteiros, em reais de <span class="mes-ipca"></span>. Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</p>
+      <div class="painel">
+        <h3>Gasto médio por ano</h3>
+        <ul class="barras" id="v-governos-gasto"></ul>
+        <h3>Arrecadação média por ano</h3>
+        <p class="nota">Só entram os governos com arrecadação federal nesta base, a partir de 2019.</p>
+        <ul class="barras" id="v-governos-receita"></ul>
+        <p class="leitura" id="v-governos-leitura"></p>
+        <div class="rolar" id="v-governos-tabela"></div>
+        <p class="nota">O gasto é o que o Poder Executivo federal pagou, sem a amortização da dívida e sem a reserva de contingência. A arrecadação federal começa em 2019 nesta base. 2016 fica de fora da média porque Dilma Rousseff e Michel Temer governaram no mesmo ano. 2026 ainda não fechou e também fica de fora. Os anos de Dilma antes de 2014 não estão no site.</p>
+        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a>, gastos; <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, arrecadação; inflação pelo <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA do IBGE</a>.</p>
       </div>
     </section>
 
@@ -337,6 +382,7 @@
           <thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th><th scope="col">Dados até</th><th scope="col">Atualização</th></tr></thead>
           <tbody>
             <tr><th scope="row">O que muda nos impostos</th><td>leis, órgãos públicos e Agência Brasil; o link está em cada cartão</td><td data-c="Dados até"><span class="d-normas"></span></td><td data-c="Atualização">à mão</td></tr>
+            <tr><th scope="row">Conta do perfil e comparação entre governos</th><td>as mesmas bases desta página; a conta é nossa e o texto diz o que ficou de fora</td><td data-c="Dados até"><span class="d-normas"></span></td><td data-c="Atualização">acompanha as bases</td></tr>
             <tr><th scope="row">ICMS e IPVA de cada estado</th><td>fazendas, assembleias e governos estaduais; o link aparece ao escolher o estado</td><td data-c="Dados até"><span class="d-estados"></span></td><td data-c="Atualização">à mão</td></tr>
             <tr><th scope="row">Impostos federais arrecadados</th><td><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a></td><td data-c="Dados até"><span class="d-receita"></span></td><td data-c="Atualização">toda semana</td></tr>
             <tr><th scope="row">Gastos por área, ministérios e cortes</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento"></span></td><td data-c="Atualização">toda semana</td></tr>

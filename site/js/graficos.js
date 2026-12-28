@@ -57,8 +57,8 @@ function desenhar(no, fn) {
 }
 
 // itens: [{nome, valor, cheia, oca, etiqueta}]; cheia e oca na mesma escala
-export function barras(no, itens, { ativo, aoEscolher } = {}) {
-  const max = Math.max(...itens.map((i) => Math.max(i.cheia, i.oca ?? 0)));
+export function barras(no, itens, { ativo, aoEscolher, maximo } = {}) {
+  const max = maximo ?? Math.max(...itens.map((i) => Math.max(i.cheia, i.oca ?? 0)));
   no.replaceChildren(...itens.map((i) => {
     const larg = (v) => `width:${Math.max(0, (v / max) * 100).toFixed(2)}%`;
     const [tag, attrs] = aoEscolher ? ['button', { type: 'button', 'aria-pressed': String(i.nome === ativo), onclick: () => aoEscolher(i.nome) }] : ['div', { class: 'item' }];
@@ -185,6 +185,41 @@ export function tabela(no, cabecalho, linhas, legenda) {
       return cel;
     })))));
   if (t !== no) no.replaceChildren(t);
+}
+
+// O SVG usa cores do tema. Na imagem elas precisam ir escritas, senão o arquivo sai sem cor.
+export async function baixarImagem(no, nome) {
+  const svg = no.querySelector('svg');
+  if (!svg) return;
+  const clone = svg.cloneNode(true);
+  const origem = [svg, ...svg.querySelectorAll('*')], copia = [clone, ...clone.querySelectorAll('*')];
+  origem.forEach((n, i) => {
+    const cs = getComputedStyle(n);
+    if (cs.fill && cs.fill !== 'none') copia[i].setAttribute('fill', cs.fill);
+    if (cs.stroke && cs.stroke !== 'none') copia[i].setAttribute('stroke', cs.stroke);
+    if (cs.fontSize) copia[i].setAttribute('font-size', cs.fontSize);
+    if (cs.fontFamily) copia[i].setAttribute('font-family', cs.fontFamily);
+    if (cs.fontWeight) copia[i].setAttribute('font-weight', cs.fontWeight);
+    copia[i].removeAttribute('class');
+  });
+  const w = Number(svg.getAttribute('width')) || svg.clientWidth, h = Number(svg.getAttribute('height')) || svg.clientHeight;
+  clone.setAttribute('width', w);
+  clone.setAttribute('height', h);
+  const fundo = getComputedStyle(no.closest('.painel') ?? document.body).backgroundColor;
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
+  const img = new Image();
+  await new Promise((ok, falha) => { img.onload = ok; img.onerror = falha; img.src = url; });
+  const tela = document.createElement('canvas');
+  tela.width = w * 2; tela.height = h * 2;
+  const ctx = tela.getContext('2d');
+  ctx.fillStyle = fundo;
+  ctx.fillRect(0, 0, tela.width, tela.height);
+  ctx.drawImage(img, 0, 0, tela.width, tela.height);
+  URL.revokeObjectURL(url);
+  const png = await new Promise((ok) => tela.toBlob(ok, 'image/png'));
+  const href = URL.createObjectURL(png);
+  el('a', { href, download: nome }).click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
 export function baixarCSV(nome, linhas) {

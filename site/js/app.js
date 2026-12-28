@@ -1,6 +1,7 @@
 import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
-import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
+import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV, baixarImagem } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
+import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, buscarItens } from './conta.js';
 
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
@@ -451,6 +452,133 @@ function procurarEmendas(e) {
   });
 }
 
+// ---------- conta do perfil ----------
+const aliquotaCbs = (t) => (t === 'zero' ? 0 : parseFloat(String(t).replace(',', '.')) || 0);
+function contaPerfil(m, e) {
+  const ufs = Object.entries(e.ufs ?? {}).map(([sigla, u]) => ({ ...u, sigla })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const nomes = ufs.map((u) => u.nome);
+  opcoes($('#p-uf'), [['', 'Escolha o estado'], ...ufs.map((u) => [u.sigla, u.nome])], '');
+  const faixas = (m.cbs_faixas?.linhas ?? []).filter(([n]) => !n.includes('na base'));
+  if (faixas.length) opcoes($('#p-cbs'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
+  const lerCampo = (id) => { const t = $(id).value.trim(); return t ? lerReais(t) : 0; };
+  const pintar = () => {
+    const salario = lerCampo('#p-salario'), carro = lerCampo('#p-carro'), compras = lerCampo('#p-compras');
+    const invalido = [salario, carro, compras].some((v) => v == null || v < 0 || v >= 1e8);
+    $('#p-erro').hidden = !invalido;
+    ['#p-salario', '#p-carro', '#p-compras'].forEach((id) => $(id).setAttribute('aria-invalid', String(invalido && !!$(id).value.trim() && lerReais($(id).value) == null)));
+    if (invalido) { $('#p-saida').replaceChildren(); $('#p-perfil').replaceChildren(); $('#p-perfil-vazio').hidden = false; return; }
+    const estado = ufs.find((u) => u.sigla === $('#p-uf').value);
+    const cbs = faixas.length ? aliquotaCbs(faixas[$('#p-cbs').value]?.[1]) : null;
+    const r = contaPessoal({ salario, dependentes: Number($('#p-dep').value), estado, carro, compras, cbs });
+    const cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
+    const cartoes = [];
+    if (r.ir != null) {
+      cartoes.push(cartao('Imposto de renda por mês', dinheiro(r.ir), r.ir ? `${dinheiro(r.irAno)} em 12 meses, sem o 13º.` : 'Nada é descontado.'));
+      cartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
+    }
+    if (r.ipva != null) cartoes.push(cartao('IPVA do carro', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
+    if (r.icms != null) cartoes.push(cartao('ICMS nas compras do mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, em ${estado.nome}.`));
+    if (r.cbs != null) cartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS. Na maior parte, entram no lugar de impostos que já existem.`));
+    $('#p-saida').replaceChildren(cartoes.length ? el('div', { class: 'cartoes' }, ...cartoes) : el('p', { class: 'nota', text: 'Preencha o salário, o carro ou as compras para ver cada imposto em separado.' }));
+    const perfil = { salario, estado, carro, compras };
+    const lista = mudancasDoPerfil(m.mudancas ?? [], perfil, nomes);
+    $('#p-perfil-vazio').hidden = lista.length > 0 || !(salario || estado || carro || compras);
+    $('#p-perfil-vazio').textContent = lista.length ? '' : (salario || estado || carro || compras) ? 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.' : 'Preencha o salário, o estado, o carro ou as compras para ver as mudanças.';
+    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${x.depois}. ${x.quando}.`)));
+    $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
+      const busca = $('#f-busca');
+      if (!busca) return;
+      $('#f-ano button:nth-of-type(1)')?.click();
+      $('#f-sentido button:nth-of-type(1)')?.click();
+      busca.value = lista[i].titulo;
+      busca.dispatchEvent(new Event('input'));
+    }));
+  };
+  ['#p-salario', '#p-carro', '#p-compras'].forEach((id) => $(id).addEventListener('input', pintar));
+  ['#p-dep', '#p-uf', '#p-cbs'].forEach((id) => $(id).addEventListener('change', pintar));
+  pintar();
+}
+
+// ---------- governos ----------
+function governos(d) {
+  const linhasG = GOVERNOS.map((g) => ({ ...g, ...mediaGoverno(d, g) }));
+  const teto = Math.max(...linhasG.flatMap((g) => [g.gasto ?? 0, g.receita ?? 0]));
+  barras($('#v-governos-gasto'), linhasG.filter((g) => g.gasto != null).map((g) => ({ nome: g.nome, valor: reais(g.gasto), cheia: g.gasto })), { maximo: teto });
+  barras($('#v-governos-receita'), linhasG.filter((g) => g.receita != null).map((g) => ({ nome: g.nome, valor: reais(g.receita), cheia: g.receita })), { maximo: teto });
+  const comReceita = linhasG.filter((g) => g.receita != null);
+  $('#v-governos-leitura').textContent = comReceita.length
+    ? `Com a inflação descontada, a média anual de gasto foi de ${reais(linhasG.find((g) => g.nome.startsWith('Jair')).gasto)} no governo Bolsonaro e de ${reais(linhasG.find((g) => g.nome.startsWith('Luiz')).gasto)} nos anos inteiros do governo Lula. A arrecadação federal só entra a partir de 2019.`
+    : 'Ainda não há anos suficientes para comparar.';
+  tabela($('#v-governos-tabela'), ['Governo', 'Anos inteiros', 'Gasto médio por ano', 'Arrecadação média por ano'],
+    linhasG.map((g) => [g.nome, g.anos.join(', '), g.gasto != null ? reais(g.gasto) : '–', g.receita != null ? reais(g.receita) : 'sem dados nesta base']),
+    'Média anual de gasto e arrecadação em cada governo, com inflação');
+}
+
+// ---------- busca global ----------
+function buscaGlobal(d, m, e) {
+  const campo = $('#g-busca'), lista = $('#g-resultados');
+  const itens = [];
+  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: x.titulo, texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
+  for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
+  for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio() });
+  let extra = null;
+  const carregarExtra = async () => {
+    if (extra) return extra;
+    const [em, ...cidades] = await Promise.all([trazer('dados/emendas.json'), ...Object.keys(e.ufs ?? {}).map((uf) => trazer(`dados/cidades/${uf}.json`).then((c) => [uf, c]))]);
+    extra = [];
+    for (const [n, x] of Object.entries(em.autores ?? {})) extra.push({ tipo: x.tipo === 'parlamentar' ? 'Parlamentar' : x.tipo === 'bancada' ? 'Bancada' : 'Comissão', nome: n, texto: n, ir: () => irAutor(n) });
+    for (const [uf, mapa] of cidades) for (const nome of Object.keys(mapa)) if (nome !== 'Governo do estado') extra.push({ tipo: 'Cidade', nome, texto: `${nome} ${e.ufs[uf].nome} ${uf}`, ir: () => irCidade(uf, nome) });
+    return extra;
+  };
+  const fechar = () => { lista.hidden = true; lista.replaceChildren(); };
+  const irImposto = (x) => {
+    $('#f-ano button:nth-of-type(1)')?.click();
+    if (x.ano === 2026) $('#f-ano button:nth-of-type(2)')?.click();
+    $('#f-sentido button:nth-of-type(1)')?.click();
+    const busca = $('#f-busca');
+    busca.value = x.titulo; busca.dispatchEvent(new Event('input'));
+    location.hash = '#impostos';
+  };
+  const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); location.hash = '#estados'; };
+  const irMinisterio = () => { location.hash = '#cortes'; };
+  const irAutor = async (n) => {
+    const autor = $('#q-autor');
+    autor.dispatchEvent(new Event('focus'));
+    await new Promise((ok) => { const t = setInterval(() => { if ([...autor.options].some((o) => o.value === n)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
+    autor.value = n; autor.dispatchEvent(new Event('change'));
+    location.hash = '#transparencia';
+  };
+  const irCidade = async (uf, nome) => {
+    $('#q-uf').value = uf; $('#q-uf').dispatchEvent(new Event('change'));
+    await new Promise((ok) => { const t = setInterval(() => { if (!$('#q-cidade').disabled && [...$('#q-cidade').options].some((o) => o.value === nome)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
+    $('#q-cidade').value = nome; $('#q-cidade').dispatchEvent(new Event('change'));
+    location.hash = '#transparencia';
+  };
+  let espera = 0;
+  const pintar = async () => {
+    const q = campo.value.trim();
+    if (q.length < 2) { fechar(); return; }
+    let todos = itens;
+    try { todos = itens.concat(await carregarExtra()); } catch (erro) { console.error(erro); }
+    if (campo.value.trim() !== q) return;
+    const achados = buscarItens(todos, q);
+    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => { fechar(); campo.value = item.nome; item.ir(); } }, item.nome, el('small', { text: item.tipo })))) : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado com essa palavra.' }))]));
+    lista.hidden = false;
+  };
+  campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(pintar, 160); });
+  campo.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); if (ev.key === 'Enter') lista.querySelector('button')?.click(); });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
+}
+
+function botoesImagem() {
+  document.querySelectorAll('.grafico').forEach((n) => {
+    if (n.nextElementSibling?.dataset?.imagem) return;
+    const b = el('button', { type: 'button', text: 'Baixar imagem', 'data-imagem': '1' });
+    b.addEventListener('click', () => baixarImagem(n, `${n.id || 'grafico'}.png`).catch((erro) => console.error(erro)));
+    n.after(b);
+  });
+}
+
 function conferencia(l) {
   tabela($('#m-comparacao'), ['Em reais', 'Este site', 'Outra fonte', 'Diferença'], l.map(([item, nosso, oficial, fonte]) => [el('span', {}, item, el('small', { text: fonte })), curto(nosso).slice(3), curto(oficial).slice(3), comSinal((nosso / oficial - 1) * 100)]), 'Comparação dos totais do site com outra fonte oficial');
 }
@@ -480,12 +608,14 @@ try {
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
   // Se uma parte falhar, as outras continuam de pé
-  const partes = { impostos: () => impostos(m), salario: calculadora, arrecadacao: () => { arrecadacao(d); peso(c); }, estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => { transparencia(d); procurarEmendas(e); } };
+  const partes = { impostos: () => impostos(m), salario: calculadora, conta: () => contaPerfil(m, e), arrecadacao: () => { arrecadacao(d); peso(c); }, governos: () => governos(d), estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => { transparencia(d); procurarEmendas(e); } };
   for (const [id, fn] of Object.entries(partes)) {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
+  try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
   buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
+  botoesImagem();
   rolaveis();
 } catch (e) {
   console.error(e);

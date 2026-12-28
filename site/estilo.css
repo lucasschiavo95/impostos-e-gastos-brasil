@@ -26,7 +26,7 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 8.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--fundo); color: var(--texto); overflow-wrap: break-word;
   font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -46,6 +46,15 @@ p { margin: 0 0 .75rem; }
 .topo nav { display: flex; gap: 1rem; font-size: .92rem; overflow-x: auto; max-width: 100%; }
 .topo nav a { flex: none; padding: .35rem 0; color: var(--texto-2); text-decoration: none; }
 .topo nav a:hover { color: var(--texto); text-decoration: underline; }
+.busca-global { position: relative; flex: 1 1 14rem; max-width: 22rem; }
+.busca-global .campo { width: 100%; }
+.busca-global input { width: 100%; }
+.busca-global ul { position: absolute; z-index: 6; left: 0; right: 0; margin: .25rem 0 0; padding: .3rem; list-style: none; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; box-shadow: var(--sombra); max-height: 18rem; overflow: auto; }
+.busca-global button { width: 100%; text-align: left; border: 0; background: transparent; min-height: 40px; }
+.busca-global button:hover, .busca-global button:focus-visible { background: var(--trilho); }
+.busca-global small { display: block; color: var(--texto-2); font-weight: 400; }
+.grafico + button, .grafico + .leitura { margin-top: .7rem; }
+#p-perfil { margin-top: .6rem; }
 
 .capa { background: var(--capa); color: #fff; }
 .capa-dentro { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 2.25rem; }
@@ -167,8 +176,10 @@ footer { border-top: 1px solid var(--linha); margin-top: 3rem; }
 footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; color: var(--texto-2); font-size: .92rem; }
 [hidden] { display: none !important; }
 @media (max-width: 600px) {
+  html { scroll-padding-top: 17.5rem; }
   .orgaos td:nth-child(2), .orgaos th:nth-child(2) { display: none; }
-  .topo nav { width: 100%; }
+  .topo nav { width: 100%; flex-wrap: wrap; overflow: visible; row-gap: 0; }
+  .busca-global { max-width: none; width: 100%; }
 }
 @media print { .topo, .controles { display: none; } }
 

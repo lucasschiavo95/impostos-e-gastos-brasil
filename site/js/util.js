@@ -45,7 +45,7 @@ export function marcas(max, n = 4) {
   for (let v = 0; v < max + passo * 0.999; v += passo) l.push(+v.toPrecision(12));
   return l;
 }
-const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // Direção na tela → sentidos nos dados
 export const GRUPOS = { sobe: ['sobe', 'novo'], desce: ['desce', 'acaba'], aberto: ['aberto'] };
 // Quanto dá para confiar: norma publicada e lida, falta um passo (sanção ou lei que só a imprensa mostrou) ou sem decisão

@@ -1,0 +1,96 @@
+/* Conta pessoal, mudanças que cabem num perfil, comparação entre governos e busca. */
+import { irMensal } from './ir.js';
+import { semAcento } from './util.js';
+
+const centavos = (v) => Math.round((v + 1e-9) * 100) / 100;
+
+// Governos pelos anos inteiros. 2016 fica de fora da média: houve dois presidentes.
+export const GOVERNOS = [
+  { nome: 'Dilma Rousseff', anos: [2014, 2015] },
+  { nome: 'Michel Temer', anos: [2017, 2018] },
+  { nome: 'Jair Bolsonaro', anos: [2019, 2020, 2021, 2022] },
+  { nome: 'Luiz Inácio Lula da Silva', anos: [2023, 2024, 2025] },
+];
+
+export function gastoPago(areas, ano) {
+  return Object.entries(areas[ano] ?? {}).reduce((s, [nome, v]) => (
+    nome === 'Amortização da dívida' || nome === 'Reserva de contingência' ? s : s + v[3]
+  ), 0);
+}
+
+export function mediaGoverno(d, governo) {
+  const gastos = governo.anos.filter((a) => d.areas?.[a] && d.fator?.[a]).map((a) => gastoPago(d.areas, a) * d.fator[a]);
+  const receitas = governo.anos.filter((a) => d.receitas?.[a] && d.fator?.[a] && !(String(a) === d.ultima_receita?.slice(0, 4) && !d.ultima_receita.endsWith('-12')))
+    .map((a) => Object.values(d.receitas[a]).reduce((s, v) => s + v, 0) * d.fator[a]);
+  const media = (l) => (l.length ? l.reduce((s, v) => s + v, 0) / l.length : null);
+  return { gasto: media(gastos), receita: media(receitas), anosGasto: gastos.length, anosReceita: receitas.length };
+}
+
+// IPVA usa a menor alíquota de carro comum. ICMS usa a alíquota geral de 2026, já com o fundo de pobreza.
+export function contaPessoal({ salario, dependentes = 0, estado, carro, compras, cbs }) {
+  const saida = {};
+  if (salario > 0) {
+    const r = irMensal(salario, { dependentes });
+    saida.ir = r.agora;
+    saida.inss = r.inss;
+    saida.irAno = centavos(r.agora * 12);
+    saida.inssAno = centavos(r.inss * 12);
+  }
+  if (estado && carro > 0) saida.ipva = centavos(carro * estado.ipva_menor / 100);
+  if (estado && compras > 0) {
+    const aliquota = estado.icms[0] + (estado.fundo ?? 0);
+    saida.icms = centavos(compras * aliquota / 100);
+    saida.icmsAliquota = aliquota;
+  }
+  if (compras > 0 && cbs != null) {
+    saida.cbs = centavos(compras * cbs / 100);
+    saida.ibs = centavos(saida.cbs / 104);
+  }
+  return saida;
+}
+
+const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// "Pará" não pode casar com "Paraíba", e "Mato Grosso" não pode casar com "Mato Grosso do Sul"
+export function estadoNoTitulo(titulo, nomes) {
+  return nomes.toSorted((a, b) => b.length - a.length).find((n) => new RegExp(`(^|[^\\p{L}])${escapar(n)}([^\\p{L}]|$)`, 'u').test(titulo)) ?? '';
+}
+
+const DO_SALARIO = /imposto de renda|tabela do INSS|tabela mensal do imposto/i;
+const DAS_COMPRAS = /CBS|PIS|Cofins|\bIPI\b|\bIBS\b|ICMS d[oa]|Imposto Seletivo|gasolina|diesel|gás de cozinha|Passagem aérea|conta de luz/i;
+const DO_CARRO = /IPVA|carro elétrico|híbrido/i;
+
+export function mudancasDoPerfil(mudancas, { salario, estado, carro, compras }, nomes = []) {
+  const nome = estado?.nome ?? '';
+  return mudancas.filter((x) => {
+    if (x.ano !== 2027) return false;
+    const citado = estadoNoTitulo(x.titulo, nomes);
+    if (citado) {
+      if (citado !== nome) return false;
+      if (/IPVA/.test(x.titulo)) return carro > 0;
+      if (/ICMS/.test(x.titulo)) return compras > 0 || carro > 0;
+      return true;
+    }
+    if (salario > 0 && DO_SALARIO.test(x.titulo)) return true;
+    if (salario > 0 && salario <= 5000 && /Cashback/.test(x.titulo)) return true;
+    if (compras > 0 && DAS_COMPRAS.test(x.titulo)) return true;
+    if (carro > 0 && DO_CARRO.test(x.titulo)) return true;
+    return false;
+  });
+}
+
+export function combina(texto, busca) {
+  const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
+  const alvo = semAcento(texto);
+  return palavras.length > 0 && palavras.every((p) => alvo.includes(p));
+}
+
+// Prefere o nome que começa com a busca; no máximo `limite` resultados
+export function buscarItens(itens, busca, limite = 8) {
+  const b = semAcento(busca.trim());
+  if (!b) return [];
+  return itens.map((item) => {
+    if (!combina(`${item.nome} ${item.texto ?? ''}`, busca)) return null;
+    const n = semAcento(item.nome);
+    return { item, peso: n.startsWith(b) ? 3 : n.includes(b) ? 2 : 1 };
+  }).filter(Boolean).sort((a, c) => c.peso - a.peso || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
+}
