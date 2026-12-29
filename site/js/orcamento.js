@@ -1,8 +1,8 @@
 /* Arrecadação, gastos, estados, poderes, dívida, cortes e comparação entre governos. */
-import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, soma, frase, nomeOrgao } from './util.js';
+import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, soma, frase, nomeOrgao, lerConsulta, gravarConsulta } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
 import { GOVERNOS, mediaGoverno } from './conta.js';
-import { por, opcoes, botoes, real, ehParcial, receitaParcial, bi } from './pagina.js';
+import { por, opcoes, botoes, real, ehParcial, receitaParcial, bi, abrirLista } from './pagina.js';
 
 // ---------- arrecadação ----------
 const FIM = { Cofins: 'acaba em março de 2027', 'PIS/Pasep': 'acaba em março de 2027', IPI: 'zera para quase tudo em março de 2027' };
@@ -87,7 +87,7 @@ export function gastos(d) {
   opcoes($('#g-ano'), d.anos.toReversed().map((a) => [String(a), ehParcial(d, a) ? `${a} (até agora)` : String(a)]), String(d.anos.at(-1)));
   $('#g-ano').addEventListener('change', pintar);
   $('#g-divida').addEventListener('change', pintar);
-  $('#g-mais').addEventListener('click', () => { todas = !todas; pintar(); });
+  abrirLista($('#g-mais'), () => { todas = !todas; pintar(); return todas; });
   pintar(); evolucao();
 }
 
@@ -128,7 +128,8 @@ export function estados(d, e) {
   $('#m-trecho').textContent = `Em ${semLer.length} estados (${semLer.map((u) => u.nome).join(', ')}), a página do ICMS ou do IPVA não abriu para nós, e usamos o trecho mostrado pelo buscador. O site avisa quando você escolhe um deles.`;
   const troca = (u) => (geral(u, 0) === geral(u, 1) ? aliquota(geral(u, 1)) : `${aliquota(geral(u, 0))} → ${aliquota(geral(u, 1))}`);
   const porPessoa = (v) => dinheiro(v).replace(/,\d+$/, '');
-  opcoes($('#u-uf'), l.map((u) => [u.sigla, u.nome]), 'SP');
+  const ufUrl = lerConsulta('estado');
+  opcoes($('#u-uf'), l.map((u) => [u.sigla, u.nome]), e.ufs[ufUrl] ? ufUrl : 'SP');
   const mostrar = () => {
     const u = l.find((x) => x.sigla === $('#u-uf').value), cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
     $('#u-cartoes').replaceChildren(
@@ -146,7 +147,7 @@ export function estados(d, e) {
     const linha = [...$('#u-tabela').querySelectorAll('tbody tr')].find((tr) => tr.cells[0].textContent === nome);
     linha?.classList.add('destaque');
   };
-  $('#u-uf').addEventListener('change', () => { mostrar(); destacarEstado(); });
+  $('#u-uf').addEventListener('change', () => { mostrar(); destacarEstado(); gravarConsulta({ estado: $('#u-uf').value === 'SP' ? null : $('#u-uf').value }); });
   mostrar();
 
   const icms = l.map((u) => geral(u, 1)), sobe = l.filter((u) => u.icms[1] > u.icms[0]);
@@ -221,7 +222,7 @@ export function cortes(d, m) {
     $('#c-mais').textContent = todos ? 'Mostrar menos' : `Mostrar todos (${l.length})`;
   };
   $('#c-ordem').addEventListener('change', pintar);
-  $('#c-mais').addEventListener('click', () => { todos = !todos; pintar(); });
+  abrirLista($('#c-mais'), () => { todos = !todos; pintar(); return todos; });
   $('#c-csv').addEventListener('click', () => baixarCSV(`orcamento-ministerios-${ano}.csv`, [['Ministério', 'Aprovado (R$ mi)', 'Atual (R$ mi)', 'Pago (R$ mi)', 'Variação no ano (%)', `Aprovado contra ${ant}, real (%)`],
     ...l.map((o) => [o.nome, ...[o.ini, o.atual, o.pago, o.var, o.real].map((v) => (v == null ? '' : v.toFixed(1).replace('.', ',')))])]));
   document.addEventListener('mostrar-ministerio', (ev) => {

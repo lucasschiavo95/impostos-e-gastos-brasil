@@ -61,7 +61,7 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#p-saida'), /R\$\s360,00/);
     assert.match(await p.textContent('#p-saida'), /Do salário, por mês/);
     assert.match(await p.textContent('#p-saida'), /Nas compras/);
-    assert.match(await p.textContent('#p-saida'), /208,00 de CBS/);
+    assert.match(await p.textContent('#p-saida'), /170,56 de CBS e R\$\s1,64 de IBS, sobre o valor sem o ICMS/);
     assert.ok(!(await p.textContent('#p-saida')).match(/total/i), `${nome}: conta sem total único`);
     assert.ok(await p.locator('#p-perfil li').count() > 2, `${nome}: resumo de 2027`);
     assert.ok(!(await p.locator('#p-perfil').textContent()).includes('Limite do MEI'), `${nome}: resumo sem item fora do perfil`);
@@ -237,6 +237,42 @@ const servidor = http.createServer((q, r) => {
   await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#impostos"]')?.getAttribute('aria-current') === 'true');
   assert.equal(await largo.locator('#estados .nesta-parte a[href="#estados"]').getAttribute('aria-current'), 'true', 'computador: estados marca impostos');
   await largo.close();
+  // Como visitante, no computador e no celular: busca, listas que abrem, link da cidade e do estado
+  for (const [nome, opc] of Object.entries({ computador: { viewport: { width: 1280, height: 800 } }, celular: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } })) {
+    const p = await nav.newPage(opc);
+    await p.goto(url); await p.waitForSelector('#t-cartao svg');
+    const procurar = async (q) => {
+      if (!(await p.locator('#g-busca').isVisible())) await p.click('#busca-btn');
+      await p.fill('#g-busca', ''); await p.waitForFunction(() => document.querySelector('#g-resultados').hidden);
+      await p.fill('#g-busca', q);
+      await p.waitForFunction(() => { const l = document.querySelector('#g-resultados'); return !l.hidden && !l.textContent.includes('Procurando'); });
+      return p.locator('#g-resultados li button').first().evaluate((b) => b.firstChild.textContent);
+    };
+    for (const [q, espera] of [['rj', 'Rio de Janeiro'], ['ipva sp', 'São Paulo'], ['mei', 'Limite do MEI'], ['ir', 'Calculadora do imposto no salário'], ['stf', 'Justiça, Congresso e Ministério Público'], ['arroz', 'CBS em cada compra'], ['pix', 'Boatos sobre impostos'], ['divida', 'Dívida e déficit do governo'],
+      ['cerveja', 'Imposto Seletivo por produto'], ['aposentadoria', 'Para onde vai o dinheiro'], ['campinnas', 'Campinas'], ['nikolas', 'Nikolas Ferreira'], ['cartao corporativo', 'Cartão corporativo']]) assert.equal(await procurar(q), espera, `${nome}: busca "${q}"`);
+    await p.locator('#g-resultados li button').first().click();
+    await p.waitForFunction(() => { const y = document.querySelector('#cartao').getBoundingClientRect().top; return y >= 0 && y < 200; });
+    for (const id of ['#lista-mais', '#g-mais', '#c-mais']) {
+      const meio = () => p.locator(id).evaluate((n) => { n.scrollIntoView({ block: 'center' }); return [scrollY, n.getBoundingClientRect().top]; });
+      const [y] = await meio();
+      await p.click(id); await p.waitForTimeout(250);
+      assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 3, `${nome}: ${id} abre sem tirar a página do lugar`);
+      const [, alto] = await meio();
+      await p.click(id); await p.waitForTimeout(250);
+      assert.ok(Math.abs(await p.locator(id).evaluate((n) => n.getBoundingClientRect().top) - alto) < 3, `${nome}: ${id} fecha com o botão no lugar`);
+    }
+    await p.selectOption('#u-uf', 'MG');
+    await p.selectOption('#q-uf', 'SP'); await p.waitForSelector('#q-cidade:not([disabled])');
+    await p.selectOption('#q-cidade', 'Campinas'); await p.waitForSelector('#q-cidade-saida .leitura');
+    const lido = await p.textContent('#q-cidade-saida .leitura');
+    await p.reload(); await p.waitForSelector('#q-cidade-saida .leitura');
+    assert.equal(await p.textContent('#q-cidade-saida .leitura'), lido, `${nome}: a cidade volta ao recarregar`);
+    assert.equal(await p.inputValue('#u-uf'), 'MG', `${nome}: o estado volta ao recarregar`);
+    await p.goto(`${url}?cidade=SP:Atlantida&estado=XX`); await p.waitForSelector('#q-cidade:not([disabled])', { state: 'attached' });
+    assert.equal(await p.inputValue('#u-uf') + await p.inputValue('#q-cidade'), 'SP', `${nome}: endereço errado abre o padrão`);
+    await p.close();
+    console.log('ok visitante', nome);
+  }
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   assert.equal(await tablet.locator('#menu-btn').isVisible(), false, 'tablet: seções à vista');

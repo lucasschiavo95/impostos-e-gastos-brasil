@@ -64,7 +64,7 @@ test('INSS por faixas, com teto', () => {
   assert.ok(inss(4000) > inss(3999));
 });
 test('leitura do salário digitado', () => {
-  for (const [t, v] of [['5000', 5000], ['5.000', 5000], ['R$ 5.000,50', 5000.5], ['5000.50', 5000.5], ['12.345.678', 12345678], ['abc', null], ['', null], ['-10', null]]) assert.equal(lerReais(t), v, t);
+  for (const [t, v] of [['5000', 5000], ['5.000', 5000], ['R$ 5.000,50', 5000.5], ['5000.50', 5000.5], ['5,000.00', 5000], ['1,250,000', 1250000], ['5000,00', 5000], ['12.345.678', 12345678], ['abc', null], ['', null], ['-10', null]]) assert.equal(lerReais(t), v, t);
 });
 
 test('prazo até a mudança valer', () => {

@@ -29,8 +29,10 @@ test('conta pessoal não mistura os impostos e usa as tabelas de 2026', () => {
   assert.equal(r.inss, ir.inss);
   assert.equal(r.ipva, 2000);
   assert.equal(r.icms, 360);
-  assert.equal(r.cbs, 208);
-  assert.equal(r.ibs, 2);
+  // R$ 2.000 menos R$ 360 de ICMS: a base da CBS é R$ 1.640 (LC 214/2025, art. 12, § 2º, V)
+  assert.equal(r.cbs, 170.56);
+  assert.equal(r.ibs, 1.64);
+  assert.equal(contaPessoal({ compras: 2000, cbs: 10.4 }).cbs, 208); // sem estado, não há ICMS para tirar
   assert.equal(r.total, undefined);
 });
 
@@ -74,4 +76,23 @@ test('busca ignora acento e prefere o nome', () => {
   assert.equal(buscarItens([{ nome: 'IPVA de carro elétrico em Pernambuco' }, { nome: 'IPVA no Acre' }], 'ipva')[0].nome, 'IPVA no Acre');
   assert.equal(buscarItens(itens, 'xyz').length, 0);
   assert.equal(GOVERNOS.length, 4);
+});
+
+test('busca acha pela sigla, pela palavra curta e pela parte do site, e perdoa uma letra', () => {
+  const itens = [
+    { tipo: 'Parte do site', atalho: true, nome: 'Calculadora do imposto no salário', texto: 'salário IR INSS simulador' },
+    { tipo: 'Parte do site', atalho: true, nome: 'Dívida e déficit do governo', texto: 'dívida pública' },
+    { tipo: 'Estado', sigla: 'RJ', nome: 'Rio de Janeiro', texto: 'Rio de Janeiro RJ ICMS IPVA' },
+    { tipo: 'Estado', sigla: 'SP', nome: 'São Paulo', texto: 'São Paulo SP ICMS IPVA' },
+    { tipo: 'Estado', sigla: 'ES', nome: 'Espírito Santo', texto: 'Espírito Santo ES ICMS IPVA' },
+    { tipo: 'Imposto', nome: 'Limite do MEI', texto: '' }, { tipo: 'Imposto', nome: 'ICMS da gasolina', texto: '' },
+    { tipo: 'Parlamentar', nome: 'Meire Serafim', texto: '' },
+    ...['Iraí', 'Limeira', 'Gurjão', 'Aspásia', 'Rio Bom', 'Campinas', 'Campinas do Sul'].map((nome) => ({ tipo: 'Cidade', nome, texto: nome })),
+  ];
+  const primeiro = (q) => buscarItens(itens, q)[0]?.nome;
+  for (const [q, nome] of [['rj', 'Rio de Janeiro'], ['SP', 'São Paulo'], ['ipva sp', 'São Paulo'], ['rio', 'Rio de Janeiro'], ['mei', 'Limite do MEI'], ['ir', 'Calculadora do imposto no salário'],
+    ['salario', 'Calculadora do imposto no salário'], ['divida', 'Dívida e déficit do governo'], ['campinas', 'Campinas'], ['gasolna', 'ICMS da gasolina'], ['campinnas', 'Campinas'], ['imposto do salario', 'Calculadora do imposto no salário']]) assert.equal(primeiro(q), nome, q);
+  assert.equal(buscarItens(itens, 'mei').some((x) => x.nome === 'Limeira'), false);
+  assert.equal(buscarItens(itens, '--').length, 0);
+  assert.equal(buscarItens([{ nome: 'Energia solar' }], 'dolar').length, 0);
 });

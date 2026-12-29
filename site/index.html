@@ -73,7 +73,7 @@
       <ul class="mudancas" id="lista"></ul>
       <div class="controles"><button type="button" id="lista-mais">Mostrar todas</button><button type="button" id="f-csv">Baixar CSV</button></div>
       <div class="dupla">
-        <div class="painel">
+        <div class="painel" id="cbs-por-compra">
           <h3>Quanto é a CBS em cada compra</h3>
           <p class="nota">Alíquota a partir de 1º de março de 2027, calculada sobre o preço sem imposto.</p>
           <div class="controles">
@@ -85,17 +85,17 @@
           <div class="rolar quebra" id="i-cbs"></div>
           <p class="fonte" id="i-cbs-fonte"></p>
         </div>
-        <div class="painel">
+        <div class="painel" id="imposto-seletivo">
           <h3>Quanto é o Imposto Seletivo</h3>
           <p class="nota">Cobrado uma vez só no caminho até a loja, a partir de 1º de março de 2027. A CBS vem além dele.</p>
           <div class="rolar quebra" id="i-seletivo"></div>
           <p class="fonte" id="i-seletivo-fonte"></p>
         </div>
-        <div class="painel">
+        <div class="painel" id="calendario">
           <h3>Calendário</h3>
           <ol class="calendario" id="i-calendario"></ol>
         </div>
-        <div class="painel">
+        <div class="painel" id="boatos">
           <h3>Boatos que a Receita desmentiu</h3>
           <dl class="boatos" id="i-boatos"></dl>
           <p class="fonte" id="i-boatos-fonte"></p>
@@ -370,7 +370,7 @@
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento"></span>.</p>
         </div>
-        <div class="painel">
+        <div class="painel" id="cartao">
           <h3>Cartão corporativo: quanto é sigiloso</h3>
           <p class="nota">Parte do gasto no cartão de pagamento do governo federal em que a compra não é divulgada, por ano.</p>
           <div class="grafico" id="t-cartao"><p class="nota">Carregando o gráfico…</p></div>

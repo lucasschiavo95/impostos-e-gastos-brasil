@@ -14,9 +14,26 @@ export function buscaGlobal(d, m, e) {
     if (location.hash === `#${id}`) alvo?.scrollIntoView();
     else location.hash = `#${id}`;
   };
+  // As partes do site, com as palavras que as pessoas usam
+  const nomes = (linhas) => (linhas ?? []).map(([n]) => n).join(' ');
   const itens = [
-    { tipo: 'Estado', nome: 'IPVA e ICMS por estado', texto: 'IPVA ICMS estados alíquota', atalho: true, ir: () => irSecao('estados') },
-  ];
+    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite simulador calculadora isenção 5 mil'],
+    ['conta', 'Conta do seu perfil', 'simulador calculadora perfil carro compras IPVA ICMS'],
+    ['estados', 'ICMS e IPVA por estado', 'IPVA ICMS estados alíquota'],
+    ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço ${nomes(m.cbs_faixas?.linhas)}`],
+    ['imposto-seletivo', 'Imposto Seletivo por produto', `imposto do pecado bebida ${nomes(m.seletivo?.linhas)}`],
+    ['calendario', 'Calendário da reforma tributária', 'reforma tributária datas quando começa IBS CBS'],
+    ['boatos', 'Boatos sobre impostos', `boatos fake news mentira ${nomes(m.boatos?.itens)}`],
+    ['arrecadacao', 'Quanto cada imposto arrecada', 'arrecadação receita carga tributária PIB isenções renúncias descontos'],
+    ['governos', 'Gastos e impostos em cada governo', 'governo presidente Lula Bolsonaro Temer Dilma comparação'],
+    ['gastos', 'Para onde vai o dinheiro', `gastos despesas orçamento governo federal aposentadoria INSS Bolsa Família juros ${Object.keys(d.areas?.[d.anos?.at(-1)] ?? {}).join(' ')}`],
+    ['poderes', 'Justiça, Congresso e Ministério Público', `STF STJ TSE TST TCU MPU DPU tribunal juiz deputado senador ${Object.keys(Object.values(d.poderes?.anos ?? {}).at(-1) ?? {}).join(' ')}`],
+    ['divida', 'Dívida e déficit do governo', 'dívida pública déficit juros PIB'],
+    ['cortes', 'Cortes no orçamento', 'cortes bloqueio contingenciamento ministérios programas verba'],
+    ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura'],
+    ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo presidente'],
+    ['metodo', 'De onde vêm os números', 'metodologia fontes glossário erros confiável'],
+  ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, ir: () => irSecao(id) }));
   const repetidos = new Set();
   const vistos = new Set();
   for (const x of m.mudancas ?? []) {
@@ -24,7 +41,7 @@ export function buscaGlobal(d, m, e) {
     vistos.add(x.titulo);
   }
   for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
-  for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
+  for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', sigla, nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
   for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
   const carregarExtra = async () => {
@@ -84,13 +101,20 @@ export function buscaGlobal(d, m, e) {
     const q = campo.value.trim();
     ativo = -1;
     if (q.length < 2) { fechar(); return; }
-    let todos = itens;
-    try { todos = itens.concat(await carregarExtra()); } catch (erro) { console.error(erro); }
-    if (campo.value.trim() !== q) return;
-    const achados = buscarItens(todos, q);
-    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => escolher(item) }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })))) : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado com essa palavra.' }))]));
+    // Mostra logo o que já está na página; cidades e parlamentares entram quando chegarem
+    if (!extra) {
+      mostrar(buscarItens(itens, q), true);
+      try { await carregarExtra(); } catch (erro) { console.error(erro); }
+      if (campo.value.trim() !== q || ativo !== -1) return;
+    }
+    mostrar(buscarItens(itens.concat(extra ?? []), q), false);
+  };
+  const mostrar = (achados, procurando) => {
+    const espere = el('li', {}, el('p', { class: 'nota', text: 'Procurando cidades e parlamentares…' }));
+    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => escolher(item) }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })))) : procurando ? [] : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado. Tente um imposto, um estado, uma cidade ou um parlamentar.' }))]), ...(procurando ? [espere] : []));
     lista.hidden = false;
   };
+  campo.addEventListener('focus', () => carregarExtra().catch(() => {}));
   campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(pintar, 160); });
   campo.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') fechar();
@@ -164,7 +188,7 @@ export function ajustarRolagem() {
     const alvo = id && document.getElementById(id);
     if (!alvo) return;
     alvo.scrollIntoView();
-    const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1');
+    const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3');
     if (titulo) {
       if (!titulo.hasAttribute('tabindex')) titulo.setAttribute('tabindex', '-1');
       titulo.focus({ preventScroll: true });

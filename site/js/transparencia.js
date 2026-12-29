@@ -1,5 +1,5 @@
 /* Emendas, cartão corporativo e busca por cidade ou autor. */
-import { reais, curto, mil, pct, dataLonga, soma } from './util.js';
+import { reais, curto, mil, pct, dataLonga, soma, lerConsulta, gravarConsulta } from './util.js';
 import { $, el, barras, colunas, tabela } from './graficos.js';
 import { trazer } from './navegacao.js';
 import { real, ehParcial, bi } from './pagina.js';
@@ -54,7 +54,7 @@ export function procurarEmendas(e) {
     lista(saidaC, 'Quem mais mandou, nos dois anos', c.de);
     lista(saidaC, 'Quem recebeu', c.para);
   };
-  $('#q-uf').addEventListener('change', async () => {
+  const carregarCidades = async () => {
     const uf = $('#q-uf').value, s = $('#q-cidade');
     saidaC.replaceChildren(); s.disabled = true;
     if (!uf) { s.replaceChildren(vazio('Escolha o estado antes')); return; }
@@ -65,8 +65,20 @@ export function procurarEmendas(e) {
       s.replaceChildren(vazio('Escolha a cidade'), ...Object.keys(cidades).map((n) => new Option(n, n)));
       s.disabled = false;
     } catch (erro) { s.replaceChildren(vazio('Não carregou')); falhou(saidaC)(erro); }
-  });
-  $('#q-cidade').addEventListener('change', (ev) => (ev.target.value ? mostrarCidade($('#q-uf').value, ev.target.value).catch(falhou(saidaC)) : saidaC.replaceChildren()));
+  };
+  const escolherCidade = () => {
+    const uf = $('#q-uf').value, nome = $('#q-cidade').value;
+    gravarConsulta({ cidade: nome ? `${uf}:${nome}` : null });
+    return nome ? mostrarCidade(uf, nome).catch(falhou(saidaC)) : saidaC.replaceChildren();
+  };
+  $('#q-uf').addEventListener('change', () => { gravarConsulta({ cidade: null }); carregarCidades(); });
+  $('#q-cidade').addEventListener('change', escolherCidade);
+  // A cidade fica no endereço: recarregar ou mandar o link abre a mesma
+  const [, ufUrl, cidadeUrl] = (lerConsulta('cidade') ?? '').match(/^([A-Z]{2}):(.+)$/) ?? [];
+  if (e.ufs?.[ufUrl]) {
+    $('#q-uf').value = ufUrl;
+    carregarCidades().then(() => { if ($('#q-uf').value === ufUrl) { $('#q-cidade').value = cidadeUrl; if ($('#q-cidade').value) escolherCidade(); else $('#q-cidade').value = ''; } });
+  }
 
   // A lista de autores é grande: chega quando o quadro se aproxima da tela
   const autor = $('#q-autor'), GRUPO = { parlamentar: 'Deputados e senadores', bancada: 'Bancadas dos estados', comissao: 'Comissões' };

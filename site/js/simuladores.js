@@ -83,7 +83,7 @@ export function contaPerfil(m, e) {
     }
     if (r.ipva != null) carroCartoes.push(cartao('IPVA do carro por ano', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
     if (r.icms != null) compraCartoes.push(cartao('ICMS já no preço, por mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
-    if (r.cbs != null) compraCartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS. Na maior parte, entram no lugar de impostos que já existem.`));
+    if (r.cbs != null) compraCartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS, ${r.icms != null ? 'sobre o valor sem o ICMS' : 'no máximo: escolha o estado para tirar o ICMS da conta'}. Na maior parte, entram no lugar de impostos que já existem.`));
     const grupos = [grupo('Do salário, por mês', salarioCartoes), grupo('Do carro, por ano', carroCartoes), grupo('Nas compras', compraCartoes)].filter(Boolean);
     $('#p-aviso').hidden = grupos.length === 0;
     $('#p-ver').hidden = grupos.length === 0;

@@ -26,10 +26,11 @@ export function irMensal(salario, { dependentes = 0, previdencia = inss(salario)
   const antes = Math.max(0, centavos(base * taxa - deduzir));
   return { inss: previdencia, antes, agora: centavos(Math.max(0, antes - reducao(salario))) };
 }
-// Aceita "5000", "5.000", "5.000,50", "5000.50" e "R$ 5.000"; o resto vira null
+// Aceita "5000", "5.000", "5.000,50", "5000.50", "5,000.00" e "R$ 5.000"; o resto vira null
 export function lerReais(texto) {
   let t = String(texto).replace(/R\$|\s/g, '');
-  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '').replace(/\.$/, '');
+  else if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
   return /^\d+(\.\d+)?$/.test(t) ? Number(t) : null;
 }

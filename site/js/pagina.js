@@ -30,6 +30,17 @@ export function botoes(no, pares, ativo, aoEscolher) {
   no.append(...bs);
 }
 
+// Abre ou fecha uma lista. Ao abrir, a página fica onde está, com os itens novos à vista; ao fechar, o botão fica no lugar
+export function abrirLista(botao, mudar) {
+  botao.addEventListener('click', () => {
+    const y = scrollY, topo = botao.getBoundingClientRect().top;
+    const cresceu = mudar();
+    const firmar = () => scrollTo({ top: cresceu ? y : scrollY + botao.getBoundingClientRect().top - topo, behavior: 'instant' });
+    firmar();
+    requestAnimationFrame(firmar);
+  });
+}
+
 export const SENTIDO = {
   sobe: ['▲ Sobe', 'sobe'], novo: ['▲ Começa a ser cobrado', 'sobe'],
   desce: ['▼ Desce', 'desce'], acaba: ['▼ Acaba', 'desce'],

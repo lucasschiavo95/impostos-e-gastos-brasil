@@ -2,7 +2,7 @@
 import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravarFiltro } from './util.js';
 import { $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
-import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, QUEM } from './pagina.js';
+import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, QUEM, abrirLista } from './pagina.js';
 
 export function impostos(m) {
   const filtro = lerFiltro(location.search);
@@ -36,7 +36,7 @@ export function impostos(m) {
   $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
   $('#f-certo').checked = filtro.certo;
   $('#f-certo').addEventListener('change', (ev) => mudar('certo')(ev.target.checked));
-  $('#lista-mais').addEventListener('click', () => { todas = !todas; pintar(); });
+  abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
   $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
     ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0], x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
   pintar();

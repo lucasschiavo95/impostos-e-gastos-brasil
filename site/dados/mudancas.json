@@ -1552,6 +1552,11 @@
  },
  "correcoes": [
   [
+   "29/12/2026",
+   "CBS na conta do perfil",
+   "A conta aplicava a CBS sobre a compra inteira, e o resultado saía maior do que devia. A lei tira o ICMS dessa base (LC 214/2025, art. 12). Numa compra de R$ 2.000 em São Paulo, a CBS caiu de R$ 208 para R$ 170,56."
+  ],
+  [
    "28/12/2026",
    "IPVA de híbrido em São Paulo",
    "O site dizia que o limite era cerca de R$ 260 mil. Em 2027 a Fazenda fixou R$ 273.732,36. Também entram os carros movidos só a hidrogênio."

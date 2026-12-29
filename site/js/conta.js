@@ -27,6 +27,7 @@ export function mediaGoverno(d, governo) {
 }
 
 // IPVA usa a menor alíquota de carro comum. ICMS usa a alíquota geral de 2026, já com o fundo de pobreza.
+// O ICMS não entra na base da CBS e do IBS (LC 214/2025, art. 12, § 2º, V).
 export function contaPessoal({ salario, dependentes = 0, estado, carro, compras, cbs }) {
   const saida = {};
   if (salario > 0) {
@@ -43,8 +44,9 @@ export function contaPessoal({ salario, dependentes = 0, estado, carro, compras,
     saida.icmsAliquota = aliquota;
   }
   if (compras > 0 && cbs != null) {
-    saida.cbs = centavos(compras * cbs / 100);
-    saida.ibs = centavos(saida.cbs / 104);
+    const base = compras - (saida.icms ?? 0);
+    saida.cbs = centavos(base * cbs / 100);
+    saida.ibs = centavos(base * cbs / 100 / 104);
   }
   return saida;
 }
@@ -95,19 +97,44 @@ export function depoisDoPerfil(x, estado) {
   return NORTE_NORDESTE.has(estado.nome) ? `sobe 0,67% (${estado.nome})` : `cai 0,71% (${estado.nome})`;
 }
 
-export function combina(texto, busca) {
-  const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
-  const alvo = semAcento(texto);
-  return palavras.length > 0 && palavras.every((p) => alvo.includes(p));
+// Uma letra trocada, a mais, a menos ou fora de ordem conta 1
+export function distancia(a, b) {
+  const m = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j += 1) m[0][j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) m[i][j] = Math.min(m[i][j], m[i - 2][j - 2] + 1);
+    }
+  }
+  return m[a.length][b.length];
 }
 
-// Prefere o nome que começa com a busca; no máximo `limite` resultados
+const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);
+// Palavra curta ("ir", "rj", "mei") só vale no começo de outra: senão "ir" acha "Limeira"
+const contem = (alvo, p) => (p.length <= 3 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));
+const parecida = (alvo, p) => contem(alvo, p) || (p.length >= 5 && alvo.some((x) => x[0] === p[0] && Math.abs(x.length - p.length) <= 1 && distancia(x, p) <= 1));
+
+function peso(item, b, palavras) {
+  const nome = palavrasDe(item.nome), inteiro = nome.join(' ');
+  if (item.sigla && semAcento(item.sigla) === b) return 7;
+  if (inteiro === b) return 6;
+  if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 5.5 : 5; // uma parte do site
+  if (item.tipo === 'Estado' && inteiro.startsWith(b)) return 4;
+  if (palavras.every((p) => nome.includes(p))) return 3.5;
+  if (inteiro.startsWith(b)) return 3;
+  return palavras.every((p) => contem(nome, p)) ? 2 : 1;
+}
+
+// As partes do site e o nome mais próximo vêm primeiro. Sem nenhum resultado, aceita uma letra errada
 export function buscarItens(itens, busca, limite = 10) {
-  const b = semAcento(busca.trim());
-  if (!b) return [];
-  return itens.map((item) => {
-    if (!combina(`${item.nome} ${item.texto ?? ''}`, busca)) return null;
-    const n = semAcento(item.nome);
-    return { item, peso: item.atalho ? 4 : n.startsWith(b) ? 3 : n.includes(b) ? 2 : 1 };
-  }).filter(Boolean).sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
+  const palavras = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), b = palavrasDe(busca).join(' ');
+  if (!palavras.length) return [];
+  const achar = (serve) => itens.map((item) => {
+    const alvo = item.alvo ??= palavrasDe(`${item.nome} ${item.texto ?? ''}`);
+    return palavras.every((p) => serve(alvo, p)) ? { item, peso: peso(item, b, palavras) } : null;
+  }).filter(Boolean);
+  const exatos = achar(contem);
+  return (exatos.length ? exatos : achar(parecida))
+    .sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
 }
