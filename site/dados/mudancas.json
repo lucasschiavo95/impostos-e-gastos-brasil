@@ -383,13 +383,18 @@
    "titulo": "ICMS geral em Mato Grosso do Sul",
    "antes": "17%",
    "depois": "19%",
-   "texto": "Vale para produtos sem alíquota própria. A lei foi publicada no Diário Oficial em 11 de dezembro de 2026.",
+   "texto": "Vale para produtos sem alíquota própria. A lei foi publicada no Diário Oficial em 11 de dezembro de 2026, e a alíquota muda 90 dias depois.",
    "quando": "11 de março de 2027",
    "situacao": "Sancionada em 10 de dezembro e publicada em 11 de dezembro de 2026",
-   "norma": "Lei 6.666/2026, de Mato Grosso do Sul",
-   "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument=",
+   "norma": "Lei 6.666/2026, no Diário Oficial de Mato Grosso do Sul",
+   "url": "https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/11/DO12357_11_12_2026.pdf",
    "inicio": "2027-03-11",
-   "parcial": true
+   "mais": [
+    [
+     "mesma lei, no portal de legislação",
+     "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument="
+    ]
+   ]
   },
   {
    "ano": 2027,

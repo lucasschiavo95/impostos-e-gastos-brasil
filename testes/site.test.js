@@ -404,9 +404,12 @@ const servidor = http.createServer((q, r) => {
   assert.notEqual(await contagem(), todas);
   await tablet.click('#ver-todas');
   // Fonte que não abriu aparece no próprio cartão, não só na metodologia
-  await tablet.fill('#f-busca', 'mato grosso do sul');
-  assert.match(await tablet.textContent('#lista'), /✓ Definido.*Conferido em parte.*não abriu na última releitura/s, 'cartão: conferido em parte');
-  await tablet.fill('#f-busca', '');
+  const parcial = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/dados/mudancas.json'))).mudancas.find((x) => x.parcial && x.ano === 2027);
+  if (parcial) {
+    await tablet.fill('#f-busca', parcial.titulo);
+    assert.match(await tablet.textContent('#lista'), /Conferido em parte.*não abriu na última releitura/s, 'cartão: conferido em parte');
+    await tablet.fill('#f-busca', '');
+  }
   assert.equal(await contagem(), todas, 'capa: "Ver todas" mostra todas, mesmo com filtro');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto

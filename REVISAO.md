@@ -16,7 +16,6 @@ Quem cuida do projeto registra a revisão no campo `revisto` de `site/dados/muda
 
 | Mudança | O que o site diz | Quando | Fonte | Revisão |
 |---|---|---|---|---|
-| ICMS geral em Mato Grosso do Sul | 17% → 19% | 11 de março de 2027 | [Lei 6.666/2026, de Mato Grosso do Sul](<https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument=>) | falta |
 | IPVA no Amazonas | 1,5% ou 2% → 3% ou 4% | 11 de março de 2027 | [Lei Complementar 294/2026, do Amazonas](<https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf>) | falta |
 | IPVA de carro híbrido em São Paulo | isento → 1% | 1º de janeiro de 2027 | [Lei 18.065/2024, de São Paulo](<https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx>) | falta |
 | IPVA no Paraná | 3,5% → 1,9% | 1º de janeiro de 2026 | [Governo do Paraná](<https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados>) | falta |
@@ -63,6 +62,7 @@ Quem cuida do projeto registra a revisão no campo `revisto` de `site/dados/muda
 | ICMS da gasolina | R$ 1,57 → R$ 1,64 por litro | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
 | ICMS do diesel | R$ 1,17 → R$ 1,30 por litro | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
 | ICMS do gás de cozinha | R$ 1,47 → R$ 1,54 por quilo | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
+| ICMS geral em Mato Grosso do Sul | 17% → 19% | 11 de março de 2027 | [Lei 6.666/2026, no Diário Oficial de Mato Grosso do Sul](<https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/11/DO12357_11_12_2026.pdf>) | falta |
 | ICMS geral em Sergipe | 19% → 20,5% | 1º de abril de 2027 | [Assembleia de Sergipe, sobre a alta para 20,5%](<https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/>) | falta |
 | IPVA de carro elétrico em Pernambuco | isento → 1% | 1º de abril de 2027 | [Lei 19.361/2026, de Pernambuco](<https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2026/Lei19361_2026.htm>) | falta |
 | Imposto sobre herança e doação | cada estado escolhia → quanto maior o valor, maior a alíquota | Depende de cada estado | [LC 227/2026, arts. 146 a 159](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-normaatualizada-pl.html>) | falta |
