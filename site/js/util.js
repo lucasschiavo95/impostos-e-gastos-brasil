@@ -22,6 +22,11 @@ export function dataLonga(iso) { // 2026-12-17 ou 2026-11
   const [a, m, d] = iso.split('-').map(Number);
   return d ? `${d === 1 ? '1º' : d} de ${MESES[m - 1]} de ${a}` : `${MESES[m - 1]} de ${a}`;
 }
+// Dias desde a última data dos gastos, se já passou de duas semanas: a atualização é semanal. Senão, 0
+export function atraso(iso, hoje = new Date()) {
+  const dias = Math.floor((hoje - new Date(`${iso}T00:00`)) / 864e5);
+  return dias > 14 ? dias : 0;
+}
 // Quanto falta para uma mudança valer, no calendário de quem lê
 export function prazo(inicio, hoje = new Date()) {
   const [a, m, d] = inicio.split('-').map(Number);

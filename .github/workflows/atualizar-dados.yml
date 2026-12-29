@@ -32,12 +32,12 @@ jobs:
         id: bases
         if: github.event_name != 'push'
         run: scripts/baixar.sh && python3 scripts/montar_dados.py
-      - name: Escrever a abertura e as datas na página
-        if: github.event_name == 'push' || steps.bases.outcome == 'success'
-        run: python3 scripts/escrever_pagina.py
       - name: Conferir os dados
         if: github.event_name == 'push' || steps.bases.outcome == 'success'
         run: python3 scripts/testar_dados.py
+      - name: Escrever a abertura, as datas e a situação dos dados na página
+        if: github.event_name == 'push' || steps.bases.outcome == 'success'
+        run: python3 scripts/escrever_pagina.py
       - name: Testar o site
         working-directory: testes
         run: |

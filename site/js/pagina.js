@@ -91,7 +91,7 @@ export function botoesImagem() {
   });
 }
 
-export function conferencia(l) {
+export function conferencia({ itens: l }) {
   tabela($('#m-comparacao'), ['Em reais', 'Este site', 'Outra fonte', 'Diferença'], l.map(([item, nosso, oficial, fonte]) => [el('span', {}, item, el('small', { text: fonte })), curto(nosso).slice(3), curto(oficial).slice(3), comSinal((nosso / oficial - 1) * 100)]), 'Comparação dos totais do site com outra fonte oficial');
 }
 

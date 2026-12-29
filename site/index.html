@@ -45,7 +45,7 @@
     <p class="proposta">Veja quanto você paga, o que sobe ou desce em 2027 e como o governo federal gasta. Cada número traz a fonte.</p>
     <p class="atalhos"><a class="atalho-entrada" href="#salario">Ver o imposto do salário</a><a class="atalho-entrada" href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
     <p class="nota aviso-capa">Conteúdo informativo, não é consultoria tributária. Projeto independente, sem vínculo com o governo.</p>
-    <p class="nota" id="datas-capa"><span>Gastos até 25 de dezembro de 2026. Arrecadação até novembro de 2026.</span><a href="#metodo">Todas as datas</a></p>
+    <p class="nota" id="datas-capa"><span>Gastos até 25 de dezembro de 2026. Arrecadação até novembro de 2026.</span><a href="#situacao">Situação dos dados</a></p>
     <p class="erro" id="falha-dados" role="alert" hidden></p>
     <p class="lede" id="lede">Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.</p>
     <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
@@ -54,7 +54,7 @@
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>IOF dos seguros</span><b>fim</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li><li><span>Limite do MEI, por ano</span><b>81 → 110 mil</b></li></ul></div>
     </div>
     <p class="nota">Cada mudança traz a fonte e o link para conferir. <a href="#metodo">Veja de onde vem cada número</a>. <span id="conferido">Normas conferidas em 28 de dezembro de 2026.</span></p>
-    <noscript><p>Os gráficos e os simuladores precisam de JavaScript, que está desligado neste navegador.</p></noscript>
+    <noscript><p>Esta é a versão em texto. Os gráficos e os simuladores funcionam em navegadores com JavaScript.</p></noscript>
   </div></section>
 
   <main id="conteudo" tabindex="-1">
@@ -402,6 +402,12 @@
     <section id="metodo" class="secao">
       <h2>Metodologia: de onde vem cada número</h2>
       <p class="sub">Tudo sai de uma base ou página pública que você também pode abrir. Quando a conta é nossa, o texto diz.</p>
+      <div class="painel" id="situacao">
+        <h3>Situação dos dados</h3>
+        <p class="erro" id="m-atraso" role="status" hidden></p>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">29/12/2026</p><p>Às 14h13, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">375 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">28 de dezembro de 2026</span>.</p>
+      </div>
       <div class="painel">
         <h3>Como as contas são feitas</h3>
         <ul class="links">

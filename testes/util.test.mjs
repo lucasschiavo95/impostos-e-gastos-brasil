@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
+import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro, atraso } from '../site/js/util.js';
 import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
 test('valores em milhões viram texto', () => {
@@ -90,4 +90,10 @@ test('o link compartilhado mostra uma imagem que existe, no tamanho anunciado', 
   assert.equal(meta('twitter:card'), 'summary_large_image');
   assert.ok(pagina.includes('<link rel="apple-touch-icon" href="icone-180.png">'));
   assert.deepEqual(tamanho('icone-180.png'), [180, 180]);
+});
+
+test('aviso de atualização parada', () => {
+  assert.equal(atraso('2026-12-25', new Date(2026, 11, 29)), 0);
+  assert.equal(atraso('2026-12-25', new Date(2027, 0, 8, 12)), 0);
+  assert.equal(atraso('2026-12-25', new Date(2027, 0, 20)), 26);
 });

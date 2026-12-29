@@ -204,7 +204,7 @@ summary::before { content: "▸"; } [open] > summary::before { content: "▾"; }
 #orcamento-2027 .cartoes { grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
 .cartao .n { color: var(--texto); font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin: .1rem 0; letter-spacing: -.01em; }
 .cartao p { margin: 0; font-size: .92rem; color: var(--texto-2); }
-.cartao h3 { font-size: .95rem; }
+.cartao :is(h3, h4) { font-size: .95rem; margin: 0 0 .3rem; line-height: 1.2; }
 /* Títulos de uma ou duas linhas: os valores ficam na mesma altura */
 @media (min-width: 700px) { #s-cartoes .cartao h3 { min-height: 2.4em; } }
 .links { padding-left: 1.1rem; } .links li { margin-bottom: .5rem; }
@@ -344,5 +344,5 @@ details > button { margin-top: .5rem; }
 /* Lado a lado, o gráfico acompanha quem percorre a lista */
 @media (min-width: 960px) { .dupla > .painel:has(> #r-grafico, > #g-grafico, > #o-grafico) { position: sticky; top: 4.6rem; } }
 .painel > button.volta { border: 0; background: none; padding: 0; margin: -.5rem 0 0; color: var(--destaque); display: block; }
-.depois-da-lista { margin-top: .9rem; }
+.depois-da-lista, #m-situacao + .nota { margin-top: .9rem; }
 @media (max-width: 360px) { .painel { padding-inline: .75rem; } select { padding-inline: .5rem; } }

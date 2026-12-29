@@ -314,6 +314,11 @@ const servidor = http.createServer((q, r) => {
   const escritas = await datas(cru);
   assert.ok(escritas.length > 20 && escritas.every((t) => /\d{4}$/.test(t)), 'sem JavaScript: nenhuma data vazia');
   assert.deepEqual(escritas, await datas(pronta), 'sem JavaScript: datas iguais às da página pronta');
+  const conf = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/dados/conferencia.json')));
+  assert.match(await cru.textContent('#m-situacao'), new RegExp(`${conf.testes} aprovados.*${conf.itens.length} de ${conf.itens.length}`), 'situação dos dados igual à última conferência');
+  assert.equal(await pronta.locator('#m-comparacao tbody tr').count(), conf.itens.length, 'tabela de comparação completa');
+  await pronta.clock.setFixedTime(new Date('2027-06-01T12:00:00')); await pronta.reload(); await pronta.waitForSelector('#m-atraso:not([hidden])');
+  assert.match(await pronta.textContent('#m-atraso'), /parados há \d+ dias/, 'aviso quando a atualização para');
   await cru.close(); await pronta.close();
   console.log('ok sem JavaScript');
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });

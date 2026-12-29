@@ -38,6 +38,7 @@ def main():
     contas = json.loads((SITE / 'dados/contas.json').read_text())
     m = json.loads((SITE / 'dados/mudancas.json').read_text())
     estados = json.loads((SITE / 'dados/estados.json').read_text())
+    conf = json.loads((SITE / 'dados/conferencia.json').read_text())
     arquivo = SITE / 'index.html'
     pagina = arquivo.read_text()
     gastos, receita = data_longa(contas['atualizado']), data_longa(contas['ultima_receita'])
@@ -48,10 +49,18 @@ def main():
 
     pagina = trocar(pagina, '<p class="lede" id="lede">', escape(m['abertura'], quote=False))
     pagina = trocar(pagina, '<p class="nota" id="datas-capa">',
-                    f'<span>Gastos até {gastos}. Arrecadação até {receita}.</span><a href="#metodo">Todas as datas</a>')
+                    f'<span>Gastos até {gastos}. Arrecadação até {receita}.</span><a href="#situacao">Situação dos dados</a>')
     pagina = trocar(pagina, '<ul id="placar-sobe">', placar(SOBE))
     pagina = trocar(pagina, '<ul id="placar-desce">', placar(DESCE))
     pagina = trocar(pagina, '<span id="conferido">', f'Normas conferidas em {data_longa(m["conferido_em"])}.')
+    dia, hora = conf['em'].split('T')
+    cartoes = [
+        ('Última conferência', '/'.join(reversed(dia.split('-'))), f'Às {hora.replace(":", "h")}, no horário de Brasília. É refeita toda segunda-feira.'),
+        ('Testes dos dados', f'{conf["testes"]} aprovados', 'Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.'),
+        ('Comparação com outra fonte', f'{len(conf["itens"])} de {len(conf["itens"])}', 'Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.'),
+    ]
+    pagina = trocar(pagina, '<div class="cartoes" id="m-situacao">',
+                    ''.join(f'<article class="cartao"><h4>{t}</h4><p class="n">{n}</p><p>{x}</p></article>' for t, n, x in cartoes))
     datas = {'d-orcamento': contas['atualizado'], 'd-receita': contas['ultima_receita'], 'd-cartao': contas['mes_cartao'],
              'd-normas': m['conferido_em'], 'mes-bcb': contas['contas_publicas']['mes'], 'mes-ipca': contas['mes_ipca'],
              'mes-poderes': contas['poderes']['mes'], 'mes-uf': contas['estados']['mes'], 'd-estados': estados['conferido_em']}

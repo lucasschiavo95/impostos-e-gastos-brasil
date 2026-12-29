@@ -3,8 +3,9 @@
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 d = json.loads((RAIZ / 'site/dados/contas.json').read_text())
@@ -12,12 +13,15 @@ m = json.loads((RAIZ / 'site/dados/mudancas.json').read_text())
 e = json.loads((RAIZ / 'site/dados/estados.json').read_text())
 c = json.loads((RAIZ / 'site/dados/contexto.json').read_text())
 OFICIAL = re.compile(r'https://([\w.-]+\.(gov|leg|jus)\.br|agenciabrasil\.ebc\.com\.br)/')
-erros, conferencia = [], []
+erros, conferencia, aprovados = [], [], 0
 
 
 def conferir(ok, texto):
+    global aprovados
     print(('ok    ' if ok else 'ERRO  ') + texto)
-    if not ok:
+    if ok:
+        aprovados += 1
+    else:
         erros.append(texto)
 
 
@@ -163,8 +167,10 @@ nomes = {n for c in cidades.values() for x in c.values() for n, _ in x['de']}
 conferir(nomes <= set(em['autores']), 'Emendas: todo autor citado numa cidade está na lista')
 conferir(not any(re.search(r'\d{3}\.?\d{3}\.?\d{3}-?\d{2}', n) for c in cidades.values() for x in c.values() for n, _ in x['para']), 'Emendas: nenhum CPF nos nomes')
 
-# A página mostra as comparações com outras fontes oficiais. Sem os relatórios do Tesouro, fica a última
+# A página mostra quando foi a conferência, quantos testes passaram e as comparações com outras fontes oficiais.
+# Com qualquer erro nada é escrito e a publicação para
 if not erros:
-    (RAIZ / 'site/dados/conferencia.json').write_text(json.dumps(conferencia, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    quando = datetime.now(ZoneInfo('America/Sao_Paulo')).strftime('%Y-%m-%dT%H:%M')
+    (RAIZ / 'site/dados/conferencia.json').write_text(json.dumps({'em': quando, 'testes': aprovados, 'itens': conferencia}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(f'\n{len(erros)} erro(s)')
 sys.exit(bool(erros))

@@ -1,5 +1,5 @@
 /* Abre o site: carrega os dados e liga cada parte. */
-import { dataLonga } from './util.js';
+import { dataLonga, atraso } from './util.js';
 import { $, el } from './graficos.js';
 import { buscaGlobal, menuSecoes, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
 import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia, camposDeValor } from './pagina.js';
@@ -11,10 +11,13 @@ import { transparencia, procurarEmendas } from './transparencia.js';
 try {
   const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`).catch((erro) => { if (n === 'contas' || n === 'mudancas') throw erro; console.error(erro); return {}; })));
   $('#lede').textContent = m.abertura;
-  $('#datas-capa').replaceChildren(el('span', { text: `Gastos até ${dataLonga(d.atualizado)}. Arrecadação até ${dataLonga(d.ultima_receita)}.` }), el('a', { href: '#metodo', text: 'Todas as datas' }));
+  $('#datas-capa').replaceChildren(el('span', { text: `Gastos até ${dataLonga(d.atualizado)}. Arrecadação até ${dataLonga(d.ultima_receita)}.` }), el('a', { href: '#situacao', text: 'Situação dos dados' }));
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
   por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
+  const parado = atraso(d.atualizado);
+  $('#m-atraso').hidden = !parado;
+  $('#m-atraso').textContent = parado ? `Os gastos estão parados há ${parado} dias. A fonte ou a atualização semanal pode ter falhado.` : '';
   // Se uma parte falhar, as outras continuam de pé
   const partes = { impostos: () => impostos(m), salario: calculadora, conta: () => contaPerfil(m, e), arrecadacao: () => { arrecadacao(d); peso(c); }, governos: () => governos(d), estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => { transparencia(d); procurarEmendas(e); } };
   for (const [id, fn] of Object.entries(partes)) {
