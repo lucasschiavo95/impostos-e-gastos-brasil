@@ -111,7 +111,7 @@ export function encargos(d, m) {
   const partes = Object.keys(PARTES).filter((k) => d.encargos[k]);
   $('#x-partes').replaceChildren(...partes.map((k) => {
     const lista = el('ul', { class: 'barras' });
-    barras(lista, d.encargos[k].map(([cod, nome, autorizado, pago]) => ({ nome: m.nomes_acoes[cod]?.nome ?? frase(nome), valor: `${pago < 0.5 ? 'zero' : curto(pago)} de ${curto(autorizado)}`, cheia: pago, oca: autorizado, dica: frase(nome) })));
+    barras(lista, d.encargos[k].map(([cod, nome, autorizado, pago]) => ({ nome: m?.nomes_acoes[cod]?.nome ?? frase(nome), valor: `${pago < 0.5 ? 'zero' : curto(pago)} de ${curto(autorizado)}`, cheia: pago, oca: autorizado, dica: frase(nome) })));
     return el('details', {}, el('summary', {}, el('span', { text: k }), el('span', { class: 'valor', text: `${curto(v(k)[3])} de ${curto(v(k)[1])}` })), el('p', { class: 'nota', text: PARTES[k] }), lista);
   }));
 }
@@ -121,7 +121,6 @@ const aliquota = (v) => `${String(v).replace('.', ',')}%`;
 export function estados(d, e) {
   const geral = (u, i) => u.icms[i] + (u.fundo ?? 0);
   const l = Object.entries(e.ufs).map(([sigla, u]) => { const [icms, ipva, , pop] = d.estados.uf[sigla]; return { ...u, sigla, icmsMi: icms, ipvaMi: ipva, hab: (icms + ipva) / pop * 1e6 }; }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  por('mes-uf', dataLonga(d.estados.mes));
   $('#u-conferido').textContent = dataLonga(e.conferido_em);
   por('d-estados', dataLonga(e.conferido_em));
   const semLer = l.filter((u) => u.trecho);

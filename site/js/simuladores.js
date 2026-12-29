@@ -38,9 +38,9 @@ const aliquotaCbs = (t) => (t === 'zero' ? 0 : parseFloat(String(t).replace(',',
 export function contaPerfil(m, e) {
   const ufs = Object.entries(e.ufs ?? {}).map(([sigla, u]) => ({ ...u, sigla })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const nomes = ufs.map((u) => u.nome);
-  opcoes($('#p-uf'), [['', 'Escolha o estado'], ...ufs.map((u) => [u.sigla, u.nome])], '');
+  opcoes($('#p-uf'), [['', ufs.length ? 'Escolha o estado' : 'A lista não carregou'], ...ufs.map((u) => [u.sigla, u.nome])], '');
   const faixas = (m.cbs_faixas?.linhas ?? []).filter(([n]) => !n.includes('na base'));
-  if (faixas.length) opcoes($('#p-cbs'), faixas.map(([n, a], i) => [String(i), rotuloFaixa(n, a)]), String(faixas.length - 1));
+  opcoes($('#p-cbs'), faixas.length ? faixas.map(([n, a], i) => [String(i), rotuloFaixa(n, a)]) : [['', 'A lista não carregou']], String(faixas.length - 1));
   const contaUrl = lerConsulta('conta'), depUrl = lerConsulta('cdep'), ufUrl = lerConsulta('uf'), carroUrl = lerConsulta('carro'), comprasUrl = lerConsulta('compras'), cbsUrl = lerConsulta('cbs');
   if (contaUrl) $('#p-salario').value = contaUrl;
   if (depUrl && [...$('#p-dep').options].some((o) => o.value === depUrl)) $('#p-dep').value = depUrl;
@@ -51,10 +51,10 @@ export function contaPerfil(m, e) {
   const gravar = () => gravarConsulta({
     conta: $('#p-salario').value.trim() || null,
     cdep: $('#p-dep').value === '0' ? null : $('#p-dep').value,
-    uf: $('#p-uf').value || null,
+    uf: $('#p-uf').value || (ufs.length ? null : ufUrl), // lista que não carregou não apaga a escolha do link
     carro: $('#p-carro').value.trim() || null,
     compras: $('#p-compras').value.trim() || null,
-    cbs: $('#p-cbs').value === String(Math.max(0, faixas.length - 1)) ? null : $('#p-cbs').value,
+    cbs: !faixas.length ? cbsUrl : $('#p-cbs').value === String(faixas.length - 1) ? null : $('#p-cbs').value,
   });
   const lerCampo = (id) => { const t = $(id).value.trim(); return t ? lerReais(t) : 0; };
   const valido = (v) => v != null && v >= 0 && v < 1e8;
@@ -92,7 +92,7 @@ export function contaPerfil(m, e) {
     const perfil = { salario, estado, carro, compras };
     const lista = mudancasDoPerfil(m.mudancas ?? [], perfil, nomes);
     $('#p-perfil-vazio').hidden = lista.length > 0 || !(salario || estado || carro || compras);
-    $('#p-perfil-vazio').textContent = lista.length ? '' : (salario || estado || carro || compras) ? 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.' : 'Preencha o salário, o estado, o carro ou as compras para ver as mudanças.';
+    $('#p-perfil-vazio').textContent = lista.length ? '' : !m.mudancas ? 'A lista de mudanças de 2027 não carregou.' : (salario || estado || carro || compras) ? 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.' : 'Preencha o salário, o estado, o carro ou as compras para ver as mudanças.';
     $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.`)));
     $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
       const busca = $('#f-busca');

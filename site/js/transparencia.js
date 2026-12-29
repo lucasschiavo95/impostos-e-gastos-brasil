@@ -22,7 +22,7 @@ export function transparencia(d) {
 
   const naUF = d.emendas_uf, semEstado = ['MÚLTIPLO', 'SEM INFORMAÇÃO'], somaUF = soma(Object.values(naUF).map((v) => v[0]));
   const vago = soma(semEstado.map((k) => naUF[k]?.[0] ?? 0));
-  $('#e-ano').textContent = ult.ano;
+  $('#e-ano').textContent = `de ${ult.ano}`;
   $('#e-leitura').textContent = `Em ${pct(vago / somaUF * 100, 0)} do valor de ${ult.ano}, a base não aponta um estado só: a verba aparece como "múltiplo" ou "sem informação".`;
   const area = Object.entries(d.emendas_area), totArea = soma(area.map(([, v]) => v[0]));
   barras($('#e-areas'), area.slice(0, 8).map(([nome, v]) => ({ nome: NOME_AREA[nome] ?? nome, valor: `${curto(v[0])} · ${pct(v[0] / totArea * 100, 0)}`, cheia: v[1], oca: v[0], dica: `Pago: ${reais(v[1])}` })));
@@ -44,7 +44,7 @@ export function procurarEmendas(e) {
   const lista = (no, titulo, itens) => { const ul = el('ul', { class: 'barras' }); no.append(el('h4', { text: titulo }), ul); barras(ul, itens.map(([nome, v]) => ({ nome, valor: mil(v), cheia: v }))); };
   const saidaC = $('#q-cidade-saida'), saidaA = $('#q-autor-saida');
   const ufs = Object.entries(e.ufs ?? {}).sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
-  $('#q-uf').replaceChildren(vazio('Escolha o estado'), ...ufs.map(([k, u]) => new Option(u.nome, k)));
+  $('#q-uf').replaceChildren(vazio(ufs.length ? 'Escolha o estado' : 'A lista não carregou'), ...ufs.map(([k, u]) => new Option(u.nome, k)));
 
   const mostrarCidade = async (uf, nome) => {
     const [cidades, em] = await Promise.all([trazer(`dados/cidades/${uf}.json`), trazer('dados/emendas.json')]);
