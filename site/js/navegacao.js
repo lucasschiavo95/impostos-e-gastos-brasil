@@ -100,17 +100,11 @@ export function buscaGlobal(d, m, e) {
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
 }
 
-const compacto = () => matchMedia('(max-width: 1099px)').matches;
+const compacto = () => matchMedia('(max-width: 767px)').matches;
 
 export function menuSecoes() {
   const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), painel = $('.topo-dentro');
   if (!botao || !nav || !buscaBtn || !painel) return;
-  const grupos = [...nav.querySelectorAll('.nav-grupo')];
-  const fecharGrupos = (exceto) => grupos.forEach((g) => {
-    if (g === exceto) return;
-    g.classList.remove('aberto');
-    g.querySelector('.nav-grupo-btn').setAttribute('aria-expanded', 'false');
-  });
   const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); };
   const fecharBusca = () => {
     if (!compacto()) return;
@@ -119,19 +113,10 @@ export function menuSecoes() {
     $('#g-resultados').hidden = true;
   };
   const ajustar = () => {
-    const estreito = compacto();
-    grupos.forEach((g) => {
-      const b = g.querySelector('.nav-grupo-btn');
-      b.tabIndex = estreito ? -1 : 0;
-      if (estreito) { g.classList.add('aberto'); b.setAttribute('aria-expanded', 'true'); }
-      else if (!g.classList.contains('aberto')) b.setAttribute('aria-expanded', 'false');
-    });
-    if (!estreito) {
-      painel.classList.remove('busca-aberta');
-      buscaBtn.setAttribute('aria-expanded', 'false');
-      fecharMenu();
-      fecharGrupos();
-    }
+    if (compacto()) return;
+    painel.classList.remove('busca-aberta');
+    buscaBtn.setAttribute('aria-expanded', 'false');
+    fecharMenu();
   };
   botao.addEventListener('click', () => {
     fecharBusca();
@@ -145,38 +130,18 @@ export function menuSecoes() {
     buscaBtn.setAttribute('aria-expanded', String(aberto));
     if (aberto) $('#g-busca').focus();
   });
-  grupos.forEach((g) => {
-    const b = g.querySelector('.nav-grupo-btn');
-    b.addEventListener('click', () => {
-      if (compacto()) return;
-      const aberto = !g.classList.contains('aberto');
-      fecharGrupos(g);
-      g.classList.toggle('aberto', aberto);
-      b.setAttribute('aria-expanded', String(aberto));
-    });
-    b.addEventListener('keydown', (ev) => {
-      if (compacto() || (ev.key !== 'ArrowDown' && ev.key !== 'Enter' && ev.key !== ' ')) return;
-      if (ev.key === 'ArrowDown') {
-        ev.preventDefault();
-        fecharGrupos(g);
-        g.classList.add('aberto');
-        b.setAttribute('aria-expanded', 'true');
-        g.querySelector('.nav-sub a')?.focus();
-      }
-    });
-  });
-  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) { fecharMenu(); fecharGrupos(); } });
+  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
+  $('#atalhos-grupo')?.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
   addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
-    const grupo = grupos.find((g) => g.classList.contains('aberto') && !compacto());
-    if (grupo) { fecharGrupos(); grupo.querySelector('.nav-grupo-btn').focus(); return; }
     if (painel.classList.contains('busca-aberta')) { fecharBusca(); buscaBtn.focus(); return; }
     fecharMenu();
   });
   document.addEventListener('click', (ev) => {
-    if (!ev.target.closest('.topo')) { fecharMenu(); fecharGrupos(); fecharBusca(); }
+    if (!ev.target.closest('.topo')) { fecharMenu(); fecharBusca(); }
   });
-  matchMedia('(max-width: 1099px)').addEventListener('change', ajustar);
+  addEventListener('scroll', () => { if (nav.classList.contains('aberto')) fecharMenu(); }, { passive: true });
+  matchMedia('(max-width: 767px)').addEventListener('change', ajustar);
   ajustar();
 }
 
@@ -198,22 +163,55 @@ export function ajustarRolagem() {
   return irAoHash;
 }
 
+const PARTES = [
+  { menu: '#impostos', ids: ['impostos'] },
+  { menu: '#salario', ids: ['salario', 'conta'], atalhos: [['#salario', 'Seu salário'], ['#conta', 'Sua conta']] },
+  { menu: '#arrecadacao', ids: ['arrecadacao', 'estados'], atalhos: [['#arrecadacao', 'Quanto arrecada'], ['#estados', 'Estados']] },
+  { menu: '#gastos', ids: ['governos', 'gastos', 'poderes', 'divida', 'cortes'], atalhos: [['#governos', 'Governos'], ['#gastos', 'Para onde vai o dinheiro'], ['#poderes', 'Poderes públicos'], ['#divida', 'Dívida'], ['#cortes', 'Cortes']] },
+  { menu: '#transparencia', ids: ['transparencia'] },
+  { menu: '#metodo', ids: ['metodo'] },
+];
+
 export function acompanharSecao() {
   const links = [...document.querySelectorAll('#menu-secoes a')];
-  const secoes = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const atalhos = $('#atalhos-grupo');
+  const secoes = PARTES.flatMap((p) => p.ids.map((id) => document.getElementById(id)).filter(Boolean))
+    .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  let parteVista = null, secaoVista = null;
   const marcar = () => {
     const atual = secoes.filter((s) => s.getBoundingClientRect().top < $('.topo').offsetHeight + 24).at(-1);
+    const parte = PARTES.find((p) => atual && p.ids.includes(atual.id));
     links.forEach((a) => {
-      if (atual != null && a.getAttribute('href') === `#${atual.id}`) a.setAttribute('aria-current', 'true');
+      if (parte && a.getAttribute('href') === parte.menu) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    document.querySelectorAll('.nav-grupo').forEach((g) => {
-      const b = g.querySelector('.nav-grupo-btn');
-      if (atual != null && g.querySelector(`a[href="#${atual.id}"]`)) b.setAttribute('aria-current', 'true');
-      else b.removeAttribute('aria-current');
+    if (!atalhos) return;
+    if (parte?.atalhos !== parteVista) {
+      parteVista = parte?.atalhos || null;
+      if (!parteVista) { atalhos.hidden = true; atalhos.replaceChildren(); }
+      else {
+        atalhos.hidden = false;
+        atalhos.replaceChildren(...parteVista.map(([href, nome]) => el('a', { href, text: nome })));
+      }
+      $('.topo-dentro')?.classList.toggle('com-atalhos', Boolean(parteVista));
+    }
+    if (!parteVista || !atual) return;
+    atalhos.querySelectorAll('a').forEach((a) => {
+      if (a.getAttribute('href') === `#${atual.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
+    if (atual?.id !== secaoVista) {
+      secaoVista = atual?.id || null;
+      const atualA = atalhos.querySelector('a[aria-current="true"]');
+      if (atualA) {
+        const esq = atualA.offsetLeft, dir = esq + atualA.offsetWidth;
+        if (esq < atalhos.scrollLeft) atalhos.scrollLeft = esq;
+        else if (dir > atalhos.scrollLeft + atalhos.clientWidth) atalhos.scrollLeft = dir - atalhos.clientWidth;
+      }
+    }
   };
   addEventListener('scroll', marcar, { passive: true });
+  addEventListener('hashchange', () => requestAnimationFrame(marcar));
   marcar();
 }
 
