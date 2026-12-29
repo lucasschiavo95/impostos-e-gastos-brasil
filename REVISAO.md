@@ -133,8 +133,8 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### LCI, LCA e outros investimentos isentos (2027)
 
 - **O site diz:** isento → 5% do rendimento
-- **Explicação:** Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos e já pagos pelo investidor até 31 de dezembro de 2026 continuam isentos.
-- **Quando:** Títulos emitidos ou pagos a partir de 1º de janeiro de 2027
+- **Explicação:** Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Continuam isentos os títulos emitidos e também integralizados, ou seja, pagos pelo investidor, até 31 de dezembro de 2026. É preciso cumprir as duas condições.
+- **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
@@ -175,11 +175,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Limite do MEI (2027)
 
 - **O site diz:** R$ 81 mil → R$ 110 mil por ano
-- **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.
+- **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil.
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
+- **Fonte:** [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>); [LC 238/2026, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Limite%20do%20MEI%20%282027%29&mudanca=Limite%20do%20MEI%20%282027%29)
 
 ### Mensalidade do MEI (2027)
@@ -459,7 +459,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Aluguel de quem tem quatro imóveis ou mais (2027)
 
 - **O site diz:** só imposto de renda → mais até 3,12% de CBS
-- **Explicação:** Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar quem, no próprio ano de 2027, superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.
+- **Explicação:** Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar, no próprio ano de 2027, quem alugar quatro imóveis ou mais e superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar; conta deste site
@@ -468,8 +468,8 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 ### CIDE-Digital, sobre as big techs (2027)
 
-- **O site diz:** 5% da receita no Brasil
-- **Explicação:** Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.
+- **O site diz:** 5% da receita de certos serviços digitais
+- **Explicação:** Incide sobre três atividades com usuários no Brasil: publicidade digital, intermediação entre usuários (como marketplaces, lojas de aplicativos e redes sociais) e venda de dados. Na intermediação, conta só a comissão da plataforma. Paga quem faturou no ano anterior, somando as empresas do grupo, pelo menos 750 milhões de euros no mundo e R$ 100 milhões com esses serviços no Brasil. Ficam de fora, entre outros, serviços financeiros, telecomunicações, publicidade em sites jornalísticos e a venda de produtos próprios e de conteúdo próprio ou licenciado.
 - **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido

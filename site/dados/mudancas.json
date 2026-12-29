@@ -142,8 +142,8 @@
    "titulo": "LCI, LCA e outros investimentos isentos",
    "antes": "isento",
    "depois": "5% do rendimento",
-   "texto": "Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos e já pagos pelo investidor até 31 de dezembro de 2026 continuam isentos.",
-   "quando": "Títulos emitidos ou pagos a partir de 1º de janeiro de 2027",
+   "texto": "Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Continuam isentos os títulos emitidos e também integralizados, ou seja, pagos pelo investidor, até 31 de dezembro de 2026. É preciso cumprir as duas condições.",
+   "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
@@ -250,12 +250,18 @@
    "titulo": "Limite do MEI",
    "antes": "R$ 81 mil",
    "depois": "R$ 110 mil por ano",
-   "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.",
+   "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "LC 238/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei",
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "LC 238/2026, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -598,7 +604,7 @@
    "titulo": "Aluguel de quem tem quatro imóveis ou mais",
    "antes": "só imposto de renda",
    "depois": "mais até 3,12% de CBS",
-   "texto": "Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar quem, no próprio ano de 2027, superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.",
+   "texto": "Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar, no próprio ano de 2027, quem alugar quatro imóveis ou mais e superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.",
    "quando": "1º de março de 2027",
    "inicio": "2027-03-01",
    "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
@@ -659,8 +665,8 @@
     "empresas"
    ],
    "titulo": "CIDE-Digital, sobre as big techs",
-   "depois": "5% da receita no Brasil",
-   "texto": "Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.",
+   "depois": "5% da receita de certos serviços digitais",
+   "texto": "Incide sobre três atividades com usuários no Brasil: publicidade digital, intermediação entre usuários (como marketplaces, lojas de aplicativos e redes sociais) e venda de dados. Na intermediação, conta só a comissão da plataforma. Paga quem faturou no ano anterior, somando as empresas do grupo, pelo menos 750 milhões de euros no mundo e R$ 100 milhões com esses serviços no Brasil. Ficam de fora, entre outros, serviços financeiros, telecomunicações, publicidade em sites jornalísticos e a venda de produtos próprios e de conteúdo próprio ou licenciado.",
    "quando": "1º de abril de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
@@ -1494,11 +1500,11 @@
     "12%"
    ],
    [
-    "Cachaça e rum de cana",
+    "Cachaça e outras aguardentes de cana, exceto de melaço",
     "20%"
    ],
    [
-    "Uísque, gin, vodca e outras bebidas destiladas",
+    "Uísque, gin, vodca, rum de melaço e outras bebidas destiladas",
     "24%"
    ],
    [
@@ -1636,6 +1642,16 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "Aluguel, MEI, LCI e CIDE-Digital",
+   "Uma releitura das leis achou condições que faltavam. No aluguel, quem passa a pagar no próprio ano também precisa ter quatro imóveis ou mais alugados. No MEI, faltavam o limite proporcional de quem abre em 2027 e o salário permitido aos empregados. Na LCI e na LCA, a data dizia \"emitidos ou pagos\", e a lei exige as duas coisas. Na CIDE-Digital, faltavam as atividades atingidas, a soma do grupo econômico e as exceções."
+  ],
+  [
+   "29/12/2026",
+   "Aguardente de melaço no Imposto Seletivo",
+   "Os 20% valem para a cachaça e outras aguardentes de cana, mas não para as feitas de melaço, que pagam 24%."
+  ],
   [
    "29/12/2026",
    "Imposto Seletivo dos carros e da cachaça",
