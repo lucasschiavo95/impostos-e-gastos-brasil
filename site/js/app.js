@@ -2,7 +2,7 @@ import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLong
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV, baixarImagem } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
 import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, noEstado } from './conta.js';
-import { buscaGlobal, menuCelular, acompanharSecao, voltarAoTopo, ajustarRolagem, trazer } from './navegacao.js';
+import { buscaGlobal, menuSecoes, acompanharSecao, voltarAoTopo, ajustarRolagem, trazer } from './navegacao.js';
 
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
@@ -603,7 +603,7 @@ try {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
   try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
-  menuCelular();
+  menuSecoes();
   acompanharSecao();
   voltarAoTopo();
   ajustarRolagem()();

@@ -7,11 +7,11 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 - **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
 - **Sua conta:** salário, estado, carro e compras na mesma conta, com as mudanças de 2027 que cabem nesse perfil.
 - **Governos:** média anual de gastos e de impostos federais, já com a inflação, nos anos inteiros de cada presidente.
-- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no campo do alto da página. Na primeira tela há atalhos para o salário, a conta do perfil e o ICMS e o IPVA do estado. Os gráficos podem ser baixados como imagem.
+- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no alto da página. No computador o campo fica à vista; no celular e no tablet, abre pelo botão Buscar. O menu agrupa as seções em Reforma tributária, Simuladores, Arrecadação, Gastos públicos, Transparência e Fontes. Na primeira tela há atalhos para o salário, a conta do perfil e o ICMS e o IPVA do estado. Os gráficos podem ser baixados como imagem.
 - **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
 - **Estados:** ICMS geral e IPVA de carro comum nos 27, o que muda em 2027 e quanto cada estado arrecada por habitante.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
-- **Justiça e Congresso:** quanto custam os tribunais federais, a Câmara, o Senado, o TCU, o Ministério Público e a Defensoria, desde 2019.
+- **Poderes públicos:** quanto custam os tribunais federais, a Câmara, o Senado, o TCU, o Ministério Público e a Defensoria, desde 2019.
 - **Dívida:** dívida bruta e déficit, em % do PIB, desde 2010.
 - **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
 - **Transparência:** emendas parlamentares, por tipo, área, estado, cidade e parlamentar, e a parte sigilosa do cartão corporativo.
@@ -85,6 +85,6 @@ Das planilhas do Tesouro só são baixados o ano corrente e o anterior. Os anos 
 - Verba que cai ao longo do ano nem sempre é corte: pode ser previsão refeita ou dinheiro que mudou de programa.
 - A arrecadação é a bruta, como a Receita Federal divulga. O Tesouro desconta restituições e por isso mostra cerca de 4% menos em 2025. Os arquivos do Portal da Transparência e os dados abertos por estado da Receita têm meses incompletos: não use para tributo.
 
-## Licença
+## Licença e contribuição
 
-Código sob [licença MIT](LICENSE). Dados montados pelo projeto sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br).
+Código sob [licença MIT](LICENSE). Dados montados pelo projeto sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Para avisar um erro ou propor mudança, veja [CONTRIBUTING.md](CONTRIBUTING.md).
