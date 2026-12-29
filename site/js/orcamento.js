@@ -241,7 +241,7 @@ export function cortes(d, m) {
 
   // No começo do ano quase nada mudou: só entra diferença de pelo menos R$ 1 milhão
   const mudou = (quais) => d[quais].filter((a) => (quais === 'quedas' ? a.inicial - a.atual : a.atual - a.inicial) >= 1).slice(0, 12);
-  const acoes = (quais) => { $('#c-acoes-vazio').hidden = mudou(quais).length > 0; $('#c-acoes').hidden = !mudou(quais).length; tabela($('#c-acoes'), ['Programa', 'Aprovado', 'Agora', 'Diferença'], mudou(quais).map((a) => {
+  const acoes = (quais) => { $('#c-acoes-vazio').textContent = mudou(quais).length ? '' : 'Nenhum programa mudou de verba neste ano até agora.'; $('#c-acoes-vazio').hidden = mudou(quais).length > 0; $('#c-acoes').hidden = !mudou(quais).length; tabela($('#c-acoes'), ['Programa', 'Aprovado', 'Agora', 'Diferença'], mudou(quais).map((a) => {
     const n = m.nomes_acoes[a.cod];
     const nome = el('span', { title: frase(a.nome) }, n?.nome ?? frase(a.nome), n?.obrigatoria ? el('span', { class: 'etiqueta', text: 'obrigatória' }) : null, el('br'), el('span', { class: 'nota', text: nomeOrgao(a.orgao) }));
     return [nome, a.inicial ? curto(a.inicial) : 'não existia', curto(a.atual), seta(a.atual - a.inicial, curto(Math.abs(a.atual - a.inicial)))];

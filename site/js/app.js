@@ -36,7 +36,7 @@ try {
   requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(scrollY - y) < 2) irAoHash(); }));
 } catch (e) {
   console.error(e);
-  $('#lede').textContent = 'Não foi possível carregar os dados. Recarregue a página em alguns instantes.';
+  $('#falha-dados').textContent = 'Os gráficos e os simuladores não carregaram. Recarregue a página em alguns instantes.';
   $('#falha-dados').hidden = false;
   document.querySelectorAll('.grafico').forEach((n) => n.replaceChildren(el('p', { class: 'erro', text: 'O gráfico não carregou.' })));
   document.querySelectorAll('.secao .sub').forEach((n) => { n.textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; });

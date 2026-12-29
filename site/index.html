@@ -45,16 +45,16 @@
     <p class="proposta">Veja quanto você paga, o que sobe ou desce em 2027 e como o governo federal gasta. Cada número traz a fonte.</p>
     <p class="atalhos"><a class="atalho-entrada" href="#salario">Ver o imposto do salário</a><a class="atalho-entrada" href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
     <p class="nota aviso-capa">Conteúdo informativo, não é consultoria tributária. Projeto independente, sem vínculo com o governo.</p>
-    <p class="nota" id="datas-capa"></p>
-    <p class="erro" id="falha-dados" hidden>Não foi possível carregar os dados. Recarregue a página em alguns instantes.</p>
-    <p class="lede" id="lede">Carregando os dados…</p>
+    <p class="nota" id="datas-capa"><span>Gastos até 25 de dezembro de 2026. Arrecadação até novembro de 2026.</span><a href="#metodo">Todas as datas</a></p>
+    <p class="erro" id="falha-dados" role="alert" hidden></p>
+    <p class="lede" id="lede">Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.</p>
     <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
     <div class="placar">
-      <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"></ul></div>
-      <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"></ul></div>
+      <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"><li><span>CBS sobre o consumo</span><b>10,4%</b></li><li><span>Rendimento de LCI e LCA</span><b>0 → 5%</b></li><li><span>ICMS da gasolina, por litro</span><b>+ R$ 0,07</b></li><li><span>ICMS do diesel, por litro</span><b>+ R$ 0,13</b></li><li><span>ICMS do botijão de 13 kg</span><b>+ R$ 0,91</b></li><li><span>INSS do MEI, por mês</span><b>+ R$ 6,10</b></li><li><span>CBS na passagem aérea</span><b>0 → 10,4%</b></li><li><span>Importação de elétrico desmontado</span><b>14 → 35%</b></li><li><span>Rede para quem tem energia solar</span><b>60 → 75%</b></li><li><span>INSS da folha de 17 setores</span><b>10 → 15%</b></li><li><span>CSLL dos bancos</span><b>20 → 25%</b></li><li><span>CIDE das big techs</span><b>5%</b></li></ul></div>
+      <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>IOF dos seguros</span><b>fim</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li><li><span>Limite do MEI, por ano</span><b>81 → 110 mil</b></li></ul></div>
     </div>
-    <p class="nota">Cada mudança traz a fonte e o link para conferir. <a href="#metodo">Veja de onde vem cada número</a>. <span id="conferido"></span></p>
-    <noscript><p>Os números precisam de JavaScript, que está desligado neste navegador.</p></noscript>
+    <p class="nota">Cada mudança traz a fonte e o link para conferir. <a href="#metodo">Veja de onde vem cada número</a>. <span id="conferido">Normas conferidas em 28 de dezembro de 2026.</span></p>
+    <noscript><p>Os gráficos e os simuladores precisam de JavaScript, que está desligado neste navegador.</p></noscript>
   </div></section>
 
   <main id="conteudo" tabindex="-1">
@@ -160,16 +160,16 @@
         </div>
         <div class="painel">
           <h3 id="r-titulo"></h3><p class="nota" id="r-sub"></p>
-          <div class="grafico" id="r-grafico"><p class="nota">Carregando o gráfico…</p></div>
+          <div class="grafico" id="r-grafico"></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="r-tabela"></div></details>
-          <p class="fonte">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, relatório mensal da arrecadação, até <span class="d-receita"></span>. Royalties do petróleo não entram. Em "Outros" está o imposto sobre a exportação de petróleo, criado em 2026.</p>
+          <p class="fonte">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, relatório mensal da arrecadação, até <span class="d-receita">novembro de 2026</span>. Royalties do petróleo não entram. Em "Outros" está o imposto sobre a exportação de petróleo, criado em 2026.</p>
         </div>
       </div>
       <div class="dupla">
         <div class="painel">
           <h3>O Brasil paga muito imposto?</h3>
           <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
-          <div class="grafico" id="p-carga"><p class="nota">Carregando o gráfico…</p></div><ul class="legenda" id="p-legenda"></ul>
+          <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
           <p id="p-leitura"></p>
           <h4>De onde vem</h4>
           <ul class="barras" id="p-bases"></ul>
@@ -189,7 +189,7 @@
     <section id="governos" class="secao">
       <nav class="nesta-parte" aria-label="Partes de gastos públicos, governos"><a href="#governos">Governos</a><a href="#gastos">Para onde vai o dinheiro</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Gastos e impostos em cada governo</h2>
-      <p class="sub">Média por ano dos anos inteiros, em reais de <span class="mes-ipca"></span>. Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</p>
+      <p class="sub">Média por ano dos anos inteiros, em reais de <span class="mes-ipca">novembro de 2026</span>. Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</p>
       <div class="painel">
         <h3>Gasto médio por ano</h3>
         <ul class="barras" id="v-governos-gasto"></ul>
@@ -199,7 +199,7 @@
         <p class="leitura" id="v-governos-leitura"></p>
         <div class="rolar" id="v-governos-tabela"></div>
         <p class="nota">O gasto é o que o Poder Executivo federal pagou, sem a amortização da dívida e sem a reserva de contingência. A arrecadação federal começa em 2019 nesta base. 2016 fica de fora da média porque Dilma Rousseff e Michel Temer governaram no mesmo ano. 2026 ainda não fechou e também fica de fora. Os anos de Dilma antes de 2014 não estão no site.</p>
-        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a>, gastos até <span class="d-orcamento"></span>; <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, arrecadação até <span class="d-receita"></span>; inflação pelo <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA do IBGE</a>, até <span class="mes-ipca"></span>.</p>
+        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a>, gastos até <span class="d-orcamento">25 de dezembro de 2026</span>; <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, arrecadação até <span class="d-receita">novembro de 2026</span>; inflação pelo <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA do IBGE</a>, até <span class="mes-ipca">novembro de 2026</span>.</p>
       </div>
     </section>
 
@@ -226,7 +226,7 @@
         </div>
         <div class="rolar"><table class="estados" id="u-tabela"></table></div>
         <p class="nota">O ICMS é a alíquota geral, para produtos sem regra própria. Comida, remédio, energia e bebida costumam ter outra, e combustível paga um valor fixo por litro, igual no país todo. O IPVA é o de carro de passeio comum; moto, caminhão, táxi e elétrico têm regras à parte. "R$ por pessoa" soma ICMS e IPVA e divide pela população; 25% do ICMS e metade do IPVA vão para as prefeituras.</p>
-        <p class="fonte">Alíquotas conferidas à mão em <span id="u-conferido"></span>, na fonte de cada estado. Arrecadação: Tesouro Nacional, <a href="https://siconfi.tesouro.gov.br/">Siconfi</a>, relatório fiscal dos estados, 12 meses até <span class="mes-uf"></span>.</p>
+        <p class="fonte">Alíquotas conferidas à mão em <span id="u-conferido"></span>, na fonte de cada estado. Arrecadação: Tesouro Nacional, <a href="https://siconfi.tesouro.gov.br/">Siconfi</a>, relatório fiscal dos estados, 12 meses até <span class="mes-uf">outubro de 2026</span>.</p>
       </div>
     </section>
 
@@ -246,18 +246,18 @@
         </div>
         <div class="painel">
           <h3 id="g-titulo"></h3><p class="nota" id="g-sub"></p>
-          <div class="grafico" id="g-grafico"><p class="nota">Carregando o gráfico…</p></div>
+          <div class="grafico" id="g-grafico"></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="g-tabela"></div></details>
           <p class="nota">A amortização fica de fora porque, na maior parte, é dívida antiga trocada por dívida nova: não é dinheiro novo saindo. Os juros entram.</p>
-          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento">25 de dezembro de 2026</span>.</p>
         </div>
       </div>
       <div class="painel">
-        <h3>Empréstimos, subsídios e sentenças em <span class="ano-atual"></span></h3>
+        <h3>Empréstimos, subsídios e sentenças em <span class="ano-atual">2026</span></h3>
         <p class="nota">O orçamento junta tudo isso sob o nome "encargos especiais". Aqui está aberto. Toque numa linha para ver os maiores itens. A cor cheia é o que já foi pago; a clara, o autorizado.</p>
         <p id="x-leitura"></p>
         <div class="partes" id="x-partes"></div>
-        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento"></span>; sentenças pagas, <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
+        <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento">25 de dezembro de 2026</span>; sentenças pagas, <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a>; repasse das sentenças aos tribunais, <a href="https://www.gov.br/transportes/pt-br/assuntos/orcamento-e-gestao/copy_of_relatorios-orcamentarios/relatorios-orcamentarios-2026/LEIN15.321DE31DEDEZEMBRODE2025.pdf">Lei 15.321/2025</a>.</p>
       </div>
     </section>
 
@@ -274,12 +274,12 @@
         </div>
         <div class="painel">
           <h3 id="o-titulo"></h3><p class="nota" id="o-sub"></p>
-          <div class="grafico" id="o-grafico"><p class="nota">Carregando o gráfico…</p></div>
+          <div class="grafico" id="o-grafico"></div>
           <h4 id="o-tipos-titulo"></h4>
           <ul class="barras" id="o-tipos"></ul>
           <details><summary>Ver em tabela</summary><div class="rolar" id="o-tabela"></div></details>
           <p class="nota">Não entra a contribuição que cada órgão paga à previdência dos servidores: esse dinheiro sai de um bolso do governo para outro, e as aposentadorias já estão contadas. O fundo das campanhas eleitorais fica no orçamento da Presidência; o fundo partidário está na Justiça Eleitoral.</p>
-          <p class="fonte">Fonte: <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional, despesas pagas pela União</a>, até <span class="mes-poderes"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional, despesas pagas pela União</a>, até <span class="mes-poderes">outubro de 2026</span>.</p>
         </div>
       </div>
     </section>
@@ -291,20 +291,20 @@
       <div class="dupla">
         <div class="painel">
           <h3>Tamanho da dívida</h3>
-          <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb"></span>.</p>
-          <div class="grafico" id="v-divida"><p class="nota">Carregando o gráfico…</p></div>
+          <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <div class="grafico" id="v-divida"></div>
           <p id="v-divida-leitura"></p>
         </div>
         <div class="painel">
           <h3>Quanto faltou no ano</h3>
-          <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb"></span>.</p>
-          <div class="grafico" id="v-deficit"><p class="nota">Carregando o gráfico…</p></div>
+          <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <div class="grafico" id="v-deficit"></div>
           <p id="v-deficit-leitura"></p>
         </div>
       </div>
       <div class="painel">
         <details><summary>Ver em tabela</summary><div class="rolar" id="v-tabela"></div><p class="nota">Em porcentagem do PIB. Resultado negativo quer dizer que faltou dinheiro.</p></details>
-        <p class="fonte">Fonte: <a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central, estatísticas fiscais</a> (séries 13762, 5793, 5760 e 5727), até <span class="mes-bcb"></span>.</p>
+        <p class="fonte">Fonte: <a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central, estatísticas fiscais</a> (séries 13762, 5793, 5760 e 5727), até <span class="mes-bcb">outubro de 2026</span>.</p>
       </div>
     </section>
 
@@ -314,7 +314,7 @@
       <p class="sub" id="c-intro"></p>
       <div class="cartoes" id="c-cartoes"></div>
       <div class="painel">
-        <h3>Ministérios em <span class="ano-atual"></span>: verba aprovada e verba de agora</h3>
+        <h3>Ministérios em <span class="ano-atual">2026</span>: verba aprovada e verba de agora</h3>
         <p class="nota">Compara o orçamento aprovado no começo do ano com o que vale hoje, sem contar a dívida e a reserva de contingência. <span class="so-largo">A última coluna compara o valor aprovado com o do ano anterior, já descontada a inflação.</span></p>
         <p class="nota so-celular">No celular a tabela mostra o valor de agora e a mudança no ano. O valor aprovado e a comparação com o ano anterior ficam no arquivo CSV.</p>
         <div class="controles">
@@ -332,9 +332,9 @@
         <h3>Programas que mais perderam e mais ganharam</h3>
         <fieldset class="grupo" id="c-acoes-f"><legend class="so-leitor">Mostrar</legend></fieldset>
         <div class="rolar"><table id="c-acoes"></table></div>
-        <p id="c-acoes-vazio" hidden>Nenhum programa mudou de verba neste ano até agora.</p>
+        <p id="c-acoes-vazio" hidden></p>
         <p class="nota">Nem toda queda é corte. Em despesas obrigatórias, como aposentadorias, o valor muda porque a previsão foi refeita. Às vezes o dinheiro também passa de um programa para outro.</p>
-        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, orçamento até <span class="d-orcamento"></span>.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, orçamento até <span class="d-orcamento">25 de dezembro de 2026</span>.</p>
       </div>
       <div id="orcamento-2027"></div>
     </section>
@@ -360,24 +360,24 @@
           </div>
         </div>
         <p class="nota">Valores da época, pelo ano da emenda. Dinheiro que entra no caixa do estado aparece como "Governo do estado", mesmo quando é gasto numa cidade. Cada parlamentar tem quase a mesma cota por ano, então valor maior não quer dizer mais trabalho; quem assumiu ou saiu no meio do mandato tem menos. Nas emendas de comissão, a planilha não traz o nome de quem fez o pedido. Os nomes vêm sem acento da base.</p>
-        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas por favorecido, até <span class="d-orcamento"></span>. Pessoas físicas aparecem somadas, sem nome.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas por favorecido, até <span class="d-orcamento">25 de dezembro de 2026</span>. Pessoas físicas aparecem somadas, sem nome.</p>
       </div>
       <div class="dupla">
         <div class="painel">
           <h3>Emendas parlamentares</h3>
-          <p class="nota">Verba que deputados e senadores escolhem onde aplicar. Valor reservado (empenhado) por ano, em bilhões de reais de <span class="mes-ipca"></span>.</p>
-          <div class="grafico" id="t-emendas"><p class="nota">Carregando o gráfico…</p></div><ul class="legenda" id="t-legenda"></ul>
+          <p class="nota">Verba que deputados e senadores escolhem onde aplicar. Valor reservado (empenhado) por ano, em bilhões de reais de <span class="mes-ipca">novembro de 2026</span>.</p>
+          <div class="grafico" id="t-emendas"></div><ul class="legenda" id="t-legenda"></ul>
           <p id="t-emendas-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
-          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento">25 de dezembro de 2026</span>.</p>
         </div>
         <div class="painel" id="cartao">
           <h3>Cartão corporativo: quanto é sigiloso</h3>
           <p class="nota">Parte do gasto no cartão de pagamento do governo federal em que a compra não é divulgada, por ano.</p>
-          <div class="grafico" id="t-cartao"><p class="nota">Carregando o gráfico…</p></div>
+          <div class="grafico" id="t-cartao"></div>
           <p id="t-cartao-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-cartao-tabela"></div></details>
-          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência (CGU)</a>, cartão de pagamento até <span class="d-cartao"></span>.</p>
+          <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência (CGU)</a>, cartão de pagamento até <span class="d-cartao">outubro de 2026</span>.</p>
         </div>
       </div>
       <div class="painel">
@@ -386,7 +386,7 @@
         <ul class="barras" id="e-areas"></ul>
         <p id="e-leitura"></p>
         <details><summary>Ver por estado</summary><div class="rolar" id="e-tabela"></div></details>
-        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento"></span>. O valor pago inclui restos a pagar.</p>
+        <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento">25 de dezembro de 2026</span>. O valor pago inclui restos a pagar.</p>
       </div>
       <div class="painel">
         <h3>Onde conferir você mesmo</h3>
@@ -405,7 +405,7 @@
       <div class="painel">
         <h3>Como as contas são feitas</h3>
         <ul class="links">
-          <li><b>Inflação:</b> o valor corrigido de um ano é o valor da época vezes o IPCA do último mês publicado, dividido pela média do IPCA daquele ano. Assim todos os anos ficam em reais de <span class="mes-ipca"></span>.</li>
+          <li><b>Inflação:</b> o valor corrigido de um ano é o valor da época vezes o IPCA do último mês publicado, dividido pela média do IPCA daquele ano. Assim todos os anos ficam em reais de <span class="mes-ipca">novembro de 2026</span>.</li>
           <li><b>Gastos:</b> entram as despesas do Poder Executivo federal. Justiça, Congresso e Ministério Público vêm de outra base e não se somam a esse total. A amortização da dívida fica de fora, porque na maior parte é dívida antiga trocada por nova.</li>
           <li><b>Renúncia:</b> é a estimativa oficial de quanto o governo deixa de arrecadar por desconto ou isenção. Acabar com o desconto não traria necessariamente o mesmo valor.</li>
           <li><b>Dado que falta:</b> mês ou órgão que a fonte ainda não publicou fica de fora. O ano em curso mostra só o que já saiu, e o gráfico marca esse trecho em tracejado. O site não completa o que falta com estimativa. Se um arquivo não carrega, só aquela parte avisa e o resto da página continua.</li>
@@ -417,17 +417,17 @@
           <caption class="so-leitor">Fonte, data e forma de atualização de cada assunto</caption>
           <thead><tr><th scope="col">Assunto</th><th scope="col">Fonte</th><th scope="col">Dados até</th><th scope="col">Atualização</th></tr></thead>
           <tbody>
-            <tr><th scope="row">O que muda nos impostos</th><td>leis, órgãos públicos e Agência Brasil; o link está em cada cartão</td><td data-c="Dados até"><span class="d-normas"></span></td><td data-c="Atualização">à mão</td></tr>
-            <tr><th scope="row">Conta do perfil e comparação entre governos</th><td>as mesmas bases desta página; a conta é nossa e o texto diz o que ficou de fora</td><td data-c="Dados até"><span class="d-normas"></span></td><td data-c="Atualização">acompanha as bases</td></tr>
-            <tr><th scope="row">ICMS e IPVA de cada estado</th><td>fazendas, assembleias e governos estaduais; o link aparece ao escolher o estado</td><td data-c="Dados até"><span class="d-estados"></span></td><td data-c="Atualização">à mão</td></tr>
-            <tr><th scope="row">Impostos federais arrecadados</th><td><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a></td><td data-c="Dados até"><span class="d-receita"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Gastos por área, ministérios e cortes</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Emendas</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Cartão corporativo</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-cartao"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Justiça, Congresso, Ministério Público e sentenças</th><td><a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-poderes"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Arrecadação dos estados</th><td><a href="https://siconfi.tesouro.gov.br/">Siconfi, Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-uf"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Dívida e déficit</th><td><a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central</a></td><td data-c="Dados até"><span class="mes-bcb"></span></td><td data-c="Atualização">toda semana</td></tr>
-            <tr><th scope="row">Inflação</th><td><a href="https://sidra.ibge.gov.br/tabela/1737">IBGE, IPCA</a></td><td data-c="Dados até"><span class="mes-ipca"></span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">O que muda nos impostos</th><td>leis, órgãos públicos e Agência Brasil; o link está em cada cartão</td><td data-c="Dados até"><span class="d-normas">28 de dezembro de 2026</span></td><td data-c="Atualização">à mão</td></tr>
+            <tr><th scope="row">Conta do perfil e comparação entre governos</th><td>as mesmas bases desta página; a conta é nossa e o texto diz o que ficou de fora</td><td data-c="Dados até"><span class="d-normas">28 de dezembro de 2026</span></td><td data-c="Atualização">acompanha as bases</td></tr>
+            <tr><th scope="row">ICMS e IPVA de cada estado</th><td>fazendas, assembleias e governos estaduais; o link aparece ao escolher o estado</td><td data-c="Dados até"><span class="d-estados">28 de dezembro de 2026</span></td><td data-c="Atualização">à mão</td></tr>
+            <tr><th scope="row">Impostos federais arrecadados</th><td><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a></td><td data-c="Dados até"><span class="d-receita">novembro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Gastos por área, ministérios e cortes</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento">25 de dezembro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Emendas</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-orcamento">25 de dezembro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Cartão corporativo</th><td><a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência</a></td><td data-c="Dados até"><span class="d-cartao">outubro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Justiça, Congresso, Ministério Público e sentenças</th><td><a href="https://www.tesourotransparente.gov.br/ckan/dataset/despesas-e-transferencias-totais">Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-poderes">outubro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Arrecadação dos estados</th><td><a href="https://siconfi.tesouro.gov.br/">Siconfi, Tesouro Nacional</a></td><td data-c="Dados até"><span class="mes-uf">outubro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Dívida e déficit</th><td><a href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais">Banco Central</a></td><td data-c="Dados até"><span class="mes-bcb">outubro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
+            <tr><th scope="row">Inflação</th><td><a href="https://sidra.ibge.gov.br/tabela/1737">IBGE, IPCA</a></td><td data-c="Dados até"><span class="mes-ipca">novembro de 2026</span></td><td data-c="Atualização">toda semana</td></tr>
             <tr><th scope="row">Carga tributária e descontos de imposto</th><td>relatórios do Tesouro e da Receita; o link está em cada quadro</td><td data-c="Dados até">último relatório anual</td><td data-c="Atualização">à mão</td></tr>
           </tbody>
         </table></div>
@@ -467,8 +467,8 @@
           <li><b>Carga tributária e renúncias:</b> saem uma vez por ano, em relatórios do Tesouro e da Receita, e são digitadas à mão. As renúncias são uma estimativa de quanto entraria se o desconto não existisse; acabar com ele não traria necessariamente o mesmo valor.</li>
           <li><b>Dívida e déficit:</b> séries mensais do Banco Central, no conceito usado no Brasil. O FMI calcula de outro jeito e chega a uma dívida maior.</li>
           <li><b>Calculadora:</b> segue os exemplos publicados pela Receita Federal, que são refeitos nos testes do site.</li>
-          <li><b>Inflação:</b> os gráficos ao longo do tempo estão em reais de <span class="mes-ipca"></span>. A fórmula está em "Como as contas são feitas".</li>
-          <li id="m-parcial"><b>Ano em curso:</b> <span class="ano-atual"></span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
+          <li><b>Inflação:</b> os gráficos ao longo do tempo estão em reais de <span class="mes-ipca">novembro de 2026</span>. A fórmula está em "Como as contas são feitas".</li>
+          <li id="m-parcial"><b>Ano em curso:</b> <span class="ano-atual">2026</span> vai só até a data indicada em cada fonte. Não compare com um ano inteiro sem esse cuidado.</li>
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
         </ul></details>
         <details><summary>Baixar todos os dados</summary>

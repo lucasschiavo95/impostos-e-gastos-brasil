@@ -212,6 +212,7 @@ const servidor = http.createServer((q, r) => {
       assert.match(p.url(), /ano=2026/); assert.match(p.url(), /salario=5\.000/);
       await p.fill('#s-valor', 'abc'); assert.equal(await p.locator('#s-copiar').isVisible(), false);
       await p.route('**/contas.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#falha-dados:not([hidden])');
+      assert.match(await p.innerText('#falha-dados'), /não carregaram/);
       assert.match(await p.textContent('#gastos .sub'), /não carregou/);
       assert.match(await p.textContent('#r-grafico'), /não carregou/);
     }
@@ -289,6 +290,18 @@ const servidor = http.createServer((q, r) => {
     await p.close();
     console.log('ok visitante', nome);
   }
+  // Quem lê sem JavaScript (buscadores, leitores automáticos) recebe a abertura e as datas, e nenhum aviso de falha
+  const cru = await nav.newPage({ javaScriptEnabled: false }), pronta = await nav.newPage();
+  await cru.goto(url); await pronta.goto(url); await pronta.waitForSelector('#t-cartao svg');
+  const semJs = await cru.content();
+  assert.ok(!/Não foi possível|não carregou|não carregaram|Carregando|Nenhum programa/.test(semJs), 'sem JavaScript: sem aviso de falha na página');
+  for (const id of ['#lede', '#datas-capa', '#placar-sobe', '#placar-desce']) assert.equal(await cru.textContent(id), await pronta.textContent(id), `sem JavaScript: ${id} igual ao da página pronta (rode scripts/escrever_pagina.py)`);
+  const datas = (p) => p.locator('[class^="d-"], [class^="mes-"], .ano-atual').evaluateAll((ns) => ns.map((n) => `${n.className}: ${n.textContent}`));
+  const escritas = await datas(cru);
+  assert.ok(escritas.length > 20 && escritas.every((t) => /\d{4}$/.test(t)), 'sem JavaScript: nenhuma data vazia');
+  assert.deepEqual(escritas, await datas(pronta), 'sem JavaScript: datas iguais às da página pronta');
+  await cru.close(); await pronta.close();
+  console.log('ok sem JavaScript');
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   assert.equal(await tablet.locator('#menu-btn').isVisible(), false, 'tablet: seções à vista');

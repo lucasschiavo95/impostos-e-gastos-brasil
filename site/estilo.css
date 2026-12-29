@@ -166,6 +166,8 @@ input[aria-invalid="true"] { border-color: var(--sobe); }
 .legenda li { display: flex; align-items: center; gap: .4rem; }
 .legenda i { width: 12px; height: 12px; border-radius: 3px; }
 
+.grafico:empty::before { content: "Carregando o gráfico…"; color: var(--texto-2); font-size: .9rem; }
+@media (scripting: none) { .grafico:empty::before { content: "Este gráfico precisa de JavaScript."; } }
 .grafico svg { display: block; width: 100%; overflow: visible; }
 .grafico text { font-size: 12px; fill: var(--texto-2); font-variant-numeric: tabular-nums; }
 .grafico .forte { fill: var(--texto); font-weight: 650; paint-order: stroke; stroke: var(--painel); stroke-width: 3px; }

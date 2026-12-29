@@ -32,6 +32,9 @@ jobs:
         id: bases
         if: github.event_name != 'push'
         run: scripts/baixar.sh && python3 scripts/montar_dados.py
+      - name: Escrever a abertura e as datas na página
+        if: github.event_name == 'push' || steps.bases.outcome == 'success'
+        run: python3 scripts/escrever_pagina.py
       - name: Conferir os dados
         if: github.event_name == 'push' || steps.bases.outcome == 'success'
         run: python3 scripts/testar_dados.py
@@ -44,7 +47,7 @@ jobs:
       - name: Publicar se algo mudou
         if: github.event_name != 'push'
         run: |
-          git add site/dados
+          git add site/dados site/index.html
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

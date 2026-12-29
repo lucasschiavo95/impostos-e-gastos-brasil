@@ -28,7 +28,7 @@ scripts/baixar.sh
 ```
 
 ```bash
-python3 scripts/montar_dados.py && python3 scripts/testar_dados.py
+python3 scripts/montar_dados.py && python3 scripts/escrever_pagina.py && python3 scripts/testar_dados.py
 ```
 
 ```bash
