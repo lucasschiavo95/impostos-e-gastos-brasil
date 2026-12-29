@@ -52,7 +52,13 @@ export function buscaGlobal(d, m, e) {
     irSecao('impostos');
   };
   const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); irSecao('estados'); };
-  const irMinisterio = (nome) => { irSecao('cortes'); document.dispatchEvent(new CustomEvent('mostrar-ministerio', { detail: nome })); };
+  const irMinisterio = (nome) => {
+    const mostrar = () => document.dispatchEvent(new CustomEvent('mostrar-ministerio', { detail: nome }));
+    if (location.hash === '#cortes') { irSecao('cortes'); mostrar(); return; }
+    // A seção rola primeiro; a linha do ministério entra depois, para ficar na tela
+    addEventListener('hashchange', () => requestAnimationFrame(mostrar), { once: true });
+    irSecao('cortes');
+  };
   const irAutor = async (n) => {
     const autor = $('#q-autor');
     autor.dispatchEvent(new Event('focus'));
@@ -156,10 +162,22 @@ export function ajustarRolagem() {
     aplicar();
     const id = location.hash.slice(1);
     const alvo = id && document.getElementById(id);
-    if (alvo) alvo.scrollIntoView();
+    if (!alvo) return;
+    alvo.scrollIntoView();
+    const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1');
+    if (titulo) {
+      if (!titulo.hasAttribute('tabindex')) titulo.setAttribute('tabindex', '-1');
+      titulo.focus({ preventScroll: true });
+    }
   };
   new ResizeObserver(aplicar).observe(topo);
   addEventListener('hashchange', () => requestAnimationFrame(irAoHash));
+  // O mesmo link de novo não muda o endereço, e sem isto a página não volta à seção
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="#"]');
+    const id = a?.getAttribute('href').slice(1);
+    if (id && location.hash === `#${id}`) requestAnimationFrame(irAoHash);
+  });
   aplicar();
   return irAoHash;
 }

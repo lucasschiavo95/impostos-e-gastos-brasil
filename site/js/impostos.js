@@ -1,0 +1,81 @@
+/* Lista das mudanças de impostos, CBS, calendário e boatos. */
+import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravarFiltro } from './util.js';
+import { $, el, tabela, baixarCSV } from './graficos.js';
+import { lerReais } from './ir.js';
+import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, QUEM } from './pagina.js';
+
+export function impostos(m) {
+  const filtro = lerFiltro(location.search);
+  const VISIVEIS = 9;
+  let todas = false;
+  const cartao = (x) => {
+    const [nome, classe] = SENTIDO[x.sentido];
+    return el('li', { class: 'mudanca' },
+      el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), el('h3', { text: x.titulo }),
+      el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
+      el('p', { class: 'texto', text: x.texto }),
+      el('dl', {},
+        el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
+        el('dt', { text: 'Situação' }), el('dd', {}, el('b', { class: `selo ${certeza(x)}`, text: CERTEZA[certeza(x)][0] }), ` ${x.situacao}`),
+        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)}${x.trecho ? '; a página não abriu para nós, lemos o trecho do buscador' : ''})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
+  };
+  const pintar = () => {
+    const l = filtrar(m.mudancas, filtro);
+    $('#lista').replaceChildren(...(todas ? l : l.slice(0, VISIVEIS)).map(cartao));
+    $('#contagem').textContent = l.length ? `${l.length} ${l.length === 1 ? 'mudança' : 'mudanças'}` : 'Nenhuma mudança com esses filtros. Tente outra palavra ou volte para "Tudo".';
+    $('#lista-mais').hidden = l.length <= VISIVEIS;
+    $('#lista-mais').textContent = todas ? 'Mostrar menos' : `Mostrar todas (${l.length})`;
+    gravarFiltro(filtro);
+  };
+  const mudar = (k) => (v) => { filtro[k] = v; todas = false; pintar(); };
+  botoes($('#f-ano'), [[2027, 'Em 2027'], [2026, 'Já mudou em 2026']], filtro.ano, mudar('ano'));
+  botoes($('#f-sentido'), [['tudo', 'Tudo'], ['sobe', '▲ Sobe'], ['desce', '▼ Desce'], ['aberto', '◆ Em aberto']], filtro.sentido, mudar('sentido'));
+  opcoes($('#f-quem'), [['todos', 'Todos'], ...Object.entries(QUEM)], filtro.quem);
+  $('#f-quem').addEventListener('change', (ev) => mudar('quem')(ev.target.value));
+  $('#f-busca').value = filtro.busca;
+  $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
+  $('#f-certo').checked = filtro.certo;
+  $('#f-certo').addEventListener('change', (ev) => mudar('certo')(ev.target.checked));
+  $('#lista-mais').addEventListener('click', () => { todas = !todas; pintar(); });
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0], x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
+  pintar();
+
+  const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
+    .filter((x) => x.ano === 2027 && x.placar && sentidos.includes(x.sentido))
+    .map((x) => el('li', {}, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] }))));
+  placar('#placar-sobe', GRUPOS.sobe);
+  placar('#placar-desce', GRUPOS.desce);
+  const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
+  por('d-normas', dataLonga(m.conferido_em));
+  const conta = (k) => m.mudancas.filter((x) => certeza(x) === k).length;
+  $('#m-certeza').replaceChildren(...Object.entries(CERTEZA).map(([k, [nome, oque]]) => el('li', {}, el('b', { class: `selo ${k}`, text: nome }), ` ${conta(k)} ${conta(k) === 1 ? 'mudança' : 'mudanças'}: ${oque}.`)));
+  $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
+  $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
+    el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));
+
+  const fonte = (x) => [`Fonte: `, el('a', { href: x.url, text: x.fonte }), ...(x.mais ?? []).flatMap(([t, u]) => ['; ', el('a', { href: u, text: t })]), '.'];
+  tabela($('#i-cbs'), ['O que você compra', 'CBS'], m.cbs_faixas.linhas, 'CBS por tipo de compra em 2027');
+  $('#i-cbs-fonte').replaceChildren(...fonte(m.cbs_faixas));
+  // Conta de uma compra. O IBS de 0,1% cai na mesma proporção da CBS. Quem tem desconto na base fica fora
+  const faixas = m.cbs_faixas.linhas.filter(([n]) => !n.includes('na base'));
+  opcoes($('#k-tipo'), faixas.map(([n, a], i) => [String(i), rotuloFaixa(n, a)]), String(faixas.length - 1));
+  const compra = () => {
+    const faixa = faixas[$('#k-tipo').value];
+    $('#k-tipo-nome').textContent = faixa ? `${faixa[0]} (${faixa[1]})` : '';
+    const v = lerReais($('#k-valor').value), a = parseFloat(faixa[1].replace(',', '.')) || 0;
+    const ok = v != null && v > 0 && v < 1e9;
+    $('#k-valor').setAttribute('aria-invalid', String(!ok && !!$('#k-valor').value.trim()));
+    const cbs = v * a / 100, ibs = cbs / 104;
+    $('#k-saida').textContent = !ok ? 'Digite só o valor, como 100 ou 99,90.' : a ? `${dinheiro(cbs)} de CBS e ${dinheiro(ibs)} de IBS. Na nota: ${dinheiro(v + cbs + ibs)}.` : `Nada de CBS nem de IBS. Na nota: ${dinheiro(v)}.`;
+  };
+  $('#k-valor').addEventListener('input', compra);
+  $('#k-tipo').addEventListener('change', compra);
+  compra();
+  $('#m-correcoes').replaceChildren(...m.correcoes.flatMap(([dia, t, x]) => [el('dt', { text: `${t} (${dia})` }), el('dd', { text: x })]));
+  tabela($('#i-seletivo'), ['Produto', 'Imposto Seletivo'], m.seletivo.linhas, 'Imposto Seletivo por produto em 2027');
+  $('#i-seletivo-fonte').replaceChildren(...fonte(m.seletivo));
+  $('#i-calendario').replaceChildren(...m.calendario.map(([quando, oque]) => el('li', {}, el('b', { text: quando }), el('span', { text: oque }))));
+  $('#i-boatos').replaceChildren(...m.boatos.itens.flatMap(([b, r]) => [el('dt', { text: `"${b}"` }), el('dd', { text: r })]));
+  $('#i-boatos-fonte').replaceChildren(...fonte(m.boatos));
+}

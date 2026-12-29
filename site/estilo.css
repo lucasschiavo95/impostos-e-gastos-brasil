@@ -72,6 +72,8 @@ p { margin: 0 0 .75rem; }
 .capa a { color: #bfe0fb; }
 .capa .nota { color: #c3d2de; margin: 1.25rem 0 0; }
 .capa .nota a { display: inline-flex; align-items: center; min-height: 44px; }
+#datas-capa { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin-top: .55rem; }
+.capa .erro { color: #ffd2c2; }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
 .atalhos a { color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28); border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .atalhos a:hover { background: rgb(255 255 255 / .2); }
@@ -84,7 +86,10 @@ p { margin: 0 0 .75rem; }
 .placar li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid rgb(255 255 255 / .16); }
 .placar li b { flex: none; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
-main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
+.acoes-conta { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; margin: .8rem 0 0; }
+.acoes-conta .nota { margin: 0; }
+.acoes-conta.so-celular { display: none; }
 .secao { padding: 2.75rem 0 0; }
 .sub, .nota, .fonte { color: var(--texto-2); }
 .sub { max-width: 46rem; }
@@ -223,6 +228,7 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 }
 @media (max-width: 700px) {
   .so-celular { display: block; }
+  .acoes-conta.so-celular { display: flex; }
   .so-largo { display: none; }
   .controles .campo, #estados .campo { width: 100%; }
   .controles .campo input, .controles .campo select, #estados .campo select { width: 100%; }
@@ -301,4 +307,22 @@ details > button { margin-top: .5rem; }
   .fontes tr { padding: .6rem 0; border-bottom: 1px solid var(--linha); }
   .fontes tbody th { font-weight: 600; }
   .fontes td[data-c]::before { content: attr(data-c) ": "; color: var(--texto-2); }
+}
+@media (max-width: 700px) {
+  #v-tabela table, #v-tabela tbody, #v-tabela tr, #v-tabela :is(th, td),
+  #t-tabela table, #t-tabela tbody, #t-tabela tr, #t-tabela :is(th, td) { display: block; width: auto; }
+  #v-tabela thead, #t-tabela thead { position: absolute; left: -9999px; }
+  #v-tabela tr, #t-tabela tr { padding: .65rem 0; border-bottom: 1px solid var(--linha); }
+  #v-tabela :is(th, td), #t-tabela :is(th, td) { text-align: left; white-space: normal; border: 0; padding: .12rem 0; }
+  #v-tabela tbody th, #t-tabela tbody th { font-weight: 650; color: var(--texto); }
+  #v-tabela td:nth-child(2)::before { content: "Dívida: "; color: var(--texto-2); }
+  #v-tabela td:nth-child(3)::before { content: "Antes dos juros: "; color: var(--texto-2); }
+  #v-tabela td:nth-child(4)::before { content: "Juros: "; color: var(--texto-2); }
+  #v-tabela td:nth-child(5)::before { content: "Resultado: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(2)::before { content: "Individuais: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(3)::before { content: "Pix: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(4)::before { content: "De bancada: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(5)::before { content: "De comissão: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(6)::before { content: "De relator: "; color: var(--texto-2); }
+  #t-tabela td:nth-child(7)::before { content: "Total: "; color: var(--texto-2); }
 }

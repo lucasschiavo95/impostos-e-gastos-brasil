@@ -71,3 +71,25 @@ export function escreverFiltro({ ano, sentido, quem, busca, certo }) {
   if (certo) q.set('certo', '1');
   return q.size ? `?${q}` : '';
 }
+// Grava os filtros da lista sem apagar a conta dos simuladores, e na ordem de sempre
+export function gravarFiltro(filtro) {
+  const resto = new URLSearchParams(location.search);
+  for (const k of ['ano', 'direcao', 'quem', 'busca', 'certo']) resto.delete(k);
+  const q = new URLSearchParams(escreverFiltro(filtro).replace(/^\?/, ''));
+  for (const [k, v] of resto) q.set(k, v);
+  const busca = q.toString();
+  try { history.replaceState(null, '', location.pathname + (busca ? `?${busca}` : '') + location.hash); } catch { /* página incorporada em outra: o endereço não muda */ }
+}
+// Troca só as chaves pedidas e mantém o resto do endereço, inclusive a conta dos simuladores
+export function gravarConsulta(pares) {
+  const q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(pares)) {
+    if (v == null || v === '') q.delete(k);
+    else q.set(k, String(v));
+  }
+  const busca = q.toString();
+  try { history.replaceState(null, '', location.pathname + (busca ? `?${busca}` : '') + location.hash); } catch { /* página incorporada em outra: o endereço não muda */ }
+}
+export function lerConsulta(chave) {
+  return new URLSearchParams(location.search).get(chave);
+}

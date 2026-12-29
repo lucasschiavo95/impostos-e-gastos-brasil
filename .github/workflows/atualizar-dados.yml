@@ -23,20 +23,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      # Site do governo fora do ar não reprova mudança de código: nesse caso o teste usa os dados já salvos.
-      # Na atualização semanal a falha continua valendo, e nada é publicado.
+      # Mudança de código publica os dados já salvos no repositório, para o site e o código mostrarem o mesmo número.
+      # A atualização semanal baixa as bases, confere e grava o que mudou. Se a fonte falhar, nada é publicado.
       - name: Baixar e montar os dados
         id: bases
-        continue-on-error: ${{ github.event_name == 'push' }}
+        if: github.event_name != 'push'
         run: scripts/baixar.sh && python3 scripts/montar_dados.py
       - name: Conferir os dados
-        if: steps.bases.outcome == 'success'
+        if: github.event_name == 'push' || steps.bases.outcome == 'success'
         run: python3 scripts/testar_dados.py
-      - name: Voltar aos dados salvos
-        if: steps.bases.outcome == 'failure'
-        run: |
-          git checkout -- site/dados
-          echo "::warning::Alguma fonte do governo não respondeu. Os dados não foram conferidos nesta rodada, só o site."
       - name: Testar o site
         working-directory: testes
         run: |

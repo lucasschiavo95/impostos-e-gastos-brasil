@@ -72,6 +72,13 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#p-salario', '6.000');
     assert.equal(await p.locator('#v-governos-tabela tbody tr').count(), 4, `${nome}: quatro governos`);
     if (nome === 'celular') {
+      await p.locator('#v-tabela').locator('xpath=ancestor::details[1]/summary').click();
+      assert.equal(await p.locator('#v-tabela tbody tr').first().locator('td').nth(3).evaluate((n) => getComputedStyle(n, '::before').content), '"Resultado: "', `${nome}: resultado da dívida à vista`);
+      assert.ok(await p.locator('#v-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), `${nome}: tabela da dívida cabe`);
+      await p.locator('#t-tabela').locator('xpath=ancestor::details[1]/summary').click();
+      assert.equal(await p.locator('#t-tabela tbody tr').first().locator('td').last().evaluate((n) => getComputedStyle(n, '::before').content), '"Total: "', `${nome}: total das emendas à vista`);
+      assert.ok(await p.locator('#t-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), `${nome}: tabela das emendas cabe`);
+      assert.equal(await p.locator('#p-ver').isVisible(), true, `${nome}: botão para o resultado da conta`);
       assert.equal(await p.locator('#cortes .so-largo').isVisible(), false, `${nome}: texto da coluna oculta`);
       assert.equal(await p.locator('#cortes .so-celular').isVisible(), true, `${nome}: nota das colunas do celular`);
       assert.match(await p.locator('#p-cbs option:checked').textContent(), /Roupa e o resto/);
@@ -87,7 +94,7 @@ const servidor = http.createServer((q, r) => {
       });
       assert.ok(cabeTipo, `${nome}: tipo de compra cabe no campo`);
       assert.match(await p.locator('#p-cbs-nome').textContent(), /salvo regras próprias/);
-      assert.ok(await p.locator('.capa .nota a').evaluate((n) => n.getBoundingClientRect().height >= 44), `${nome}: link das fontes fácil de tocar`);
+      assert.ok(await p.locator('.capa .nota a').evaluateAll((ns) => ns.length > 0 && ns.every((n) => n.getBoundingClientRect().height >= 44)), `${nome}: links da capa fáceis de tocar`);
       const cabe = () => p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1);
       assert.ok(await cabe(), `${nome}: quadro dos governos cabe na tela`);
       await p.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
@@ -137,6 +144,7 @@ const servidor = http.createServer((q, r) => {
     await p.click('#g-resultados button');
     await p.waitForSelector('#c-orgaos tr.destaque');
     assert.match(await p.textContent('#c-orgaos tr.destaque'), /Saúde/);
+    await p.waitForFunction(() => { const r = document.querySelector('#c-orgaos tr.destaque').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
     assert.match(await p.textContent('#m-certeza'), /1 mudança:/);
     const caixa = await p.locator('#p-carga svg').boundingBox();
     await p.locator('#p-carga svg').hover({ position: { x: caixa.width / 2, y: 60 } }); assert.match(await p.textContent('#dica'), /OCDE/);
@@ -191,6 +199,21 @@ const servidor = http.createServer((q, r) => {
     if (nome === 'claro') { // Um arquivo que falha derruba só a seção dele
       await p.route('**/estados.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#t-cartao svg');
       assert.match(await p.textContent('#estados .sub'), /não carregou/); assert.ok(await p.locator('#o-barras li').count() === 14);
+      await p.unroute('**/estados.json');
+      await p.goto(`${url}?salario=5.000&dep=1#salario`); await p.waitForSelector('#s-cartoes .cartao');
+      assert.equal(await p.inputValue('#s-valor'), '5.000');
+      assert.equal(await p.inputValue('#s-dep'), '1');
+      assert.match(await p.textContent('#s-cartoes'), /R\$\s0,00/);
+      await p.goto(`${url}?conta=6.000&uf=SP&carro=50.000&compras=2.000#conta`); await p.waitForSelector('#p-saida .cartao');
+      assert.match(await p.textContent('#p-saida'), /385,10/);
+      assert.equal(await p.locator('#p-copiar').isVisible(), true);
+      assert.equal(await p.locator('#p-ver').isVisible(), false, 'computador: resultado já fica abaixo da conta');
+      await p.goto(`${url}?ano=2026&direcao=sobe&salario=5.000#impostos`); await p.waitForSelector('#t-cartao svg');
+      assert.match(p.url(), /ano=2026/); assert.match(p.url(), /salario=5\.000/);
+      await p.fill('#s-valor', 'abc'); assert.equal(await p.locator('#s-copiar').isVisible(), false);
+      await p.route('**/contas.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#falha-dados:not([hidden])');
+      assert.match(await p.textContent('#gastos .sub'), /não carregou/);
+      assert.match(await p.textContent('#r-grafico'), /não carregou/);
     }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
@@ -201,6 +224,12 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await largo.locator('#menu-secoes > a').count(), 5, 'computador: cinco partes no menu');
   assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: impostos à vista');
   assert.equal(await largo.locator('#g-busca').isVisible(), true, 'computador: busca à vista');
+  assert.ok(await largo.locator('#datas-capa').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight && /Gastos até/.test(n.textContent)), 'computador: datas da capa na primeira tela');
+  await largo.click('#menu-secoes a[href="#metodo"]');
+  await largo.waitForFunction(() => document.activeElement?.textContent?.startsWith('Metodologia'));
+  await largo.evaluate(() => scrollTo(0, 0));
+  await largo.click('#menu-secoes a[href="#metodo"]');
+  await largo.waitForFunction(() => document.activeElement?.textContent?.startsWith('Metodologia') && document.querySelector('#metodo h2').getBoundingClientRect().top < innerHeight);
   await largo.click('#menu-secoes a[href="#governos"]');
   await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#governos"]')?.getAttribute('aria-current') === 'true');
   assert.equal(await largo.locator('#governos .nesta-parte a[href="#poderes"]').isVisible(), true, 'computador: poderes dentro de gastos');

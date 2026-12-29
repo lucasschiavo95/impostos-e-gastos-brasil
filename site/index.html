@@ -36,6 +36,8 @@
   <section class="capa" aria-label="Resumo"><div class="capa-dentro">
     <h1>O que muda nos impostos em 2027 e para onde vai o dinheiro</h1>
     <p class="nota aviso-capa">Conteúdo informativo, não é consultoria tributária. Projeto independente, sem vínculo com o governo.</p>
+    <p class="nota" id="datas-capa"></p>
+    <p class="erro" id="falha-dados" hidden>Não foi possível carregar os dados. Recarregue a página em alguns instantes.</p>
     <p class="lede" id="lede">Carregando os dados…</p>
     <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
     <p class="atalhos"><a class="atalho-entrada" href="#salario">Ver o imposto do salário</a><a class="atalho-entrada" href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
@@ -105,6 +107,7 @@
         </div>
         <p class="erro" id="s-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
         <div id="s-saida" aria-live="polite"><div class="cartoes" id="s-cartoes"></div></div>
+        <p class="acoes-conta"><button type="button" id="s-copiar">Copiar link desta conta</button> <span class="nota" id="s-copiado" role="status"></span></p>
         <p class="nota">Vale para quem tem carteira assinada e uma só fonte de renda. Pensão, previdência privada e outras deduções não entram. A conta usa a tabela do INSS de 2026 nos dois casos e é feita no seu aparelho: nada é enviado.</p>
         <p class="fonte">Fontes: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026">tabelas de 2026 da Receita Federal</a> e <a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal">tabela do INSS</a>. As de 2027 ainda não saíram.</p>
       </div>
@@ -124,8 +127,10 @@
           <label class="campo cheio">Tipo de compra, para a CBS de 2027 <select id="p-cbs" aria-describedby="p-cbs-nome"></select><span class="nota" id="p-cbs-nome"></span></label>
         </div>
         <p class="erro" id="p-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
+        <p class="acoes-conta so-celular"><button type="button" id="p-ver" hidden>Ver o resultado desta conta</button></p>
         <p class="nota" id="p-aviso" hidden>Não some os cartões. Cada um é um imposto separado: o ICMS já está no preço, e a CBS e o IBS entram no lugar de impostos que já existem.</p>
         <div id="p-saida" aria-live="polite"></div>
+        <p class="acoes-conta"><button type="button" id="p-copiar" hidden>Copiar link desta conta</button> <span class="nota" id="p-copiado" role="status"></span></p>
         <p class="nota">O imposto de renda e o INSS são os de 2026, por mês e em 12 meses, sem o 13º. O IPVA usa a menor alíquota de carro comum do estado.</p>
       </div>
       <div class="painel">
@@ -147,7 +152,7 @@
         </div>
         <div class="painel">
           <h3 id="r-titulo"></h3><p class="nota" id="r-sub"></p>
-          <div class="grafico" id="r-grafico"></div>
+          <div class="grafico" id="r-grafico"><p class="nota">Carregando o gráfico…</p></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="r-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, relatório mensal da arrecadação, até <span class="d-receita"></span>. Royalties do petróleo não entram. Em "Outros" está o imposto sobre a exportação de petróleo, criado em 2026.</p>
         </div>
@@ -156,7 +161,7 @@
         <div class="painel">
           <h3>O Brasil paga muito imposto?</h3>
           <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
-          <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
+          <div class="grafico" id="p-carga"><p class="nota">Carregando o gráfico…</p></div><ul class="legenda" id="p-legenda"></ul>
           <p id="p-leitura"></p>
           <h4>De onde vem</h4>
           <ul class="barras" id="p-bases"></ul>
@@ -233,7 +238,7 @@
         </div>
         <div class="painel">
           <h3 id="g-titulo"></h3><p class="nota" id="g-sub"></p>
-          <div class="grafico" id="g-grafico"></div>
+          <div class="grafico" id="g-grafico"><p class="nota">Carregando o gráfico…</p></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="g-tabela"></div></details>
           <p class="nota">A amortização fica de fora porque, na maior parte, é dívida antiga trocada por dívida nova: não é dinheiro novo saindo. Os juros entram.</p>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência (CGU)</a>, execução do orçamento até <span class="d-orcamento"></span>.</p>
@@ -261,7 +266,7 @@
         </div>
         <div class="painel">
           <h3 id="o-titulo"></h3><p class="nota" id="o-sub"></p>
-          <div class="grafico" id="o-grafico"></div>
+          <div class="grafico" id="o-grafico"><p class="nota">Carregando o gráfico…</p></div>
           <h4 id="o-tipos-titulo"></h4>
           <ul class="barras" id="o-tipos"></ul>
           <details><summary>Ver em tabela</summary><div class="rolar" id="o-tabela"></div></details>
@@ -279,13 +284,13 @@
         <div class="painel">
           <h3>Tamanho da dívida</h3>
           <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb"></span>.</p>
-          <div class="grafico" id="v-divida"></div>
+          <div class="grafico" id="v-divida"><p class="nota">Carregando o gráfico…</p></div>
           <p id="v-divida-leitura"></p>
         </div>
         <div class="painel">
           <h3>Quanto faltou no ano</h3>
           <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb"></span>.</p>
-          <div class="grafico" id="v-deficit"></div>
+          <div class="grafico" id="v-deficit"><p class="nota">Carregando o gráfico…</p></div>
           <p id="v-deficit-leitura"></p>
         </div>
       </div>
@@ -353,7 +358,7 @@
         <div class="painel">
           <h3>Emendas parlamentares</h3>
           <p class="nota">Verba que deputados e senadores escolhem onde aplicar. Valor reservado (empenhado) por ano, em bilhões de reais de <span class="mes-ipca"></span>.</p>
-          <div class="grafico" id="t-emendas"></div><ul class="legenda" id="t-legenda"></ul>
+          <div class="grafico" id="t-emendas"><p class="nota">Carregando o gráfico…</p></div><ul class="legenda" id="t-legenda"></ul>
           <p id="t-emendas-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento"></span>.</p>
@@ -361,7 +366,7 @@
         <div class="painel">
           <h3>Cartão corporativo: quanto é sigiloso</h3>
           <p class="nota">Parte do gasto no cartão de pagamento do governo federal em que a compra não é divulgada, por ano.</p>
-          <div class="grafico" id="t-cartao"></div>
+          <div class="grafico" id="t-cartao"><p class="nota">Carregando o gráfico…</p></div>
           <p id="t-cartao-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-cartao-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência (CGU)</a>, cartão de pagamento até <span class="d-cartao"></span>.</p>
