@@ -4,95 +4,572 @@ O site mostra 55 mudanças de impostos. **Conferidas por alguém de fora do proj
 
 ## Como ajudar
 
-1. Escolha uma linha. As do primeiro grupo são as mais urgentes.
+1. Escolha uma mudança. As do primeiro grupo são as mais urgentes. Cada uma traz o texto inteiro do cartão, com as ressalvas.
 2. Abra a fonte e confira quatro coisas: o valor, a data, para quem vale e se a norma ainda está em vigor.
-3. [Mande o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml), também se estiver tudo certo. Seu nome só aparece no site se você quiser.
+3. Use o link "mandar o resultado" da mudança, também se estiver tudo certo ou se não deu para concluir. Seu nome só aparece no site se você quiser.
 
-Quem cuida do projeto registra a revisão no campo `revisto` de `site/dados/mudancas.json`, como `["Nome ou profissão", "2027-01-10"]`. O cartão passa a mostrar.
+O resultado fica num aviso público do GitHub, e o cartão do site passa a mostrar quem conferiu, quando, o quê e o link desse aviso. Se o número mudar depois, a revisão antiga deixa de valer e os testes pedem outra. O formato do registro está no [CONTRIBUTING.md](CONTRIBUTING.md#conferir-uma-mudança-de-imposto).
 
 <!-- Daqui para baixo, gerado por scripts/lista_de_revisao.py -->
 
 ## 1. Fonte que não abriu na última releitura
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| IPVA no Amazonas | 1,5% ou 2% → 3% ou 4% | 11 de março de 2027 | [Lei Complementar 294/2026, do Amazonas](<https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf>) | falta |
-| IPVA de carro híbrido em São Paulo | isento → 1% | 1º de janeiro de 2027 | [Lei 18.065/2024, de São Paulo](<https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx>) | falta |
-| IPVA no Paraná | 3,5% → 1,9% | 1º de janeiro de 2026 | [Governo do Paraná](<https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados>) | falta |
+### IPVA no Amazonas (2027)
+
+- **O site diz:** 1,5% ou 2% → 3% ou 4%
+- **Explicação:** Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028; até 29 de dezembro não achamos decisão.
+- **Quando:** 11 de março de 2027
+- **Situação:** Em lei desde 11 de dezembro de 2026; discutida na Justiça
+- **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
+- **Fonte:** [Lei Complementar 294/2026, do Amazonas](<https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf>); [ficha da lei na Assembleia](<https://sapl.al.am.leg.br/norma/15309>); [nota do governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Amazonas%20%282027%29&mudanca=IPVA%20no%20Amazonas%20%282027%29)
+
+### IPVA de carro híbrido em São Paulo (2027)
+
+- **O site diz:** isento → 1%
+- **Explicação:** Vale para carros só a hidrogênio e para híbridos que rodam com etanol, com motor elétrico de pelo menos 40 kW e bateria de pelo menos 150 volts, até R$ 273.732,36 em 2027. Os outros pagam 4%. A alíquota sobe um ponto por ano: 2% em 2028, 3% em 2029 e 4% a partir de 2030.
+- **Quando:** 1º de janeiro de 2027
+- **Situação:** Em lei; o limite de 2027 foi publicado pela Fazenda
+- **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
+- **Fonte:** [Lei 18.065/2024, de São Paulo](<https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx>); [limite de 2027, na Fazenda de São Paulo](<https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20h%C3%ADbrido%20em%20S%C3%A3o%20Paulo%20%282027%29&mudanca=IPVA%20de%20carro%20h%C3%ADbrido%20em%20S%C3%A3o%20Paulo%20%282027%29)
+
+### IPVA no Paraná (2026)
+
+- **O site diz:** 3,5% → 1,9%
+- **Explicação:** Vale para carros, motos acima de 170 cilindradas e caminhonetes. É a menor alíquota geral do país em 2027.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Em vigor
+- **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
+- **Fonte:** [Governo do Paraná](<https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Paran%C3%A1%20%282026%29&mudanca=IPVA%20no%20Paran%C3%A1%20%282026%29)
 
 ## 2. Reforma: CBS, IBS, Imposto Seletivo e cashback
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| CBS, o novo imposto federal sobre o consumo | 10,4% | 1º de março de 2027 | [Resolução do Senado 61/2026 e LC 214/2025, art. 347](<https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html>) | falta |
-| PIS e Cofins | até 9,25% sobre a receita → fim | 1º de março de 2027 | [LC 214/2025, art. 542](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>) | falta |
-| IPI | varia por produto → 0% para quase tudo | 1º de março de 2027 | [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>) | falta |
-| IOF dos seguros | cobrado sobre o preço do seguro → fim | 1º de março de 2027 | [EC 132/2023, em estudo publicado pela Fazenda](<https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf>) | falta |
-| Cashback da CBS para famílias de baixa renda | 100% da CBS de volta em luz, água e gás | Compras feitas a partir de 1º de março de 2027 | [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>) | falta |
-| Imposto Seletivo sobre cigarro, bebida e outros | varia por produto | 1º de março de 2027 | [Ministério da Fazenda e MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>) | falta |
-| IBS, o novo imposto de estados e municípios | 0,1% | 1º de março de 2027 | [LC 214/2025, art. 344](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>) | falta |
-| Quais produtos continuam com IPI | lista final não publicada | Deveria valer em 1º de março de 2027 | [Receita Federal, dezembro de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027>) | falta |
+### CBS, o novo imposto federal sobre o consumo (2027)
+
+- **O site diz:** 10,4%
+- **Explicação:** Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O Senado fixou 10,5%, número que aparece no noticiário; a lei desconta 0,1 ponto em 2027, por causa do IBS de teste. O relator estima que as famílias paguem, em média, 7,1%.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [Resolução do Senado 61/2026 e LC 214/2025, art. 347](<https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html>); [média de 7,1%, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29&mudanca=CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29)
+
+### PIS e Cofins (2027)
+
+- **O site diz:** até 9,25% sobre a receita → fim
+- **Explicação:** As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 214/2025, art. 542](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20PIS%20e%20Cofins%20%282027%29&mudanca=PIS%20e%20Cofins%20%282027%29)
+
+### IPI (2027)
+
+- **O site diz:** varia por produto → 0% para quase tudo
+- **Explicação:** O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPI%20%282027%29&mudanca=IPI%20%282027%29)
+
+### IOF dos seguros (2027)
+
+- **O site diz:** cobrado sobre o preço do seguro → fim
+- **Explicação:** O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já está na Constituição; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [EC 132/2023, em estudo publicado pela Fazenda](<https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IOF%20dos%20seguros%20%282027%29&mudanca=IOF%20dos%20seguros%20%282027%29)
+
+### Cashback da CBS para famílias de baixa renda (2027)
+
+- **O site diz:** 100% da CBS de volta em luz, água e gás
+- **Explicação:** Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.
+- **Quando:** Compras feitas a partir de 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29&mudanca=Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29)
+
+### Imposto Seletivo sobre cigarro, bebida e outros (2027)
+
+- **O site diz:** varia por produto
+- **Explicação:** Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. As de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de 2 de fevereiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [Ministério da Fazenda e MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29&mudanca=Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29)
+
+### IBS, o novo imposto de estados e municípios (2027)
+
+- **O site diz:** 0,1%
+- **Explicação:** Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 214/2025, art. 344](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29&mudanca=IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29)
+
+### Quais produtos continuam com IPI (2027)
+
+- **O site diz:** lista final não publicada
+- **Explicação:** A Receita divulgou listas preliminares dos produtos que manterão IPI para proteger a Zona Franca de Manaus: os que têm fabricação incentivada lá e são feitos fora dela. Até a data desta conferência, a lista definitiva não tinha sido encontrada.
+- **Quando:** Deveria valer em 1º de março de 2027
+- **Situação:** A Receita recebeu sugestões em dezembro
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Receita Federal, dezembro de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Quais%20produtos%20continuam%20com%20IPI%20%282027%29&mudanca=Quais%20produtos%20continuam%20com%20IPI%20%282027%29)
 
 ## 3. Investimentos
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| LCI, LCA e outros investimentos isentos | isento → 5% do rendimento | Títulos emitidos a partir de 1º de janeiro de 2027 | [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>) | falta |
-| Dividendos acima de R$ 50 mil por mês | isento → 10% na fonte | 1º de janeiro de 2026 | [Lei 15.270/2025](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>) | falta |
-| Juros sobre capital próprio | 15% → 17,5% | 1º de janeiro de 2026 | [LC 224/2025, art. 8º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>) | falta |
+### LCI, LCA e outros investimentos isentos (2027)
+
+- **O site diz:** isento → 5% do rendimento
+- **Explicação:** Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos até 31 de dezembro de 2026 continuam isentos.
+- **Quando:** Títulos emitidos a partir de 1º de janeiro de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29&mudanca=LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29)
+
+### Dividendos acima de R$ 50 mil por mês (2026)
+
+- **O site diz:** isento → 10% na fonte
+- **Explicação:** Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.270/2025](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Dividendos%20acima%20de%20R%24%2050%20mil%20por%20m%C3%AAs%20%282026%29&mudanca=Dividendos%20acima%20de%20R%24%2050%20mil%20por%20m%C3%AAs%20%282026%29)
+
+### Juros sobre capital próprio (2026)
+
+- **O site diz:** 15% → 17,5%
+- **Explicação:** É uma das formas de a empresa distribuir lucro aos sócios e acionistas. O imposto é retido na fonte.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 224/2025, art. 8º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Juros%20sobre%20capital%20pr%C3%B3prio%20%282026%29&mudanca=Juros%20sobre%20capital%20pr%C3%B3prio%20%282026%29)
 
 ## 4. Imposto de renda e INSS
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| Imposto de renda na declaração anual | pagava acima do limite da tabela → zero até R$ 60 mil por ano | Declaração entregue em 2027 | [Lei 15.270/2025, art. 11-A](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>) | falta |
-| Limite do MEI | R$ 81 mil → R$ 110 mil por ano | 2027 | [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>) | falta |
-| Mensalidade do MEI | R$ 81,05 → R$ 87,15 por mês | A partir da competência de janeiro de 2027 | [Salário mínimo de 2027, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado>) | falta |
-| INSS patronal de 17 setores | 10% da folha → 15% da folha | 1º de janeiro de 2027 | [Decisão do STF, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027>) | falta |
-| CSLL dos bancos | 20% → 25% do lucro | Abril de 2027 | [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>) | falta |
-| Tabela do INSS de 2027 | teto de R$ 8.475,55 → ainda não publicada | Costuma sair em janeiro | [Tabela de 2026, INSS](<https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal>) | falta |
-| Tabela mensal do imposto de renda de 2027 | ainda não publicada | Sem data | [Receita Federal, tabelas de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>) | falta |
-| Imposto de renda no salário | cobrança bem abaixo de R$ 5 mil → zero até R$ 5 mil por mês | 1º de janeiro de 2026 | [Lei 15.270/2025, tabela da Receita](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>) | falta |
-| CSLL das fintechs | 9% → 12% do lucro | 1º de abril de 2026 | [LC 224/2025, art. 7º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>) | falta |
+### Imposto de renda na declaração anual (2027)
+
+- **O site diz:** pagava acima do limite da tabela → zero até R$ 60 mil por ano
+- **Explicação:** É a primeira declaração com a nova isenção. Quem ganhou até R$ 60 mil em 2026 não paga; entre R$ 60 mil e R$ 88,2 mil há desconto, que diminui conforme a renda sobe. No desconto em folha, a regra vale desde janeiro de 2026.
+- **Quando:** Declaração entregue em 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.270/2025, art. 11-A](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20de%20renda%20na%20declara%C3%A7%C3%A3o%20anual%20%282027%29&mudanca=Imposto%20de%20renda%20na%20declara%C3%A7%C3%A3o%20anual%20%282027%29)
+
+### Limite do MEI (2027)
+
+- **O site diz:** R$ 81 mil → R$ 110 mil por ano
+- **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.
+- **Quando:** 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Limite%20do%20MEI%20%282027%29&mudanca=Limite%20do%20MEI%20%282027%29)
+
+### Mensalidade do MEI (2027)
+
+- **O site diz:** R$ 81,05 → R$ 87,15 por mês
+- **Explicação:** A parte do INSS é 5% do salário mínimo, que passa de R$ 1.621 para R$ 1.743. O valor de 2027 é conta deste site. Comércio, indústria e serviços pagam alguns reais a mais de ICMS ou ISS.
+- **Quando:** A partir da competência de janeiro de 2027
+- **Situação:** Decorre do novo salário mínimo, já publicado
+- **Grau de certeza:** Definido; conta deste site
+- **Fonte:** [Salário mínimo de 2027, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Mensalidade%20do%20MEI%20%282027%29&mudanca=Mensalidade%20do%20MEI%20%282027%29)
+
+### INSS patronal de 17 setores (2027)
+
+- **O site diz:** 10% da folha → 15% da folha
+- **Explicação:** Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa.
+- **Quando:** 1º de janeiro de 2027
+- **Situação:** Já é lei; mantida pelo STF em abril de 2026
+- **Grau de certeza:** Definido
+- **Fonte:** [Decisão do STF, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20INSS%20patronal%20de%2017%20setores%20%282027%29&mudanca=INSS%20patronal%20de%2017%20setores%20%282027%29)
+
+### CSLL dos bancos (2027)
+
+- **O site diz:** 20% → 25% do lucro
+- **Explicação:** É a contribuição sobre o lucro, cobrada além do imposto de renda da empresa.
+- **Quando:** Abril de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CSLL%20dos%20bancos%20%282027%29&mudanca=CSLL%20dos%20bancos%20%282027%29)
+
+### Tabela do INSS de 2027 (2027)
+
+- **O site diz:** teto de R$ 8.475,55 → ainda não publicada
+- **Explicação:** As alíquotas do trabalhador vão de 7,5% a 14%, por faixa de salário. As faixas são corrigidas todo começo de ano pela inflação, e a primeira acompanha o salário mínimo.
+- **Quando:** Costuma sair em janeiro
+- **Situação:** Alíquotas sem mudança anunciada
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Tabela de 2026, INSS](<https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Tabela%20do%20INSS%20de%202027%20%282027%29&mudanca=Tabela%20do%20INSS%20de%202027%20%282027%29)
+
+### Tabela mensal do imposto de renda de 2027 (2027)
+
+- **O site diz:** ainda não publicada
+- **Explicação:** Até a data desta conferência, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.
+- **Quando:** Sem data
+- **Situação:** Sem mudança anunciada
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Receita Federal, tabelas de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Tabela%20mensal%20do%20imposto%20de%20renda%20de%202027%20%282027%29&mudanca=Tabela%20mensal%20do%20imposto%20de%20renda%20de%202027%20%282027%29)
+
+### Imposto de renda no salário (2026)
+
+- **O site diz:** cobrança bem abaixo de R$ 5 mil → zero até R$ 5 mil por mês
+- **Explicação:** Quem ganha até R$ 5 mil por mês deixou de pagar. Entre R$ 5 mil e R$ 7.350 há desconto, que diminui conforme o salário sobe.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.270/2025, tabela da Receita](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20de%20renda%20no%20sal%C3%A1rio%20%282026%29&mudanca=Imposto%20de%20renda%20no%20sal%C3%A1rio%20%282026%29)
+
+### CSLL das fintechs (2026)
+
+- **O site diz:** 9% → 12% do lucro
+- **Explicação:** Vale para instituições de pagamento e outras empresas financeiras que pagavam a alíquota comum. Vai a 15% em 2028. As financeiras pagam 17,5% e passam a 20% em 2028.
+- **Quando:** 1º de abril de 2026
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 224/2025, art. 7º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CSLL%20das%20fintechs%20%282026%29&mudanca=CSLL%20das%20fintechs%20%282026%29)
 
 ## 5. ICMS, IPVA e herança
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| ICMS da gasolina | R$ 1,57 → R$ 1,64 por litro | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
-| ICMS do diesel | R$ 1,17 → R$ 1,30 por litro | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
-| ICMS do gás de cozinha | R$ 1,47 → R$ 1,54 por quilo | 1º de fevereiro de 2027 | [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>) | falta |
-| ICMS geral em Mato Grosso do Sul | 17% → 19% | 11 de março de 2027 | [Lei 6.666/2026, no Diário Oficial de Mato Grosso do Sul](<https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/11/DO12357_11_12_2026.pdf>) | falta |
-| ICMS geral em Sergipe | 19% → 20,5% | 1º de abril de 2027 | [Assembleia de Sergipe, sobre a alta para 20,5%](<https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/>) | falta |
-| IPVA de carro elétrico em Pernambuco | isento → 1% | 1º de abril de 2027 | [Lei 19.361/2026, de Pernambuco](<https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2026/Lei19361_2026.htm>) | falta |
-| Imposto sobre herança e doação | cada estado escolhia → quanto maior o valor, maior a alíquota | Depende de cada estado | [LC 227/2026, arts. 146 a 159](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-normaatualizada-pl.html>) | falta |
-| IPVA no Acre em 2028 | 2% → 3% para carro usado | 1º de janeiro de 2028 para carro usado | [Governo do Acre](<https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/>) | falta |
-| IPVA de carro com 20 anos ou mais | dependia do estado → fim em todo o país | Desde dezembro de 2025; vale no IPVA de 2026 | [EC 137/2025, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2025-12/congresso-isenta-ipva-de-veiculos-com-mais-de-20-anos>) | falta |
-| IPVA no Amazonas | 3% ou 4% → 1,5% ou 2% | 1º de janeiro de 2026 | [LC 280/2025, no governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>) | falta |
-| ICMS geral em Alagoas | 19% → 20,5% | 1º de abril de 2026 | [Lei 9.776/2025, de Alagoas](<https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf>) | falta |
-| ICMS dos combustíveis | gasolina R$ 1,47 → R$ 1,57 por litro | 1º de janeiro de 2026 | [Comsefaz, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais>) | falta |
+### ICMS da gasolina (2027)
+
+- **O site diz:** R$ 1,57 → R$ 1,64 por litro
+- **Explicação:** O valor é fixo por litro e igual em todo o país. São 7 centavos a mais, se o posto repassar tudo.
+- **Quando:** 1º de fevereiro de 2027
+- **Situação:** Aprovado pelos estados
+- **Grau de certeza:** Definido
+- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20da%20gasolina%20%282027%29&mudanca=ICMS%20da%20gasolina%20%282027%29)
+
+### ICMS do diesel (2027)
+
+- **O site diz:** R$ 1,17 → R$ 1,30 por litro
+- **Explicação:** São 13 centavos a mais por litro. Como o diesel move caminhões e ônibus, pode pesar no frete e na passagem.
+- **Quando:** 1º de fevereiro de 2027
+- **Situação:** Aprovado pelos estados; em outubro eles ainda discutiam o tratamento do diesel
+- **Grau de certeza:** Definido
+- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20diesel%20%282027%29&mudanca=ICMS%20do%20diesel%20%282027%29)
+
+### ICMS do gás de cozinha (2027)
+
+- **O site diz:** R$ 1,47 → R$ 1,54 por quilo
+- **Explicação:** Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado.
+- **Quando:** 1º de fevereiro de 2027
+- **Situação:** Aprovado pelos estados
+- **Grau de certeza:** Definido
+- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29&mudanca=ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29)
+
+### ICMS geral em Mato Grosso do Sul (2027)
+
+- **O site diz:** 17% → 19%
+- **Explicação:** Vale para produtos sem alíquota própria. A lei foi publicada no Diário Oficial em 11 de dezembro de 2026, e a alíquota muda 90 dias depois.
+- **Quando:** 11 de março de 2027
+- **Situação:** Sancionada em 10 de dezembro e publicada em 11 de dezembro de 2026
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 6.666/2026, no Diário Oficial de Mato Grosso do Sul](<https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/11/DO12357_11_12_2026.pdf>); [mesma lei, no portal de legislação](<https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument=>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20geral%20em%20Mato%20Grosso%20do%20Sul%20%282027%29&mudanca=ICMS%20geral%20em%20Mato%20Grosso%20do%20Sul%20%282027%29)
+
+### ICMS geral em Sergipe (2027)
+
+- **O site diz:** 19% → 20,5%
+- **Explicação:** Vale para produtos sem alíquota própria. A Assembleia aprovou o projeto em 22 de dezembro. Ainda não encontramos a sanção nem a publicação no Diário Oficial.
+- **Quando:** 1º de abril de 2027
+- **Situação:** Aprovado pela Assembleia em 22 de dezembro; falta a sanção
+- **Grau de certeza:** Falta confirmar
+- **Fonte:** [Assembleia de Sergipe, sobre a alta para 20,5%](<https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20geral%20em%20Sergipe%20%282027%29&mudanca=ICMS%20geral%20em%20Sergipe%20%282027%29)
+
+### IPVA de carro elétrico em Pernambuco (2027)
+
+- **O site diz:** isento → 1%
+- **Explicação:** Só para os que valem mais de R$ 150 mil. O 1% é para quem compra o carro a partir de 1º de abril de 2027. Quem já tem, ou compra até 31 de março, só começa a pagar em 2028, com alíquota de 2%. Os mais baratos continuam isentos.
+- **Quando:** 1º de abril de 2027
+- **Situação:** Em lei desde 11 de dezembro de 2026
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 19.361/2026, de Pernambuco](<https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2026/Lei19361_2026.htm>); [lei do IPVA atualizada](<https://legis.alepe.pe.gov.br/texto.aspx?id=6962&tipo=TEXTOATUALIZADO>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20el%C3%A9trico%20em%20Pernambuco%20%282027%29&mudanca=IPVA%20de%20carro%20el%C3%A9trico%20em%20Pernambuco%20%282027%29)
+
+### Imposto sobre herança e doação (2027)
+
+- **O site diz:** cada estado escolhia → quanto maior o valor, maior a alíquota
+- **Explicação:** A lei nacional obriga os estados a cobrar mais de heranças maiores, até o teto de 8%, e a usar o valor de mercado dos bens. Mas cada estado precisa mudar a própria lei, e um aumento só vale no ano seguinte. Previdência privada fica fora.
+- **Quando:** Depende de cada estado
+- **Situação:** A lei nacional já vale; faltam leis estaduais
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [LC 227/2026, arts. 146 a 159](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-normaatualizada-pl.html>); [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-07/reforma-tributaria-impulsiona-doacoes-de-imoveis-herdeiros>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20sobre%20heran%C3%A7a%20e%20doa%C3%A7%C3%A3o%20%282027%29&mudanca=Imposto%20sobre%20heran%C3%A7a%20e%20doa%C3%A7%C3%A3o%20%282027%29)
+
+### IPVA no Acre em 2028 (2027)
+
+- **O site diz:** 2% → 3% para carro usado
+- **Explicação:** Em 2027 nada muda para quem já tem carro. A alíquota de 3% só chega ao usado em janeiro de 2028. O carro novo paga 2% só no primeiro IPVA; no ano seguinte, passa a 3%. Táxis e motoristas de aplicativo continuam em 2%; o motorista de aplicativo precisa comprovar a atividade.
+- **Quando:** 1º de janeiro de 2028 para carro usado
+- **Situação:** Aprovado pela Assembleia em 22 de dezembro; falta a sanção
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Governo do Acre](<https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/>); [quem fica fora do aumento, governo do Acre](<https://agencia.ac.gov.br/carros-novos-e-veiculos-de-aplicativo-nao-devem-ter-aumento-na-aliquota-do-ipva-no-acre/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Acre%20em%202028%20%282027%29&mudanca=IPVA%20no%20Acre%20em%202028%20%282027%29)
+
+### IPVA de carro com 20 anos ou mais (2026)
+
+- **O site diz:** dependia do estado → fim em todo o país
+- **Explicação:** Vale para carros de passeio, caminhonetes e veículos de uso misto. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.
+- **Quando:** Desde dezembro de 2025; vale no IPVA de 2026
+- **Situação:** Já está na Constituição
+- **Grau de certeza:** Definido
+- **Fonte:** [EC 137/2025, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2025-12/congresso-isenta-ipva-de-veiculos-com-mais-de-20-anos>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29&mudanca=IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29)
+
+### IPVA no Amazonas (2026)
+
+- **O site diz:** 3% ou 4% → 1,5% ou 2%
+- **Explicação:** O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Em vigor até a nova lei valer
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 280/2025, no governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Amazonas%20%282026%29&mudanca=IPVA%20no%20Amazonas%20%282026%29)
+
+### ICMS geral em Alagoas (2026)
+
+- **O site diz:** 19% → 20,5%
+- **Explicação:** Vale para produtos sem alíquota própria. O estado cobra ainda 1% para o fundo de combate à pobreza.
+- **Quando:** 1º de abril de 2026
+- **Situação:** Em vigor
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 9.776/2025, de Alagoas](<https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20geral%20em%20Alagoas%20%282026%29&mudanca=ICMS%20geral%20em%20Alagoas%20%282026%29)
+
+### ICMS dos combustíveis (2026)
+
+- **O site diz:** gasolina R$ 1,47 → R$ 1,57 por litro
+- **Explicação:** O diesel subiu de R$ 1,12 para R$ 1,17 por litro, e o gás de cozinha, de R$ 1,39 para R$ 1,47 por quilo. O valor é igual em todo o país.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Em vigor até 31 de janeiro de 2027
+- **Grau de certeza:** Definido
+- **Fonte:** [Comsefaz, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20dos%20combust%C3%ADveis%20%282026%29&mudanca=ICMS%20dos%20combust%C3%ADveis%20%282026%29)
 
 ## 6. Outras
 
-| Mudança | O que o site diz | Quando | Fonte | Revisão |
-|---|---|---|---|---|
-| Passagem aérea em voo nacional | zero de PIS e Cofins → 10,4% de CBS | 1º de março de 2027 | [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>) | falta |
-| Carro elétrico ou híbrido montado aqui com peças importadas | 14% → 35% | 1º de janeiro de 2027 | [Ministério do Desenvolvimento, junho de 2026](<https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes>) | falta |
-| Uso da rede por quem tem energia solar | 60% → 75% do custo de distribuição | 1º de janeiro de 2027 | [Lei 14.300/2022, arts. 26 e 27](<https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm>) | falta |
-| Encargo sobre descontos na conta de luz | desconto 52,9% menor na energia solar | Contas a partir de janeiro de 2027 | [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>) | falta |
-| Encargo que todos pagam na conta de luz | + 0,67% no Norte e Nordeste | 2027 | [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>) | falta |
-| Papel sulfite e drywall importados | 14,4% e 9% → 25% e 20% | Do fim de dezembro de 2026 ao fim de 2027 | [Decisões da 243ª reunião do Gecex](<https://www.gov.br/mdic/pt-br/assuntos/camex/outros-documentos/deliberacoes/deliberacoes-da-243a-reuniao-ordinaria-do-comite-executivo-de-gestao-gecex>) | falta |
-| Sistema S: parte que fica com o governo | 3,5% → 7% do arrecadado | 2027 | [Lei 15.588/2026, art. 35](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm>) | falta |
-| Dinheiro recebido para projetos culturais | podia entrar no imposto de renda → fora do imposto | 1º de janeiro de 2027 | [LC 242/2026, art. 2º](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>) | falta |
-| Aluguel de quem tem quatro imóveis ou mais | só imposto de renda → mais 3,12% de CBS | 1º de março de 2027 | [Receita Federal, guia do CNPJ para pessoas físicas](<https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf>) | falta |
-| CIDE-Digital, sobre as big techs | 5% da receita no Brasil | Abril de 2027 | [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>) | falta |
-| Corte nos benefícios fiscais | corte de 10% → corte de 20% | 1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições | [LC 239/2026, arts. 4º e 15](<https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm>) | falta |
-| Imposto federal da gasolina, do etanol e do diesel | zerado até 31 de dezembro → pode voltar em janeiro | A isenção vai até 31 de dezembro de 2026 | [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>) | falta |
-| Bets: proibidas, por enquanto | 13% da receita → proibidas desde setembro | O Congresso tem até o começo de março de 2027 | [MP 1.394/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line>) | falta |
-| Imposto de exportação do petróleo | acabaria em 31 de dezembro → 12% por mais 60 dias | Prorrogado até cerca do começo de março de 2027 | [Decisão do Gecex, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias>) | falta |
-| Imposto federal dos combustíveis | R$ 0,89 na gasolina → zero, temporariamente | Diesel desde março de 2026 | [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>) | falta |
-| Imposto mínimo para renda alta | até 10% | Renda de 2026, acertada na declaração de 2027 | [Lei 15.270/2025, art. 16-A](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>) | falta |
-| "Taxa das blusinhas" | 20% → 0% até US$ 50 | 2026 | [Conversão da MP 1.357/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>) | falta |
-| Primeiro corte nos benefícios fiscais | benefício inteiro → corte de 10% | A partir de janeiro de 2026 | [LC 224/2025, art. 4º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>) | falta |
-| Exportação de petróleo bruto | sem imposto → 12% | Março de 2026 | [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>) | falta |
-| Pneus de carro e panelas de alumínio importados | 25% e 14,4% → 30% e 25% | Outubro e novembro de 2026 | [Resolução Gecex 978/2026, pneus](<https://www.gov.br/mdic/pt-br/assuntos/camex/resolucoes/gecex/resolucoes/resolucao-gecex-no-978-de-6-de-novembro-de-2026>) | falta |
+### Passagem aérea em voo nacional (2027)
+
+- **O site diz:** zero de PIS e Cofins → 10,4% de CBS
+- **Explicação:** O imposto zero das passagens vale até 31 de dezembro de 2026, e a CBS começa em março. O governo não disse como ficam janeiro e fevereiro. Conta a alíquota do dia em que o bilhete é emitido, mesmo que o voo seja depois. Empresas aéreas regionais pagam 6,24%. O preço pode subir menos que isso, porque a empresa desconta o imposto do que compra.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29&mudanca=Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29)
+
+### Carro elétrico ou híbrido montado aqui com peças importadas (2027)
+
+- **O site diz:** 14% → 35%
+- **Explicação:** É o imposto de importação dos carros que chegam desmontados. Os que chegam prontos ou quase prontos já pagam 35% desde julho de 2026. A cota que entrava sem imposto acaba em 31 de dezembro.
+- **Quando:** 1º de janeiro de 2027
+- **Situação:** Em vigor, com data marcada
+- **Grau de certeza:** Definido
+- **Fonte:** [Ministério do Desenvolvimento, junho de 2026](<https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Carro%20el%C3%A9trico%20ou%20h%C3%ADbrido%20montado%20aqui%20com%20pe%C3%A7as%20importadas%20%282027%29&mudanca=Carro%20el%C3%A9trico%20ou%20h%C3%ADbrido%20montado%20aqui%20com%20pe%C3%A7as%20importadas%20%282027%29)
+
+### Uso da rede por quem tem energia solar (2027)
+
+- **O site diz:** 60% → 75% do custo de distribuição
+- **Explicação:** Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.
+- **Quando:** 1º de janeiro de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 14.300/2022, arts. 26 e 27](<https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Uso%20da%20rede%20por%20quem%20tem%20energia%20solar%20%282027%29&mudanca=Uso%20da%20rede%20por%20quem%20tem%20energia%20solar%20%282027%29)
+
+### Encargo sobre descontos na conta de luz (2027)
+
+- **O site diz:** desconto 52,9% menor na energia solar
+- **Explicação:** A lei pôs um teto no que todos pagam para bancar esses descontos. O que passa do teto sai de quem recebe o desconto: 52,9% dele para quem gera a própria energia e 15,7% para quem compra de fontes incentivadas. Nem todo mundo que gera a própria energia paga: depende do tipo de ligação. A Aneel não informou quanto isso muda em cada conta.
+- **Quando:** Contas a partir de janeiro de 2027
+- **Situação:** Aprovado pela Aneel
+- **Grau de certeza:** Definido
+- **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>); [regras de cobrança](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/regras-operacionais-e-de-faturamento-do-encargo-complementar-de-recursos-ecr-sao-aprovadas-pela-aneel>); [Lei 15.269/2025](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15269.htm>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Encargo%20sobre%20descontos%20na%20conta%20de%20luz%20%282027%29&mudanca=Encargo%20sobre%20descontos%20na%20conta%20de%20luz%20%282027%29)
+
+### Encargo que todos pagam na conta de luz (2027)
+
+- **O site diz:** + 0,67% no Norte e Nordeste
+- **Explicação:** No Sul, Sudeste e Centro-Oeste, cai 0,71%. É só o efeito da CDE, o fundo que paga descontos e programas do setor elétrico, para casas e pequenos comércios. O reajuste completo de cada distribuidora sai em outra data.
+- **Quando:** 2027
+- **Situação:** Aprovado pela Aneel
+- **Grau de certeza:** Definido
+- **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Encargo%20que%20todos%20pagam%20na%20conta%20de%20luz%20%282027%29&mudanca=Encargo%20que%20todos%20pagam%20na%20conta%20de%20luz%20%282027%29)
+
+### Papel sulfite e drywall importados (2027)
+
+- **O site diz:** 14,4% e 9% → 25% e 20%
+- **Explicação:** Imposto de importação maior por 12 meses, para proteger a produção nacional. Na mesma reunião, o governo manteve por mais um ano o imposto maior de copos, taças e outros itens de vidro.
+- **Quando:** Do fim de dezembro de 2026 ao fim de 2027
+- **Situação:** Aprovado pela Camex
+- **Grau de certeza:** Definido
+- **Fonte:** [Decisões da 243ª reunião do Gecex](<https://www.gov.br/mdic/pt-br/assuntos/camex/outros-documentos/deliberacoes/deliberacoes-da-243a-reuniao-ordinaria-do-comite-executivo-de-gestao-gecex>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Papel%20sulfite%20e%20drywall%20importados%20%282027%29&mudanca=Papel%20sulfite%20e%20drywall%20importados%20%282027%29)
+
+### Sistema S: parte que fica com o governo (2027)
+
+- **O site diz:** 3,5% → 7% do arrecadado
+- **Explicação:** É o que a Receita retém por cobrar as contribuições de Sesi, Senai, Sesc, Senac, Sest, Senat, Senar e Sescoop. As empresas pagam o mesmo, e as entidades recebem menos.
+- **Quando:** 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.588/2026, art. 35](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm>); [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Sistema%20S%3A%20parte%20que%20fica%20com%20o%20governo%20%282027%29&mudanca=Sistema%20S%3A%20parte%20que%20fica%20com%20o%20governo%20%282027%29)
+
+### Dinheiro recebido para projetos culturais (2027)
+
+- **O site diz:** podia entrar no imposto de renda → fora do imposto
+- **Explicação:** Vale para verbas de fomento, Lei Rouanet e projetos aprovados pela Ancine. O cachê do próprio artista continua pagando.
+- **Quando:** 1º de janeiro de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 242/2026, art. 2º](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Dinheiro%20recebido%20para%20projetos%20culturais%20%282027%29&mudanca=Dinheiro%20recebido%20para%20projetos%20culturais%20%282027%29)
+
+### Aluguel de quem tem quatro imóveis ou mais (2027)
+
+- **O site diz:** só imposto de renda → mais 3,12% de CBS
+- **Explicação:** Só paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Os outros donos seguem só no imposto de renda. O aluguel residencial tem 70% de desconto na CBS; os 3,12% são conta deste site. No aluguel por temporada, o desconto é menor.
+- **Quando:** 1º de março de 2027
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Definido; conta deste site
+- **Fonte:** [Receita Federal, guia do CNPJ para pessoas físicas](<https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf>); [desconto de 70%, LC 214/2025, art. 261](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29&mudanca=Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29)
+
+### CIDE-Digital, sobre as big techs (2027)
+
+- **O site diz:** 5% da receita no Brasil
+- **Explicação:** Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.
+- **Quando:** Abril de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29&mudanca=CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29)
+
+### Corte nos benefícios fiscais (2027)
+
+- **O site diz:** corte de 10% → corte de 20%
+- **Explicação:** Empresas com desconto de imposto perdem mais uma parte dele. Na prática, pagam mais. A lei prevê exceções.
+- **Quando:** 1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 239/2026, arts. 4º e 15](<https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm>); [resumo do Ministério do Planejamento](<https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29&mudanca=Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29)
+
+### Imposto federal da gasolina, do etanol e do diesel (2027)
+
+- **O site diz:** zerado até 31 de dezembro → pode voltar em janeiro
+- **Explicação:** O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura (R$ 0,79 de PIS e Cofins e R$ 0,10 de Cide) e R$ 0,32 de diesel. Como o PIS e a Cofins agora continuam até fevereiro, eles podem voltar em janeiro se não houver novo decreto. Em março entra a CBS, com valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.
+- **Quando:** A isenção vai até 31 de dezembro de 2026
+- **Situação:** Sem anúncio sobre janeiro até a data desta conferência
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>); [diesel, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20federal%20da%20gasolina%2C%20do%20etanol%20e%20do%20diesel%20%282027%29&mudanca=Imposto%20federal%20da%20gasolina%2C%20do%20etanol%20e%20do%20diesel%20%282027%29)
+
+### Bets: proibidas, por enquanto (2027)
+
+- **O site diz:** 13% da receita → proibidas desde setembro
+- **Explicação:** Uma medida provisória de 25 de setembro de 2026 proibiu as apostas online, e por isso o imposto delas deixou de ser cobrado na prática. Se o Congresso não aprovar a medida, ela perde a validade no começo de março. Nesse caso, a lei anterior prevê 14% sobre a receita das casas de apostas em 2027.
+- **Quando:** O Congresso tem até o começo de março de 2027
+- **Situação:** Proibição em vigor, à espera do Congresso e do STF
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [MP 1.394/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line>); [alíquota de 2027, LC 224/2025](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Bets%3A%20proibidas%2C%20por%20enquanto%20%282027%29&mudanca=Bets%3A%20proibidas%2C%20por%20enquanto%20%282027%29)
+
+### Imposto de exportação do petróleo (2027)
+
+- **O site diz:** acabaria em 31 de dezembro → 12% por mais 60 dias
+- **Explicação:** Foi criado em março de 2026 para compensar o imposto zerado dos combustíveis. O governo prorroga em prazos curtos, enquanto o petróleo está caro.
+- **Quando:** Prorrogado até cerca do começo de março de 2027
+- **Situação:** Depende de nova decisão do governo
+- **Grau de certeza:** Depende de decisão
+- **Fonte:** [Decisão do Gecex, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20de%20exporta%C3%A7%C3%A3o%20do%20petr%C3%B3leo%20%282027%29&mudanca=Imposto%20de%20exporta%C3%A7%C3%A3o%20do%20petr%C3%B3leo%20%282027%29)
+
+### Imposto federal dos combustíveis (2026)
+
+- **O site diz:** R$ 0,89 na gasolina → zero, temporariamente
+- **Explicação:** O governo zerou PIS e Cofins do diesel em março, por causa da alta do petróleo. Gasolina e etanol também tiveram os tributos federais zerados, em decretos renovados até o fim do ano.
+- **Quando:** Diesel desde março de 2026
+- **Situação:** Vai até 31 de dezembro de 2026
+- **Grau de certeza:** Definido
+- **Fonte:** [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>); [diesel, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20federal%20dos%20combust%C3%ADveis%20%282026%29&mudanca=Imposto%20federal%20dos%20combust%C3%ADveis%20%282026%29)
+
+### Imposto mínimo para renda alta (2026)
+
+- **O site diz:** até 10%
+- **Explicação:** Quem recebe mais de R$ 600 mil por ano, somando tudo, passa a ter um piso de imposto. Ele começa perto de zero e chega a 10% a partir de R$ 1,2 milhão.
+- **Quando:** Renda de 2026, acertada na declaração de 2027
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.270/2025, art. 16-A](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15270-26-novembro-2025-798354-publicacaooriginal-177117-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20m%C3%ADnimo%20para%20renda%20alta%20%282026%29&mudanca=Imposto%20m%C3%ADnimo%20para%20renda%20alta%20%282026%29)
+
+### "Taxa das blusinhas" (2026)
+
+- **O site diz:** 20% → 0% até US$ 50
+- **Explicação:** O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.
+- **Quando:** 2026
+- **Situação:** Já é lei; o governo diz que a taxa não volta em 2027
+- **Grau de certeza:** Definido
+- **Fonte:** [Conversão da MP 1.357/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20%22Taxa%20das%20blusinhas%22%20%282026%29&mudanca=%22Taxa%20das%20blusinhas%22%20%282026%29)
+
+### Primeiro corte nos benefícios fiscais (2026)
+
+- **O site diz:** benefício inteiro → corte de 10%
+- **Explicação:** Reduziu descontos de imposto de vários setores. No lucro presumido, aumentou em 10% a margem usada no cálculo, só sobre a receita que passa de R$ 5 milhões por ano.
+- **Quando:** A partir de janeiro de 2026
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [LC 224/2025, art. 4º](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Primeiro%20corte%20nos%20benef%C3%ADcios%20fiscais%20%282026%29&mudanca=Primeiro%20corte%20nos%20benef%C3%ADcios%20fiscais%20%282026%29)
+
+### Exportação de petróleo bruto (2026)
+
+- **O site diz:** sem imposto → 12%
+- **Explicação:** Criado junto com o corte dos tributos do diesel, para compensar a perda de receita.
+- **Quando:** Março de 2026
+- **Situação:** Em vigor; prorrogado por mais 60 dias em dezembro
+- **Grau de certeza:** Definido
+- **Fonte:** [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Exporta%C3%A7%C3%A3o%20de%20petr%C3%B3leo%20bruto%20%282026%29&mudanca=Exporta%C3%A7%C3%A3o%20de%20petr%C3%B3leo%20bruto%20%282026%29)
+
+### Pneus de carro e panelas de alumínio importados (2026)
+
+- **O site diz:** 25% e 14,4% → 30% e 25%
+- **Explicação:** É o imposto de importação. O aumento dura um ano: até 9 de novembro de 2027 nos pneus e 28 de outubro de 2027 nas panelas.
+- **Quando:** Outubro e novembro de 2026
+- **Situação:** Em vigor
+- **Grau de certeza:** Definido
+- **Fonte:** [Resolução Gecex 978/2026, pneus](<https://www.gov.br/mdic/pt-br/assuntos/camex/resolucoes/gecex/resolucoes/resolucao-gecex-no-978-de-6-de-novembro-de-2026>); [Resolução Gecex 976/2026, panelas](<https://www.gov.br/mdic/pt-br/assuntos/camex/resolucoes/gecex/resolucoes/resolucao-gecex-no-976-de-26-de-outubro-de-2026-1>); [alíquotas anteriores](<https://www.gov.br/mdic/pt-br/assuntos/camex/outros-documentos/deliberacoes/deliberacoes-da-241a-reuniao-ordinaria-do-comite-executivo-de-gestao-gecex>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Pneus%20de%20carro%20e%20panelas%20de%20alum%C3%ADnio%20importados%20%282026%29&mudanca=Pneus%20de%20carro%20e%20panelas%20de%20alum%C3%ADnio%20importados%20%282026%29)

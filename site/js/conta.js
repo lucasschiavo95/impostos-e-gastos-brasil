@@ -110,6 +110,16 @@ export function distancia(a, b) {
   return m[a.length][b.length];
 }
 
+const ESCOPO = { valor: 'o valor', data: 'a data', publico: 'para quem vale', vigencia: 'se está em vigor' };
+const RESULTADO = { confirmado: 'Confirmada', corrigido: 'Corrigida', inconclusivo: 'Sem conclusão' };
+// Quem não quis aparecer entra sem nome. Revisão sem conclusão aparece no cartão, mas não conta como conferida
+export const revisada = (x) => ['confirmado', 'corrigido'].includes(x.revisto?.resultado);
+export function textoDaRevisao(r) {
+  const itens = r.conferiu.map((k) => ESCOPO[k]);
+  const lista = itens.length > 1 ? `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}` : itens[0];
+  return `${RESULTADO[r.resultado]} por ${r.quem || 'pessoa que preferiu não se identificar'}, de fora do projeto, em ${r.data.split('-').reverse().join('/')}. Conferiu ${lista}.`;
+}
+
 const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);
 // Palavra curta ("ir", "rj", "mei") só vale no começo de outra: senão "ir" acha "Limeira"
 const contem = (alvo, p) => (p.length <= 3 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));

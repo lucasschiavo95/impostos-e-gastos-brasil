@@ -14,6 +14,24 @@ Abra um [aviso no GitHub](https://github.com/lucasschiavo95/impostos-e-gastos-br
 
 É a ajuda que mais falta. A [lista de revisão](REVISAO.md) mostra o que conferir, por ordem de urgência. Dá para conferir uma só.
 
+O resultado chega por um aviso público no GitHub, que serve de registro. Quem cuida do projeto passa o aviso para o campo `revisto` da mudança, em `site/dados/mudancas.json`:
+
+```json
+"revisto": {
+  "quem": "Nome, contador",
+  "data": "2027-01-10",
+  "conferiu": ["valor", "data", "publico", "vigencia"],
+  "fonte": "https://endereço-da-norma-que-a-pessoa-abriu",
+  "resultado": "confirmado",
+  "registro": "https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/1",
+  "depois": "o valor que o cartão mostrava quando foi conferido"
+}
+```
+
+- `resultado` é `confirmado`, `corrigido` (o site mudou por causa da revisão) ou `inconclusivo`. O inconclusivo aparece no cartão, mas não conta como conferido.
+- `quem` só leva nome com autorização da pessoa, dada no próprio aviso. Sem ela, use `null`.
+- Se `depois` não bate mais com o cartão, os testes param: o número mudou e precisa de outra revisão.
+
 ## Mudar o código ou os dados
 
 1. Rode o site como está no [README](README.md).

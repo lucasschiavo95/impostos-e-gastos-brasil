@@ -417,6 +417,18 @@ const servidor = http.createServer((q, r) => {
     await tablet.goto(`${url}?busca=${encodeURIComponent(parcial.titulo)}`); await tablet.waitForSelector('#t-cartao svg');
     assert.match(await tablet.textContent('#lista'), /Conferido em parte.*não abriu na última releitura/s, 'cartão: conferido em parte');
   }
+  // Revisão de fora, com dado inventado só aqui: o cartão mostra o resultado, o escopo e os links, e a contagem anda
+  await tablet.route('**/dados/mudancas.json', async (rota) => {
+    const m = await (await rota.fetch()).json();
+    m.mudancas[0].revisto = { quem: 'Pessoa de teste', data: '2027-01-10', conferiu: ['valor', 'data'], fonte: 'https://exemplo.gov.br/lei', resultado: 'confirmado', registro: 'https://github.com/exemplo/issues/1', depois: m.mudancas[0].depois };
+    await rota.fulfill({ json: m });
+  });
+  await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
+  const revisto = tablet.locator('#lista .mudanca').first();
+  assert.match(await revisto.textContent(), /Confirmada por Pessoa de teste, de fora do projeto, em 10\/01\/2027\. Conferiu o valor e a data\. fonte consultada; registro público/, 'cartão: revisão de fora');
+  assert.equal(await revisto.locator('a[href="https://github.com/exemplo/issues/1"]').count(), 1);
+  assert.match(await tablet.textContent('#m-revisao'), /^1 das \d+ mudanças/);
+  await tablet.unroute('**/dados/mudancas.json');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
   await tablet.setViewportSize({ width: 320, height: 256 });

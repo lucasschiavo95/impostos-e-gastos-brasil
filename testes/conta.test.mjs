@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, noEstado, GOVERNOS } from '../site/js/conta.js';
+import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, noEstado, revisada, textoDaRevisao, GOVERNOS } from '../site/js/conta.js';
 import { irMensal } from '../site/js/ir.js';
+
+test('revisão de fora diz quem, quando, o quê e o resultado', () => {
+  const r = { quem: 'Ana, contadora', data: '2027-01-10', conferiu: ['valor', 'data', 'vigencia'], resultado: 'confirmado' };
+  assert.equal(textoDaRevisao(r), 'Confirmada por Ana, contadora, de fora do projeto, em 10/01/2027. Conferiu o valor, a data e se está em vigor.');
+  assert.match(textoDaRevisao({ ...r, quem: null, conferiu: ['valor'] }), /pessoa que preferiu não se identificar.*Conferiu o valor\.$/);
+  assert.deepEqual(['confirmado', 'corrigido', 'inconclusivo'].map((resultado) => revisada({ revisto: { ...r, resultado } })), [true, true, false]);
+  assert.equal(revisada({}), false);
+});
 
 test('gasto do governo deixa de fora dívida amortizada e reserva', () => {
   const areas = { 2025: { Saúde: [0, 0, 0, 10], 'Amortização da dívida': [0, 0, 0, 90], 'Reserva de contingência': [0, 0, 0, 5], Educação: [0, 0, 0, 7] } };

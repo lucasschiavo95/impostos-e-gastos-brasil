@@ -7,7 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from lista_de_revisao import montar as montar_revisao
+from lista_de_revisao import montar as montar_revisao, problemas as problemas_da_revisao
 
 RAIZ = Path(__file__).resolve().parent.parent
 d = json.loads((RAIZ / 'site/dados/contas.json').read_text())
@@ -117,7 +117,8 @@ for nome in ('cbs_faixas', 'seletivo', 'boatos'):
 for nome, a in m['cbs_faixas']['linhas']:
     conferir(a in ('zero', '4,16%', '5,2%', '6,24%', '7,28%', '10,4%'), f'CBS de {nome}: {a} é a alíquota-padrão com um desconto da lei')
 conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções completas')
-conferir(all(len(x['revisto']) == 2 and x['revisto'][0] and re.fullmatch(r'20\d\d-\d\d-\d\d', x['revisto'][1]) for x in m['mudancas'] if 'revisto' in x), 'Revisões com nome e data')
+ruins = [f'{x["titulo"]}: {p}' for x in m['mudancas'] if 'revisto' in x for p in problemas_da_revisao(x)]
+conferir(not ruins, f'Revisões de fora completas e ainda válidas {ruins or ""}'.strip())
 conferir((RAIZ / 'REVISAO.md').read_text(encoding='utf-8') == montar_revisao(m), 'REVISAO.md em dia (rode scripts/lista_de_revisao.py)')
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:

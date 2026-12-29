@@ -99,24 +99,23 @@ p { margin: 0 0 .75rem; }
 .capa h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 .8rem; letter-spacing: -.015em; max-width: 22ch; }
 .capa .proposta { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 44rem; margin: 0; }
 .capa .lede { font-size: 1.05rem; max-width: 52rem; margin: 1.1rem 0 0; }
-.capa #lede-ajuda { margin-top: .5rem; }
 .capa a { color: light-dark(#1f5279, #bfe0fb); }
 .capa :focus-visible { outline-color: var(--marca); }
 .capa .nota { color: var(--capa-texto-2); margin: 1.25rem 0 0; }
 .capa .nota a { display: inline-flex; align-items: center; min-height: 44px; }
-.capa #datas-capa { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin-top: 0; }
+.capa .rodape-capa { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: .8rem; padding-top: .3rem; border-top: 1px solid var(--capa-traco); }
+.capa .rodape-capa .nota { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin: 0; }
+.mais-consultas { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; margin: 0; }
+.mais-consultas a { display: inline-flex; align-items: center; min-height: 44px; }
 .capa .erro { color: light-dark(#a3341a, #ffd2c2); }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
-.atalhos a { color: var(--marca); background: light-dark(#ffffff, #2b4254); border: 1px solid light-dark(#7f96a9, #4f6577); border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.atalhos a:hover { background: light-dark(#f3f8fc, #395062); }
-.atalhos a.atalho-entrada { background: var(--marca); color: var(--sobre-marca); border-color: var(--marca); font-weight: 650; }
-.atalhos a.atalho-entrada:hover { background: light-dark(#0f2f49, #e8f2fb); }
+.atalhos a { color: var(--sobre-marca); background: var(--marca); border: 1px solid var(--marca); font-weight: 650; border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.atalhos a:hover { background: light-dark(#0f2f49, #e8f2fb); }
 @media (max-width: 30em) {
   .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .atalhos a { justify-content: center; text-align: center; line-height: 1.2; padding: .4rem .5rem; font-size: .95rem; }
 }
 .placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .8rem 2.5rem; margin-top: 1.4rem; }
-.capa .placar-resto + .nota { margin-top: .3rem; }
 .contagem { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; min-height: 44px; }
 .contagem .nota { margin: 0; }
 #lista { scroll-margin-top: 3.6rem; } /* deixa a contagem à vista */

@@ -2,6 +2,7 @@
 import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravarFiltro } from './util.js';
 import { $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
+import { revisada, textoDaRevisao } from './conta.js';
 import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, PARCIAL, ESTIMADO, QUEM, abrirLista } from './pagina.js';
 
 export function impostos(m) {
@@ -19,7 +20,7 @@ export function impostos(m) {
         el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
         ...(x.parcial ? [el('dt', { text: 'Conferência' }), el('dd', { text: 'A página oficial não abriu na última releitura. O número bate com outra publicação. Vale abrir a fonte.' })] : []),
-        ...(x.revisto ? [el('dt', { text: 'Revisão' }), el('dd', { text: `Conferida por ${x.revisto[0]}, de fora do projeto, em ${dataLonga(x.revisto[1])}` })] : []),
+        ...(x.revisto ? [el('dt', { text: 'Revisão' }), el('dd', {}, `${textoDaRevisao(x.revisto)} `, el('a', { href: x.revisto.fonte, text: 'fonte consultada' }), '; ', el('a', { href: x.revisto.registro, text: 'registro público' }))] : []),
         el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
   };
   const pintar = () => {
@@ -54,8 +55,8 @@ export function impostos(m) {
   });
   $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
-  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0].slice(2), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes', 'Revisão independente'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0].slice(2), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
@@ -74,7 +75,7 @@ export function impostos(m) {
     const n = m.mudancas.filter(vale).length;
     return el('li', {}, selo(k, v), ` ${n} ${n === 1 ? 'mudança' : 'mudanças'}: ${v[1]}.`);
   }));
-  const revistas = m.mudancas.filter((x) => x.revisto).length;
+  const revistas = m.mudancas.filter(revisada).length;
   $('#m-revisao').textContent = `${revistas ? `${revistas} das ${m.mudancas.length} mudanças de impostos já foram conferidas` : `Nenhuma das ${m.mudancas.length} mudanças de impostos foi conferida ainda`} por alguém de fora do projeto. A leitura das normas foi do próprio projeto, com ajuda de inteligência artificial. Antes de decidir algo com base num número, abra a fonte dele.`;
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),

@@ -11,10 +11,19 @@ body:
       label: Qual mudança
       description: O título do cartão, como "ICMS geral em Sergipe"
     validations: { required: true }
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Resultado
+      options:
+        - Confirmado, está certo
+        - Precisa corrigir
+        - Inconclusivo, não deu para ter certeza
+    validations: { required: true }
   - type: checkboxes
     id: conferido
     attributes:
-      label: O que você conferiu na fonte e está certo
+      label: O que você conferiu na fonte
       options:
         - label: O valor
         - label: A data em que começa
@@ -23,7 +32,7 @@ body:
   - type: textarea
     id: errado
     attributes:
-      label: O que está errado ou incompleto
+      label: O que está errado, incompleto ou em dúvida
       description: Deixe em branco se estiver tudo certo
   - type: input
     id: fonte
@@ -34,4 +43,4 @@ body:
     id: assinatura
     attributes:
       label: Como quer aparecer no site
-      description: Nome, profissão ou "sem nome"
+      description: O que você escrever aqui sai no cartão, com um link para este aviso. Pode ser nome, profissão ou os dois. Em branco, sai sem identificação
