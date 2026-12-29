@@ -23,8 +23,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      # Mudança de código publica os dados já salvos no repositório, para o site e o código mostrarem o mesmo número.
+      # Mudança de código publica os dados já salvos. As bases ainda são baixadas, porque a conferência compara com o relatório do Tesouro.
       # A atualização semanal baixa as bases, confere e grava o que mudou. Se a fonte falhar, nada é publicado.
+      - name: Baixar as bases para conferir
+        if: github.event_name == 'push'
+        run: scripts/baixar.sh
       - name: Baixar e montar os dados
         id: bases
         if: github.event_name != 'push'
