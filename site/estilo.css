@@ -320,7 +320,7 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 }
 /* No papel não há fundo azul: a capa sai em texto escuro, com qualquer tema */
 @media print {
-  .topo, .controles, .ao-topo { display: none; }
+  .topo, .controles, .ao-topo, .atalhos { display: none; }
   :root:root:root { color-scheme: light; }
   .capa { background: none; }
   .capa, .capa :not(svg, svg *) { color: #1a1a1a !important; }

@@ -19,7 +19,7 @@ export function impostos(m) {
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
-        el('dt', { text: 'Quando' }), el('dd', {}, x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando, x.data_aberta ? `. ${x.data_aberta}` : ''),
+        el('dt', { text: 'Quando' }), el('dd', {}, x.inicio ? `${x.quando} (${prazo(x.inicio, new Date(), certeza(x) === 'definido' && !x.data_aberta)})` : x.quando, x.data_aberta ? `. ${x.data_aberta}` : ''),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
         ...(x.parcial ? [el('dt', { text: 'Conferência' }), el('dd', { text: 'A página oficial não abriu na última releitura. O número bate com outra publicação. Vale abrir a fonte.' })] : []),
         ...(x.revisto ? [el('dt', { text: 'Revisão' }), el('dd', {}, `${textoDaRevisao(x.revisto)} `, el('a', { href: x.revisto.fonte, text: 'fonte consultada' }), '; ', el('a', { href: x.revisto.registro, text: 'registro público' }))] : []),

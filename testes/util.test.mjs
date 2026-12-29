@@ -71,6 +71,8 @@ test('prazo até a mudança valer', () => {
   assert.equal(prazo('2027-03-01', new Date(2026, 11, 24, 23, 50)), 'faltam 67 dias');
   assert.equal(prazo('2027-03-01', new Date(2027, 1, 28, 0, 5)), 'é amanhã');
   assert.equal(prazo('2027-03-01', new Date(2027, 2, 1)), 'já vale');
+  assert.equal(prazo('2027-03-01', new Date(2027, 2, 1), false), 'a data chegou; confirme na fonte se valeu');
+  assert.equal(prazo('2027-03-01', new Date(2027, 1, 28), false), 'é amanhã');
 });
 
 test('valores em milhares e grau de certeza', () => {

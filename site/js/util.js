@@ -28,10 +28,11 @@ export function atraso(iso, hoje = new Date()) {
   return dias > 14 ? dias : 0;
 }
 // Quanto falta para uma mudança valer, no calendário de quem lê
-export function prazo(inicio, hoje = new Date()) {
+// Sem certeza (falta sanção ou decisão da Justiça), passar da data não quer dizer que a mudança valeu
+export function prazo(inicio, hoje = new Date(), certo = true) {
   const [a, m, d] = inicio.split('-').map(Number);
   const dias = Math.round((Date.UTC(a, m - 1, d) - Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
-  return dias <= 0 ? 'já vale' : dias === 1 ? 'é amanhã' : `faltam ${dias} dias`;
+  return dias <= 0 ? (certo ? 'já vale' : 'a data chegou; confirme na fonte se valeu') : dias === 1 ? 'é amanhã' : `faltam ${dias} dias`;
 }
 export const soma = (l) => l.reduce((s, v) => s + v, 0);
 

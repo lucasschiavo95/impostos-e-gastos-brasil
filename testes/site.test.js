@@ -370,7 +370,13 @@ const servidor = http.createServer((q, r) => {
     for (const b of ['#menu-btn', '#busca-btn', '#g-busca', '#tema-btn']) assert.equal(await cru.isVisible(b), false, `sem JavaScript ${width}: ${b} não aparece, porque não funcionaria`);
     assert.equal(await cru.locator('#menu-secoes a:visible').count(), 5, `sem JavaScript ${width}: categorias à vista`);
   }
+  const depois = await nav.newPage();
+  await depois.clock.setFixedTime(new Date('2027-04-15T12:00:00-03:00')); await depois.goto(url); await depois.waitForSelector('#t-cartao svg'); await depois.click('#lista-mais');
+  const vale = (nome) => depois.locator('#lista li', { hasText: nome }).first().locator('dl').textContent();
+  for (const nome of ['CBS, o novo imposto federal', 'ICMS geral em Sergipe']) assert.match(await vale(nome), /a data chegou; confirme na fonte/, `${nome}: não afirma que já vale`);
+  assert.match(await vale('ICMS da gasolina'), /já vale/); await depois.close();
   await pronta.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  assert.equal(await pronta.locator('.atalhos').isVisible(), false, 'impressão: sem botões, que no papel não levam a nada');
   assert.deepEqual(await pronta.evaluate(() => ['.capa h1', '.capa .lede', '.capa .nota', '#placar-sobe'].map((s) => getComputedStyle(document.querySelector(s)).color)), Array(4).fill('rgb(26, 26, 26)'), 'impressão: texto da capa escuro');
   await cru.close(); await pronta.close();
   console.log('ok sem JavaScript');
