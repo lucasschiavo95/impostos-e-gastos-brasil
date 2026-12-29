@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: atualizar-dados
+  group: atualizar-dados-${{ github.sha }}
 jobs:
   atualizar:
     runs-on: ubuntu-24.04
