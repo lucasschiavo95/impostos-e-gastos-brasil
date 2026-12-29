@@ -13,7 +13,7 @@
    "depois": "10,4%",
    "texto": "Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O Senado fixou 10,5%, número que aparece no noticiário; a lei desconta 0,1 ponto em 2027, por causa do IBS de teste. O relator estima que as famílias paguem, em média, 7,1%.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "Resolução do Senado 61/2026 e LC 214/2025, art. 347",
    "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html",
    "placar": [
@@ -40,7 +40,7 @@
    "depois": "fim",
    "texto": "As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "LC 214/2025, art. 542",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
    "placar": [
@@ -61,7 +61,7 @@
    "depois": "0% para quase tudo",
    "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
@@ -83,7 +83,7 @@
    "depois": "fim",
    "texto": "O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.",
    "quando": "1º de março de 2027",
-   "situacao": "Já está na Constituição; acordo no STF adiou de janeiro para março",
+   "situacao": "Já está na Constituição; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "EC 132/2023, em estudo publicado pela Fazenda",
    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf",
    "inicio": "2027-03-01"
@@ -100,7 +100,7 @@
    "depois": "100% da CBS de volta em luz, água e gás",
    "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
    "quando": "Compras feitas a partir de 1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
@@ -214,9 +214,9 @@
    ],
    "titulo": "Imposto Seletivo sobre cigarro, bebida e outros",
    "depois": "varia por produto",
-   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, loterias e minérios, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. As de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
+   "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, barcos, aviões e loterias, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. Minérios e petróleo ficam em zero em 2027. As alíquotas de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março. O plenário ainda vai julgar o acordo",
    "norma": "Ministério da Fazenda e MP 1.399/2026",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria",
    "inicio": "2027-03-01"
@@ -269,7 +269,7 @@
    "depois": "10,4% de CBS",
    "texto": "O imposto zero das passagens vale até 31 de dezembro de 2026, e a CBS começa em março. O governo não disse como ficam janeiro e fevereiro. Conta a alíquota do dia em que o bilhete é emitido, mesmo que o voo seja depois. Empresas aéreas regionais pagam 6,24%. O preço pode subir menos que isso, porque a empresa desconta o imposto do que compra.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei",
+   "situacao": "Já é lei; o mês de março depende do acordo no STF, que o plenário ainda vai julgar",
    "norma": "Lei 14.592/2023, art. 2º",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm",
    "inicio": "2027-03-01",
@@ -535,7 +535,7 @@
    "depois": "0,1%",
    "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "LC 214/2025, art. 344",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
    "inicio": "2027-03-01"
@@ -548,16 +548,16 @@
    ],
    "titulo": "Aluguel de quem tem quatro imóveis ou mais",
    "antes": "só imposto de renda",
-   "depois": "mais 3,12% de CBS",
-   "texto": "Só paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Os outros donos seguem só no imposto de renda. O aluguel residencial tem 70% de desconto na CBS; os 3,12% são conta deste site. No aluguel por temporada, o desconto é menor.",
+   "depois": "mais até 3,12% de CBS",
+   "texto": "Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar quem, no próprio ano de 2027, superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.",
    "quando": "1º de março de 2027",
    "inicio": "2027-03-01",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
    "norma": "Receita Federal, guia do CNPJ para pessoas físicas",
    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf",
    "mais": [
     [
-     "desconto de 70%, LC 214/2025, art. 261",
+     "limite, desconto e abatimento: LC 214/2025, arts. 251, 260 e 261",
      "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
     ]
    ],
@@ -1548,6 +1548,16 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "Aluguel de quem tem quatro imóveis ou mais",
+   "O site dizia que só pagava CBS quem passou de R$ 260,5 mil de aluguel em 2026. A lei também inclui quem superar esse limite em mais de 20% no próprio ano. Faltava ainda o abatimento de R$ 600 por mês por imóvel residencial."
+  ],
+  [
+   "29/12/2026",
+   "Imposto Seletivo",
+   "O texto do cartão citava minérios entre os produtos cobrados. Em 2027 a alíquota deles é zero, como a tabela do site já mostrava."
+  ],
   [
    "29/12/2026",
    "IPVA no Paraná",

@@ -113,3 +113,9 @@ test('busca continua rápida com dez vezes mais itens', () => {
   assert.equal(buscarItens(muitos, 'campnas')[0].nome, 'Campinas');
   assert.ok(performance.now() - antes < 2000);
 });
+
+test('nenhum título fica vazio enquanto os dados não chegam', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const pagina = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  assert.deepEqual(pagina.match(/<h([1-6])[^>]*>\s*<\/h\1>/g), null);
+});
