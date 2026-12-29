@@ -382,7 +382,11 @@ const servidor = http.createServer((q, r) => {
   await baixo.waitForTimeout(500);
   for (const w of [320, 360, 375, 390, 430]) {
     await baixo.setViewportSize({ width: w, height: 640 });
-    assert.ok(await baixo.locator('.marca > span').evaluate((n) => n.offsetHeight < 26), `${w}: nome do site em uma linha com o menu aberto`);
+    for (const letra of ['', '"DejaVu Sans", sans-serif']) {
+      await baixo.evaluate((f) => { document.body.style.fontFamily = f; }, letra);
+      assert.ok(await baixo.locator('.marca-nome').evaluate((n) => n.offsetHeight < 26 && n.firstElementChild.offsetWidth <= n.clientWidth), `${w}: nome do site em uma linha com o menu aberto ${letra}`);
+    }
+    await baixo.evaluate(() => { document.body.style.fontFamily = ''; });
   }
   await baixo.setViewportSize({ width: 360, height: 640 });
   assert.equal(await baixo.textContent('#menu-btn'), 'Fechar', '360x640: menu aberto mostra como fechar');

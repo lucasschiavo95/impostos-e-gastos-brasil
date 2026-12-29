@@ -255,7 +255,9 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
   .topo-dentro.busca-aberta .busca-global { display: block; }
 }
 @media (max-width: 430px) { .topo .menu-btn .ico { display: none; } .acoes-topo { gap: 0; } }
-@media (max-width: 384px) { .marca-pais { display: none; } }
+/* Uma linha só: se "do Brasil" não couber, vai para a segunda linha, que fica escondida */
+@media (max-width: 767px) { .marca-nome { display: flex; flex-wrap: wrap; gap: 0 .28em; height: 1.25em; line-height: 1.25; overflow: hidden; white-space: nowrap; } }
+@media (max-width: 340px) { .marca { font-size: .88rem; gap: .35rem; } .marca-sinal { width: 1.4rem; height: 1.4rem; } }
 @media (prefers-reduced-motion: reduce) { .topo { transition: none; } }
 @media (max-width: 700px) {
   .so-celular { display: block; }
