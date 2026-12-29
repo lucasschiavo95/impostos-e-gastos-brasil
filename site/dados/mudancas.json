@@ -283,6 +283,14 @@
     [
      "regra da emissão, na LC 242/2026",
      "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm"
+    ],
+    [
+     "LC 242, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html"
+    ],
+    [
+     "Lei 14.592, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2023/lei-14592-30-maio-2023-794239-publicacaooriginal-167968-pl.html"
     ]
    ],
    "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
@@ -314,12 +322,18 @@
    "titulo": "Uso da rede por quem tem energia solar",
    "antes": "60%",
    "depois": "75% do custo de distribuição",
-   "texto": "Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.",
+   "texto": "Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Usinas acima de 500 kW que abastecem outro endereço ou um grupo podem ter regra própria. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 14.300/2022, arts. 26 e 27",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm",
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "Lei 14.300, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2022/lei-14300-6-janeiro-2022-792217-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -344,6 +358,10 @@
     [
      "Lei 15.269/2025",
      "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15269.htm"
+    ],
+    [
+     "Lei 15.269, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15269-24-novembro-2025-798346-publicacaooriginal-177095-pl.html"
     ]
    ]
   },
@@ -512,6 +530,10 @@
     [
      "Agência Brasil",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai"
+    ],
+    [
+     "Lei 15.588, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html"
     ]
    ]
   },
@@ -530,7 +552,13 @@
    "situacao": "Já é lei",
    "norma": "LC 242/2026, art. 2º",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm",
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "LC 242, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -630,8 +658,8 @@
    "titulo": "Corte nos benefícios fiscais",
    "antes": "corte de 10%",
    "depois": "corte de 20%",
-   "texto": "Empresas com desconto de imposto perdem mais uma parte dele. Na prática, pagam mais. A lei prevê exceções.",
-   "quando": "1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições",
+   "texto": "Empresas com desconto de imposto perdem mais uma parte dele. No lucro presumido, a margem usada no cálculo fica 20% maior, só sobre a receita que passa de R$ 5 milhões por ano. Na prática, pagam mais. A lei prevê exceções.",
+   "quando": "1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições e no IPI",
    "situacao": "Já é lei",
    "norma": "LC 239/2026, arts. 4º e 15",
    "url": "https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm",
@@ -639,6 +667,10 @@
     [
      "resumo do Ministério do Planejamento",
      "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas"
+    ],
+    [
+     "LC 239, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html"
     ]
    ]
   },
@@ -1558,6 +1590,11 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "Corte nos benefícios fiscais",
+   "Faltava dizer que o corte também alcança empresas do lucro presumido, sobre a receita acima de R$ 5 milhões por ano, e que a data de 1º de março vale também para o IPI."
+  ],
   [
    "29/12/2026",
    "IPVA na conta do seu perfil",

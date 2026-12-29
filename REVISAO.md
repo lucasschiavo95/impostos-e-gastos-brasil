@@ -383,7 +383,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou a CBS de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>)
+- **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>); [LC 242, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html>); [Lei 14.592, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2023/lei-14592-30-maio-2023-794239-publicacaooriginal-167968-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29&mudanca=Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29)
 
 ### Carro elétrico ou híbrido montado aqui com peças importadas (2027)
@@ -399,11 +399,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Uso da rede por quem tem energia solar (2027)
 
 - **O site diz:** 60% → 75% do custo de distribuição
-- **Explicação:** Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.
+- **Explicação:** Quem gera a própria energia paga parte do custo da rede sobre o que devolve e usa depois. Essa parte vai a 90% em 2028. Usinas acima de 500 kW que abastecem outro endereço ou um grupo podem ter regra própria. Fica de fora até 2045 quem já tinha o sistema ou pediu a ligação até o começo de janeiro de 2023. É tarifa da conta de luz, não imposto.
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 14.300/2022, arts. 26 e 27](<https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm>)
+- **Fonte:** [Lei 14.300/2022, arts. 26 e 27](<https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14300.htm>); [Lei 14.300, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2022/lei-14300-6-janeiro-2022-792217-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Uso%20da%20rede%20por%20quem%20tem%20energia%20solar%20%282027%29&mudanca=Uso%20da%20rede%20por%20quem%20tem%20energia%20solar%20%282027%29)
 
 ### Encargo sobre descontos na conta de luz (2027)
@@ -413,7 +413,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** Contas a partir de janeiro de 2027
 - **Situação:** Aprovado pela Aneel
 - **Grau de certeza:** Definido
-- **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>); [regras de cobrança](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/regras-operacionais-e-de-faturamento-do-encargo-complementar-de-recursos-ecr-sao-aprovadas-pela-aneel>); [Lei 15.269/2025](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15269.htm>)
+- **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>); [regras de cobrança](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/regras-operacionais-e-de-faturamento-do-encargo-complementar-de-recursos-ecr-sao-aprovadas-pela-aneel>); [Lei 15.269/2025](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15269.htm>); [Lei 15.269, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2025/lei-15269-24-novembro-2025-798346-publicacaooriginal-177095-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Encargo%20sobre%20descontos%20na%20conta%20de%20luz%20%282027%29&mudanca=Encargo%20sobre%20descontos%20na%20conta%20de%20luz%20%282027%29)
 
 ### Encargo que todos pagam na conta de luz (2027)
@@ -443,7 +443,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** A partir de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, art. 35](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm>); [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai>)
+- **Fonte:** [Lei 15.588/2026, art. 35](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm>); [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Sistema%20S%3A%20parte%20que%20fica%20com%20o%20governo%20%282027%29&mudanca=Sistema%20S%3A%20parte%20que%20fica%20com%20o%20governo%20%282027%29)
 
 ### Dinheiro recebido para projetos culturais (2027)
@@ -453,7 +453,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 242/2026, art. 2º](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>)
+- **Fonte:** [LC 242/2026, art. 2º](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>); [LC 242, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Dinheiro%20recebido%20para%20projetos%20culturais%20%282027%29&mudanca=Dinheiro%20recebido%20para%20projetos%20culturais%20%282027%29)
 
 ### Aluguel de quem tem quatro imóveis ou mais (2027)
@@ -479,11 +479,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Corte nos benefícios fiscais (2027)
 
 - **O site diz:** corte de 10% → corte de 20%
-- **Explicação:** Empresas com desconto de imposto perdem mais uma parte dele. Na prática, pagam mais. A lei prevê exceções.
-- **Quando:** 1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições
+- **Explicação:** Empresas com desconto de imposto perdem mais uma parte dele. No lucro presumido, a margem usada no cálculo fica 20% maior, só sobre a receita que passa de R$ 5 milhões por ano. Na prática, pagam mais. A lei prevê exceções.
+- **Quando:** 1º de janeiro de 2027 no imposto de renda; 1º de março nas contribuições e no IPI
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 239/2026, arts. 4º e 15](<https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm>); [resumo do Ministério do Planejamento](<https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas>)
+- **Fonte:** [LC 239/2026, arts. 4º e 15](<https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm>); [resumo do Ministério do Planejamento](<https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas>); [LC 239, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29&mudanca=Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29)
 
 ### Imposto federal da gasolina, do etanol e do diesel (2027)
