@@ -60,7 +60,7 @@ campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `i
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
 GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site. Todo dia, `vigiar-site.yml` abre a página publicada e avisa por e-mail se algo não carregar.
 
-Alguns campos dizem quanto confiar. Em `mudancas.json`, `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou; `parcial`, a mudança cuja página oficial não abriu na última releitura; e `revisto`, a que alguém de fora conferiu. Em `estados.json`, `trecho` marca a página lida só pelo trecho do buscador. Depois de mudar `mudancas.json`, rode `python3 scripts/lista_de_revisao.py`, que refaz a [lista de revisão](REVISAO.md).
+Alguns campos dizem quanto confiar. Em `mudancas.json`, `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou; `parcial`, a mudança cuja página oficial não abriu na última releitura; `estimado`, o número que o site calculou por não haver um oficial; e `revisto`, a que alguém de fora conferiu. Em `estados.json`, `trecho` marca a página lida só pelo trecho do buscador. Depois de mudar `mudancas.json`, rode `python3 scripts/lista_de_revisao.py`, que refaz a [lista de revisão](REVISAO.md).
 
 `emendas.json` e `cidades/` saem do `montar_dados.py`; `conferencia.json` sai do `testar_dados.py`. Nenhum deles deve ser editado à mão.
 

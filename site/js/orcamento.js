@@ -207,7 +207,7 @@ export function cortes(d, m) {
   const ano = d.anos.at(-1), ant = ano - 1;
   const c = m.contencao;
   $('#c-intro').textContent = c.texto;
-  $('#c-cartoes').replaceChildren(...c.cartoes.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), el('p', { class: 'n', text: x.numero }), el('p', {}, `${x.texto} `, el('a', { href: x.url, text: x.fonte })))));
+  $('#c-cartoes').replaceChildren(...c.cartoes.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), ...(x.estimado ? [el('p', { class: 'selos' }, el('b', { class: 'selo estimado', text: '≈ Estimativa' }))] : []), el('p', { class: 'n', text: x.numero }), el('p', {}, `${x.texto} `, el('a', { href: x.url, text: x.fonte })))));
 
   const infl = d.fator[ant] / d.fator[ano];
   const l = d.orgaos.filter((o) => o.agora[0] >= 100).map((o) => ({
@@ -251,7 +251,7 @@ export function cortes(d, m) {
 
   const o = m.orcamento2027;
   if (o) $('#orcamento-2027').replaceChildren(el('div', { class: 'painel' }, el('h3', { text: o.titulo }), el('p', { text: o.texto }),
-    el('div', { class: 'cartoes' }, ...o.numeros.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), el('p', { class: 'n', text: x.numero }), el('p', {}, x.texto, ...(x.url ? [' ', el('a', { href: x.url, text: x.fonte })] : []))))),
+    el('div', { class: 'cartoes' }, ...o.numeros.map((x) => el('div', { class: 'cartao' }, el('h3', { text: x.titulo }), ...(x.estimado ? [el('p', { class: 'selos' }, el('b', { class: 'selo estimado', text: '≈ Estimativa' }))] : []), el('p', { class: 'n', text: x.numero }), el('p', {}, x.texto, ...(x.url ? [' ', el('a', { href: x.url, text: x.fonte })] : []))))),
     el('p', { class: 'fonte' }, 'Fonte: ', el('a', { href: o.url, text: o.fonte }), '.')));
 }
 

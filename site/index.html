@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="estilo.css">
   <!-- Sem JavaScript: some o que não funcionaria, e as categorias viram links comuns -->
   <noscript><style>
-    .acoes-topo, .busca-global { display: none; }
+    .acoes-topo, .busca-global, .explica-selos { display: none; }
     @media (max-width: 60.99em) {
       .topo { position: static; }
       #menu-secoes { display: flex; position: static; flex-flow: row wrap; width: 100%; padding: 0 0 .4rem; border: 0; box-shadow: none; }
@@ -56,7 +56,7 @@
   <section class="capa" aria-label="Resumo"><div class="capa-dentro">
     <h1>O que muda nos impostos em 2027 e para onde vai o dinheiro</h1>
     <p class="proposta">Veja quanto você paga, o que sobe ou desce em 2027 e como o governo federal gasta. Cada número traz a fonte.</p>
-    <p class="atalhos"><a class="atalho-entrada" href="#salario">Ver o imposto do salário</a><a class="atalho-entrada" href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
+    <nav class="atalhos" aria-label="Ferramentas"><a class="atalho-entrada" href="#salario">Imposto do salário</a><a class="atalho-entrada" href="#conta">Conta do meu perfil</a><a href="#estados">ICMS e IPVA do estado</a><a href="#cbs-por-compra">CBS de uma compra</a><a href="#emendas-cidade">Emendas da cidade</a></nav>
     <p class="nota aviso-capa">Conteúdo informativo, não é consultoria tributária. Projeto independente, sem vínculo com o governo.</p>
     <p class="nota" id="datas-capa"><span>Gastos até 25 de dezembro de 2026. Arrecadação até novembro de 2026.</span><a href="#situacao">Situação dos dados</a></p>
     <p class="erro" id="falha-dados" role="alert" hidden></p>
@@ -75,15 +75,20 @@
     <section id="impostos" class="secao">
       <nav class="nesta-parte" aria-label="Partes de impostos, reforma tributária"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>Impostos: o que sobe e o que desce</h2>
+      <p class="origem">Normas conferidas em <span class="d-normas">29 de dezembro de 2026</span>. Origem: <b>leis e órgãos públicos</b>, com o link em cada cartão.</p>
       <p class="sub">Que imposto sobe, desce ou acaba, quando começa e se já é certo.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>Laranja sobe e azul desce. A cor mostra a direção da alíquota, não se a mudança é boa ou ruim.</dd></div><div><dt>Cuidado</dt><dd>O preço final depende também de quanto as empresas repassam.</dd></div></dl>
+      <p class="pulos"><b>Vá direto:</b> <a href="#filtros">lista de mudanças</a> <a href="#cbs-por-compra">CBS de uma compra</a> <a href="#imposto-seletivo">Imposto Seletivo</a> <a href="#calendario">calendário</a> <a href="#boatos">boatos</a></p>
       <div class="painel aviso" id="i-aviso"></div>
+      <div class="filtros" id="filtros">
+      <h3>Filtrar as mudanças</h3>
       <div class="controles">
         <fieldset class="grupo" id="f-ano"><legend>Quando</legend></fieldset>
         <fieldset class="grupo" id="f-sentido"><legend>Direção</legend></fieldset>
         <label class="campo">Quem sente <select id="f-quem"></select></label>
         <label class="campo">Buscar <input type="search" id="f-busca" maxlength="60" placeholder="gasolina, MEI, IPI…"></label>
         <label class="caixa"><input type="checkbox" id="f-certo"> Só o que já está definido</label>
+      </div>
       </div>
       <details class="explica-selos"><summary>O que quer dizer cada selo</summary><ul class="legenda-certeza" id="legenda-certeza"></ul></details>
       <div class="contagem"><p class="nota" id="contagem" role="status"></p><button type="button" id="f-limpar" hidden></button></div>
@@ -123,6 +128,7 @@
     <section id="arrecadacao" class="secao">
       <nav class="nesta-parte" aria-label="Partes de impostos, arrecadação"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>Quanto cada imposto arrecada</h2>
+      <p class="origem">Dados até <span class="d-receita">novembro de 2026</span>. Origem: <b>Receita Federal</b>.</p>
       <p class="sub">Quanto o governo federal recebe de cada imposto e como isso mudou com os anos.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>Toque num imposto para ver a evolução. A porcentagem é a parte dele no total.</dd></div><div><dt>Cuidado</dt><dd>Só entram tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem.</dd></div></dl>
       <div class="dupla">
@@ -141,6 +147,7 @@
       <div class="dupla">
         <div class="painel">
           <h3>O Brasil paga muito imposto?</h3>
+          <p class="selos"><b class="selo estimado">≈ Estimativa oficial</b></p>
           <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
           <p class="leitura" id="p-leitura"></p>
           <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
@@ -151,6 +158,7 @@
         </div>
         <div class="painel">
           <h3>O que o governo deixa de cobrar</h3>
+          <p class="selos"><b class="selo estimado">≈ Estimativa oficial</b></p>
           <p class="nota">Descontos e isenções dados por lei a setores, empresas e pessoas. Os 12 maiores grupos.</p>
           <p id="n-leitura"></p>
           <ul class="barras" id="n-barras"></ul>
@@ -162,6 +170,7 @@
     <section id="estados" class="secao">
       <nav class="nesta-parte" aria-label="Partes de impostos, estados"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>ICMS e IPVA no seu estado</h2>
+      <p class="origem">Alíquotas conferidas em <span class="d-estados">28 de dezembro de 2026</span>. Origem: <b>fazendas e assembleias dos estados</b>.</p>
       <p class="sub">Quanto o seu estado cobra nas compras e no carro, e o que muda em 2027.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</dd></div><div><dt>Cuidado</dt><dd>É a alíquota geral. Comida, remédio, energia e combustível costumam ter outra.</dd></div></dl>
       <div class="painel">
@@ -190,6 +199,7 @@
     <section id="salario" class="secao">
       <nav class="nesta-parte" aria-label="Partes dos simuladores, salário"><a href="#salario">Seu salário</a><a href="#conta">Sua conta</a></nav>
       <h2>Quanto sai do seu salário</h2>
+      <p class="origem">Tabelas de 2026, as de 2027 ainda não saíram. Origem: <b>Receita Federal e INSS</b>.</p>
       <p class="sub">A isenção até R$ 5 mil vale desde janeiro de 2026. Veja quanto você paga hoje e quanto pagaria com a regra de 2025.</p>
       <div class="painel">
         <div class="controles">
@@ -207,6 +217,7 @@
     <section id="conta" class="secao">
       <nav class="nesta-parte" aria-label="Partes dos simuladores, conta"><a href="#salario">Seu salário</a><a href="#conta">Sua conta</a></nav>
       <h2>Uma conta com o seu perfil</h2>
+      <p class="origem">Alíquotas dos estados conferidas em <span class="d-estados">28 de dezembro de 2026</span>. Origem: <b>Receita Federal, INSS e estados</b>.</p>
       <p class="sub">Junte salário, estado, carro e compras. A conta usa as tabelas e alíquotas que o site já mostra. Não é o total de imposto da sua vida: aluguel, escola e cada produto têm regra própria.</p>
       <div class="painel">
         <div class="controles">
@@ -234,6 +245,7 @@
     <section id="gastos" class="secao">
       <nav class="nesta-parte" aria-label="Partes de gastos públicos, despesas"><a href="#gastos">Para onde vai o dinheiro</a><a href="#governos">Governos</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Para onde vai o dinheiro</h2>
+      <p class="origem">Dados até <span class="d-orcamento">25 de dezembro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub">Em que áreas o governo federal gasta e quanto vai para cada uma.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento. Toque numa área para ver a evolução.</dd></div><div><dt>Cuidado</dt><dd>É só o Poder Executivo federal. A amortização da dívida fica de fora, mas você pode incluir.</dd></div></dl>
       <div class="dupla">
@@ -266,6 +278,7 @@
     <section id="governos" class="secao">
       <nav class="nesta-parte" aria-label="Partes de gastos públicos, governos"><a href="#gastos">Para onde vai o dinheiro</a><a href="#governos">Governos</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Gastos e impostos em cada governo</h2>
+      <p class="origem">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span>, arrecadação até <span class="d-receita">novembro de 2026</span>. Origem: <b>Portal da Transparência e Receita Federal</b>.</p>
       <p class="sub">Quanto cada governo gastou e arrecadou por ano, em média.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>São médias dos anos inteiros, em reais de <span class="mes-ipca">novembro de 2026</span>, já com a inflação.</dd></div><div><dt>Cuidado</dt><dd>Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</dd></div></dl>
       <div class="painel">
@@ -284,6 +297,7 @@
     <section id="poderes" class="secao">
       <nav class="nesta-parte" aria-label="Partes de gastos públicos, poderes"><a href="#gastos">Para onde vai o dinheiro</a><a href="#governos">Governos</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Quanto custam a Justiça, o Congresso e o Ministério Público</h2>
+      <p class="origem">Dados até <span class="mes-poderes">outubro de 2026</span>. Origem: <b>Tesouro Nacional</b>.</p>
       <p class="sub">Quanto cada órgão gasta e em quê: salários, aposentadorias e funcionamento.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>Toque num órgão para ver a evolução.</dd></div><div><dt>Cuidado</dt><dd>Só os órgãos federais. Tribunais, assembleias e promotorias dos estados e as câmaras de vereadores têm orçamento próprio e não entram.</dd></div></dl>
       <div class="dupla">
@@ -308,6 +322,7 @@
     <section id="divida" class="secao">
       <nav class="nesta-parte" aria-label="Partes de gastos públicos, dívida"><a href="#gastos">Para onde vai o dinheiro</a><a href="#governos">Governos</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Dívida e contas no vermelho</h2>
+      <p class="origem">Dados até <span class="mes-bcb">outubro de 2026</span>. Origem: <b>Banco Central</b>.</p>
       <p class="sub">Quando gasta mais do que recebe, o governo pega emprestado, e a dívida cresce.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>Tudo é comparado ao PIB, que é o que o país produz no ano.</dd></div><div><dt>Cuidado</dt><dd>Os números somam União, estados e municípios.</dd></div></dl>
       <div class="dupla">
@@ -334,9 +349,10 @@
     <section id="transparencia" class="secao">
       <nav class="nesta-parte" aria-label="Partes de transparência, emendas e cartão"><a href="#transparencia">Emendas e cartão</a><a href="#cortes">Orçamento</a></nav>
       <h2>Transparência</h2>
+      <p class="origem">Emendas até <span class="d-orcamento">25 de dezembro de 2026</span>, cartão até <span class="d-cartao">outubro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub">Quem mandou dinheiro para a sua cidade, e o que o governo ainda não mostra.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>Escolha a cidade ou o parlamentar. Reservado é o que foi prometido; pago é o que já saiu.</dd></div><div><dt>Cuidado</dt><dd>Valor maior não quer dizer mais trabalho: cada parlamentar tem quase a mesma cota por ano.</dd></div></dl>
-      <div class="painel">
+      <div class="painel" id="emendas-cidade">
         <h3>Emendas: quem mandou e quem recebeu</h3>
         <p class="nota">Emenda é a verba que deputados e senadores escolhem onde aplicar. Procure a sua cidade ou um parlamentar.</p>
         <div class="dupla dentro">
@@ -395,6 +411,7 @@
     <section id="cortes" class="secao">
       <nav class="nesta-parte" aria-label="Partes de transparência, orçamento"><a href="#transparencia">Emendas e cartão</a><a href="#cortes">Orçamento</a></nav>
       <h2>Cortes no orçamento</h2>
+      <p class="origem">Dados até <span class="d-orcamento">25 de dezembro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub" id="c-intro"></p>
       <dl class="guia"><div><dt>Como ler</dt><dd>▼ é verba que diminuiu desde o começo do ano; ▲ é verba que aumentou.</dd></div><div><dt>Cuidado</dt><dd>Nem toda queda é corte: às vezes a previsão foi refeita ou o dinheiro mudou de programa.</dd></div></dl>
       <div class="cartoes" id="c-cartoes"></div>
@@ -430,7 +447,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">29/12/2026</p><p>Às 17h37, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">377 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">29/12/2026</p><p>Às 17h48, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">377 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">29 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">

@@ -254,7 +254,8 @@
    "situacao": "Decorre do novo salário mínimo, já publicado",
    "norma": "Salário mínimo de 2027, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado",
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "estimado": true
   },
   {
    "ano": 2027,
@@ -556,7 +557,8 @@
      "desconto de 70%, LC 214/2025, art. 261",
      "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
     ]
-   ]
+   ],
+   "estimado": true
   },
   {
    "ano": 2027,
@@ -1033,7 +1035,8 @@
     "numero": "R$ 60 bi",
     "texto": "É a estimativa para o pacote fiscal aprovado no fim de 2026. Outros R$ 10 bilhões viriam de impostos.",
     "fonte": "Agência Brasil",
-    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/entenda-o-que-muda-com-o-pacote-de-ajuste-fiscal"
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/entenda-o-que-muda-com-o-pacote-de-ajuste-fiscal",
+    "estimado": true
    },
    {
     "titulo": "Gatilho se a dívida crescer",
@@ -1299,7 +1302,8 @@
     "numero": "até R$ 16,9 bi",
     "texto": "Receita de janeiro e fevereiro que pode faltar, segundo a Advocacia-Geral da União.",
     "fonte": "Agência Brasil, 21/12/2026",
-    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria"
+    "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/fux-acompanha-toffoli-e-stf-tem-2-votos-para-adiar-reforma-tributaria",
+    "estimado": true
    }
   ],
   "fonte": "Senado Federal, tramitação da LOA 2027",

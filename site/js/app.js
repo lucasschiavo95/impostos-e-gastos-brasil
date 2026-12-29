@@ -28,16 +28,20 @@ try {
   menuSecoes();
   acompanharSecao();
   voltarAoTopo();
-  buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
+  const conferido = buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
   botoesImagem();
   rolaveis();
   camposDeValor();
-  // Por último: botões e avisos mudam a altura da página. Dois quadros depois, acerta o que ainda mudou, se ninguém rolou
+  // Por último: botões, avisos e a tabela de conferência, que chega depois, mudam a altura da página.
+  // Acerta de novo a cada mudança, até a pessoa mexer
   const irAoHash = ajustarRolagem();
-  irAoHash();
-  const y = scrollY;
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(scrollY - y) < 2) irAoHash(); }));
+  let mexeu = false;
+  for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { mexeu = true; }, { once: true, passive: true });
+  const acertar = () => { if (!mexeu) irAoHash(); };
+  acertar();
+  requestAnimationFrame(() => requestAnimationFrame(acertar));
+  conferido.then(() => requestAnimationFrame(acertar));
 } catch (e) {
   console.error(e);
   $('#falha-dados').textContent = 'Os gráficos e os simuladores não carregaram. Recarregue a página em alguns instantes.';

@@ -179,7 +179,9 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#metodo'), /dividido pela média do IPCA/);
     assert.match(await p.textContent('.aviso-capa'), /não é consultoria tributária/);
     assert.ok(await p.locator('.aviso-capa').evaluate((n) => n.getBoundingClientRect().top < innerHeight), `${nome}: aviso da capa na primeira tela`);
-    assert.equal(await p.locator('#m-certeza li').count(), 4); assert.equal(await p.locator('#legenda-certeza li').count(), 4);
+    assert.equal(await p.locator('#m-certeza li').count(), 5); assert.equal(await p.locator('#legenda-certeza li').count(), 5);
+    assert.equal(await p.locator('.secao .origem').count(), 11, `${nome}: data e origem no topo de cada parte`);
+    assert.ok(await p.locator('.selo.estimado').count() >= 4, `${nome}: estimativas marcadas`);
     // A ordem da página é a do menu, e cada parte de dados diz como ler e que cuidado ter
     const ordem = await p.evaluate(() => [...new Set([...document.querySelectorAll('.secao')].map((s) => (s.querySelector('.nesta-parte a') ?? { hash: `#${s.id}` }).hash))]);
     assert.deepEqual(ordem, await p.$$eval('#menu-secoes a', (n) => n.map((a) => a.hash)), `${nome}: seções na ordem do menu`);
@@ -334,8 +336,8 @@ const servidor = http.createServer((q, r) => {
     assert.equal(await p.inputValue('#u-uf'), 'MG', `${nome}: o estado volta ao recarregar`);
     await p.goto(`${url}?cidade=SP:Atlantida&estado=XX`); await p.waitForSelector('#q-cidade:not([disabled])', { state: 'attached' });
     assert.equal(await p.inputValue('#u-uf') + await p.inputValue('#q-cidade'), 'SP', `${nome}: endereço errado abre o padrão`);
-    for (const id of ['salario', 'governos', 'gastos', 'divida', 'cortes', 'transparencia', 'metodo', 'cartao']) {
-      await p.goto('about:blank'); await p.goto(`${url}#${id}`); await p.waitForSelector('#t-cartao svg', { state: 'attached' });
+    for (const id of ['salario', 'governos', 'gastos', 'divida', 'cortes', 'transparencia', 'metodo', 'cartao', 'fora']) {
+      await p.goto('about:blank'); await p.goto(`${url}#${id}`); await p.waitForSelector('#t-cartao svg', { state: 'attached' }); await p.waitForSelector('#m-comparacao tbody tr', { state: 'attached' });
       await p.waitForTimeout(300);
       const topo = await p.locator(`#${id}`).evaluate((n) => n.getBoundingClientRect().top - document.querySelector('.topo').offsetHeight);
       assert.ok(topo >= 0 && topo < 40, `${nome}: link para #${id} abre na seção (${Math.round(topo)}px abaixo do cabeçalho)`);

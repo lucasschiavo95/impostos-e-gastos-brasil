@@ -65,6 +65,7 @@ export const CERTEZA = {
 };
 // Vale junto com os de cima: a mudança pode estar definida e a nossa leitura, incompleta
 export const PARCIAL = ['! Conferido em parte', 'a página oficial não abriu na última releitura; o número bate com outra publicação'];
+export const ESTIMADO = ['≈ Conta do site', 'nós calculamos a partir da lei ou de uma tabela; não há número oficial pronto para comparar'];
 export const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' };
 
 export async function copiarConta(aviso, hash, gravar) {
