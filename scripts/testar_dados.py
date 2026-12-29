@@ -116,6 +116,8 @@ conferir(not fora, f'Data de cada mudança bate com o ano do cartão {fora or ""
 if 'ainda vai julgá-lo' in m['aviso']['texto']:
     sem = [x['titulo'] for x in m['mudancas'] if x.get('inicio') == '2027-03-01' and 'STF' not in x.get('data_aberta', '')]
     conferir(not sem, f'Data que depende do STF vem avisada {sem or ""}'.strip())
+aberto_am = any(x['titulo'] == 'IPVA no Amazonas' and x.get('data_aberta') for x in m['mudancas'])
+conferir(bool(json.loads((RAIZ / 'site/dados/estados.json').read_text(encoding='utf-8'))['ufs']['AM'].get('ipva_aviso')) == aberto_am, 'Simulador avisa do IPVA do Amazonas enquanto a Justiça não decide')
 titulos = [(x['ano'], x['titulo']) for x in m['mudancas']]
 conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
 for nome in ('cbs_faixas', 'seletivo', 'boatos'):

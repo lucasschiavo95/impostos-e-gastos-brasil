@@ -26,6 +26,13 @@ export function irMensal(salario, { dependentes = 0, previdencia = inss(salario)
   const antes = Math.max(0, centavos(base * taxa - deduzir));
   return { inss: previdencia, antes, agora: centavos(Math.max(0, antes - reducao(salario))) };
 }
+export function erroDeValor(texto, { max, zero = true }) {
+  const v = lerReais(texto);
+  if (!String(texto).trim()) return '';
+  if (v == null) return 'Digite só o valor, como 3.500 ou 3500,00.';
+  if (v >= max) return 'Esse valor é grande demais para esta conta. Confira os zeros.';
+  return v === 0 && !zero ? 'Digite um valor maior que zero.' : '';
+}
 // Aceita "5000", "5.000", "5.000,50", "5000.50", "5,000.00" e "R$ 5.000"; o resto vira null
 export function lerReais(texto) {
   let t = String(texto).replace(/R\$|\s/g, '');

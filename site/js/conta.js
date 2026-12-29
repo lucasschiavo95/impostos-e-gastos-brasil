@@ -26,8 +26,10 @@ export function mediaGoverno(d, governo) {
   return { gasto: media(gastos), receita: media(receitas), anosGasto: gastos.length, anosReceita: receitas.length };
 }
 
-// IPVA usa a menor alíquota de carro comum. ICMS usa a alíquota geral de 2026, já com o fundo de pobreza.
+// IPVA usa a alíquota de carro comum; quando ela depende da potência, a menor. ICMS usa a alíquota geral de 2026, já com o fundo de pobreza.
 // O ICMS não entra na base da CBS e do IBS (LC 214/2025, art. 12, § 2º, V).
+// Em alguns estados a alíquota sobe com o valor do carro, que a pessoa informou
+export const aliquotaIpva = (estado, carro) => (estado.ipva_acima && carro > estado.ipva_acima[0] ? estado.ipva_acima[1] : estado.ipva_menor);
 export function contaPessoal({ salario, dependentes = 0, estado, carro, compras, cbs }) {
   const saida = {};
   if (salario > 0) {
@@ -37,7 +39,7 @@ export function contaPessoal({ salario, dependentes = 0, estado, carro, compras,
     saida.irAno = centavos(r.agora * 12);
     saida.inssAno = centavos(r.inss * 12);
   }
-  if (estado && carro > 0) saida.ipva = centavos(carro * estado.ipva_menor / 100);
+  if (estado && carro > 0) saida.ipva = centavos(carro * aliquotaIpva(estado, carro) / 100);
   if (estado && compras > 0) {
     const aliquota = estado.icms[0] + (estado.fundo ?? 0);
     saida.icms = centavos(compras * aliquota / 100);

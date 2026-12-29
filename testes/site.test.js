@@ -49,6 +49,7 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#k-valor', 'abc'); assert.match(await p.textContent('#k-saida'), /Digite/);
     assert.ok(await p.locator('#m-correcoes dt').count() > 3, `${nome}: correções`);
     await p.fill('#s-valor', '5.000'); assert.match(await p.textContent('#s-cartoes .n'), /R\$\s0,00/);
+    await p.fill('#s-valor', '0'); assert.match(await p.textContent('#s-erro'), /maior que zero/); await p.fill('#s-valor', '999999999'); assert.match(await p.textContent('#s-erro'), /grande demais/);
     await p.fill('#s-valor', 'abc'); assert.ok(await p.isVisible('#s-erro') && !(await p.isVisible('#s-saida')), `${nome}: valor inválido`);
     await p.fill('#s-valor', '6.000'); assert.match(await p.textContent('#s-cartoes'), /179,75/);
     assert.equal(await p.locator('#p-aviso').isVisible(), false, `${nome}: aviso só depois da conta`);

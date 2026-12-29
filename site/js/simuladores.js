@@ -1,9 +1,18 @@
 /* Calculadora do salário e conta do perfil. */
 import { dinheiro, pct, gravarConsulta, lerConsulta } from './util.js';
 import { $, el } from './graficos.js';
-import { irMensal, lerReais } from './ir.js';
-import { contaPessoal, mudancasDoPerfil, depoisDoPerfil, noEstado } from './conta.js';
+import { irMensal, lerReais, erroDeValor } from './ir.js';
+import { aliquotaIpva, contaPessoal, mudancasDoPerfil, depoisDoPerfil, noEstado } from './conta.js';
 import { opcoes, rotuloFaixa, copiarConta } from './pagina.js';
+
+// Diz qual alíquota a conta usou e, quando há mais de uma no estado, mostra as outras
+function textoIpva(estado, carro) {
+  const usada = `${String(aliquotaIpva(estado, carro)).replace('.', ',')}%`;
+  const partes = [`${estado.nome}: ${usada} sobre o valor informado.`];
+  if (estado.ipva !== usada) partes.push(`${estado.ipva_acima ? 'No estado' : 'É a menor do estado'}: ${estado.ipva}.`);
+  if (estado.ipva_aviso) partes.push(estado.ipva_aviso);
+  return partes.join(' ');
+}
 
 export function calculadora() {
   const salarioUrl = lerConsulta('salario'), depUrl = lerConsulta('dep');
@@ -12,8 +21,9 @@ export function calculadora() {
   const gravar = () => gravarConsulta({ salario: $('#s-valor').value.trim() || null, dep: $('#s-dep').value === '0' ? null : $('#s-dep').value });
   const conta = () => {
     const v = lerReais($('#s-valor').value), dependentes = Number($('#s-dep').value);
-    const ok = v != null && v > 0 && v < 1e7;
-    $('#s-erro').hidden = ok || !$('#s-valor').value.trim();
+    const erro = erroDeValor($('#s-valor').value, { max: 1e7, zero: false }), ok = v != null && !erro;
+    $('#s-erro').hidden = !erro;
+    if (erro) $('#s-erro').textContent = erro;
     $('#s-valor').setAttribute('aria-invalid', String(!$('#s-erro').hidden));
     $('#s-saida').hidden = !ok;
     $('#s-copiar').hidden = !ok;
@@ -21,7 +31,7 @@ export function calculadora() {
     const r = irMensal(v, { dependentes }), menos = r.antes - r.agora;
     const cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
     $('#s-cartoes').replaceChildren(
-      cartao('Imposto de renda por mês', dinheiro(r.agora), r.agora ? `${pct(r.agora / v * 100)} do salário.` : 'Nada é descontado.'),
+      cartao('Imposto de renda por mês', dinheiro(r.agora), r.agora ? `${r.agora / v < 0.0005 ? 'Menos de 0,1%' : pct(r.agora / v * 100)} do salário.` : 'Nada é descontado.'),
       cartao('Quanto seria com a regra de 2025', dinheiro(r.antes), menos ? `São ${dinheiro(menos)} a menos por mês.` : 'O valor não mudou.'),
       cartao('Diferença em um ano', dinheiro(menos * 13), menos ? 'Contando 12 salários e o 13º.' : r.antes ? 'O desconto vai só até R$ 7.350 por mês.' : 'Você já não pagava.'),
       cartao('Salário depois dos descontos', dinheiro(v - r.inss - r.agora), `Tirando também ${dinheiro(r.inss)} de INSS.`));
@@ -57,12 +67,14 @@ export function contaPerfil(m, e) {
     cbs: $('#p-cbs').value === String(Math.max(0, faixas.length - 1)) ? null : $('#p-cbs').value,
   });
   const lerCampo = (id) => { const t = $(id).value.trim(); return t ? lerReais(t) : 0; };
+  const erroDe = (id) => erroDeValor($(id).value, { max: 1e8 });
   const valido = (v) => v != null && v >= 0 && v < 1e8;
   const pintar = () => {
     const bruto = { salario: lerCampo('#p-salario'), carro: lerCampo('#p-carro'), compras: lerCampo('#p-compras') };
-    const ruim = ['#p-salario', '#p-carro', '#p-compras'].find((id) => $(id).value.trim() && lerReais($(id).value) == null);
+    const ruim = ['#p-salario', '#p-carro', '#p-compras'].find(erroDe);
     const erro = $('#p-erro');
     erro.hidden = !ruim;
+    if (ruim) erro.textContent = erroDe(ruim);
     if (ruim) $(ruim).closest('label').after(erro);
     else $('#conta .controles').after(erro);
     ['#p-salario', '#p-carro', '#p-compras'].forEach((id) => $(id).setAttribute('aria-invalid', String(id === ruim)));
@@ -81,7 +93,7 @@ export function contaPerfil(m, e) {
       salarioCartoes.push(cartao('Imposto de renda por mês', dinheiro(r.ir), r.ir ? `${dinheiro(r.irAno)} em 12 meses, sem o 13º.` : 'Nada é descontado.'));
       salarioCartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
     }
-    if (r.ipva != null) carroCartoes.push(cartao('IPVA do carro por ano', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
+    if (r.ipva != null) carroCartoes.push(cartao('IPVA do carro por ano', dinheiro(r.ipva), textoIpva(estado, carro)));
     if (r.icms != null) compraCartoes.push(cartao('ICMS já no preço, por mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
     if (r.cbs != null) compraCartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS, ${r.icms != null ? 'sobre o valor sem o ICMS' : 'no máximo: escolha o estado para tirar o ICMS da conta'}. Na maior parte, entram no lugar de impostos que já existem.`));
     const grupos = [grupo('Do salário, por mês', salarioCartoes), grupo('Do carro, por ano', carroCartoes), grupo('Nas compras', compraCartoes)].filter(Boolean);
@@ -94,7 +106,7 @@ export function contaPerfil(m, e) {
     $('#p-perfil-painel').hidden = !(salario || estado || carro || compras);
     $('#p-perfil-vazio').hidden = lista.length > 0;
     $('#p-perfil-vazio').textContent = lista.length ? '' : 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.';
-    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.`)));
+    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.${x.data_aberta ? ' A data pode mudar.' : ''}`)));
     $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
       const busca = $('#f-busca');
       if (!busca) return;

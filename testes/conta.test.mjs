@@ -126,3 +126,16 @@ test('todo arquivo de código é pedido logo no começo da página', async () =>
   const arquivos = (await readdir(new URL('../site/js/', import.meta.url))).filter((f) => f.endsWith('.js') && f !== 'app.js').sort();
   assert.deepEqual([...pagina.matchAll(/rel="modulepreload" href="js\/([^"]+)"/g)].map((x) => x[1]).sort(), arquivos);
 });
+
+test('IPVA segue a faixa de valor do carro nos estados em que ela existe', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { ufs } = JSON.parse(await readFile(new URL('../site/dados/estados.json', import.meta.url), 'utf8'));
+  assert.equal(contaPessoal({ estado: ufs.PI, carro: 150000 }).ipva, 3750);
+  assert.equal(contaPessoal({ estado: ufs.PI, carro: 200000 }).ipva, 6000);
+  assert.equal(contaPessoal({ estado: ufs.SE, carro: 130000 }).ipva, 3900);
+  // Todo estado cujo texto cita faixa em reais tem a faixa na conta, com os mesmos números
+  for (const u of Object.values(ufs)) {
+    const faixa = u.ipva.match(/até R\$ (\d+) mil; ([\d,]+)% acima/);
+    assert.deepEqual(u.ipva_acima ?? null, faixa ? [Number(faixa[1]) * 1000, Number(faixa[2].replace(',', '.'))] : null, u.nome);
+  }
+});
