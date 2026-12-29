@@ -105,7 +105,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de 2 de fevereiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Ministério da Fazenda e MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>)
+- **Fonte:** [Ministério da Fazenda, sobre a MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29&mudanca=Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29)
 
 ### IBS, o novo imposto de estados e municípios (2027)
@@ -133,17 +133,17 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### LCI, LCA e outros investimentos isentos (2027)
 
 - **O site diz:** isento → 5% do rendimento
-- **Explicação:** Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos até 31 de dezembro de 2026 continuam isentos.
-- **Quando:** Títulos emitidos a partir de 1º de janeiro de 2027
+- **Explicação:** Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos e já pagos pelo investidor até 31 de dezembro de 2026 continuam isentos.
+- **Quando:** Títulos emitidos ou pagos a partir de 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29&mudanca=LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29)
 
 ### Dividendos acima de R$ 50 mil por mês (2026)
 
 - **O site diz:** isento → 10% na fonte
-- **Explicação:** Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior.
+- **Explicação:** Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior. Lucros de até 2025, com distribuição aprovada até 31 de dezembro de 2025, ficam de fora.
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
@@ -209,7 +209,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CSLL%20dos%20bancos%20%282027%29&mudanca=CSLL%20dos%20bancos%20%282027%29)
 
 ### Tabela do INSS de 2027 (2027)
@@ -473,7 +473,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
+- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29&mudanca=CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29)
 
 ### Corte nos benefícios fiscais (2027)

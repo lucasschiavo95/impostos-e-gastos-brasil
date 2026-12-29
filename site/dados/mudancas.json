@@ -142,8 +142,8 @@
    "titulo": "LCI, LCA e outros investimentos isentos",
    "antes": "isento",
    "depois": "5% do rendimento",
-   "texto": "Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos até 31 de dezembro de 2026 continuam isentos.",
-   "quando": "Títulos emitidos a partir de 1º de janeiro de 2027",
+   "texto": "Passa a haver imposto de renda sobre o rendimento de LCI, LCA, LIG, CRI, CRA e, nos ativos desses setores, de fundos imobiliários e Fiagros. Títulos emitidos e já pagos pelo investidor até 31 de dezembro de 2026 continuam isentos.",
+   "quando": "Títulos emitidos ou pagos a partir de 1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
@@ -151,7 +151,13 @@
     "Rendimento de LCI e LCA",
     "0 → 5%"
    ],
-   "inicio": "2027-01-01"
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "Lei 15.588, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -222,10 +228,16 @@
    "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, barcos, aviões e loterias, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. Minérios e petróleo ficam em zero em 2027. As alíquotas de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
    "quando": "1º de março de 2027",
    "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março",
-   "norma": "Ministério da Fazenda e MP 1.399/2026",
+   "norma": "Ministério da Fazenda, sobre a MP 1.399/2026",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria",
    "inicio": "2027-03-01",
-   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data.",
+   "mais": [
+    [
+     "Lei 15.588, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -632,7 +644,13 @@
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
-   "inicio": "2027-04-01"
+   "inicio": "2027-04-01",
+   "mais": [
+    [
+     "Lei 15.588, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -647,7 +665,13 @@
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
-   "inicio": "2027-04-01"
+   "inicio": "2027-04-01",
+   "mais": [
+    [
+     "Lei 15.588, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -946,7 +970,7 @@
    "titulo": "Dividendos acima de R$ 50 mil por mês",
    "antes": "isento",
    "depois": "10% na fonte",
-   "texto": "Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior.",
+   "texto": "Vale quando a mesma empresa paga mais de R$ 50 mil em um mês à mesma pessoa. Também há 10% sobre dividendos enviados ao exterior. Lucros de até 2025, com distribuição aprovada até 31 de dezembro de 2025, ficam de fora.",
    "quando": "1º de janeiro de 2026",
    "situacao": "Já é lei",
    "norma": "Lei 15.270/2025",
@@ -1446,8 +1470,8 @@
   ]
  },
  "seletivo": {
-  "fonte": "MP 1.399/2026, na Agência Brasil",
-  "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/imposto-do-pecado-entenda-cobranca-sobre-cigarros-bebidas-e-veiculos",
+  "fonte": "Lei 15.588/2026, arts. 19 a 23 e anexos, na Câmara",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html",
   "linhas": [
    [
     "Cigarros",
@@ -1470,7 +1494,7 @@
     "12%"
    ],
    [
-    "Rum de cana-de-açúcar",
+    "Cachaça e rum de cana",
     "20%"
    ],
    [
@@ -1478,12 +1502,28 @@
     "24%"
    ],
    [
-    "Carros de passeio",
-    "6,3%, com ajustes por eficiência"
+    "Carros flex",
+    "7,6%"
    ],
    [
-    "Picapes e utilitários leves",
-    "3,9%, com ajustes"
+    "Carros elétricos",
+    "5,2%"
+   ],
+   [
+    "Carros só a gasolina",
+    "15,5%"
+   ],
+   [
+    "Carros a diesel",
+    "22,1%"
+   ],
+   [
+    "Picapes e utilitários leves flex",
+    "4,7%"
+   ],
+   [
+    "Picapes e utilitários leves a diesel",
+    "7,7%"
    ],
    [
     "Barcos a motor",
@@ -1504,6 +1544,12 @@
    [
     "Minérios e petróleo",
     "zero em 2027"
+   ]
+  ],
+  "mais": [
+   [
+    "Agência Brasil",
+    "https://agenciabrasil.ebc.com.br/economia/noticia/2026-11/imposto-do-pecado-entenda-cobranca-sobre-cigarros-bebidas-e-veiculos"
    ]
   ]
  },
@@ -1590,6 +1636,16 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "Imposto Seletivo dos carros e da cachaça",
+   "A tabela mostrava 6,3% para carros e 3,9% para picapes, que são só o ponto de partida. A lei soma um ajuste por tipo de motor e multiplica por 1,21: dá 7,6% no carro flex e 22,1% no carro a diesel, por exemplo. A linha do rum de cana não dizia que os 20% valem também para a cachaça."
+  ],
+  [
+   "29/12/2026",
+   "LCI, LCA e dividendos",
+   "Para continuar isento, o título de LCI ou LCA precisa ter sido emitido e também pago pelo investidor até 31 de dezembro de 2026. Nos dividendos, faltava dizer que lucros de até 2025, aprovados no prazo, ficam de fora."
+  ],
   [
    "29/12/2026",
    "Corte nos benefícios fiscais",

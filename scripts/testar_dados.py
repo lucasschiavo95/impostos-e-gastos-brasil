@@ -125,6 +125,13 @@ for nome in ('cbs_faixas', 'seletivo', 'boatos'):
     conferir(OFICIAL.match(m[nome]['url']) and all(len(l) == 2 and all(l) for l in linhas), f'{nome}: {len(linhas)} linhas completas, com fonte oficial')
 for nome, a in m['cbs_faixas']['linhas']:
     conferir(a in ('zero', '4,16%', '5,2%', '6,24%', '7,28%', '10,4%'), f'CBS de {nome}: {a} é a alíquota-padrão com um desconto da lei')
+# Lei 15.588/2026, anexos I a V: (alíquota-base + ajuste do motor) x fator de conversão
+LEI_15588 = {'Refrigerantes e outras bebidas açucaradas': (2.6, 1), 'Cerveja': (3.9, 1.07), 'Vinho': (6.5, 1.23), 'Vermute': (9.75, 1.23), 'Cachaça e rum de cana': (16.25, 1.23),
+             'Uísque, gin, vodca e outras bebidas destiladas': (19.5, 1.23), 'Carros flex': (6.3, 1.21), 'Carros elétricos': (6.3 - 2, 1.21), 'Carros só a gasolina': (6.3 + 6.5, 1.21),
+             'Carros a diesel': (6.3 + 12, 1.21), 'Picapes e utilitários leves flex': (3.9, 1.21), 'Picapes e utilitários leves a diesel': (3.9 + 2.5, 1.21),
+             'Barcos a motor': (10, 1.2), 'Outros barcos de lazer a motor': (6.5, 1.2), 'Aviões e helicópteros': (6.5, 1.04)}
+no_site = {n: float(a.split('%')[0].replace(',', '.')) for n, a in m['seletivo']['linhas'] if n in LEI_15588}
+conferir(len(no_site) == len(LEI_15588) and all(abs(no_site[n] - b * f) <= 0.051 for n, (b, f) in LEI_15588.items()), 'Imposto Seletivo: alíquota final de cada produto sai da conta da lei')
 conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções completas')
 ruins = [f'{x["titulo"]}: {p}' for x in m['mudancas'] if 'revisto' in x for p in problemas_da_revisao(x)]
 conferir(not ruins, f'Revisões de fora completas e ainda válidas {ruins or ""}'.strip())
