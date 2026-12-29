@@ -34,4 +34,6 @@ No mesmo dia essas 9 foram comparadas com outra publicação, vista pelo buscado
 | IPVA no Acre | [AcreNews](https://acrenews.com.br/aleac-aprova-aumento-de-50-no-ipva-do-acre-por-14-votos-a-8/) | Bate; sanção ainda não encontrada |
 | IPVA no Paraná | [Band](https://www.band.com.br/nacional/pr/ipva-2027-no-parana-mantem-aliquota-e-oferece-desconto) | Bate, também para 2027 |
 
+**Atualização de 29/12/2026.** Mais tarde, as páginas oficiais de cinco dessas nove mudanças abriram e foram lidas no original: Pernambuco, Sergipe, Alagoas (ICMS), Acre e Amazonas (2026). Os números batem, e o selo "Conferido em parte" saiu delas. A leitura mostrou que dois textos estavam incompletos, o do Acre (carro novo paga 2% só no primeiro IPVA) e o do Amazonas (elétricos e híbridos vão a 2%, não voltam a 3%). O selo continua em Mato Grosso do Sul, Amazonas (2027), São Paulo e Paraná, cujas páginas ainda não abriram.
+
 A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente. A [lista de revisão](REVISAO.md) mostra o que falta e como ajudar.

@@ -407,8 +407,7 @@
    "norma": "Assembleia de Sergipe, sobre a alta para 20,5%",
    "url": "https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/",
    "pendente": true,
-   "inicio": "2027-04-01",
-   "parcial": true
+   "inicio": "2027-04-01"
   },
   {
    "ano": 2027,
@@ -446,7 +445,7 @@
    "titulo": "IPVA de carro híbrido em São Paulo",
    "antes": "isento",
    "depois": "1%",
-   "texto": "Vale para híbridos que rodam com etanol e para carros só a hidrogênio, até R$ 273.732,36 em 2027. A alíquota sobe um ponto por ano: 2% em 2028, 3% em 2029 e 4% a partir de 2030.",
+   "texto": "Vale para carros só a hidrogênio e para híbridos que rodam com etanol, com motor elétrico de pelo menos 40 kW e bateria de pelo menos 150 volts, até R$ 273.732,36 em 2027. Os outros pagam 4%. A alíquota sobe um ponto por ano: 2% em 2028, 3% em 2029 e 4% a partir de 2030.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Em lei; o limite de 2027 foi publicado pela Fazenda",
    "norma": "Lei 18.065/2024, de São Paulo",
@@ -475,7 +474,6 @@
    "norma": "Lei 19.361/2026, de Pernambuco",
    "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2026/Lei19361_2026.htm",
    "inicio": "2027-04-01",
-   "parcial": true,
    "mais": [
     [
      "lei do IPVA atualizada",
@@ -762,13 +760,18 @@
    "titulo": "IPVA no Acre em 2028",
    "antes": "2%",
    "depois": "3% para carro usado",
-   "texto": "Em 2027 nada muda para quem já tem carro. A alíquota de 3% só chega ao usado em janeiro de 2028. A compra de carro novo pelo consumidor, os táxis e os motoristas de aplicativo continuam em 2%.",
+   "texto": "Em 2027 nada muda para quem já tem carro. A alíquota de 3% só chega ao usado em janeiro de 2028. O carro novo paga 2% só no primeiro IPVA; no ano seguinte, passa a 3%. Táxis e motoristas de aplicativo continuam em 2%; o motorista de aplicativo precisa comprovar a atividade.",
    "quando": "1º de janeiro de 2028 para carro usado",
    "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
    "pendente": true,
    "norma": "Governo do Acre",
    "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/",
-   "parcial": true
+   "mais": [
+    [
+     "quem fica fora do aumento, governo do Acre",
+     "https://agencia.ac.gov.br/carros-novos-e-veiculos-de-aplicativo-nao-devem-ter-aumento-na-aliquota-do-ipva-no-acre/"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -825,12 +828,11 @@
    "titulo": "IPVA no Amazonas",
    "antes": "3% ou 4%",
    "depois": "1,5% ou 2%",
-   "texto": "O corte pela metade durou pouco: a Assembleia já aprovou a volta às alíquotas antigas em 2027.",
+   "texto": "O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%.",
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor até a nova lei valer",
    "norma": "LC 280/2025, no governo do Amazonas",
-   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/",
-   "parcial": true
+   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/"
   },
   {
    "ano": 2026,
@@ -846,8 +848,7 @@
    "quando": "1º de abril de 2026",
    "situacao": "Em vigor",
    "norma": "Lei 9.776/2025, de Alagoas",
-   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf",
-   "parcial": true
+   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf"
   },
   {
    "ano": 2026,
@@ -1534,6 +1535,21 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "IPVA de carro novo no Acre",
+   "O site dizia que o carro novo continuava em 2%. Isso vale só para o primeiro IPVA. Nos anos seguintes, ele paga 3%, se o projeto for sancionado."
+  ],
+  [
+   "29/12/2026",
+   "IPVA de híbrido em São Paulo",
+   "Faltava dizer que o carro precisa ter motor elétrico de pelo menos 40 kW e bateria de pelo menos 150 volts. Sem isso, paga 4%."
+  ],
+  [
+   "29/12/2026",
+   "IPVA no Amazonas em 2026",
+   "O site dizia que todos voltariam às alíquotas antigas. Elétricos e híbridos não voltam aos 3%: vão a 2%."
+  ],
   [
    "29/12/2026",
    "IPVA de carro elétrico em Pernambuco",
