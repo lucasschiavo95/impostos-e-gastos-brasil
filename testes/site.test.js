@@ -226,6 +226,9 @@ const servidor = http.createServer((q, r) => {
       assert.match(await p.innerText('#falha-dados'), /não carregaram/);
       assert.match(await p.textContent('#gastos .sub'), /não carregou/);
       assert.match(await p.textContent('#r-grafico'), /não carregou/);
+      await p.setViewportSize({ width: 390, height: 844 }); await p.click('#menu-btn');
+      assert.ok(await p.locator('#menu-secoes a').first().isVisible(), `${nome}: sem os dados, o menu ainda abre`);
+      await p.click('#busca-btn'); await p.fill('#g-busca', 'ipva'); assert.match(await p.textContent('#g-resultados'), /busca não carregou/);
     }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
@@ -370,6 +373,15 @@ const servidor = http.createServer((q, r) => {
     for (const b of ['#menu-btn', '#busca-btn', '#g-busca', '#tema-btn']) assert.equal(await cru.isVisible(b), false, `sem JavaScript ${width}: ${b} não aparece, porque não funcionaria`);
     assert.equal(await cru.locator('#menu-secoes a:visible').count(), 5, `sem JavaScript ${width}: categorias à vista`);
   }
+  // Rede lenta: o toque dado antes de o código chegar vale, e o que foi digitado antes dos dados é procurado depois
+  const lenta = await nav.newPage({ viewport: { width: 390, height: 844 } });
+  const segurar = (ms) => async (r) => { await new Promise((ok) => setTimeout(ok, ms)); await r.continue(); };
+  await lenta.route('**/js/app.js', segurar(700)); await lenta.route('**/dados/*.json', segurar(1500));
+  await lenta.goto(`${url}#estados`, { waitUntil: 'commit' }); await lenta.locator('#busca-btn').click(); await lenta.waitForSelector('#g-busca:visible');
+  await lenta.fill('#g-busca', 'gasolina'); assert.match(await lenta.textContent('#g-resultados'), /Carregando a busca/);
+  await lenta.waitForSelector('#g-resultados button'); assert.match(await lenta.textContent('#g-resultados'), /ICMS da gasolina/);
+  assert.equal(await lenta.evaluate(() => document.activeElement.id), 'g-busca', 'rede lenta: a chegada dos dados não tira a pessoa da busca');
+  await lenta.close();
   const depois = await nav.newPage();
   await depois.clock.setFixedTime(new Date('2027-04-15T12:00:00-03:00')); await depois.goto(url); await depois.waitForSelector('#t-cartao svg'); await depois.click('#lista-mais');
   const vale = (nome) => depois.locator('#lista li', { hasText: nome }).first().locator('dl').textContent();

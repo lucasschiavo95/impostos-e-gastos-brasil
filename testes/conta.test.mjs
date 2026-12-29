@@ -119,3 +119,10 @@ test('nenhum título fica vazio enquanto os dados não chegam', async () => {
   const pagina = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
   assert.deepEqual(pagina.match(/<h([1-6])[^>]*>\s*<\/h\1>/g), null);
 });
+
+test('todo arquivo de código é pedido logo no começo da página', async () => {
+  const { readFile, readdir } = await import('node:fs/promises');
+  const pagina = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  const arquivos = (await readdir(new URL('../site/js/', import.meta.url))).filter((f) => f.endsWith('.js') && f !== 'app.js').sort();
+  assert.deepEqual([...pagina.matchAll(/rel="modulepreload" href="js\/([^"]+)"/g)].map((x) => x[1]).sort(), arquivos);
+});

@@ -130,7 +130,32 @@ export function buscaGlobal(d, m, e) {
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
 }
 
-export function menuSecoes() {
+// Enquanto os dados não chegam, a busca diz isso em vez de ficar muda; o que já foi digitado vale depois
+export function buscaEmEspera() {
+  const campo = $('#g-busca'), lista = $('#g-resultados');
+  let texto = 'Carregando a busca…';
+  const avisar = () => {
+    lista.hidden = campo.value.trim().length < 2;
+    lista.replaceChildren(...(lista.hidden ? [] : [el('li', {}, el('p', { class: 'nota', text: texto }))]));
+  };
+  campo.addEventListener('input', avisar);
+  return {
+    pronta() { campo.removeEventListener('input', avisar); if (campo.value.trim()) campo.dispatchEvent(new Event('input')); },
+    falhou() { texto = 'A busca não carregou. Recarregue a página em alguns instantes.'; avisar(); },
+  };
+}
+
+// Liga tema, menu e busca, e repete o toque dado antes de este código chegar (guardado no <head>)
+export function cabecalho() {
+  tema();
+  menuSecoes();
+  removeEventListener('click', window.guardarToque);
+  const raiz = document.documentElement, toque = raiz.dataset.toque;
+  delete raiz.dataset.toque;
+  if (toque) document.getElementById(toque)?.click();
+}
+
+function menuSecoes() {
   const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), barra = $('.topo-dentro');
   if (!botao || !nav || !buscaBtn || !barra) return;
   let abrirAte = 0;
@@ -169,7 +194,7 @@ export function menuSecoes() {
 }
 
 // O tema segue o aparelho até a pessoa escolher outro; voltar ao do aparelho apaga a escolha
-export function tema() {
+function tema() {
   const botao = $('#tema-btn'), raiz = document.documentElement;
   if (!botao) return;
   const aparelho = matchMedia('(prefers-color-scheme: dark)'), recolhido = matchMedia('(max-width: 60.99em)');
@@ -206,7 +231,8 @@ export function ajustarRolagem() {
     aplicar();
     const id = location.hash.slice(1);
     const alvo = id && document.getElementById(id);
-    if (!alvo) return;
+    // Com o menu ou a busca abertos, a pessoa está escolhendo aonde ir: a página não se mexe
+    if (!alvo || $('#menu-secoes.aberto, .busca-aberta')) return;
     // Quem já entrou num campo da página não perde o foco nem o lugar
     const campo = document.activeElement;
     if (campo?.matches('input, select, textarea') && !campo.closest('.topo')) return;

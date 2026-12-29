@@ -1,12 +1,16 @@
 /* Abre o site: carrega os dados e liga cada parte. */
 import { dataLonga, atraso } from './util.js';
 import { $, el } from './graficos.js';
-import { buscaGlobal, menuSecoes, tema, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
+import { buscaGlobal, buscaEmEspera, cabecalho, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
 import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia, camposDeValor } from './pagina.js';
 import { impostos } from './impostos.js';
 import { calculadora, contaPerfil } from './simuladores.js';
 import { arrecadacao, peso, governos, estados, gastos, encargos, poderes, contas, cortes } from './orcamento.js';
 import { transparencia, procurarEmendas } from './transparencia.js';
+
+// O cabeçalho aparece antes dos dados, então tem de funcionar antes deles, e mesmo se eles falharem
+cabecalho();
+const espera = buscaEmEspera();
 
 try {
   const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`).catch((erro) => { if (n === 'contas' || n === 'mudancas') throw erro; console.error(erro); return {}; })));
@@ -23,9 +27,7 @@ try {
   for (const [id, fn] of Object.entries(partes)) {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
-  try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
-  tema();
-  menuSecoes();
+  try { buscaGlobal(d, m, e); espera.pronta(); } catch (erro) { console.error('busca', erro); espera.falhou(); }
   acompanharSecao();
   voltarAoTopo();
   const conferido = buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
@@ -44,6 +46,7 @@ try {
   conferido.then(() => requestAnimationFrame(acertar));
 } catch (e) {
   console.error(e);
+  espera.falhou();
   $('#falha-dados').textContent = 'Os gráficos e os simuladores não carregaram. Recarregue a página em alguns instantes.';
   $('#falha-dados').hidden = false;
   document.querySelectorAll('.grafico').forEach((n) => n.replaceChildren(el('p', { class: 'erro', text: 'O gráfico não carregou.' })));
