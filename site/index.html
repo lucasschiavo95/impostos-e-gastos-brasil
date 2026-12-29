@@ -33,7 +33,7 @@
       <a href="#metodo">Fontes</a>
     </nav>
     <div class="busca-global">
-      <label class="campo">Buscar no site <input type="search" id="g-busca" maxlength="60" placeholder="IPVA, Campinas, Saúde…" autocomplete="off"></label>
+      <label class="campo"><span class="busca-rotulo">Buscar no site</span> <input type="search" id="g-busca" maxlength="60" placeholder="IPVA, Campinas, Saúde…" autocomplete="off"></label>
       <ul id="g-resultados" hidden></ul>
     </div>
   </div></header>
@@ -103,7 +103,7 @@
       <div class="painel">
         <div class="controles">
           <label class="campo">Salário bruto por mês, em reais <input type="text" id="s-valor" inputmode="decimal" autocomplete="off" value="6.000" aria-describedby="s-erro"></label>
-          <label class="campo">Dependentes <select id="s-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="campo">Dependentes <select id="s-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span class="nota">Use 0 se não houver. Cada um reduz o imposto de renda.</span></label>
         </div>
         <p class="erro" id="s-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
         <div id="s-saida" aria-live="polite"><div class="cartoes" id="s-cartoes"></div></div>
@@ -117,16 +117,17 @@
       <p class="sub">Junte salário, estado, carro e compras. A conta usa as tabelas e alíquotas que o site já mostra. Não é o total de imposto da sua vida: aluguel, escola e cada produto têm regra própria.</p>
       <div class="painel">
         <div class="controles">
-          <label class="campo">Salário bruto por mês <input type="text" id="p-salario" inputmode="decimal" autocomplete="off" placeholder="ex.: 6.000"></label>
-          <label class="campo">Dependentes <select id="p-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label class="campo">Salário bruto por mês, em reais <input type="text" id="p-salario" inputmode="decimal" autocomplete="off" placeholder="ex.: 6.000"></label>
+          <label class="campo">Dependentes <select id="p-dep"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span class="nota">Use 0 se não houver. Cada um reduz o imposto de renda.</span></label>
           <label class="campo">Estado <select id="p-uf"></select></label>
-          <label class="campo">Valor do carro <input type="text" id="p-carro" inputmode="decimal" autocomplete="off" placeholder="ex.: 50.000"></label>
-          <label class="campo">Compras no mês, na alíquota geral <input type="text" id="p-compras" inputmode="decimal" autocomplete="off" placeholder="ex.: 2.000"></label>
+          <label class="campo">Valor do carro, em reais <input type="text" id="p-carro" inputmode="decimal" autocomplete="off" placeholder="ex.: 50.000"></label>
+          <label class="campo">Compras no mês, em reais <input type="text" id="p-compras" inputmode="decimal" autocomplete="off" placeholder="ex.: 2.000"><span class="nota">Quanto você gasta por mês em compras com a alíquota geral do ICMS.</span></label>
           <label class="campo cheio">Tipo de compra, para a CBS de 2027 <select id="p-cbs" aria-describedby="p-cbs-nome"></select><span class="nota" id="p-cbs-nome"></span></label>
         </div>
         <p class="erro" id="p-erro" role="alert" hidden>Digite só o valor, como 3.500 ou 3500,00.</p>
+        <p class="nota" id="p-aviso" hidden>Não some os cartões. Cada um é um imposto separado: o ICMS já está no preço, e a CBS e o IBS entram no lugar de impostos que já existem.</p>
         <div id="p-saida" aria-live="polite"></div>
-        <p class="nota">O imposto de renda e o INSS são os de 2026, por mês e em 12 meses, sem o 13º. O IPVA usa a menor alíquota de carro comum do estado. O ICMS é a alíquota geral de 2026 sobre o valor informado, e já vem dentro do preço. A CBS e o IBS entram a partir de março de 2027 e, na maior parte, substituem impostos que já existem.</p>
+        <p class="nota">O imposto de renda e o INSS são os de 2026, por mês e em 12 meses, sem o 13º. O IPVA usa a menor alíquota de carro comum do estado.</p>
       </div>
       <div class="painel">
         <h3>O que muda em 2027 para esse perfil</h3>
@@ -295,7 +296,8 @@
       <div class="cartoes" id="c-cartoes"></div>
       <div class="painel">
         <h3>Ministérios em <span class="ano-atual"></span>: verba aprovada e verba de agora</h3>
-        <p class="nota">Compara o orçamento aprovado no começo do ano com o que vale hoje, sem contar a dívida e a reserva de contingência. A última coluna compara o valor aprovado com o do ano anterior, já descontada a inflação. No celular essa coluna fica no arquivo CSV.</p>
+        <p class="nota">Compara o orçamento aprovado no começo do ano com o que vale hoje, sem contar a dívida e a reserva de contingência. <span class="so-largo">A última coluna compara o valor aprovado com o do ano anterior, já descontada a inflação.</span></p>
+        <p class="nota so-celular">No celular a tabela mostra o valor de agora e a mudança no ano. O valor aprovado e a comparação com o ano anterior ficam no arquivo CSV.</p>
         <div class="controles">
           <label class="campo">Ordenar por <select id="c-ordem">
             <option value="queda">Maior perda no ano</option>

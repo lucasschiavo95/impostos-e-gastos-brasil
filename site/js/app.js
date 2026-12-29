@@ -7,6 +7,21 @@ import { buscaGlobal, menuCelular, acompanharSecao, voltarAoTopo, ajustarRolagem
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
 const opcoes = (s, pares, v) => { s.replaceChildren(...pares.map(([k, t]) => new Option(t, k, k === v, k === v))); };
+const faixaCurta = {
+  'Cesta básica: arroz, feijão, carnes, leite, pão francês, café, açúcar': 'Cesta básica',
+  'Frutas, verduras e ovos da lista da lei': 'Frutas, verduras e ovos',
+  'Remédios para câncer, diabetes, HIV e coração, e os do Farmácia Popular': 'Remédios graves',
+  'Absorventes e coletores menstruais': 'Absorventes',
+  'Consultas, exames e hospitais': 'Consultas e hospitais',
+  'Produtos de higiene e limpeza da lista da lei': 'Higiene e limpeza',
+  'Teatro, show, cinema e jornalismo nacionais; jogo de clube': 'Teatro, cinema e jornal',
+  'Restaurante, bar e lanchonete': 'Restaurante e bar',
+  'Hotel e parque de diversão': 'Hotel e parque',
+  'Ônibus entre cidades ou estados e avião de empresa regional': 'Ônibus e avião',
+  'Advogado, contador, arquiteto, engenheiro, veterinário e outros com conselho': 'Com conselho',
+  'Roupa, eletrônico, internet, streaming, luz e o resto, salvo regras próprias': 'Roupa e o resto',
+};
+const rotuloFaixa = (n, a) => `${faixaCurta[n] ?? n} (${a})`;
 function botoes(no, pares, ativo, aoEscolher) {
   const bs = pares.map(([k, t]) => el('button', { type: 'button', 'aria-pressed': String(k === ativo), text: t, onclick: () => {
     bs.forEach((b) => b.setAttribute('aria-pressed', String(b === bs[pares.findIndex((p) => p[0] === k)])));
@@ -85,7 +100,7 @@ function impostos(m) {
   $('#i-cbs-fonte').replaceChildren(...fonte(m.cbs_faixas));
   // Conta de uma compra. O IBS de 0,1% cai na mesma proporção da CBS. Quem tem desconto na base fica fora
   const faixas = m.cbs_faixas.linhas.filter(([n]) => !n.includes('na base'));
-  opcoes($('#k-tipo'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
+  opcoes($('#k-tipo'), faixas.map(([n, a], i) => [String(i), rotuloFaixa(n, a)]), String(faixas.length - 1));
   const compra = () => {
     const faixa = faixas[$('#k-tipo').value];
     $('#k-tipo-nome').textContent = faixa ? `${faixa[0]} (${faixa[1]})` : '';
@@ -474,7 +489,7 @@ function contaPerfil(m, e) {
   const nomes = ufs.map((u) => u.nome);
   opcoes($('#p-uf'), [['', 'Escolha o estado'], ...ufs.map((u) => [u.sigla, u.nome])], '');
   const faixas = (m.cbs_faixas?.linhas ?? []).filter(([n]) => !n.includes('na base'));
-  if (faixas.length) opcoes($('#p-cbs'), faixas.map(([n, a], i) => [String(i), `${n} (${a})`]), String(faixas.length - 1));
+  if (faixas.length) opcoes($('#p-cbs'), faixas.map(([n, a], i) => [String(i), rotuloFaixa(n, a)]), String(faixas.length - 1));
   const lerCampo = (id) => { const t = $(id).value.trim(); return t ? lerReais(t) : 0; };
   const valido = (v) => v != null && v >= 0 && v < 1e8;
   const pintar = () => {
@@ -494,15 +509,18 @@ function contaPerfil(m, e) {
     const cbs = faixas.length ? aliquotaCbs(faixaCbs?.[1]) : null;
     const r = contaPessoal({ salario, dependentes: Number($('#p-dep').value), estado, carro, compras, cbs });
     const cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
-    const cartoes = [];
+    const grupo = (titulo, cartoes) => (cartoes.length ? el('div', { class: 'grupo-conta' }, el('h3', { text: titulo }), el('div', { class: 'cartoes' }, ...cartoes)) : null);
+    const salarioCartoes = [], carroCartoes = [], compraCartoes = [];
     if (r.ir != null) {
-      cartoes.push(cartao('Imposto de renda por mês', dinheiro(r.ir), r.ir ? `${dinheiro(r.irAno)} em 12 meses, sem o 13º.` : 'Nada é descontado.'));
-      cartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
+      salarioCartoes.push(cartao('Imposto de renda por mês', dinheiro(r.ir), r.ir ? `${dinheiro(r.irAno)} em 12 meses, sem o 13º.` : 'Nada é descontado.'));
+      salarioCartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
     }
-    if (r.ipva != null) cartoes.push(cartao('IPVA do carro', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
-    if (r.icms != null) cartoes.push(cartao('ICMS nas compras do mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
-    if (r.cbs != null) cartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS. Na maior parte, entram no lugar de impostos que já existem.`));
-    $('#p-saida').replaceChildren(cartoes.length ? el('div', { class: 'cartoes' }, ...cartoes) : el('p', { class: 'nota', text: 'Preencha o salário, o carro ou as compras para ver cada imposto em separado.' }));
+    if (r.ipva != null) carroCartoes.push(cartao('IPVA do carro por ano', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
+    if (r.icms != null) compraCartoes.push(cartao('ICMS já no preço, por mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
+    if (r.cbs != null) compraCartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS. Na maior parte, entram no lugar de impostos que já existem.`));
+    const grupos = [grupo('Do salário, por mês', salarioCartoes), grupo('Do carro, por ano', carroCartoes), grupo('Nas compras', compraCartoes)].filter(Boolean);
+    $('#p-aviso').hidden = grupos.length === 0;
+    $('#p-saida').replaceChildren(...(grupos.length ? grupos : [el('p', { class: 'nota', text: 'Preencha o salário, o carro ou as compras para ver cada imposto em separado.' })]));
     const perfil = { salario, estado, carro, compras };
     const lista = mudancasDoPerfil(m.mudancas ?? [], perfil, nomes);
     $('#p-perfil-vazio').hidden = lista.length > 0 || !(salario || estado || carro || compras);

@@ -47,10 +47,16 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#s-valor', '5.000'); assert.match(await p.textContent('#s-cartoes .n'), /R\$\s0,00/);
     await p.fill('#s-valor', 'abc'); assert.ok(await p.isVisible('#s-erro') && !(await p.isVisible('#s-saida')), `${nome}: valor inválido`);
     await p.fill('#s-valor', '6.000'); assert.match(await p.textContent('#s-cartoes'), /179,75/);
+    assert.equal(await p.locator('#p-aviso').isVisible(), false, `${nome}: aviso só depois da conta`);
     await p.fill('#p-salario', '6.000'); await p.selectOption('#p-uf', 'SP'); await p.fill('#p-carro', '50.000'); await p.fill('#p-compras', '2.000');
+    assert.equal(await p.locator('#p-aviso').isVisible(), true, `${nome}: aviso de não somar os cartões`);
     assert.match(await p.textContent('#p-saida'), /385,10/);
+    assert.match(await p.textContent('#p-saida'), /IPVA do carro por ano/);
     assert.match(await p.textContent('#p-saida'), /R\$\s2\.000,00/);
+    assert.match(await p.textContent('#p-saida'), /ICMS já no preço, por mês/);
     assert.match(await p.textContent('#p-saida'), /R\$\s360,00/);
+    assert.match(await p.textContent('#p-saida'), /Do salário, por mês/);
+    assert.match(await p.textContent('#p-saida'), /Nas compras/);
     assert.match(await p.textContent('#p-saida'), /208,00 de CBS/);
     assert.ok(!(await p.textContent('#p-saida')).match(/total/i), `${nome}: conta sem total único`);
     assert.ok(await p.locator('#p-perfil li').count() > 2, `${nome}: resumo de 2027`);
@@ -62,6 +68,18 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#p-salario', '6.000');
     assert.equal(await p.locator('#v-governos-tabela tbody tr').count(), 4, `${nome}: quatro governos`);
     if (nome === 'celular') {
+      assert.equal(await p.locator('#cortes .so-largo').isVisible(), false, `${nome}: texto da coluna oculta`);
+      assert.equal(await p.locator('#cortes .so-celular').isVisible(), true, `${nome}: nota das colunas do celular`);
+      assert.match(await p.locator('#p-cbs option:checked').textContent(), /Roupa e o resto/);
+      const cabeTipo = await p.locator('#p-cbs').evaluate((s) => {
+        const cs = getComputedStyle(s), ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = cs.font;
+        const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 36;
+        return [...s.options].every((o) => ctx.measureText(o.text).width <= s.clientWidth - folga);
+      });
+      assert.ok(cabeTipo, `${nome}: tipo de compra cabe no campo`);
+      assert.match(await p.locator('#p-cbs-nome').textContent(), /salvo regras próprias/);
+      assert.ok(await p.locator('.capa .nota a').evaluate((n) => n.getBoundingClientRect().height >= 44), `${nome}: link das fontes fácil de tocar`);
       const cabe = () => p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1);
       assert.ok(await cabe(), `${nome}: quadro dos governos cabe na tela`);
       await p.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
@@ -156,5 +174,27 @@ const servidor = http.createServer((q, r) => {
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
   }
+  const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
+  await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
+  assert.equal(await tablet.locator('#menu-btn').isVisible(), false, 'tablet: seções à vista');
+  assert.equal(await tablet.locator('#menu-secoes a[href="#metodo"]').isVisible(), true, 'tablet: Fontes visível');
+  assert.ok(await tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tablet: sem rolagem lateral');
+  assert.ok(await tablet.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 160), 'tablet: cabeçalho compacto');
+  await tablet.close();
+  const estreito = await nav.newPage({ viewport: { width: 320, height: 700 } });
+  await estreito.goto(url); await estreito.waitForSelector('#t-cartao svg');
+  assert.ok(await estreito.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '320: sem rolagem lateral');
+  assert.match(await estreito.locator('.marca').innerText(), /Impostos e gastos do Brasil/);
+  await estreito.locator('#conta').scrollIntoViewIfNeeded();
+  assert.equal(await estreito.locator('.marca').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '320: nome do site cabe com o botão Topo');
+  const cabeTipo = await estreito.locator('#p-cbs').evaluate((s) => {
+    const cs = getComputedStyle(s), ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.font;
+    const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 36;
+    return [...s.options].every((o) => ctx.measureText(o.text).width <= s.clientWidth - folga);
+  });
+  assert.ok(cabeTipo, '320: tipo de compra cabe no campo');
+  await estreito.close();
+  console.log('ok tablet e 320');
   await nav.close(); servidor.close();
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -140,7 +140,7 @@ export function voltarAoTopo() {
   const ver = () => { botao.hidden = scrollY < 700; };
   botao.addEventListener('click', () => {
     try { history.replaceState(null, '', location.pathname + location.search); } catch { /* página incorporada em outra: o endereço não muda */ }
-    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    scrollTo({ top: 0, behavior: 'auto' });
   });
   addEventListener('scroll', ver, { passive: true });
   ver();
