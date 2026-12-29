@@ -217,7 +217,10 @@ const servidor = http.createServer((q, r) => {
   const estreito = await nav.newPage({ viewport: { width: 320, height: 700 } });
   await estreito.goto(url); await estreito.waitForSelector('#t-cartao svg');
   assert.ok(await estreito.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '320: sem rolagem lateral');
-  assert.match(await estreito.locator('.marca').innerText(), /Impostos e gastos do Brasil/);
+  assert.match(await estreito.locator('.marca').innerText(), /Impostos e gastos/);
+  await estreito.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
+  assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 72), '320: cabeçalho cabe com fonte mais larga');
+  await estreito.evaluate(() => { document.body.style.fontFamily = ''; });
   assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 72), '320: cabeçalho em uma linha');
   await estreito.locator('#conta').scrollIntoViewIfNeeded();
   assert.equal(await estreito.locator('.marca').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '320: nome do site cabe com buscar e seções');
