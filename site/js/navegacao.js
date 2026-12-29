@@ -169,13 +169,16 @@ export function menuSecoes() {
 export function tema() {
   const botao = $('#tema-btn'), raiz = document.documentElement;
   if (!botao) return;
-  const aparelho = matchMedia('(prefers-color-scheme: dark)');
+  const aparelho = matchMedia('(prefers-color-scheme: dark)'), recolhido = matchMedia('(max-width: 60.99em)');
   const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : aparelho.matches);
   const pintar = () => {
     botao.classList.toggle('escuro', escuro());
     botao.title = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
     botao.setAttribute('aria-label', botao.title);
+    botao.querySelector('span').textContent = botao.title;
   };
+  // Com o menu recolhido, a barra fica só com busca e menu: o tema é o último item do menu
+  const lugar = () => (recolhido.matches ? $('#menu-secoes').append(botao) : $('.acoes-topo').append(botao));
   botao.addEventListener('click', () => {
     const novo = escuro() ? 'light' : 'dark', igual = (novo === 'dark') === aparelho.matches;
     if (igual) delete raiz.dataset.theme; else raiz.dataset.theme = novo;
@@ -183,7 +186,8 @@ export function tema() {
     pintar();
   });
   aparelho.addEventListener('change', pintar);
-  pintar();
+  recolhido.addEventListener('change', lugar);
+  lugar(); pintar();
   botao.hidden = false;
 }
 

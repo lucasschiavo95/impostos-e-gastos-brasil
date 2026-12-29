@@ -230,6 +230,7 @@ const servidor = http.createServer((q, r) => {
   const barra = (p) => p.evaluate(() => { const r = document.querySelector('.topo').getBoundingClientRect(); return [r.top, r.height, [...document.querySelectorAll('.topo :is(a, input, button)')].filter((n) => n.offsetParent).length]; });
   const noAlto = await barra(largo);
   assert.ok(noAlto[1] < 64, 'computador: cabeçalho em uma linha');
+  assert.ok(await largo.evaluate(() => { const r = document.querySelector('#menu-secoes').getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2) < 3; }), 'computador: categorias no centro');
   await largo.mouse.move(640, 500);
   for (const passo of [1500, 3000, -400]) {
     await largo.mouse.wheel(0, passo); await largo.waitForTimeout(250);
@@ -353,7 +354,7 @@ const servidor = http.createServer((q, r) => {
   console.log('ok sem JavaScript');
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
-  for (const b of ['#busca-btn', '#tema-btn', '#menu-btn']) assert.equal(await tablet.locator(b).isVisible(), true, `tablet: ${b} à vista`);
+  assert.deepEqual(await tablet.locator('.topo button').evaluateAll((ns) => ns.filter((n) => n.offsetParent).map((n) => n.id)), ['busca-btn', 'menu-btn'], 'tablet: na barra, só busca e menu');
   assert.ok(await tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tablet: sem rolagem lateral');
   assert.ok(await tablet.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 64), 'tablet: cabeçalho em uma linha');
   // Em tela baixa, o botão Topo não cobre o menu aberto
@@ -413,7 +414,7 @@ const servidor = http.createServer((q, r) => {
   }
   await baixo.setViewportSize({ width: 360, height: 640 });
   assert.equal(await baixo.getAttribute('#menu-btn', 'aria-label'), 'Fechar o menu', '360x640: menu aberto mostra como fechar');
-  assert.equal(await baixo.locator('#tema-btn').evaluate((n) => { const r = n.getBoundingClientRect(); return r.height >= 44 && r.top >= 0 && r.top < 64; }), true, '360x640: tema na barra');
+  assert.equal(await baixo.locator('#tema-btn').evaluate((n) => { const r = n.getBoundingClientRect(); return r.height >= 44 && r.bottom <= innerHeight && n.innerText.startsWith('Usar tema'); }), true, '360x640: tema no fim do menu, com nome');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.classList.contains('aberto')), true, '360x640: menu abre com a página rolada');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '360x640: menu em uma coluna');
   await baixo.locator('#menu-secoes').evaluate((n) => { n.scrollTop = n.scrollHeight; });
