@@ -30,6 +30,15 @@ export function botoes(no, pares, ativo, aoEscolher) {
   no.append(...bs);
 }
 
+// Tocar num campo de valor já preenchido seleciona tudo: o que se digita troca o número em vez de emendar nele
+export function camposDeValor() {
+  document.querySelectorAll('input[inputmode="decimal"]').forEach((n) => {
+    let chegou = false;
+    n.addEventListener('focus', () => { chegou = true; });
+    n.addEventListener('click', () => { if (chegou && n.selectionStart === n.selectionEnd) n.select(); chegou = false; });
+  });
+}
+
 // Abre ou fecha uma lista. Ao abrir, a página fica onde está, com os itens novos à vista; ao fechar, o botão fica no lugar
 export function abrirLista(botao, mudar) {
   botao.addEventListener('click', () => {

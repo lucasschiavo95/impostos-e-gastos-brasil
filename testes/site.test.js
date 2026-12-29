@@ -225,6 +225,10 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: impostos à vista');
   assert.equal(await largo.locator('#g-busca').isVisible(), true, 'computador: busca à vista');
   assert.ok(await largo.locator('#datas-capa').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight && /Gastos até/.test(n.textContent)), 'computador: datas da capa na primeira tela');
+  assert.ok(await largo.locator('.topo').evaluate((n) => n.offsetHeight < 72), 'computador: cabeçalho em uma linha');
+  await largo.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  assert.ok(await largo.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#menu-secoes > a, #g-busca')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'computador: cabeçalho cabe com a letra em dobro');
+  await largo.evaluate(() => { document.documentElement.style.fontSize = ''; });
   await largo.click('#menu-secoes a[href="#metodo"]');
   await largo.waitForFunction(() => document.activeElement?.textContent?.startsWith('Metodologia'));
   await largo.evaluate(() => scrollTo(0, 0));
@@ -241,6 +245,10 @@ const servidor = http.createServer((q, r) => {
   for (const [nome, opc] of Object.entries({ computador: { viewport: { width: 1280, height: 800 } }, celular: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } })) {
     const p = await nav.newPage(opc);
     await p.goto(url); await p.waitForSelector('#t-cartao svg');
+    assert.ok(await p.locator('.capa a[href="#conta"]').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight * 0.75), `${nome}: simuladores logo na abertura`);
+    await p.click('#s-valor'); await p.keyboard.type('3500');
+    assert.equal(await p.inputValue('#s-valor'), '3500', `${nome}: digitar no salário troca o valor do exemplo`);
+    await p.evaluate(() => scrollTo(0, 0));
     const procurar = async (q) => {
       if (!(await p.locator('#g-busca').isVisible())) await p.click('#busca-btn');
       await p.fill('#g-busca', ''); await p.waitForFunction(() => document.querySelector('#g-resultados').hidden);
@@ -302,6 +310,9 @@ const servidor = http.createServer((q, r) => {
   assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 72), '320: cabeçalho em uma linha');
   await estreito.locator('#conta').scrollIntoViewIfNeeded();
   assert.equal(await estreito.locator('.marca').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '320: nome do site cabe com buscar e seções');
+  await estreito.evaluate(() => scrollTo(0, 1200));
+  await estreito.waitForTimeout(200);
+  assert.equal(await estreito.locator('#ao-topo').isVisible(), false, '320: Topo não cobre os números de quem está descendo');
   await estreito.evaluate(() => scrollTo(0, 900));
   await estreito.waitForSelector('#ao-topo:not([hidden])');
   assert.equal(await estreito.locator('.topo #ao-topo').count(), 0, '320: topo fora do cabeçalho');
@@ -310,6 +321,7 @@ const servidor = http.createServer((q, r) => {
   await baixo.evaluate(() => scrollTo(0, 1500));
   await baixo.click('#menu-btn');
   await baixo.waitForTimeout(500);
+  assert.equal(await baixo.textContent('#menu-btn'), 'Fechar', '360x640: menu aberto mostra como fechar');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.classList.contains('aberto')), true, '360x640: menu abre com a página rolada');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '360x640: menu em uma coluna');
   await baixo.locator('#menu-secoes').evaluate((n) => { n.scrollTop = n.scrollHeight; });

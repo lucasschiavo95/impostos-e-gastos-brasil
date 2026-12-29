@@ -32,5 +32,5 @@ export function lerReais(texto) {
   if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '').replace(/\.$/, '');
   else if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
-  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+  return /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : null;
 }

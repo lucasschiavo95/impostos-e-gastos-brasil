@@ -57,7 +57,7 @@ export function buscaGlobal(d, m, e) {
     fechar(); campo.value = ''; item.ir();
     if (compacto()) {
       $('.topo-dentro')?.classList.remove('busca-aberta');
-      $('#busca-btn')?.setAttribute('aria-expanded', 'false');
+      estadoBotao($('#busca-btn'), false, 'Buscar');
     }
   };
   const irImposto = (x) => {
@@ -132,34 +132,41 @@ export function buscaGlobal(d, m, e) {
 
 const compacto = () => matchMedia('(max-width: 767px)').matches;
 
+// Aberto, o próprio botão diz que serve para fechar
+function estadoBotao(b, aberto, nome) {
+  b.setAttribute('aria-expanded', String(aberto));
+  b.textContent = aberto ? 'Fechar' : nome;
+  b.setAttribute('aria-label', aberto ? `Fechar ${nome === 'Buscar' ? 'a busca' : 'as seções'}` : nome === 'Buscar' ? 'Buscar no site' : nome);
+}
+
 export function menuSecoes() {
   const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), painel = $('.topo-dentro');
   if (!botao || !nav || !buscaBtn || !painel) return;
   let abrirAte = 0;
-  const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); };
+  const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); estadoBotao(botao, false, 'Seções'); };
   const fecharBusca = () => {
     if (!compacto()) return;
     painel.classList.remove('busca-aberta');
-    buscaBtn.setAttribute('aria-expanded', 'false');
+    estadoBotao(buscaBtn, false, 'Buscar');
     $('#g-resultados').hidden = true;
   };
   const ajustar = () => {
     if (compacto()) return;
     painel.classList.remove('busca-aberta');
-    buscaBtn.setAttribute('aria-expanded', 'false');
+    estadoBotao(buscaBtn, false, 'Buscar');
     fecharMenu();
   };
   botao.addEventListener('click', () => {
     fecharBusca();
     const aberto = nav.classList.toggle('aberto');
     painel.classList.toggle('menu-aberto', aberto);
-    botao.setAttribute('aria-expanded', String(aberto));
+    estadoBotao(botao, aberto, 'Seções');
     if (aberto) abrirAte = performance.now() + 400;
   });
   buscaBtn.addEventListener('click', () => {
     fecharMenu();
     const aberto = painel.classList.toggle('busca-aberta');
-    buscaBtn.setAttribute('aria-expanded', String(aberto));
+    estadoBotao(buscaBtn, aberto, 'Buscar');
     if (aberto) $('#g-busca').focus();
   });
   nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
@@ -238,7 +245,16 @@ export function acompanharSecao() {
 export function voltarAoTopo() {
   const botao = $('#ao-topo');
   if (!botao) return;
-  const ver = () => { botao.hidden = scrollY < 700; };
+  // Em tela estreita o botão cobriria os números da direita: só aparece ao rolar para cima
+  const estreita = matchMedia('(max-width: 1240px)');
+  let antes = scrollY;
+  const ver = () => {
+    const y = scrollY;
+    if (y < 700) botao.hidden = true;
+    else if (!estreita.matches || y < antes) botao.hidden = false;
+    else if (y > antes) botao.hidden = true;
+    antes = y;
+  };
   botao.addEventListener('click', () => {
     try { history.replaceState(null, '', location.pathname + location.search); } catch { /* página incorporada em outra: o endereço não muda */ }
     scrollTo({ top: 0, behavior: 'auto' });

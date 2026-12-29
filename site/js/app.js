@@ -2,7 +2,7 @@
 import { dataLonga } from './util.js';
 import { $, el } from './graficos.js';
 import { buscaGlobal, menuSecoes, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
-import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia } from './pagina.js';
+import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia, camposDeValor } from './pagina.js';
 import { impostos } from './impostos.js';
 import { calculadora, contaPerfil } from './simuladores.js';
 import { arrecadacao, peso, governos, estados, gastos, encargos, poderes, contas, cortes } from './orcamento.js';
@@ -28,6 +28,7 @@ try {
   botoesCSV();
   botoesImagem();
   rolaveis();
+  camposDeValor();
   // Por último: botões e avisos mudam a altura da página. Dois quadros depois, acerta o que ainda mudou, se ninguém rolou
   const irAoHash = ajustarRolagem();
   irAoHash();

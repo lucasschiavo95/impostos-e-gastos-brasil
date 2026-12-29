@@ -67,19 +67,20 @@ p { margin: 0 0 .75rem; }
 .capa { background: var(--capa); color: #fff; }
 .capa-dentro { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 2.25rem; }
 .capa h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 .8rem; letter-spacing: -.015em; max-width: 22ch; }
-.capa .lede { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 46rem; margin: 0 0 1.5rem; color: #e4ecf3; }
-.aviso-capa { margin: 0 0 1rem; }
+.capa .proposta { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 44rem; margin: 0; }
+.capa .lede { font-size: 1.05rem; max-width: 52rem; margin: 1.1rem 0 0; color: #e4ecf3; }
+.capa #lede-ajuda { margin-top: .5rem; }
 .capa a { color: #bfe0fb; }
 .capa .nota { color: #c3d2de; margin: 1.25rem 0 0; }
 .capa .nota a { display: inline-flex; align-items: center; min-height: 44px; }
-#datas-capa { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin-top: .55rem; }
+.capa #datas-capa { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; margin-top: 0; }
 .capa .erro { color: #ffd2c2; }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
 .atalhos a { color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28); border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .atalhos a:hover { background: rgb(255 255 255 / .2); }
 .atalhos a.atalho-entrada { background: #fff; color: #173f5f; border-color: #fff; font-weight: 650; }
 .atalhos a.atalho-entrada:hover { background: #e8f2fb; }
-.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0 2.5rem; }
+.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0 2.5rem; margin-top: 1.4rem; }
 .placar h2 { font-size: 1rem; margin: 0; padding: .5rem 0; border-bottom: 2px solid; display: flex; gap: .5rem; align-items: baseline; }
 .placar .p-sobe h2 { border-color: #f0905f; } .placar .p-desce h2 { border-color: #7cb8f5; }
 .placar ul { list-style: none; margin: 0; padding: 0; }
@@ -210,6 +211,11 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 #m-comparacao small { font-size: .8125rem; }
 .so-celular { display: none; }
 .so-largo { display: inline; }
+@media (min-width: 1100px) {
+  /* Uma linha só; com a letra ampliada, o que não couber desce para a linha de baixo */
+  .topo-dentro { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
+  .busca-global { flex: 0 1 14rem; margin-left: auto; }
+}
 @media (max-width: 767px) {
   html { scroll-padding-top: 4.4rem; }
   .topo-dentro { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca acoes"; gap: .35rem .55rem; padding-block: .4rem; }
