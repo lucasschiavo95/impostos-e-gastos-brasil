@@ -9,12 +9,14 @@ const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) =
 const opcoes = (s, pares, v) => { s.replaceChildren(...pares.map(([k, t]) => new Option(t, k, k === v, k === v))); };
 const faixaCurta = {
   'Cesta básica: arroz, feijão, carnes, leite, pão francês, café, açúcar': 'Cesta básica',
-  'Frutas, verduras e ovos da lista da lei': 'Frutas, verduras e ovos',
+  'Frutas, verduras e ovos da lista da lei': 'Frutas e verduras',
   'Remédios para câncer, diabetes, HIV e coração, e os do Farmácia Popular': 'Remédios graves',
   'Absorventes e coletores menstruais': 'Absorventes',
-  'Consultas, exames e hospitais': 'Consultas e hospitais',
+  'Consultas, exames e hospitais': 'Consultas',
+  'Ônibus urbano e metrô': 'Ônibus e metrô',
+  'Os demais remédios': 'Outros remédios',
   'Produtos de higiene e limpeza da lista da lei': 'Higiene e limpeza',
-  'Teatro, show, cinema e jornalismo nacionais; jogo de clube': 'Teatro, cinema e jornal',
+  'Teatro, show, cinema e jornalismo nacionais; jogo de clube': 'Teatro e cinema',
   'Restaurante, bar e lanchonete': 'Restaurante e bar',
   'Hotel e parque de diversão': 'Hotel e parque',
   'Ônibus entre cidades ou estados e avião de empresa regional': 'Ônibus e avião',

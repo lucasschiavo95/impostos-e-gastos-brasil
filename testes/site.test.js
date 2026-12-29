@@ -72,10 +72,14 @@ const servidor = http.createServer((q, r) => {
       assert.equal(await p.locator('#cortes .so-celular').isVisible(), true, `${nome}: nota das colunas do celular`);
       assert.match(await p.locator('#p-cbs option:checked').textContent(), /Roupa e o resto/);
       const cabeTipo = await p.locator('#p-cbs').evaluate((s) => {
+        const antes = document.body.style.fontFamily;
+        document.body.style.fontFamily = '"DejaVu Sans", sans-serif';
         const cs = getComputedStyle(s), ctx = document.createElement('canvas').getContext('2d');
         ctx.font = cs.font;
-        const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 36;
-        return [...s.options].every((o) => ctx.measureText(o.text).width <= s.clientWidth - folga);
+        const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 44;
+        const cabe = [...s.options].every((o) => ctx.measureText(o.text).width <= s.clientWidth - folga);
+        document.body.style.fontFamily = antes;
+        return cabe;
       });
       assert.ok(cabeTipo, `${nome}: tipo de compra cabe no campo`);
       assert.match(await p.locator('#p-cbs-nome').textContent(), /salvo regras próprias/);
@@ -188,9 +192,10 @@ const servidor = http.createServer((q, r) => {
   await estreito.locator('#conta').scrollIntoViewIfNeeded();
   assert.equal(await estreito.locator('.marca').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '320: nome do site cabe com o botão Topo');
   const cabeTipo = await estreito.locator('#p-cbs').evaluate((s) => {
+    document.body.style.fontFamily = '"DejaVu Sans", sans-serif';
     const cs = getComputedStyle(s), ctx = document.createElement('canvas').getContext('2d');
     ctx.font = cs.font;
-    const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 36;
+    const folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 44;
     return [...s.options].every((o) => ctx.measureText(o.text).width <= s.clientWidth - folga);
   });
   assert.ok(cabeTipo, '320: tipo de compra cabe no campo');
