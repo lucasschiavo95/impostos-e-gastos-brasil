@@ -1,25 +1,25 @@
 # Impostos e gastos do Brasil
 
-Site gratuito e de código aberto que mostra, em linguagem comum:
+Site gratuito e de código aberto que mostra o que muda nos impostos em 2027 e para onde vai o dinheiro do governo federal, com a fonte de cada número.
 
-- **O que muda nos impostos:** as alíquotas que subiram e desceram em 2026 e as que sobem e descem em 2027, com a norma e o link de cada uma.
-  Traz também a CBS e o Imposto Seletivo por produto, uma conta da CBS por compra, o calendário da reforma e os boatos desmentidos pela Receita.
-- **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil. O botão copia um link com o salário e os dependentes.
-- **Sua conta:** salário, estado, carro e compras na mesma conta, com as mudanças de 2027 que cabem nesse perfil. No celular, o botão leva ao resultado. O link da conta também pode ser copiado.
-- **Governos:** média anual de gastos e de impostos federais, já com a inflação, nos anos inteiros de cada presidente.
-- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no alto da página. No computador e no tablet o campo fica à vista; no celular, abre pelo botão Buscar. O menu tem cinco partes: Impostos, Simuladores, Gastos públicos, Transparência e Metodologia. Cada uma leva direto à seção. Dentro da parte, a própria página mostra as seções vizinhas. Na primeira tela, os dois simuladores ficam em destaque. Os gráficos podem ser baixados como imagem.
-- **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
-- **Estados:** ICMS geral e IPVA de carro comum nos 27, o que muda em 2027 e quanto cada estado arrecada por habitante.
-- **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
-- **Poderes públicos:** quanto custam os tribunais federais, a Câmara, o Senado, o TCU, o Ministério Público e a Defensoria, desde 2019.
-- **Dívida:** dívida bruta e déficit, em % do PIB, desde 2010.
-- **Cortes:** o que cada ministério e programa perdeu ou ganhou no ano.
-- **Transparência:** emendas parlamentares, por tipo, área, estado, cidade e parlamentar, e a parte sigilosa do cartão corporativo.
-- **Metodologia:** de onde vem cada número e até que data, quanto confiar em cada mudança, a comparação com outra fonte oficial, glossário e erros já corrigidos. A capa mostra até quando vão os gastos e a arrecadação.
+**[Abrir o site](https://lucasschiavo95.github.io/impostos-e-gastos-brasil/)** · [De onde vêm os dados](#de-onde-vêm-os-dados) · [Decisões de método](DECISOES.md) · [Apontar um erro](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new/choose)
 
-O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados e cada parte da página fica no seu arquivo.
+[![O que muda nos impostos em 2027 e para onde vai o dinheiro](site/compartilhar.png)](https://lucasschiavo95.github.io/impostos-e-gastos-brasil/)
 
-Site publicado: https://lucasschiavo95.github.io/impostos-e-gastos-brasil/
+## O que tem no site
+
+- **Impostos:** o que subiu e desceu em 2026 e o que muda em 2027, com a norma e o link de cada mudança. Inclui a CBS e o Imposto Seletivo por produto, o calendário da reforma e boatos desmentidos pela Receita.
+- **Simuladores:** o imposto no seu salário, antes e depois da isenção até R$ 5 mil, e a conta do seu perfil, com estado, carro e compras. O resultado pode ser compartilhado por link.
+- **Arrecadação e estados:** quanto cada tributo federal rende desde 2019, e o ICMS, o IPVA e a arrecadação por habitante nos 27.
+- **Gastos públicos:** para onde vai o dinheiro desde 2014, a média de cada governo, o custo dos outros poderes e a dívida.
+- **Transparência:** o que foi cortado, as emendas por área, cidade e parlamentar, e a parte sigilosa do cartão corporativo.
+- **Metodologia:** a situação dos dados, a comparação com outra fonte oficial, o glossário e os erros já corrigidos.
+
+A busca, no alto da página, acha imposto, estado, cidade, ministério e parlamentar. Os gráficos podem ser baixados como imagem, e as tabelas, em CSV.
+
+Os dados do orçamento são atualizados toda segunda-feira e só vão ao ar se passarem nos testes. O site é independente, sem vínculo com o governo, e não é consultoria tributária.
+
+O código fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados, e cada parte da página fica no seu arquivo.
 
 ## Como rodar
 
