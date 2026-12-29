@@ -251,12 +251,14 @@ const servidor = http.createServer((q, r) => {
     for (const [q, espera] of [['rj', 'Rio de Janeiro'], ['ipva sp', 'São Paulo'], ['mei', 'Limite do MEI'], ['ir', 'Calculadora do imposto no salário'], ['stf', 'Justiça, Congresso e Ministério Público'], ['arroz', 'CBS em cada compra'], ['pix', 'Boatos sobre impostos'], ['divida', 'Dívida e déficit do governo'],
       ['cerveja', 'Imposto Seletivo por produto'], ['aposentadoria', 'Para onde vai o dinheiro'], ['campinnas', 'Campinas'], ['nikolas', 'Nikolas Ferreira'], ['cartao corporativo', 'Cartão corporativo']]) assert.equal(await procurar(q), espera, `${nome}: busca "${q}"`);
     await p.locator('#g-resultados li button').first().click();
-    await p.waitForFunction(() => { const y = document.querySelector('#cartao').getBoundingClientRect().top; return y >= 0 && y < 200; });
+    // O foco no título é o último passo da navegação: antes dele a página ainda pode rolar
+    await p.waitForFunction(() => { const c = document.querySelector('#cartao'), y = c.getBoundingClientRect().top; return y >= 0 && y < 200 && c.contains(document.activeElement); });
     for (const id of ['#lista-mais', '#g-mais', '#c-mais']) {
       const meio = () => p.locator(id).evaluate((n) => { n.scrollIntoView({ block: 'center' }); return [scrollY, n.getBoundingClientRect().top]; });
       const [y] = await meio();
       await p.click(id); await p.waitForTimeout(250);
-      assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 3, `${nome}: ${id} abre sem tirar a página do lugar`);
+      const depois = await p.evaluate(() => scrollY);
+      assert.ok(Math.abs(depois - y) < 3, `${nome}: ${id} abre sem tirar a página do lugar (de ${y} para ${depois})`);
       const [, alto] = await meio();
       await p.click(id); await p.waitForTimeout(250);
       assert.ok(Math.abs(await p.locator(id).evaluate((n) => n.getBoundingClientRect().top) - alto) < 3, `${nome}: ${id} fecha com o botão no lugar`);
