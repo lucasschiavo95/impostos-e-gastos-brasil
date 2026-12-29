@@ -55,10 +55,7 @@ export function buscaGlobal(d, m, e) {
   const fechar = () => { lista.hidden = true; lista.replaceChildren(); };
   const escolher = (item) => {
     fechar(); campo.value = ''; item.ir();
-    if (compacto()) {
-      $('.topo-dentro')?.classList.remove('busca-aberta');
-      estadoBotao($('#busca-btn'), false, 'Buscar');
-    }
+    if ($('#busca-btn').getAttribute('aria-expanded') === 'true') $('#busca-btn').click();
   };
   const irImposto = (x) => {
     $('#f-ano button:nth-of-type(1)')?.click();
@@ -130,73 +127,55 @@ export function buscaGlobal(d, m, e) {
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
 }
 
-const compacto = () => matchMedia('(max-width: 767px)').matches;
-
-// Aberto, o próprio botão diz que serve para fechar
-function estadoBotao(b, aberto, nome) {
-  b.setAttribute('aria-expanded', String(aberto));
-  if (nome === 'Buscar') b.setAttribute('aria-label', aberto ? 'Fechar a busca' : 'Buscar no site');
-  else b.querySelector('span').textContent = aberto ? 'Fechar' : nome;
-}
-
 export function menuSecoes() {
-  const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), painel = $('.topo-dentro');
-  if (!botao || !nav || !buscaBtn || !painel) return;
+  const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), barra = $('.topo-dentro');
+  if (!botao || !nav || !buscaBtn || !barra) return;
   let abrirAte = 0;
-  const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); estadoBotao(botao, false, 'Menu'); };
-  const fecharBusca = () => {
-    if (!compacto()) return;
-    painel.classList.remove('busca-aberta');
-    estadoBotao(buscaBtn, false, 'Buscar');
-    $('#g-resultados').hidden = true;
+  const estado = (b, aberto, fechado, abertoNome) => { b.setAttribute('aria-expanded', String(aberto)); b.setAttribute('aria-label', aberto ? abertoNome : fechado); };
+  const menu = (aberto) => { nav.classList.toggle('aberto', aberto); estado(botao, aberto, 'Abrir o menu', 'Fechar o menu'); };
+  const busca = (aberto) => {
+    barra.classList.toggle('busca-aberta', aberto);
+    estado(buscaBtn, aberto, 'Pesquisar', 'Fechar a pesquisa');
+    if (!aberto) $('#g-resultados').hidden = true;
   };
-  const ajustar = () => {
-    if (compacto()) return;
-    painel.classList.remove('busca-aberta');
-    estadoBotao(buscaBtn, false, 'Buscar');
-    fecharMenu();
-  };
+  const menuAberto = () => nav.classList.contains('aberto'), buscaAberta = () => barra.classList.contains('busca-aberta');
+  // Ao abrir, o foco entra no painel; com Escape, volta para o botão
   botao.addEventListener('click', () => {
-    fecharBusca();
-    const aberto = nav.classList.toggle('aberto');
-    painel.classList.toggle('menu-aberto', aberto);
-    estadoBotao(botao, aberto, 'Menu');
-    if (aberto) abrirAte = performance.now() + 400;
+    const abrir = !menuAberto();
+    busca(false); menu(abrir);
+    if (abrir) { abrirAte = performance.now() + 400; nav.querySelector('a').focus({ preventScroll: true }); }
   });
   buscaBtn.addEventListener('click', () => {
-    fecharMenu();
-    const aberto = painel.classList.toggle('busca-aberta');
-    estadoBotao(buscaBtn, aberto, 'Buscar');
-    if (aberto) $('#g-busca').focus();
+    const abrir = !buscaAberta();
+    menu(false); busca(abrir);
+    if (abrir) $('#g-busca').focus({ preventScroll: true });
   });
-  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
+  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) menu(false); });
   addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
-    if (painel.classList.contains('busca-aberta')) { fecharBusca(); buscaBtn.focus(); return; }
-    fecharMenu();
+    if (buscaAberta()) { busca(false); buscaBtn.focus(); }
+    if (menuAberto()) { menu(false); botao.focus(); }
   });
-  document.addEventListener('click', (ev) => {
-    if (!ev.target.closest('.topo')) { fecharMenu(); fecharBusca(); }
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.topo')) { menu(false); if (buscaAberta()) busca(false); } });
+  addEventListener('scroll', () => { if (menuAberto() && performance.now() > abrirAte) menu(false); }, { passive: true });
+  // Se a tela alarga e o botão some, o painel não pode ficar aberto
+  addEventListener('resize', () => {
+    if (menuAberto() && !botao.offsetParent) menu(false);
+    if (buscaAberta() && !buscaBtn.offsetParent) busca(false);
   });
-  addEventListener('scroll', () => { if (nav.classList.contains('aberto') && performance.now() > abrirAte) fecharMenu(); }, { passive: true });
-  matchMedia('(max-width: 767px)').addEventListener('change', ajustar);
-  ajustar();
 }
 
 // O tema segue o aparelho até a pessoa escolher outro; voltar ao do aparelho apaga a escolha
 export function tema() {
-  const botao = $('#tema-btn'), nav = $('#menu-secoes'), raiz = document.documentElement;
-  if (!botao || !nav) return;
-  const aparelho = matchMedia('(prefers-color-scheme: dark)'), estreita = matchMedia('(max-width: 767px)');
+  const botao = $('#tema-btn'), raiz = document.documentElement;
+  if (!botao) return;
+  const aparelho = matchMedia('(prefers-color-scheme: dark)');
   const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : aparelho.matches);
   const pintar = () => {
     botao.classList.toggle('escuro', escuro());
-    botao.querySelector('span').textContent = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
-    botao.title = botao.textContent;
-    botao.setAttribute('aria-label', botao.textContent);
+    botao.title = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
+    botao.setAttribute('aria-label', botao.title);
   };
-  // No celular ele é o último item do menu; a ordem do teclado acompanha
-  const lugar = () => (estreita.matches ? nav.after(botao) : nav.before(botao));
   botao.addEventListener('click', () => {
     const novo = escuro() ? 'light' : 'dark', igual = (novo === 'dark') === aparelho.matches;
     if (igual) delete raiz.dataset.theme; else raiz.dataset.theme = novo;
@@ -204,23 +183,8 @@ export function tema() {
     pintar();
   });
   aparelho.addEventListener('change', pintar);
-  estreita.addEventListener('change', lugar);
-  lugar(); pintar();
+  pintar();
   botao.hidden = false;
-}
-
-// Ao descer, a linha do nome e da busca sai da tela; ao subir, volta
-let saltoAte = 0;
-export function encolherTopo() {
-  const topo = $('.topo');
-  let antes = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY, passo = y - antes;
-    if (y < 120 || performance.now() < saltoAte) topo.classList.remove('compacto');
-    else if (Math.abs(passo) < 6) return;
-    else topo.classList.toggle('compacto', passo > 0 && $('#g-resultados').hidden);
-    antes = y;
-  }, { passive: true });
 }
 
 export function ajustarRolagem() {
@@ -230,16 +194,12 @@ export function ajustarRolagem() {
     const raiz = document.documentElement.style;
     raiz.scrollPaddingTop = `${Math.ceil(topo.offsetHeight) + 10}px`;
     raiz.setProperty('--topo', `${topo.offsetHeight}px`);
-    raiz.setProperty('--linha-de-cima', `${$('#menu-secoes').offsetTop}px`);
   };
   const irAoHash = () => {
     aplicar();
     const id = location.hash.slice(1);
     const alvo = id && document.getElementById(id);
     if (!alvo) return;
-    // Quem chega por um link vê o cabeçalho inteiro, com o título logo abaixo
-    saltoAte = performance.now() + 300;
-    topo.classList.remove('compacto');
     alvo.scrollIntoView();
     const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3');
     if (titulo) {
