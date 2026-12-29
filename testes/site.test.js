@@ -99,7 +99,7 @@ const servidor = http.createServer((q, r) => {
       await p.waitForFunction(() => {
         const h = document.querySelector('#estados h2').getBoundingClientRect();
         const topo = document.querySelector('.topo').getBoundingClientRect();
-        return h.top >= topo.bottom - 1 && h.top < topo.bottom + 160;
+        return h.top >= topo.bottom - 1 && h.top < topo.bottom + 220;
       });
     }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
@@ -198,13 +198,15 @@ const servidor = http.createServer((q, r) => {
   const largo = await nav.newPage({ viewport: { width: 1280, height: 900 } });
   await largo.goto(url); await largo.waitForSelector('#t-cartao svg');
   assert.equal(await largo.locator('#menu-btn').isVisible(), false, 'computador: menu de seções recolhido');
-  assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: reforma à vista');
-  await largo.click('#menu-secoes a[href="#gastos"]');
-  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#gastos"]')?.getAttribute('aria-current') === 'true');
-  assert.equal(await largo.locator('#atalhos-grupo a[href="#poderes"]').isVisible(), true, 'computador: poderes na parte de gastos');
+  assert.equal(await largo.locator('#menu-secoes > a').count(), 5, 'computador: cinco partes no menu');
+  assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: impostos à vista');
+  assert.equal(await largo.locator('#g-busca').isVisible(), true, 'computador: busca à vista');
+  await largo.click('#menu-secoes a[href="#governos"]');
+  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#governos"]')?.getAttribute('aria-current') === 'true');
+  assert.equal(await largo.locator('#governos .nesta-parte a[href="#poderes"]').isVisible(), true, 'computador: poderes dentro de gastos');
   await largo.locator('#estados').scrollIntoViewIfNeeded();
-  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#arrecadacao"]')?.getAttribute('aria-current') === 'true');
-  assert.equal(await largo.locator('#atalhos-grupo a[href="#estados"]').getAttribute('aria-current'), 'true', 'computador: estados marca arrecadação');
+  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#impostos"]')?.getAttribute('aria-current') === 'true');
+  assert.equal(await largo.locator('#estados .nesta-parte a[href="#estados"]').getAttribute('aria-current'), 'true', 'computador: estados marca impostos');
   await largo.close();
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
@@ -212,8 +214,9 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await tablet.locator('#g-busca').isVisible(), true, 'tablet: busca à vista');
   assert.ok(await tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tablet: sem rolagem lateral');
   assert.ok(await tablet.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 120), 'tablet: cabeçalho sem terceira linha');
-  assert.equal(await tablet.locator('#menu-secoes a[href="#metodo"]').isVisible(), true, 'tablet: Fontes no menu');
-  assert.equal(await tablet.locator('#menu-secoes a[href="#gastos"]').isVisible(), true, 'tablet: gastos no menu');
+  assert.equal(await tablet.locator('#menu-secoes a[href="#metodo"]').isVisible(), true, 'tablet: Metodologia no menu');
+  assert.equal(await tablet.locator('#menu-secoes a[href="#governos"]').isVisible(), true, 'tablet: gastos no menu');
+  assert.equal(await tablet.locator('#menu-secoes > a').count(), 5, 'tablet: cinco partes no menu');
   assert.equal(await tablet.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, 'tablet: menu sem corte');
   await tablet.close();
   const estreito = await nav.newPage({ viewport: { width: 320, height: 700 } });
@@ -231,10 +234,13 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await estreito.locator('.topo #ao-topo').count(), 0, '320: topo fora do cabeçalho');
   const baixo = await nav.newPage({ viewport: { width: 360, height: 640 } });
   await baixo.goto(url); await baixo.waitForSelector('#t-cartao svg');
+  await baixo.evaluate(() => scrollTo(0, 1500));
   await baixo.click('#menu-btn');
+  await baixo.waitForTimeout(500);
+  assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.classList.contains('aberto')), true, '360x640: menu abre com a página rolada');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '360x640: menu em uma coluna');
   await baixo.locator('#menu-secoes').evaluate((n) => { n.scrollTop = n.scrollHeight; });
-  assert.equal(await baixo.locator('#menu-secoes a[href="#metodo"]').evaluate((n) => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }), true, '360x640: Fontes alcançável rolando o menu');
+  assert.equal(await baixo.locator('#menu-secoes a[href="#metodo"]').evaluate((n) => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }), true, '360x640: Metodologia alcançável rolando o menu');
   await baixo.close();
   const cabeTipo = await estreito.locator('#p-cbs').evaluate((s) => {
     document.body.style.fontFamily = '"DejaVu Sans", sans-serif';

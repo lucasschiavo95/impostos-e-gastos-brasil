@@ -105,6 +105,7 @@ const compacto = () => matchMedia('(max-width: 767px)').matches;
 export function menuSecoes() {
   const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), painel = $('.topo-dentro');
   if (!botao || !nav || !buscaBtn || !painel) return;
+  let abrirAte = 0;
   const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); };
   const fecharBusca = () => {
     if (!compacto()) return;
@@ -123,6 +124,7 @@ export function menuSecoes() {
     const aberto = nav.classList.toggle('aberto');
     painel.classList.toggle('menu-aberto', aberto);
     botao.setAttribute('aria-expanded', String(aberto));
+    if (aberto) abrirAte = performance.now() + 400;
   });
   buscaBtn.addEventListener('click', () => {
     fecharMenu();
@@ -131,7 +133,6 @@ export function menuSecoes() {
     if (aberto) $('#g-busca').focus();
   });
   nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
-  $('#atalhos-grupo')?.addEventListener('click', (ev) => { if (ev.target.closest('a')) fecharMenu(); });
   addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape') return;
     if (painel.classList.contains('busca-aberta')) { fecharBusca(); buscaBtn.focus(); return; }
@@ -140,7 +141,7 @@ export function menuSecoes() {
   document.addEventListener('click', (ev) => {
     if (!ev.target.closest('.topo')) { fecharMenu(); fecharBusca(); }
   });
-  addEventListener('scroll', () => { if (nav.classList.contains('aberto')) fecharMenu(); }, { passive: true });
+  addEventListener('scroll', () => { if (nav.classList.contains('aberto') && performance.now() > abrirAte) fecharMenu(); }, { passive: true });
   matchMedia('(max-width: 767px)').addEventListener('change', ajustar);
   ajustar();
 }
@@ -164,20 +165,17 @@ export function ajustarRolagem() {
 }
 
 const PARTES = [
-  { menu: '#impostos', ids: ['impostos'] },
-  { menu: '#salario', ids: ['salario', 'conta'], atalhos: [['#salario', 'Seu salário'], ['#conta', 'Sua conta']] },
-  { menu: '#arrecadacao', ids: ['arrecadacao', 'estados'], atalhos: [['#arrecadacao', 'Quanto arrecada'], ['#estados', 'Estados']] },
-  { menu: '#gastos', ids: ['governos', 'gastos', 'poderes', 'divida', 'cortes'], atalhos: [['#governos', 'Governos'], ['#gastos', 'Para onde vai o dinheiro'], ['#poderes', 'Poderes públicos'], ['#divida', 'Dívida'], ['#cortes', 'Cortes']] },
-  { menu: '#transparencia', ids: ['transparencia'] },
+  { menu: '#impostos', ids: ['impostos', 'arrecadacao', 'estados'] },
+  { menu: '#salario', ids: ['salario', 'conta'] },
+  { menu: '#governos', ids: ['governos', 'gastos', 'poderes', 'divida'] },
+  { menu: '#transparencia', ids: ['cortes', 'transparencia'] },
   { menu: '#metodo', ids: ['metodo'] },
 ];
 
 export function acompanharSecao() {
   const links = [...document.querySelectorAll('#menu-secoes a')];
-  const atalhos = $('#atalhos-grupo');
   const secoes = PARTES.flatMap((p) => p.ids.map((id) => document.getElementById(id)).filter(Boolean))
     .sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-  let parteVista = null, secaoVista = null;
   const marcar = () => {
     const atual = secoes.filter((s) => s.getBoundingClientRect().top < $('.topo').offsetHeight + 24).at(-1);
     const parte = PARTES.find((p) => atual && p.ids.includes(atual.id));
@@ -185,30 +183,10 @@ export function acompanharSecao() {
       if (parte && a.getAttribute('href') === parte.menu) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    if (!atalhos) return;
-    if (parte?.atalhos !== parteVista) {
-      parteVista = parte?.atalhos || null;
-      if (!parteVista) { atalhos.hidden = true; atalhos.replaceChildren(); }
-      else {
-        atalhos.hidden = false;
-        atalhos.replaceChildren(...parteVista.map(([href, nome]) => el('a', { href, text: nome })));
-      }
-      $('.topo-dentro')?.classList.toggle('com-atalhos', Boolean(parteVista));
-    }
-    if (!parteVista || !atual) return;
-    atalhos.querySelectorAll('a').forEach((a) => {
-      if (a.getAttribute('href') === `#${atual.id}`) a.setAttribute('aria-current', 'true');
+    document.querySelectorAll('.nesta-parte a').forEach((a) => {
+      if (atual && a.getAttribute('href') === `#${atual.id}`) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    if (atual?.id !== secaoVista) {
-      secaoVista = atual?.id || null;
-      const atualA = atalhos.querySelector('a[aria-current="true"]');
-      if (atualA) {
-        const esq = atualA.offsetLeft, dir = esq + atualA.offsetWidth;
-        if (esq < atalhos.scrollLeft) atalhos.scrollLeft = esq;
-        else if (dir > atalhos.scrollLeft + atalhos.clientWidth) atalhos.scrollLeft = dir - atalhos.clientWidth;
-      }
-    }
   };
   addEventListener('scroll', marcar, { passive: true });
   addEventListener('hashchange', () => requestAnimationFrame(marcar));

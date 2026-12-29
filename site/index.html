@@ -21,14 +21,12 @@
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-secoes">Seções</button>
     </div>
     <nav id="menu-secoes" aria-label="Seções">
-      <a href="#impostos">Reforma tributária</a>
+      <a href="#impostos">Impostos</a>
       <a href="#salario">Simuladores</a>
-      <a href="#arrecadacao">Arrecadação</a>
-      <a href="#gastos">Gastos públicos</a>
+      <a href="#governos">Gastos públicos</a>
       <a href="#transparencia">Transparência</a>
-      <a href="#metodo">Fontes</a>
+      <a href="#metodo">Metodologia</a>
     </nav>
-    <nav id="atalhos-grupo" class="atalhos-grupo" aria-label="Nesta parte" hidden></nav>
     <div class="busca-global" id="busca-painel">
       <label class="campo"><span class="busca-rotulo">Buscar no site</span> <input type="search" id="g-busca" maxlength="60" placeholder="IPVA, Campinas, Saúde…" autocomplete="off"></label>
       <ul id="g-resultados" hidden></ul>
@@ -40,7 +38,7 @@
     <p class="nota aviso-capa">Conteúdo informativo, não é consultoria tributária. Projeto independente, sem vínculo com o governo.</p>
     <p class="lede" id="lede">Carregando os dados…</p>
     <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
-    <p class="atalhos"><a href="#salario">Ver o imposto do salário</a><a href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
+    <p class="atalhos"><a class="atalho-entrada" href="#salario">Ver o imposto do salário</a><a class="atalho-entrada" href="#conta">Fazer a conta do meu perfil</a><a href="#estados">Ver ICMS e IPVA do estado</a></p>
     <div class="placar">
       <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"></ul></div>
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"></ul></div>
@@ -51,6 +49,7 @@
 
   <main id="conteudo" tabindex="-1">
     <section id="impostos" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de impostos, reforma tributária"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>Impostos: o que sobe e o que desce</h2>
       <p class="sub">Laranja sobe, azul desce. Isso indica a direção da alíquota, não se a mudança é boa ou ruim. O preço final depende também de quanto as empresas repassam.</p>
       <div class="painel aviso" id="i-aviso"></div>
@@ -96,6 +95,7 @@
     </section>
 
     <section id="salario" class="secao">
+      <nav class="nesta-parte" aria-label="Partes dos simuladores, salário"><a href="#salario">Seu salário</a><a href="#conta">Sua conta</a></nav>
       <h2>Quanto sai do seu salário</h2>
       <p class="sub">A isenção até R$ 5 mil vale desde janeiro de 2026. Veja quanto você paga hoje e quanto pagaria com a regra de 2025.</p>
       <div class="painel">
@@ -111,6 +111,7 @@
     </section>
 
     <section id="conta" class="secao">
+      <nav class="nesta-parte" aria-label="Partes dos simuladores, conta"><a href="#salario">Seu salário</a><a href="#conta">Sua conta</a></nav>
       <h2>Uma conta com o seu perfil</h2>
       <p class="sub">Junte salário, estado, carro e compras. A conta usa as tabelas e alíquotas que o site já mostra. Não é o total de imposto da sua vida: aluguel, escola e cada produto têm regra própria.</p>
       <div class="painel">
@@ -135,6 +136,7 @@
     </section>
 
     <section id="arrecadacao" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de impostos, arrecadação"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>Quanto cada imposto arrecada</h2>
       <p class="sub">Só tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem. Toque num imposto para ver a evolução.</p>
       <div class="dupla">
@@ -172,6 +174,7 @@
     </section>
 
     <section id="governos" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de gastos públicos, governos"><a href="#governos">Governos</a><a href="#gastos">Para onde vai o dinheiro</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Gastos e impostos em cada governo</h2>
       <p class="sub">Média por ano dos anos inteiros, em reais de <span class="mes-ipca"></span>. Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</p>
       <div class="painel">
@@ -188,6 +191,7 @@
     </section>
 
     <section id="estados" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de impostos, estados"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>ICMS e IPVA no seu estado</h2>
       <p class="sub">O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</p>
       <div class="painel">
@@ -214,6 +218,7 @@
     </section>
 
     <section id="gastos" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de gastos públicos, despesas"><a href="#governos">Governos</a><a href="#gastos">Para onde vai o dinheiro</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Para onde vai o dinheiro</h2>
       <p class="sub">Despesas do Poder Executivo federal por área. A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento.</p>
       <div class="dupla">
@@ -244,6 +249,7 @@
     </section>
 
     <section id="poderes" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de gastos públicos, poderes"><a href="#governos">Governos</a><a href="#gastos">Para onde vai o dinheiro</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Quanto custam a Justiça, o Congresso e o Ministério Público</h2>
       <p class="sub">Só os órgãos federais. Tribunais, assembleias e promotorias dos estados e as câmaras de vereadores têm orçamento próprio e não entram. Toque num órgão para ver a evolução.</p>
       <div class="dupla">
@@ -266,6 +272,7 @@
     </section>
 
     <section id="divida" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de gastos públicos, dívida"><a href="#governos">Governos</a><a href="#gastos">Para onde vai o dinheiro</a><a href="#poderes">Poderes públicos</a><a href="#divida">Dívida</a></nav>
       <h2>Dívida e contas no vermelho</h2>
       <p class="sub">Quando gasta mais do que recebe, o governo pega emprestado, e a dívida cresce. Os números somam União, estados e municípios e são comparados ao PIB.</p>
       <div class="dupla">
@@ -289,6 +296,7 @@
     </section>
 
     <section id="cortes" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de transparência, orçamento"><a href="#transparencia">Emendas e cartão</a><a href="#cortes">Orçamento</a></nav>
       <h2>Cortes no orçamento</h2>
       <p class="sub" id="c-intro"></p>
       <div class="cartoes" id="c-cartoes"></div>
@@ -319,6 +327,7 @@
     </section>
 
     <section id="transparencia" class="secao">
+      <nav class="nesta-parte" aria-label="Partes de transparência, emendas e cartão"><a href="#transparencia">Emendas e cartão</a><a href="#cortes">Orçamento</a></nav>
       <h2>Transparência</h2>
       <p class="sub">Quem mandou dinheiro para a sua cidade, e o que o governo ainda não mostra.</p>
       <div class="painel">
@@ -378,7 +387,7 @@
     </section>
 
     <section id="metodo" class="secao">
-      <h2>De onde vem cada número</h2>
+      <h2>Metodologia: de onde vem cada número</h2>
       <p class="sub">Tudo sai de uma base ou página pública que você também pode abrir. Quando a conta é nossa, o texto diz.</p>
       <div class="painel">
         <h3>Como as contas são feitas</h3>
