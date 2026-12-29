@@ -61,7 +61,7 @@
    "titulo": "IPI",
    "antes": "varia por produto",
    "depois": "0% para quase tudo",
-   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.",
+   "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus e alíquota de 6,5% ou mais, quando são feitos fora dela, e para itens de informática. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.",
    "quando": "1º de março de 2027",
    "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
@@ -71,7 +71,13 @@
     "0%"
    ],
    "inicio": "2027-03-01",
-   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data.",
+   "mais": [
+    [
+     "LC 214/2025, art. 454",
+     "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -176,14 +182,20 @@
    "depois": "R$ 1,64 por litro",
    "texto": "O valor é fixo por litro e igual em todo o país. São 7 centavos a mais, se o posto repassar tudo.",
    "quando": "1º de fevereiro de 2027",
-   "situacao": "Aprovado pelos estados",
-   "norma": "Convênio ICMS, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
+   "situacao": "Aprovado e ratificado pelos estados",
+   "norma": "Convênio ICMS 127/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710",
    "placar": [
     "ICMS da gasolina, por litro",
     "+ R$ 0,07"
    ],
-   "inicio": "2027-02-01"
+   "inicio": "2027-02-01",
+   "mais": [
+    [
+     "ratificação pelos estados",
+     "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -197,10 +209,16 @@
    "depois": "R$ 1,30 por litro",
    "texto": "São 13 centavos a mais por litro. Como o diesel move caminhões e ônibus, pode pesar no frete e na passagem.",
    "quando": "1º de fevereiro de 2027",
-   "situacao": "Aprovado pelos estados; em outubro eles ainda discutiam o tratamento do diesel",
-   "norma": "Convênio ICMS, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
-   "inicio": "2027-02-01"
+   "situacao": "Aprovado e ratificado pelos estados; em outubro eles estudavam reduzir o aumento",
+   "norma": "Convênio ICMS 128/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710",
+   "inicio": "2027-02-01",
+   "mais": [
+    [
+     "ratificação pelos estados",
+     "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -211,16 +229,30 @@
    "titulo": "ICMS do gás de cozinha",
    "antes": "R$ 1,47",
    "depois": "R$ 1,54 por quilo",
-   "texto": "Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado.",
+   "texto": "Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado. Em 1º de março vem outro: a CBS de R$ 0,184 por quilo, ou R$ 2,39 no botijão, que hoje não paga PIS nem Cofins.",
    "quando": "1º de fevereiro de 2027",
-   "situacao": "Aprovado pelos estados",
-   "norma": "Convênio ICMS, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis",
+   "situacao": "Aprovado e ratificado pelos estados",
+   "norma": "Convênio ICMS 128/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710",
    "placar": [
     "ICMS do botijão de 13 kg",
     "+ R$ 0,91"
    ],
-   "inicio": "2027-02-01"
+   "inicio": "2027-02-01",
+   "mais": [
+    [
+     "ratificação pelos estados",
+     "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
+    ],
+    [
+     "CBS dos combustíveis, Portaria MF 3.543/2026",
+     "https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417"
+    ],
+    [
+     "isenção de hoje, Decreto 5.059/2004",
+     "https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -282,8 +314,8 @@
    "texto": "A parte do INSS é 5% do salário mínimo, que passa de R$ 1.621 para R$ 1.743. O valor de 2027 é conta deste site. Comércio, indústria e serviços pagam alguns reais a mais de ICMS ou ISS.",
    "quando": "A partir da competência de janeiro de 2027",
    "situacao": "Decorre do novo salário mínimo, já publicado",
-   "norma": "Salário mínimo de 2027, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado",
+   "norma": "Decreto 13.219/2026, salário mínimo de 2027",
+   "url": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
    "inicio": "2027-01-01",
    "estimado": true
   },
@@ -332,9 +364,19 @@
    "texto": "É o imposto de importação dos carros que chegam desmontados. Os que chegam prontos ou quase prontos já pagam 35% desde julho de 2026. A cota que entrava sem imposto acaba em 31 de dezembro.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Em vigor, com data marcada",
-   "norma": "Ministério do Desenvolvimento, junho de 2026",
-   "url": "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes",
-   "inicio": "2027-01-01"
+   "norma": "Resolução Gecex 774/2025, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/resolucao-gecex-n-774-de-30-de-julho-de-2025-645275718",
+   "inicio": "2027-01-01",
+   "mais": [
+    [
+     "cota sem imposto, Resolução Gecex 927/2026",
+     "https://www.in.gov.br/web/dou/-/resolucao-gecex-n-927-de-29-de-junho-de-2026-716756963"
+    ],
+    [
+     "35% confirmados pelo Ministério do Desenvolvimento",
+     "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -403,8 +445,14 @@
    "texto": "No Sul, Sudeste e Centro-Oeste, cai 0,71%. É só o efeito da CDE, o fundo que paga descontos e programas do setor elétrico, para casas e pequenos comércios. O reajuste completo de cada distribuidora sai em outra data.",
    "quando": "Nas tarifas de 2027",
    "situacao": "Aprovado pela Aneel",
-   "norma": "Aneel, 16/12/2026",
-   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel"
+   "norma": "Aneel, impacto estimado por região",
+   "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel",
+   "mais": [
+    [
+     "Resolução Homologatória 3.624/2026",
+     "https://www.in.gov.br/web/dou/-/resolucao-homologatoria-n-3.624-de-16-de-dezembro-de-2026-751429644"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -723,18 +771,26 @@
     "consumo",
     "empresas"
    ],
-   "titulo": "Imposto federal da gasolina, do etanol e do diesel",
+   "titulo": "Imposto federal da gasolina e do etanol",
    "antes": "zerado até 31 de dezembro",
    "depois": "pode voltar em janeiro",
-   "texto": "O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura (R$ 0,79 de PIS e Cofins e R$ 0,10 de Cide) e R$ 0,32 de diesel. Como o PIS e a Cofins agora continuam até fevereiro, eles podem voltar em janeiro se não houver novo decreto. Em março entra a CBS, com valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.",
+   "texto": "Estão zerados R$ 0,89 por litro de gasolina pura (R$ 0,79 de PIS e Cofins e R$ 0,10 de Cide) e R$ 0,19 de etanol. Sem novo decreto, voltam em janeiro. Em 1º de março, a CBS entra no lugar do PIS e da Cofins: R$ 0,84 por litro de gasolina, R$ 0,38 de diesel e R$ 0,21 de etanol. O diesel já voltou a pagar PIS e Cofins em junho de 2026, R$ 0,35 por litro.",
    "quando": "A isenção vai até 31 de dezembro de 2026",
-   "situacao": "Sem anúncio sobre janeiro até a data desta conferência",
-   "norma": "Desoneração, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano",
+   "situacao": "Sem decreto para janeiro até a data desta conferência",
+   "norma": "Decreto 13.200/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/decreto-n-13.200-de-9-de-dezembro-de-2026-749696620",
    "mais": [
     [
-     "diesel, na Agência Brasil",
-     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+     "CBS dos combustíveis, Portaria MF 3.543/2026",
+     "https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417"
+    ],
+    [
+     "PIS e Cofins dos combustíveis, Decreto 5.059/2004",
+     "https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html"
+    ],
+    [
+     "valores, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano"
     ]
    ]
   },
@@ -792,10 +848,16 @@
    "antes": "acabaria em 31 de dezembro",
    "depois": "12% por mais 60 dias",
    "texto": "Foi criado em março de 2026 para compensar o imposto zerado dos combustíveis. O governo prorroga em prazos curtos, enquanto o petróleo está caro.",
-   "quando": "Prorrogado até cerca do começo de março de 2027",
+   "quando": "De 1º de janeiro a 1º de março de 2027",
    "situacao": "Depende de nova decisão do governo",
-   "norma": "Decisão do Gecex, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias"
+   "norma": "Resolução Gecex 1.012/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/resolucao-gecex-n-1.012-de-23-de-dezembro-de-2026-752630450",
+   "mais": [
+    [
+     "decisão, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -840,7 +902,13 @@
    "quando": "Deveria valer em 1º de março de 2027",
    "situacao": "A Receita recebeu sugestões em dezembro",
    "norma": "Receita Federal, dezembro de 2026",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027"
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027",
+   "mais": [
+    [
+     "regra, LC 214/2025, art. 454",
+     "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -888,11 +956,11 @@
    "titulo": "IPVA de carro com 20 anos ou mais",
    "antes": "dependia do estado",
    "depois": "fim em todo o país",
-   "texto": "Vale para carros de passeio, caminhonetes e veículos de uso misto. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.",
+   "texto": "Vale para carros de passeio, caminhonetes e veículos de uso misto. Ônibus, micro-ônibus, reboques e semirreboques ficam de fora. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.",
    "quando": "Desde dezembro de 2025; vale no IPVA de 2026",
    "situacao": "Já está na Constituição",
-   "norma": "EC 137/2025, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2025-12/congresso-isenta-ipva-de-veiculos-com-mais-de-20-anos"
+   "norma": "Emenda Constitucional 137/2025, na Câmara",
+   "url": "https://www2.camara.leg.br/legin/fed/emecon/2025/emendaconstitucional-137-9-dezembro-2025-798457-publicacaooriginal-177326-pl.html"
   },
   {
    "ano": 2026,
@@ -923,7 +991,13 @@
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor até a nova lei valer",
    "norma": "LC 280/2025, no governo do Amazonas",
-   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/"
+   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/",
+   "mais": [
+    [
+     "texto da LC 280/2025, na Fazenda do Amazonas",
+     "https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=55cd9884-c370-4dbb-8721-b50b36865f92"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -954,8 +1028,14 @@
    "texto": "O diesel subiu de R$ 1,12 para R$ 1,17 por litro, e o gás de cozinha, de R$ 1,39 para R$ 1,47 por quilo. O valor é igual em todo o país.",
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor até 31 de janeiro de 2027",
-   "norma": "Comsefaz, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais"
+   "norma": "Convênios ICMS 112 e 113/2025, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176",
+   "mais": [
+    [
+     "valores anteriores, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -967,14 +1047,22 @@
    "titulo": "Imposto federal dos combustíveis",
    "antes": "R$ 0,89 na gasolina",
    "depois": "zero, temporariamente",
-   "texto": "O governo zerou PIS e Cofins do diesel em março, por causa da alta do petróleo. Gasolina e etanol também tiveram os tributos federais zerados, em decretos renovados até o fim do ano.",
-   "quando": "Diesel desde março de 2026",
-   "situacao": "Vai até 31 de dezembro de 2026",
-   "norma": "Desoneração, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano",
+   "texto": "O diesel ficou sem PIS e Cofins de 12 de março a 31 de maio, por causa da alta do petróleo. Desde junho voltou a pagar R$ 0,35 por litro, e o alívio passou a ser um subsídio, pago com dinheiro do governo. O etanol zerou em 10 de setembro. A gasolina teve um corte nessa data e zerou em 10 de outubro.",
+   "quando": "Gasolina: de 10 de outubro a 31 de dezembro de 2026",
+   "situacao": "Zero para gasolina e etanol até 31 de dezembro; o diesel já voltou a pagar",
+   "norma": "Decreto 13.200/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/decreto-n-13.200-de-9-de-dezembro-de-2026-749696620",
    "mais": [
     [
-     "diesel, na Agência Brasil",
+     "prazo do diesel e valores, Decreto 5.059/2004",
+     "https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html"
+    ],
+    [
+     "subsídio ao diesel, Portaria MF 3.832/2026",
+     "https://www.in.gov.br/web/dou/-/portaria-mf-n-3.832-de-24-de-dezembro-de-2026-752659022"
+    ],
+    [
+     "Agência Brasil, março de 2026",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
     ]
    ]
@@ -1089,11 +1177,21 @@
    "titulo": "Exportação de petróleo bruto",
    "antes": "sem imposto",
    "depois": "12%",
-   "texto": "Criado junto com o corte dos tributos do diesel, para compensar a perda de receita.",
+   "texto": "Criado por medida provisória, junto com o corte dos tributos do diesel, para compensar a perda de receita. Desde 10 de julho vale por resolução do Gecex, renovada em prazos curtos.",
    "quando": "Março de 2026",
    "situacao": "Em vigor; prorrogado por mais 60 dias em dezembro",
-   "norma": "Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+   "norma": "Resolução Gecex 938/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/resolucao-gecex-n-938-de-9-de-julho-de-2026-718114520",
+   "mais": [
+    [
+     "prorrogação, Resolução Gecex 1.012/2026",
+     "https://www.in.gov.br/web/dou/-/resolucao-gecex-n-1.012-de-23-de-dezembro-de-2026-752630450"
+    ],
+    [
+     "criação, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -1658,6 +1756,11 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "Imposto federal do diesel",
+   "Dois cartões diziam que o diesel estava sem PIS e Cofins até 31 de dezembro. Estava errado: o decreto só zerou até 31 de maio de 2026. Desde junho o diesel paga R$ 0,35 por litro, e o alívio vem de um subsídio. Só a gasolina e o etanol estão zerados até o fim do ano. O erro veio de uma notícia de março; agora os cartões apontam para os decretos."
+  ],
   [
    "29/12/2026",
    "\"Taxa das blusinhas\"",

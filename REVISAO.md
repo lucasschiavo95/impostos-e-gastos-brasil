@@ -71,11 +71,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### IPI (2027)
 
 - **O site diz:** varia por produto → 0% para quase tudo
-- **Explicação:** O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.
+- **Explicação:** O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus e alíquota de 6,5% ou mais, quando são feitos fora dela, e para itens de informática. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, art. 454](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPI%20%282027%29&mudanca=IPI%20%282027%29)
 
 ### IOF dos seguros (2027)
@@ -125,7 +125,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** Deveria valer em 1º de março de 2027
 - **Situação:** A Receita recebeu sugestões em dezembro
 - **Grau de certeza:** Depende de decisão
-- **Fonte:** [Receita Federal, dezembro de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027>)
+- **Fonte:** [Receita Federal, dezembro de 2026](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-publica-sobre-produtos-da-zona-franca-de-manaus-e-aliquotas-do-ipi-a-partir-de-2027>); [regra, LC 214/2025, art. 454](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Quais%20produtos%20continuam%20com%20IPI%20%282027%29&mudanca=Quais%20produtos%20continuam%20com%20IPI%20%282027%29)
 
 ## 3. Investimentos
@@ -189,7 +189,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** A partir da competência de janeiro de 2027
 - **Situação:** Decorre do novo salário mínimo, já publicado
 - **Grau de certeza:** Definido; conta deste site
-- **Fonte:** [Salário mínimo de 2027, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado>)
+- **Fonte:** [Decreto 13.219/2026, salário mínimo de 2027](<https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Mensalidade%20do%20MEI%20%282027%29&mudanca=Mensalidade%20do%20MEI%20%282027%29)
 
 ### INSS patronal de 17 setores (2027)
@@ -259,9 +259,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **O site diz:** R$ 1,57 → R$ 1,64 por litro
 - **Explicação:** O valor é fixo por litro e igual em todo o país. São 7 centavos a mais, se o posto repassar tudo.
 - **Quando:** 1º de fevereiro de 2027
-- **Situação:** Aprovado pelos estados
+- **Situação:** Aprovado e ratificado pelos estados
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Fonte:** [Convênio ICMS 127/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20da%20gasolina%20%282027%29&mudanca=ICMS%20da%20gasolina%20%282027%29)
 
 ### ICMS do diesel (2027)
@@ -269,19 +269,19 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **O site diz:** R$ 1,17 → R$ 1,30 por litro
 - **Explicação:** São 13 centavos a mais por litro. Como o diesel move caminhões e ônibus, pode pesar no frete e na passagem.
 - **Quando:** 1º de fevereiro de 2027
-- **Situação:** Aprovado pelos estados; em outubro eles ainda discutiam o tratamento do diesel
+- **Situação:** Aprovado e ratificado pelos estados; em outubro eles estudavam reduzir o aumento
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20diesel%20%282027%29&mudanca=ICMS%20do%20diesel%20%282027%29)
 
 ### ICMS do gás de cozinha (2027)
 
 - **O site diz:** R$ 1,47 → R$ 1,54 por quilo
-- **Explicação:** Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado.
+- **Explicação:** Num botijão de 13 kg, são 91 centavos a mais, se o aumento for todo repassado. Em 1º de março vem outro: a CBS de R$ 0,184 por quilo, ou R$ 2,39 no botijão, que hoje não paga PIS nem Cofins.
 - **Quando:** 1º de fevereiro de 2027
-- **Situação:** Aprovado pelos estados
+- **Situação:** Aprovado e ratificado pelos estados
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-10/estados-aprovam-aumento-do-icms-sobre-combustiveis>)
+- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>); [CBS dos combustíveis, Portaria MF 3.543/2026](<https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417>); [isenção de hoje, Decreto 5.059/2004](<https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29&mudanca=ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29)
 
 ### ICMS geral em Mato Grosso do Sul (2027)
@@ -337,11 +337,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### IPVA de carro com 20 anos ou mais (2026)
 
 - **O site diz:** dependia do estado → fim em todo o país
-- **Explicação:** Vale para carros de passeio, caminhonetes e veículos de uso misto. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.
+- **Explicação:** Vale para carros de passeio, caminhonetes e veículos de uso misto. Ônibus, micro-ônibus, reboques e semirreboques ficam de fora. Alguns estados já davam isenção antes disso, e a regra mais favorável continua valendo.
 - **Quando:** Desde dezembro de 2025; vale no IPVA de 2026
 - **Situação:** Já está na Constituição
 - **Grau de certeza:** Definido
-- **Fonte:** [EC 137/2025, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2025-12/congresso-isenta-ipva-de-veiculos-com-mais-de-20-anos>)
+- **Fonte:** [Emenda Constitucional 137/2025, na Câmara](<https://www2.camara.leg.br/legin/fed/emecon/2025/emendaconstitucional-137-9-dezembro-2025-798457-publicacaooriginal-177326-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29&mudanca=IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29)
 
 ### IPVA no Amazonas (2026)
@@ -351,7 +351,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Em vigor até a nova lei valer
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 280/2025, no governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>)
+- **Fonte:** [LC 280/2025, no governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>); [texto da LC 280/2025, na Fazenda do Amazonas](<https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=55cd9884-c370-4dbb-8721-b50b36865f92>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Amazonas%20%282026%29&mudanca=IPVA%20no%20Amazonas%20%282026%29)
 
 ### ICMS geral em Alagoas (2026)
@@ -371,7 +371,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Em vigor até 31 de janeiro de 2027
 - **Grau de certeza:** Definido
-- **Fonte:** [Comsefaz, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais>)
+- **Fonte:** [Convênios ICMS 112 e 113/2025, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176>); [valores anteriores, na Agência Brasil](<https://agenciabrasil.ebc.com.br/radioagencia-nacional/economia/audio/2026-01/combustiveis-ficam-mais-caros-em-todo-o-pais>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20dos%20combust%C3%ADveis%20%282026%29&mudanca=ICMS%20dos%20combust%C3%ADveis%20%282026%29)
 
 ## 6. Outras
@@ -393,7 +393,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Em vigor, com data marcada
 - **Grau de certeza:** Definido
-- **Fonte:** [Ministério do Desenvolvimento, junho de 2026](<https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes>)
+- **Fonte:** [Resolução Gecex 774/2025, no Diário Oficial](<https://www.in.gov.br/web/dou/-/resolucao-gecex-n-774-de-30-de-julho-de-2025-645275718>); [cota sem imposto, Resolução Gecex 927/2026](<https://www.in.gov.br/web/dou/-/resolucao-gecex-n-927-de-29-de-junho-de-2026-716756963>); [35% confirmados pelo Ministério do Desenvolvimento](<https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Carro%20el%C3%A9trico%20ou%20h%C3%ADbrido%20montado%20aqui%20com%20pe%C3%A7as%20importadas%20%282027%29&mudanca=Carro%20el%C3%A9trico%20ou%20h%C3%ADbrido%20montado%20aqui%20com%20pe%C3%A7as%20importadas%20%282027%29)
 
 ### Uso da rede por quem tem energia solar (2027)
@@ -423,7 +423,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** Nas tarifas de 2027
 - **Situação:** Aprovado pela Aneel
 - **Grau de certeza:** Definido
-- **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>)
+- **Fonte:** [Aneel, impacto estimado por região](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>); [Resolução Homologatória 3.624/2026](<https://www.in.gov.br/web/dou/-/resolucao-homologatoria-n-3.624-de-16-de-dezembro-de-2026-751429644>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Encargo%20que%20todos%20pagam%20na%20conta%20de%20luz%20%282027%29&mudanca=Encargo%20que%20todos%20pagam%20na%20conta%20de%20luz%20%282027%29)
 
 ### Papel sulfite e drywall importados (2027)
@@ -486,15 +486,15 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Fonte:** [LC 239/2026, arts. 4º e 15](<https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp239.htm>); [resumo do Ministério do Planejamento](<https://www.gov.br/planejamento/pt-br/assuntos/noticias/2026/sancionada-nesta-terca-24-11-a-lei-complementar-no-239-2026-que-promove-ajuste-nas-contas-publicas>); [LC 239, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-239-24-novembro-2026-800224-publicacaooriginal-182117-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29&mudanca=Corte%20nos%20benef%C3%ADcios%20fiscais%20%282027%29)
 
-### Imposto federal da gasolina, do etanol e do diesel (2027)
+### Imposto federal da gasolina e do etanol (2027)
 
 - **O site diz:** zerado até 31 de dezembro → pode voltar em janeiro
-- **Explicação:** O governo zerou os tributos federais dos combustíveis em 2026: eram R$ 0,89 por litro de gasolina pura (R$ 0,79 de PIS e Cofins e R$ 0,10 de Cide) e R$ 0,32 de diesel. Como o PIS e a Cofins agora continuam até fevereiro, eles podem voltar em janeiro se não houver novo decreto. Em março entra a CBS, com valor fixo por litro. Portais de contabilidade informam R$ 0,84 na gasolina e R$ 0,38 no diesel (Portaria MF 3.543), mas não conseguimos abrir a portaria para conferir.
+- **Explicação:** Estão zerados R$ 0,89 por litro de gasolina pura (R$ 0,79 de PIS e Cofins e R$ 0,10 de Cide) e R$ 0,19 de etanol. Sem novo decreto, voltam em janeiro. Em 1º de março, a CBS entra no lugar do PIS e da Cofins: R$ 0,84 por litro de gasolina, R$ 0,38 de diesel e R$ 0,21 de etanol. O diesel já voltou a pagar PIS e Cofins em junho de 2026, R$ 0,35 por litro.
 - **Quando:** A isenção vai até 31 de dezembro de 2026
-- **Situação:** Sem anúncio sobre janeiro até a data desta conferência
+- **Situação:** Sem decreto para janeiro até a data desta conferência
 - **Grau de certeza:** Depende de decisão
-- **Fonte:** [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>); [diesel, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
-- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20federal%20da%20gasolina%2C%20do%20etanol%20e%20do%20diesel%20%282027%29&mudanca=Imposto%20federal%20da%20gasolina%2C%20do%20etanol%20e%20do%20diesel%20%282027%29)
+- **Fonte:** [Decreto 13.200/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/decreto-n-13.200-de-9-de-dezembro-de-2026-749696620>); [CBS dos combustíveis, Portaria MF 3.543/2026](<https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417>); [PIS e Cofins dos combustíveis, Decreto 5.059/2004](<https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html>); [valores, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20federal%20da%20gasolina%20e%20do%20etanol%20%282027%29&mudanca=Imposto%20federal%20da%20gasolina%20e%20do%20etanol%20%282027%29)
 
 ### Bets: proibidas, por enquanto (2027)
 
@@ -510,20 +510,20 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** acabaria em 31 de dezembro → 12% por mais 60 dias
 - **Explicação:** Foi criado em março de 2026 para compensar o imposto zerado dos combustíveis. O governo prorroga em prazos curtos, enquanto o petróleo está caro.
-- **Quando:** Prorrogado até cerca do começo de março de 2027
+- **Quando:** De 1º de janeiro a 1º de março de 2027
 - **Situação:** Depende de nova decisão do governo
 - **Grau de certeza:** Depende de decisão
-- **Fonte:** [Decisão do Gecex, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias>)
+- **Fonte:** [Resolução Gecex 1.012/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/resolucao-gecex-n-1.012-de-23-de-dezembro-de-2026-752630450>); [decisão, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20de%20exporta%C3%A7%C3%A3o%20do%20petr%C3%B3leo%20%282027%29&mudanca=Imposto%20de%20exporta%C3%A7%C3%A3o%20do%20petr%C3%B3leo%20%282027%29)
 
 ### Imposto federal dos combustíveis (2026)
 
 - **O site diz:** R$ 0,89 na gasolina → zero, temporariamente
-- **Explicação:** O governo zerou PIS e Cofins do diesel em março, por causa da alta do petróleo. Gasolina e etanol também tiveram os tributos federais zerados, em decretos renovados até o fim do ano.
-- **Quando:** Diesel desde março de 2026
-- **Situação:** Vai até 31 de dezembro de 2026
+- **Explicação:** O diesel ficou sem PIS e Cofins de 12 de março a 31 de maio, por causa da alta do petróleo. Desde junho voltou a pagar R$ 0,35 por litro, e o alívio passou a ser um subsídio, pago com dinheiro do governo. O etanol zerou em 10 de setembro. A gasolina teve um corte nessa data e zerou em 10 de outubro.
+- **Quando:** Gasolina: de 10 de outubro a 31 de dezembro de 2026
+- **Situação:** Zero para gasolina e etanol até 31 de dezembro; o diesel já voltou a pagar
 - **Grau de certeza:** Definido
-- **Fonte:** [Desoneração, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano>); [diesel, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
+- **Fonte:** [Decreto 13.200/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/decreto-n-13.200-de-9-de-dezembro-de-2026-749696620>); [prazo do diesel e valores, Decreto 5.059/2004](<https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html>); [subsídio ao diesel, Portaria MF 3.832/2026](<https://www.in.gov.br/web/dou/-/portaria-mf-n-3.832-de-24-de-dezembro-de-2026-752659022>); [Agência Brasil, março de 2026](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20federal%20dos%20combust%C3%ADveis%20%282026%29&mudanca=Imposto%20federal%20dos%20combust%C3%ADveis%20%282026%29)
 
 ### Imposto mínimo para renda alta (2026)
@@ -559,11 +559,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Exportação de petróleo bruto (2026)
 
 - **O site diz:** sem imposto → 12%
-- **Explicação:** Criado junto com o corte dos tributos do diesel, para compensar a perda de receita.
+- **Explicação:** Criado por medida provisória, junto com o corte dos tributos do diesel, para compensar a perda de receita. Desde 10 de julho vale por resolução do Gecex, renovada em prazos curtos.
 - **Quando:** Março de 2026
 - **Situação:** Em vigor; prorrogado por mais 60 dias em dezembro
 - **Grau de certeza:** Definido
-- **Fonte:** [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
+- **Fonte:** [Resolução Gecex 938/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/resolucao-gecex-n-938-de-9-de-julho-de-2026-718114520>); [prorrogação, Resolução Gecex 1.012/2026](<https://www.in.gov.br/web/dou/-/resolucao-gecex-n-1.012-de-23-de-dezembro-de-2026-752630450>); [criação, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/lula-zera-imposto-e-subsidia-diesel-para-conter-alta-do-petroleo>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Exporta%C3%A7%C3%A3o%20de%20petr%C3%B3leo%20bruto%20%282026%29&mudanca=Exporta%C3%A7%C3%A3o%20de%20petr%C3%B3leo%20bruto%20%282026%29)
 
 ### Pneus de carro e panelas de alumínio importados (2026)

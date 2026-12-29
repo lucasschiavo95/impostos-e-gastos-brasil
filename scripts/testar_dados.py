@@ -103,6 +103,13 @@ for x in m['mudancas']:
     conferir(not faltam, f'{x.get("titulo")}: campos completos {faltam or ""}')
     conferir(x['sentido'] in ('sobe', 'novo', 'desce', 'acaba', 'aberto') and set(x['quem']) <= {'pessoas', 'consumo', 'empresas'}, f'{x["titulo"]}: categorias válidas')
     conferir(all(OFICIAL.match(u) for u in [x['url'], *(u for _, u in x.get('mais', []))]), f'{x["titulo"]}: fonte oficial')
+# Notícia envelhece: a do diesel zerado dizia "até dezembro", e o decreto parou em maio. Todo cartão aponta também para a norma ou o órgão
+NOTICIA = re.compile(r'agenciabrasil\.ebc|agenciaamazonas|/noticias/materias/|camara\.leg\.br/noticias')
+so_noticia = [x['titulo'] for x in m['mudancas'] if all(NOTICIA.search(u) for u in [x['url'], *(u for _, u in x.get('mais', []))])]
+conferir(not so_noticia, f'Nenhum cartão só com notícia {so_noticia or ""}'.strip())
+# Portaria MF 3.543/2026: CBS do GLP a R$ 0,1840 por quilo; o botijão tem 13 kg
+gas = next(x['texto'] for x in m['mudancas'] if x['titulo'] == 'ICMS do gás de cozinha')
+conferir(f'{13 * 0.1840:.2f}'.replace('.', ',') in gas, 'CBS do botijão: conta de 13 kg')
 for x in m['mudancas']:
     if x.get('inicio'):
         i = date.fromisoformat(x['inicio'])
