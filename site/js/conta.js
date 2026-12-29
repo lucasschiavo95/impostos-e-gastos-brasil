@@ -126,7 +126,7 @@ function peso(item, b, palavras) {
   return palavras.every((p) => contem(nome, p)) ? 2 : 1;
 }
 
-// As partes do site e o nome mais próximo vêm primeiro. Sem nenhum resultado, aceita uma letra errada
+// As partes do site e o nome mais próximo vêm primeiro; no empate, o ano mais novo. Sem nenhum resultado, aceita uma letra errada
 export function buscarItens(itens, busca, limite = 10) {
   const palavras = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), b = palavrasDe(busca).join(' ');
   if (!palavras.length) return [];
@@ -136,5 +136,5 @@ export function buscarItens(itens, busca, limite = 10) {
   }).filter(Boolean);
   const exatos = achar(contem);
   return (exatos.length ? exatos : achar(parecida))
-    .sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
+    .sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || (c.item.ano ?? 0) - (a.item.ano ?? 0) || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
 }

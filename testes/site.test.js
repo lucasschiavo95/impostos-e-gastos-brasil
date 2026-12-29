@@ -125,6 +125,9 @@ const servidor = http.createServer((q, r) => {
     await p.fill('#g-busca', 'Campinas');
     await p.waitForSelector('#g-resultados:not([hidden]) button');
     assert.match(await p.textContent('#g-resultados'), /Campinas/);
+    await p.fill('#g-busca', 'ipva amazonas'); await p.waitForFunction(() => document.querySelector('#g-resultados button')?.textContent.includes('Amazonas'));
+    assert.match(await p.locator('#g-resultados button').first().textContent(), /2027/, `${nome}: no empate, a busca mostra o ano mais novo primeiro`);
+    await p.fill('#g-busca', 'campinas'); await p.waitForFunction(() => document.querySelector('#g-resultados button')?.textContent.includes('Campinas'));
     await p.click('#g-resultados button');
     await p.waitForSelector('#q-cidade-saida li');
     await p.evaluate(() => scrollTo(0, 0));

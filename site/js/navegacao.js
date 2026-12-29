@@ -43,7 +43,7 @@ export function buscaGlobal(d, m, e) {
     if (vistos.has(x.titulo)) repetidos.add(x.titulo);
     vistos.add(x.titulo);
   }
-  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano} ${x.busca ?? ''}`, ir: () => irImposto(x) });
+  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', ano: x.ano, nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano} ${x.busca ?? ''}`, ir: () => irImposto(x) });
   for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', sigla, nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
   for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
