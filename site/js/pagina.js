@@ -59,10 +59,12 @@ export const SENTIDO = {
 // Que tipo de fonte é, pelo endereço
 export const tipoFonte = (u) => (u.includes('agenciabrasil') ? 'notícia pública' : /planalto\.gov|camara\.leg/.test(u) ? 'texto da lei' : 'página oficial');
 export const CERTEZA = {
-  definido: ['Definido', 'a lei ou a decisão já foi publicada'],
-  pendente: ['Falta confirmar', 'falta a sanção, ou só a imprensa mostrou parte da informação'],
-  aberto: ['Em aberto', 'ainda depende de decisão'],
+  definido: ['✓ Definido', 'a lei ou a decisão já foi publicada'],
+  pendente: ['… Falta confirmar', 'falta a sanção, ou só a imprensa mostrou parte da informação'],
+  aberto: ['? Depende de decisão', 'ainda não há regra final'],
 };
+// Vale junto com os de cima: a mudança pode estar definida e a nossa leitura, incompleta
+export const PARCIAL = ['! Conferido em parte', 'a página oficial não abriu na última releitura; o número bate com outra publicação'];
 export const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' };
 
 export async function copiarConta(aviso, hash, gravar) {
@@ -84,10 +86,12 @@ export const bi = (v) => curto(v).replace('R$ ', '');
 
 export function botoesImagem() {
   document.querySelectorAll('.grafico').forEach((n) => {
-    if (n.nextElementSibling?.dataset?.imagem) return;
+    // A legenda fica junto do gráfico; o botão vem depois dela
+    const fim = n.nextElementSibling?.classList.contains('legenda') ? n.nextElementSibling : n;
+    if (fim.nextElementSibling?.dataset?.imagem) return;
     const b = el('button', { type: 'button', text: 'Baixar imagem', 'data-imagem': '1' });
     b.addEventListener('click', () => baixarImagem(n, `${n.id || 'grafico'}.png`).catch((erro) => console.error(erro)));
-    n.after(b);
+    fim.after(b);
   });
 }
 

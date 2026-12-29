@@ -7,6 +7,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from lista_de_revisao import montar as montar_revisao
+
 RAIZ = Path(__file__).resolve().parent.parent
 d = json.loads((RAIZ / 'site/dados/contas.json').read_text())
 m = json.loads((RAIZ / 'site/dados/mudancas.json').read_text())
@@ -115,6 +117,8 @@ for nome in ('cbs_faixas', 'seletivo', 'boatos'):
 for nome, a in m['cbs_faixas']['linhas']:
     conferir(a in ('zero', '4,16%', '5,2%', '6,24%', '7,28%', '10,4%'), f'CBS de {nome}: {a} é a alíquota-padrão com um desconto da lei')
 conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções completas')
+conferir(all(len(x['revisto']) == 2 and x['revisto'][0] and re.fullmatch(r'20\d\d-\d\d-\d\d', x['revisto'][1]) for x in m['mudancas'] if 'revisto' in x), 'Revisões com nome e data')
+conferir((RAIZ / 'REVISAO.md').read_text(encoding='utf-8') == montar_revisao(m), 'REVISAO.md em dia (rode scripts/lista_de_revisao.py)')
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:
     print(f'AVISO  mudancas.json foi conferido há {dias} dias: revise as normas')

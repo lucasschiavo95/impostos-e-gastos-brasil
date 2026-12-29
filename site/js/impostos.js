@@ -2,22 +2,25 @@
 import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravarFiltro } from './util.js';
 import { $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
-import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, QUEM, abrirLista } from './pagina.js';
+import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, PARCIAL, QUEM, abrirLista } from './pagina.js';
 
 export function impostos(m) {
   const filtro = lerFiltro(location.search);
   const VISIVEIS = matchMedia('(max-width: 700px)').matches ? 6 : 9;
   let todas = false;
+  const selo = (classe, [nome]) => el('b', { class: `selo ${classe}`, text: nome });
   const cartao = (x) => {
     const [nome, classe] = SENTIDO[x.sentido];
-    return el('li', { class: 'mudanca' },
-      el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), el('h3', { text: x.titulo }),
+    return el('li', { class: `mudanca nivel-${certeza(x)}` },
+      el('div', { class: 'selos' }, el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), selo(certeza(x), CERTEZA[certeza(x)]), x.parcial ? selo('parcial', PARCIAL) : null), el('h3', { text: x.titulo }),
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
         el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
-        el('dt', { text: 'Situação' }), el('dd', {}, el('b', { class: `selo ${certeza(x)}`, text: CERTEZA[certeza(x)][0] }), ` ${x.situacao}`),
-        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)}${x.trecho ? '; a página não abriu para nós, lemos o trecho do buscador' : ''})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
+        el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
+        ...(x.parcial ? [el('dt', { text: 'Conferência' }), el('dd', { text: 'A página oficial não abriu na última releitura. O número bate com outra publicação. Vale abrir a fonte.' })] : []),
+        ...(x.revisto ? [el('dt', { text: 'Revisão' }), el('dd', { text: `Conferida por ${x.revisto[0]}, de fora do projeto, em ${dataLonga(x.revisto[1])}` })] : []),
+        el('dt', { text: 'Fonte' }), el('dd', {}, el('a', { href: x.url, text: x.norma }), ` (${tipoFonte(x.url)})`, ...(x.mais ?? []).flatMap(([texto, url]) => ['; ', el('a', { href: url, text: texto })]))));
   };
   const pintar = () => {
     const l = filtrar(m.mudancas, filtro);
@@ -51,8 +54,8 @@ export function impostos(m) {
   });
   $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
-  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0], x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
+  $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0].slice(2), x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
@@ -65,8 +68,14 @@ export function impostos(m) {
   $('#placar-resto').textContent = `Em 2027, ${quantas('sobe')} mudanças sobem ou começam, ${quantas('desce')} descem ou acabam e ${quantas('aberto')} estão em aberto.`;
   const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
   por('d-normas', dataLonga(m.conferido_em));
-  const conta = (k) => m.mudancas.filter((x) => certeza(x) === k).length;
-  $('#m-certeza').replaceChildren(...Object.entries(CERTEZA).map(([k, [nome, oque]]) => el('li', {}, el('b', { class: `selo ${k}`, text: nome }), ` ${conta(k)} ${conta(k) === 1 ? 'mudança' : 'mudanças'}: ${oque}.`)));
+  const niveis = [...Object.entries(CERTEZA).map(([k, v]) => [k, v, (x) => certeza(x) === k]), ['parcial', PARCIAL, (x) => x.parcial]];
+  $('#legenda-certeza').replaceChildren(...niveis.map(([k, v]) => el('li', {}, selo(k, v), ` ${v[1]}`)));
+  $('#m-certeza').replaceChildren(...niveis.map(([k, v, vale]) => {
+    const n = m.mudancas.filter(vale).length;
+    return el('li', {}, selo(k, v), ` ${n} ${n === 1 ? 'mudança' : 'mudanças'}: ${v[1]}.`);
+  }));
+  const revistas = m.mudancas.filter((x) => x.revisto).length;
+  $('#m-revisao').textContent = `${revistas ? `${revistas} das ${m.mudancas.length} mudanças de impostos já foram conferidas` : `Nenhuma das ${m.mudancas.length} mudanças de impostos foi conferida ainda`} por alguém de fora do projeto. A leitura das normas foi do próprio projeto, com ajuda de inteligência artificial. Antes de decidir algo com base num número, abra a fonte dele.`;
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
     el('p', { class: 'fonte' }, 'Fontes: ', ...m.aviso.fontes.flatMap(([t, u], i) => [i ? ' e ' : '', el('a', { href: u, text: t })]), '.'));

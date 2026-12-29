@@ -10,6 +10,10 @@ Abra um [aviso no GitHub](https://github.com/lucasschiavo95/impostos-e-gastos-br
 - o link da fonte oficial
 - a data em que você conferiu
 
+## Conferir uma mudança de imposto
+
+É a ajuda que mais falta. A [lista de revisão](REVISAO.md) mostra o que conferir, por ordem de urgência. Dá para conferir uma só.
+
 ## Mudar o código ou os dados
 
 1. Rode o site como está no [README](README.md).

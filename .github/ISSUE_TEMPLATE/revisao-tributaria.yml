@@ -1,0 +1,37 @@
+name: Revisão de uma mudança de imposto
+description: Você abriu a fonte e conferiu uma das mudanças, esteja ela certa ou errada
+title: "Revisão: "
+body:
+  - type: markdown
+    attributes:
+      value: "A lista do que falta conferir está em [REVISAO.md](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/blob/main/REVISAO.md). Este aviso é público: não coloque dados pessoais."
+  - type: input
+    id: mudanca
+    attributes:
+      label: Qual mudança
+      description: O título do cartão, como "ICMS geral em Sergipe"
+    validations: { required: true }
+  - type: checkboxes
+    id: conferido
+    attributes:
+      label: O que você conferiu na fonte e está certo
+      options:
+        - label: O valor
+        - label: A data em que começa
+        - label: Para quem vale
+        - label: A norma está em vigor, ou a situação é a que o site diz
+  - type: textarea
+    id: errado
+    attributes:
+      label: O que está errado ou incompleto
+      description: Deixe em branco se estiver tudo certo
+  - type: input
+    id: fonte
+    attributes:
+      label: Link da fonte que você abriu
+    validations: { required: true }
+  - type: input
+    id: assinatura
+    attributes:
+      label: Como quer aparecer no site
+      description: Nome, profissão ou "sem nome"

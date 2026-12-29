@@ -1,5 +1,5 @@
 {
- "conferido_em": "2026-12-28",
+ "conferido_em": "2026-12-29",
  "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou.",
  "mudancas": [
   {
@@ -387,7 +387,8 @@
    "situacao": "Sancionada em 10 de dezembro e publicada em 11 de dezembro de 2026",
    "norma": "Lei 6.666/2026, de Mato Grosso do Sul",
    "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/2cab8d75940ca72e04256d1a004acf14/88bf4feee13c0ef504258eca0048491c?OpenDocument=",
-   "inicio": "2027-03-11"
+   "inicio": "2027-03-11",
+   "parcial": true
   },
   {
    "ano": 2027,
@@ -405,7 +406,8 @@
    "norma": "Assembleia de Sergipe, sobre a alta para 20,5%",
    "url": "https://al.se.leg.br/aprovado-projeto-que-atualiza-aliquota-geral-do-icms-em-sergipe/",
    "pendente": true,
-   "inicio": "2027-04-01"
+   "inicio": "2027-04-01",
+   "parcial": true
   },
   {
    "ano": 2027,
@@ -416,13 +418,12 @@
    "titulo": "IPVA no Amazonas",
    "antes": "1,5% ou 2%",
    "depois": "3% ou 4%",
-   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o fato gerador é 1º de janeiro: ainda não está claro se a alta vale em 2027 ou só em 2028.",
+   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028; até 29 de dezembro não achamos decisão.",
    "quando": "11 de março de 2027",
-   "situacao": "Em lei desde 11 de dezembro de 2026",
+   "situacao": "Em lei desde 11 de dezembro de 2026; discutida na Justiça",
    "norma": "Lei Complementar 294/2026, do Amazonas",
    "url": "https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf",
    "inicio": "2027-03-11",
-   "trecho": true,
    "mais": [
     [
      "ficha da lei na Assembleia",
@@ -432,7 +433,8 @@
      "nota do governo do Amazonas",
      "https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/"
     ]
-   ]
+   ],
+   "parcial": true
   },
   {
    "ano": 2027,
@@ -454,7 +456,8 @@
      "limite de 2027, na Fazenda de São Paulo",
      "https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027"
     ]
-   ]
+   ],
+   "parcial": true
   },
   {
    "ano": 2027,
@@ -465,12 +468,19 @@
    "titulo": "IPVA de carro elétrico em Pernambuco",
    "antes": "isento",
    "depois": "1%",
-   "texto": "Só para os que valem mais de R$ 150 mil. Em 2028 a alíquota vai a 2%. Os mais baratos continuam isentos.",
+   "texto": "Só para os que valem mais de R$ 150 mil. O 1% é para quem compra o carro a partir de 1º de abril de 2027. Quem já tem, ou compra até 31 de março, só começa a pagar em 2028, com alíquota de 2%. Os mais baratos continuam isentos.",
    "quando": "1º de abril de 2027",
-   "situacao": "Em lei",
-   "norma": "Lei do IPVA de Pernambuco, atualizada",
-   "url": "https://legis.alepe.pe.gov.br/texto.aspx?id=6962&tipo=TEXTOATUALIZADO",
-   "inicio": "2027-04-01"
+   "situacao": "Em lei desde 11 de dezembro de 2026",
+   "norma": "Lei 19.361/2026, de Pernambuco",
+   "url": "https://www.sefaz.pe.gov.br/Legislacao/Tributaria/Documents/legislacao/Leis_Tributarias/2026/Lei19361_2026.htm",
+   "inicio": "2027-04-01",
+   "parcial": true,
+   "mais": [
+    [
+     "lei do IPVA atualizada",
+     "https://legis.alepe.pe.gov.br/texto.aspx?id=6962&tipo=TEXTOATUALIZADO"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -755,7 +765,8 @@
    "situacao": "Aprovado pela Assembleia em 22 de dezembro; falta a sanção",
    "pendente": true,
    "norma": "Governo do Acre",
-   "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/"
+   "url": "https://agencia.ac.gov.br/aleac-aprova-atualizacao-do-ipva-no-acre-com-foco-no-fortalecimento-das-financas-estaduais-e-municipais/",
+   "parcial": true
   },
   {
    "ano": 2026,
@@ -800,7 +811,8 @@
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor",
    "norma": "Governo do Paraná",
-   "url": "https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados"
+   "url": "https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados",
+   "parcial": true
   },
   {
    "ano": 2026,
@@ -815,7 +827,8 @@
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor até a nova lei valer",
    "norma": "LC 280/2025, no governo do Amazonas",
-   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/"
+   "url": "https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/",
+   "parcial": true
   },
   {
    "ano": 2026,
@@ -831,7 +844,8 @@
    "quando": "1º de abril de 2026",
    "situacao": "Em vigor",
    "norma": "Lei 9.776/2025, de Alagoas",
-   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf"
+   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf",
+   "parcial": true
   },
   {
    "ano": 2026,
@@ -1246,6 +1260,9 @@
   },
   "00YJ": {
    "nome": "Subsídio a produtores de cana do Nordeste"
+  },
+  "8535": {
+   "nome": "Estrutura de hospitais e atendimento especializado"
   }
  },
  "orcamento2027": {
@@ -1513,6 +1530,11 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "IPVA de carro elétrico em Pernambuco",
+   "O site dizia que o 1% começava em abril de 2027, sem explicar para quem. Ele é só para quem compra o carro a partir dessa data. Quem já tem o carro começa a pagar em 2028, com 2%."
+  ],
   [
    "29/12/2026",
    "CBS na conta do perfil",

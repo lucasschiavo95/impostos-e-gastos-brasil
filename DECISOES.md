@@ -18,6 +18,20 @@ Os testes provam que as contas fecham. Não provam que a interpretação está c
 
 ## Releitura das fontes
 
-Em 29/12/2026 as 55 mudanças de impostos foram comparadas de novo com a fonte citada. Em 46 a fonte abriu, e os números conferiram. As outras 9 são de sites estaduais que não abrem na rede usada para conferir: ICMS de Mato Grosso do Sul, Sergipe e Alagoas; IPVA do Amazonas (2026 e 2027), São Paulo, Pernambuco, Acre e Paraná. Elas são as primeiras que vale a pena checar.
+Em 29/12/2026 as 55 mudanças de impostos foram comparadas de novo com a fonte citada. Em 46 a fonte abriu, e os números conferiram. As outras 9 são de sites estaduais que não abrem na rede usada para conferir. No site elas têm o selo "Conferido em parte".
 
-A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente.
+No mesmo dia essas 9 foram comparadas com outra publicação, vista pelo buscador. Os números bateram, e duas explicações foram completadas:
+
+| Mudança | Outra publicação | Resultado |
+|---|---|---|
+| ICMS em Mato Grosso do Sul | [Correio do Estado](https://correiodoestado.com.br/economia/2026/12/11/riedel-sanciona-lei-que-sobe-icms-de-17-para-19-em-ms-confira-o-que-muda.html) | Bate: 19% a partir de 11 de março |
+| ICMS em Sergipe | [Jornal do Dia](https://jornaldodiase.com.br/aprovado-projeto-que-eleva-aliquota-geral-do-icms-no-estado-de-sergipe/) | Bate; sanção ainda não encontrada |
+| ICMS em Alagoas | [Legisweb, texto da lei](https://www.legisweb.com.br/legislacao/?id=488541) | Bate |
+| IPVA no Amazonas em 2027 | [18 Horas](https://18horas.com.br/amazonas/novas-aliquotas-do-ipva-no-amazonas-devem-vigorar-a-partir-de-11-de-marco-de-2027-diz-lei-publicada-no-diario-oficial-do-estado/) | Bate; o site passou a dizer que o caso do carro usado está na Justiça |
+| IPVA no Amazonas em 2026 | [Legisweb](https://www.legisweb.com.br/noticia/?id=31680) | Bate |
+| IPVA de híbrido em São Paulo | [Fazenda de São Paulo](https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027) | Bate |
+| IPVA de elétrico em Pernambuco | [Diario de Pernambuco](https://www.diariodepernambuco.com.br/pernambuco/2026/12/11731284-raquel-lyra-sanciona-cobranca-de-ipva-para-carros-eletricos-acima-de-rs-150-mil.html) | Bate; faltava dizer que quem já tem o carro só paga em 2028 |
+| IPVA no Acre | [AcreNews](https://acrenews.com.br/aleac-aprova-aumento-de-50-no-ipva-do-acre-por-14-votos-a-8/) | Bate; sanção ainda não encontrada |
+| IPVA no Paraná | [Band](https://www.band.com.br/nacional/pr/ipva-2027-no-parana-mantem-aliquota-e-oferece-desconto) | Bate, também para 2027 |
+
+A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente. A [lista de revisão](REVISAO.md) mostra o que falta e como ajudar.

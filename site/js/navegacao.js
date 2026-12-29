@@ -33,7 +33,9 @@ export function buscaGlobal(d, m, e) {
     ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura'],
     ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo presidente'],
     ['fora', 'O que ainda não está aqui', 'IPTU ISS ITBI imposto da cidade prefeitura municipal taxas locais'],
-    ['metodo', 'De onde vêm os números', 'metodologia fontes glossário erros confiável'],
+    ['avisar', 'Avisar um erro', 'erro errado corrigir contato denunciar reclamar ajuda'],
+    ['revisao', 'Quem já conferiu', 'revisão contador advogado tributarista confiável'],
+    ['metodo', 'De onde vêm os números', 'metodologia fontes glossário confiável'],
   ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, ir: () => irSecao(id) }));
   const repetidos = new Set();
   const vistos = new Set();
@@ -227,8 +229,8 @@ export function ajustarRolagem() {
 const PARTES = [
   { menu: '#impostos', ids: ['impostos', 'arrecadacao', 'estados'] },
   { menu: '#salario', ids: ['salario', 'conta'] },
-  { menu: '#governos', ids: ['governos', 'gastos', 'poderes', 'divida'] },
-  { menu: '#transparencia', ids: ['cortes', 'transparencia'] },
+  { menu: '#gastos', ids: ['gastos', 'governos', 'poderes', 'divida'] },
+  { menu: '#transparencia', ids: ['transparencia', 'cortes'] },
   { menu: '#metodo', ids: ['metodo'] },
 ];
 

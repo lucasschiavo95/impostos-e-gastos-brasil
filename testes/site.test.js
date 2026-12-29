@@ -111,7 +111,7 @@ const servidor = http.createServer((q, r) => {
     }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
-    assert.ok(await p.locator('.grafico + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);
+    assert.ok(await p.locator(':is(.grafico, .legenda) + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);
     await abrirBusca();
     await p.fill('#g-busca', 'IPVA');
     await p.waitForSelector('#g-resultados:not([hidden]) button');
@@ -145,7 +145,7 @@ const servidor = http.createServer((q, r) => {
     await p.waitForSelector('#c-orgaos tr.destaque');
     assert.match(await p.textContent('#c-orgaos tr.destaque'), /Saúde/);
     await p.waitForFunction(() => { const r = document.querySelector('#c-orgaos tr.destaque').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
-    assert.match(await p.textContent('#m-certeza'), /1 mudança:/);
+    assert.match(await p.textContent('#m-certeza'), /1 mudança:/); assert.match(await p.textContent('#m-revisao'), /de fora do projeto/);
     const caixa = await p.locator('#p-carga svg').boundingBox();
     await p.locator('#p-carga svg').hover({ position: { x: caixa.width / 2, y: 60 } }); assert.match(await p.textContent('#dica'), /OCDE/);
     await p.click('#r-barras li:nth-child(3) button');
@@ -179,10 +179,14 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#metodo'), /dividido pela média do IPCA/);
     assert.match(await p.textContent('.aviso-capa'), /não é consultoria tributária/);
     assert.ok(await p.locator('.aviso-capa').evaluate((n) => n.getBoundingClientRect().top < innerHeight), `${nome}: aviso da capa na primeira tela`);
-    assert.equal(await p.locator('#m-certeza li').count(), 3);
+    assert.equal(await p.locator('#m-certeza li').count(), 4); assert.equal(await p.locator('#legenda-certeza li').count(), 4);
+    // A ordem da página é a do menu, e cada parte de dados diz como ler e que cuidado ter
+    const ordem = await p.evaluate(() => [...new Set([...document.querySelectorAll('.secao')].map((s) => (s.querySelector('.nesta-parte a') ?? { hash: `#${s.id}` }).hash))]);
+    assert.deepEqual(ordem, await p.$$eval('#menu-secoes a', (n) => n.map((a) => a.hash)), `${nome}: seções na ordem do menu`);
+    assert.equal(await p.locator('.secao .guia').count(), 9, `${nome}: como ler e cuidado`);
     assert.ok(await p.locator('details > .rolar + button').count() >= 8, `${nome}: CSV nas tabelas`);
     await p.fill('#f-busca', ''); await p.click('#f-ano button:nth-of-type(1)'); await p.click('#f-sentido button:nth-of-type(1)'); await p.check('#f-certo');
-    assert.equal(await p.locator('#lista .selo:not(.definido)').count(), 0, `${nome}: só o definido`); assert.match(p.url(), /certo=1/);
+    assert.equal(await p.locator('#lista .selo:not(.definido, .parcial)').count(), 0, `${nome}: só o definido`); assert.match(p.url(), /certo=1/);
     await p.selectOption('#u-uf', 'MA'); assert.match(await p.textContent('#u-fonte'), /não abriu para nós/);
     await p.click('#c-acoes-f button:nth-of-type(2)');
     await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });
@@ -270,8 +274,8 @@ const servidor = http.createServer((q, r) => {
   await largo.evaluate(() => scrollTo(0, 0));
   await largo.click('#menu-secoes a[href="#metodo"]');
   await largo.waitForFunction(() => document.activeElement?.textContent?.startsWith('Metodologia') && document.querySelector('#metodo h2').getBoundingClientRect().top < innerHeight);
-  await largo.click('#menu-secoes a[href="#governos"]');
-  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#governos"]')?.getAttribute('aria-current') === 'true');
+  await largo.click('#menu-secoes a[href="#gastos"]');
+  await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#gastos"]')?.getAttribute('aria-current') === 'true');
   assert.equal(await largo.locator('#governos .nesta-parte a[href="#poderes"]').isVisible(), true, 'computador: poderes dentro de gastos');
   await largo.locator('#estados').scrollIntoViewIfNeeded();
   await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#impostos"]')?.getAttribute('aria-current') === 'true');
@@ -375,7 +379,7 @@ const servidor = http.createServer((q, r) => {
   assert.match(await tablet.textContent('#placar-resto'), /\d+ mudanças sobem ou começam, \d+ descem ou acabam e \d+ estão em aberto/, 'capa: conta de todas as mudanças');
   // A busca acha os assuntos do site pelas palavras que as pessoas usam
   await tablet.click('#busca-btn');
-  for (const [q, nome] of [['cortes', 'Cortes no orçamento'], ['iptu', 'O que ainda não está aqui'], ['itcmd', 'Imposto sobre herança e doação'], ['desoneração', 'INSS patronal de 17 setores'], ['dependentes', 'Calculadora do imposto no salário'], ['simples', 'CBS em cada compra']]) {
+  for (const [q, nome] of [['cortes', 'Cortes no orçamento'], ['iptu', 'O que ainda não está aqui'], ['erro', 'Avisar um erro'], ['itcmd', 'Imposto sobre herança e doação'], ['desoneração', 'INSS patronal de 17 setores'], ['dependentes', 'Calculadora do imposto no salário'], ['simples', 'CBS em cada compra']]) {
     await tablet.fill('#g-busca', q);
     await tablet.waitForFunction((n) => document.querySelector('#g-resultados button')?.textContent.startsWith(n), nome, { timeout: 5000 });
   }
@@ -394,6 +398,10 @@ const servidor = http.createServer((q, r) => {
   await tablet.goto(`${url}?ano=2026&direcao=desce&certo=1&busca=renda`); await tablet.waitForSelector('#t-cartao svg');
   assert.notEqual(await contagem(), todas);
   await tablet.click('#ver-todas');
+  // Fonte que não abriu aparece no próprio cartão, não só na metodologia
+  await tablet.fill('#f-busca', 'mato grosso do sul');
+  assert.match(await tablet.textContent('#lista'), /✓ Definido.*Conferido em parte.*não abriu na última releitura/s, 'cartão: conferido em parte');
+  await tablet.fill('#f-busca', '');
   assert.equal(await contagem(), todas, 'capa: "Ver todas" mostra todas, mesmo com filtro');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
@@ -413,7 +421,7 @@ const servidor = http.createServer((q, r) => {
   assert.deepEqual(await tablet.evaluate(() => [document.activeElement.id, document.querySelector('#menu-btn').getAttribute('aria-expanded')]), ['menu-btn', 'false'], 'tablet: Escape fecha e volta ao botão');
   await tablet.click('#menu-btn');
   assert.equal(await tablet.locator('#menu-secoes a[href="#metodo"]').isVisible(), true, 'tablet: Metodologia no menu');
-  assert.equal(await tablet.locator('#menu-secoes a[href="#governos"]').isVisible(), true, 'tablet: gastos no menu');
+  assert.equal(await tablet.locator('#menu-secoes a[href="#gastos"]').isVisible(), true, 'tablet: gastos no menu');
   assert.equal(await tablet.locator('#menu-secoes > a').count(), 5, 'tablet: cinco partes no menu');
   assert.equal(await tablet.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, 'tablet: menu sem corte');
   await tablet.close();
