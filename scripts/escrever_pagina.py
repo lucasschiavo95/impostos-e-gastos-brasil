@@ -20,6 +20,11 @@ def data_longa(iso):  # 2026-12-17 ou 2026-11
     return f'{"1º" if d[0] == 1 else d[0]} de {mes}' if d else mes
 
 
+def juntar(texto):
+    """Não deixa o R$ se separar do número no fim da linha, como faz site/js/graficos.js."""
+    return re.sub(r'R\$ (?=\d)', 'R$\u00a0', escape(texto, quote=False))
+
+
 def trocar(pagina, marca, conteudo):
     """Troca o conteúdo do único elemento achado por `marca` (a etiqueta de abertura), até ele fechar."""
     nome = re.match(r'<(\w+)', marca)[1]
@@ -39,7 +44,7 @@ def main():
 
     def placar(sentidos):
         itens = [x['placar'] for x in m['mudancas'] if x['ano'] == 2027 and x.get('placar') and x['sentido'] in sentidos]
-        return ''.join(f'<li><span>{escape(a)}</span><b>{escape(b)}</b></li>' for a, b in itens)
+        return ''.join(f'<li><span>{juntar(a)}</span><b>{juntar(b)}</b></li>' for a, b in itens)
 
     pagina = trocar(pagina, '<p class="lede" id="lede">', escape(m['abertura'], quote=False))
     pagina = trocar(pagina, '<p class="nota" id="datas-capa">',
