@@ -340,7 +340,7 @@ const servidor = http.createServer((q, r) => {
   await cru.goto(url); await pronta.goto(url); await pronta.waitForSelector('#t-cartao svg');
   const semJs = await cru.content();
   assert.ok(!/Não foi possível|não carregou|não carregaram|Carregando|Nenhum programa/.test(semJs), 'sem JavaScript: sem aviso de falha na página');
-  for (const id of ['#lede', '#datas-capa', '#placar-sobe', '#placar-desce']) assert.equal(await cru.textContent(id), await pronta.textContent(id), `sem JavaScript: ${id} igual ao da página pronta (rode scripts/escrever_pagina.py)`);
+  for (const id of ['#lede', '#datas-capa', '#placar-sobe', '#placar-desce', '#placar-resto']) assert.equal(await cru.textContent(id), await pronta.textContent(id), `sem JavaScript: ${id} igual ao da página pronta (rode scripts/escrever_pagina.py)`);
   const datas = (p) => p.locator('[class^="d-"], [class^="mes-"], .ano-atual').evaluateAll((ns) => ns.map((n) => `${n.className}: ${n.textContent}`));
   const escritas = await datas(cru);
   assert.ok(escritas.length > 20 && escritas.every((t) => /\d{4}$/.test(t)), 'sem JavaScript: nenhuma data vazia');
@@ -364,6 +364,23 @@ const servidor = http.createServer((q, r) => {
   assert.deepEqual(await tablet.locator('.topo button').evaluateAll((ns) => ns.filter((n) => n.offsetParent).map((n) => n.id)), ['busca-btn', 'menu-btn'], 'tablet: na barra, só busca e menu');
   assert.ok(await tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tablet: sem rolagem lateral');
   assert.ok(await tablet.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 64), 'tablet: cabeçalho em uma linha');
+  // A capa é curta: no celular, o conteúdo começa antes da segunda tela acabar
+  await tablet.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await tablet.locator('.capa').evaluate((n) => n.offsetHeight < innerHeight * 1.9), 'celular: capa curta');
+  assert.equal(await tablet.locator('.placar li').count(), 8, 'capa: oito mudanças');
+  assert.match(await tablet.textContent('#placar-resto'), /\d+ mudanças sobem ou começam, \d+ descem ou acabam e \d+ estão em aberto/, 'capa: conta de todas as mudanças');
+  // A busca acha os assuntos do site pelas palavras que as pessoas usam
+  await tablet.click('#busca-btn');
+  for (const [q, nome] of [['cortes', 'Cortes no orçamento'], ['iptu', 'O que ainda não está aqui'], ['itcmd', 'Imposto sobre herança e doação'], ['desoneração', 'INSS patronal de 17 setores'], ['dependentes', 'Calculadora do imposto no salário'], ['simples', 'CBS em cada compra']]) {
+    await tablet.fill('#g-busca', q);
+    await tablet.waitForFunction((n) => document.querySelector('#g-resultados button')?.textContent.startsWith(n), nome, { timeout: 5000 });
+  }
+  // Escolher um imposto mostra o cartão dele no alto da tela, não só a seção
+  await tablet.fill('#g-busca', 'itcmd');
+  await tablet.waitForFunction(() => document.querySelector('#g-resultados button')?.textContent.startsWith('Imposto sobre herança'));
+  await tablet.click('#g-resultados button');
+  await tablet.waitForFunction(() => { const c = document.querySelector('#lista li h3'), y = c.getBoundingClientRect().top; return c.textContent === 'Imposto sobre herança e doação' && y > 60 && y < 260; });
+  await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
   await tablet.setViewportSize({ width: 320, height: 256 });
   for (const y of [3000, 2800]) { await tablet.evaluate((v) => scrollTo(0, v), y); await tablet.waitForTimeout(150); }

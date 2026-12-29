@@ -46,6 +46,9 @@ export function impostos(m) {
     .map((x) => el('li', {}, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] }))));
   placar('#placar-sobe', GRUPOS.sobe);
   placar('#placar-desce', GRUPOS.desce);
+  // A capa mostra poucas, metade de cada lado: a conta inteira ao lado evita parecer que sobem e descem na mesma medida
+  const quantas = (g) => m.mudancas.filter((x) => x.ano === 2027 && GRUPOS[g].includes(x.sentido)).length;
+  $('#placar-resto').textContent = `Em 2027, ${quantas('sobe')} mudanças sobem ou começam, ${quantas('desce')} descem ou acabam e ${quantas('aberto')} estão em aberto.`;
   const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
   por('d-normas', dataLonga(m.conferido_em));
   const conta = (k) => m.mudancas.filter((x) => certeza(x) === k).length;

@@ -52,6 +52,9 @@ def main():
                     f'<span>Gastos até {gastos}. Arrecadação até {receita}.</span><a href="#situacao">Situação dos dados</a>')
     pagina = trocar(pagina, '<ul id="placar-sobe">', placar(SOBE))
     pagina = trocar(pagina, '<ul id="placar-desce">', placar(DESCE))
+    quantas = [sum(x['ano'] == 2027 and x['sentido'] in g for x in m['mudancas']) for g in (SOBE, DESCE, ('aberto',))]
+    pagina = trocar(pagina, '<span id="placar-resto">',
+                    'Em 2027, {} mudanças sobem ou começam, {} descem ou acabam e {} estão em aberto.'.format(*quantas))
     pagina = trocar(pagina, '<span id="conferido">', f'Normas conferidas em {data_longa(m["conferido_em"])}.')
     dia, hora = conf['em'].split('T')
     cartoes = [

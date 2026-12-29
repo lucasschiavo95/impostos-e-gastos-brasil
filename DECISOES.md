@@ -13,6 +13,7 @@ Os testes provam que as contas fecham. Não provam que a interpretação está c
 | Arrecadação bruta | É como a Receita Federal divulga cada tributo | A líquida, do Tesouro, ficou cerca de 4% menor em 2025 |
 | Aluguel com CBS de 3,12% | Conta do site: 10,4% com o desconto de 70% do art. 261 da LC 214/2025 | Não há número oficial pronto para comparar |
 | MEI de R$ 87,15 em 2027 | Conta do site: 5% do salário mínimo de R$ 1.743 | Não inclui ICMS ou ISS |
+| Oito mudanças na capa, de 40 | São as que tocam mais gente: compras, gasolina, gás, investimento popular e imposto de renda. Ao lado, a capa diz quantas sobem e quantas descem no total | Só as quatro de cada lado, sem a contagem, pareceria que sobem e descem na mesma medida |
 | Impostos do perfil não são somados | Cada um tem base e momento diferentes | Um total único pareceria mais exato do que é |
 
 ## Releitura das fontes

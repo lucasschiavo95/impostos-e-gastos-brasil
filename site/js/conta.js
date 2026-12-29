@@ -119,7 +119,7 @@ function peso(item, b, palavras) {
   const nome = palavrasDe(item.nome), inteiro = nome.join(' ');
   if (item.sigla && semAcento(item.sigla) === b) return 7;
   if (inteiro === b) return 6;
-  if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 5.5 : 5; // uma parte do site
+  if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 6.5 : 5; // uma parte do site
   if (item.tipo === 'Estado' && inteiro.startsWith(b)) return 4;
   if (palavras.every((p) => nome.includes(p))) return 3.5;
   if (inteiro.startsWith(b)) return 3;

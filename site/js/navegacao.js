@@ -17,10 +17,10 @@ export function buscaGlobal(d, m, e) {
   // As partes do site, com as palavras que as pessoas usam
   const nomes = (linhas) => (linhas ?? []).map(([n]) => n).join(' ');
   const itens = [
-    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite simulador calculadora isenção 5 mil'],
+    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite simulador calculadora isenção 5 mil dependentes filhos'],
     ['conta', 'Conta do seu perfil', 'simulador calculadora perfil carro compras IPVA ICMS'],
     ['estados', 'ICMS e IPVA por estado', 'IPVA ICMS estados alíquota'],
-    ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço ${nomes(m.cbs_faixas?.linhas)}`],
+    ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço Simples Nacional ${nomes(m.cbs_faixas?.linhas)}`],
     ['imposto-seletivo', 'Imposto Seletivo por produto', `imposto do pecado bebida ${nomes(m.seletivo?.linhas)}`],
     ['calendario', 'Calendário da reforma tributária', 'reforma tributária datas quando começa IBS CBS'],
     ['boatos', 'Boatos sobre impostos', `boatos fake news mentira ${nomes(m.boatos?.itens)}`],
@@ -32,6 +32,7 @@ export function buscaGlobal(d, m, e) {
     ['cortes', 'Cortes no orçamento', 'cortes bloqueio contingenciamento ministérios programas verba'],
     ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura'],
     ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo presidente'],
+    ['fora', 'O que ainda não está aqui', 'IPTU ISS ITBI imposto da cidade prefeitura municipal taxas locais'],
     ['metodo', 'De onde vêm os números', 'metodologia fontes glossário erros confiável'],
   ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, ir: () => irSecao(id) }));
   const repetidos = new Set();
@@ -40,7 +41,7 @@ export function buscaGlobal(d, m, e) {
     if (vistos.has(x.titulo)) repetidos.add(x.titulo);
     vistos.add(x.titulo);
   }
-  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
+  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano} ${x.busca ?? ''}`, ir: () => irImposto(x) });
   for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', sigla, nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
   for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
@@ -63,7 +64,7 @@ export function buscaGlobal(d, m, e) {
     $('#f-sentido button:nth-of-type(1)')?.click();
     const busca = $('#f-busca');
     busca.value = x.titulo; busca.dispatchEvent(new Event('input'));
-    irSecao('impostos');
+    irSecao('lista'); // direto no cartão achado, abaixo dos filtros
   };
   const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); irSecao('estados'); };
   const irMinisterio = (nome) => {
