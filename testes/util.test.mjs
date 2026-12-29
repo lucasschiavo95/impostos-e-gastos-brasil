@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro } from '../site/js/util.js';
 import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
@@ -78,4 +79,15 @@ test('valores em milhares e grau de certeza', () => {
   assert.equal(certeza({ sentido: 'sobe', pendente: true }), 'pendente');
   const l = [{ ano: 2027, sentido: 'sobe', quem: [], titulo: 'a', texto: '', depois: '' }, { ano: 2027, sentido: 'sobe', quem: [], titulo: 'b', texto: '', depois: '', pendente: true }];
   assert.deepEqual(filtrar(l, { ano: 2027, sentido: 'tudo', quem: 'todos', certo: true }).map((x) => x.titulo), ['a']);
+});
+
+test('o link compartilhado mostra uma imagem que existe, no tamanho anunciado', () => {
+  const site = new URL('../site/', import.meta.url), pagina = readFileSync(new URL('index.html', site), 'utf8');
+  const meta = (nome) => pagina.match(new RegExp(`(?:property|name)="${nome}" content="([^"]+)"`))?.[1];
+  const tamanho = (arq) => { const png = readFileSync(new URL(arq, site)); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
+  assert.equal(meta('og:image'), `${meta('og:url')}compartilhar.png`);
+  assert.deepEqual(tamanho('compartilhar.png'), [Number(meta('og:image:width')), Number(meta('og:image:height'))]);
+  assert.equal(meta('twitter:card'), 'summary_large_image');
+  assert.ok(pagina.includes('<link rel="apple-touch-icon" href="icone-180.png">'));
+  assert.deepEqual(tamanho('icone-180.png'), [180, 180]);
 });
