@@ -19,6 +19,8 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 
 O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build.
 
+Site publicado: https://lucasschiavo95.github.io/impostos-e-gastos-brasil/
+
 ## Como rodar
 
 ```bash
@@ -56,7 +58,7 @@ Testes: `cd testes && npm install && npm test`.
 Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
 campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
-GitHub (`.github/workflows/atualizar-dados.yml`).
+GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site.
 
 Em `mudancas.json` e `estados.json`, dois campos dizem quanto confiar: `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou, e `trecho` marca a página que não abriu e foi lida só pelo trecho do buscador.
 

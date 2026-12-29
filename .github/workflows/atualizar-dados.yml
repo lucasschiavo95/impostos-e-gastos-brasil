@@ -1,5 +1,6 @@
 # Toda segunda: baixa as bases, remonta site/dados/contas.json, confere e testa. Só publica se tudo passar.
 # As mudanças de impostos (site/dados/mudancas.json) são escritas à mão e não mudam aqui.
+# O site publicado fica em https://lucasschiavo95.github.io/impostos-e-gastos-brasil/
 name: Atualizar dados
 on:
   schedule:
@@ -10,6 +11,8 @@ on:
     paths: ["site/**", "scripts/**", "testes/**", ".github/workflows/**"]
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: atualizar-dados-${{ github.sha }}
 jobs:
@@ -49,3 +52,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza os dados do orçamento"
           git push
+      - name: Preparar o site publicado
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publicar:
+    needs: atualizar
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
