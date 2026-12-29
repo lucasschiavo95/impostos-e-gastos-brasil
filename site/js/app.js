@@ -24,11 +24,15 @@ try {
   menuSecoes();
   acompanharSecao();
   voltarAoTopo();
-  ajustarRolagem()();
   buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
   botoesImagem();
   rolaveis();
+  // Por último: botões e avisos mudam a altura da página. Dois quadros depois, acerta o que ainda mudou, se ninguém rolou
+  const irAoHash = ajustarRolagem();
+  irAoHash();
+  const y = scrollY;
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(scrollY - y) < 2) irAoHash(); }));
 } catch (e) {
   console.error(e);
   $('#lede').textContent = 'Não foi possível carregar os dados. Recarregue a página em alguns instantes.';

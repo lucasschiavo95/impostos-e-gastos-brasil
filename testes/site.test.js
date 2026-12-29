@@ -272,6 +272,12 @@ const servidor = http.createServer((q, r) => {
     assert.equal(await p.inputValue('#u-uf'), 'MG', `${nome}: o estado volta ao recarregar`);
     await p.goto(`${url}?cidade=SP:Atlantida&estado=XX`); await p.waitForSelector('#q-cidade:not([disabled])', { state: 'attached' });
     assert.equal(await p.inputValue('#u-uf') + await p.inputValue('#q-cidade'), 'SP', `${nome}: endereço errado abre o padrão`);
+    for (const id of ['salario', 'governos', 'gastos', 'divida', 'cortes', 'transparencia', 'metodo', 'cartao']) {
+      await p.goto('about:blank'); await p.goto(`${url}#${id}`); await p.waitForSelector('#t-cartao svg', { state: 'attached' });
+      await p.waitForTimeout(300);
+      const topo = await p.locator(`#${id}`).evaluate((n) => n.getBoundingClientRect().top - document.querySelector('.topo').offsetHeight);
+      assert.ok(topo >= 0 && topo < 40, `${nome}: link para #${id} abre na seção (${Math.round(topo)}px abaixo do cabeçalho)`);
+    }
     await p.close();
     console.log('ok visitante', nome);
   }
