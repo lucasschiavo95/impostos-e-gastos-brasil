@@ -139,3 +139,15 @@ test('IPVA segue a faixa de valor do carro nos estados em que ela existe', async
     assert.deepEqual(u.ipva_acima ?? null, faixa ? [Number(faixa[1]) * 1000, Number(faixa[2].replace(',', '.'))] : null, u.nome);
   }
 });
+
+test('imposto de renda bate com uma conta feita de outro jeito, faixa por faixa', () => {
+  // Sem a "parcela a deduzir" que o site usa: se uma das duas estiver errada, os resultados se separam
+  const faixas = [[2428.80, 0], [2826.65, 0.075], [3751.05, 0.15], [4664.68, 0.225], [Infinity, 0.275]];
+  const porFaixa = (base) => faixas.reduce(([t, antes], [ate, taxa]) => [t + Math.max(0, Math.min(base, ate) - antes) * taxa, ate], [0, 0])[0];
+  for (let v = 1500; v <= 20000; v += 123.45) for (const dependentes of [0, 1, 3]) {
+    const r = irMensal(v, { dependentes });
+    const cheio = porFaixa(Math.max(0, v - Math.max(607.20, r.inss + dependentes * 189.59)));
+    const desconto = v <= 5000 ? 312.89 : v <= 7350 ? Math.max(0, 978.62 - 0.133145 * v) : 0;
+    assert.ok(Math.abs(r.antes - cheio) < 0.03 && Math.abs(r.agora - Math.max(0, cheio - desconto)) < 0.03, `${v.toFixed(2)}, ${dependentes} dependentes`);
+  }
+});

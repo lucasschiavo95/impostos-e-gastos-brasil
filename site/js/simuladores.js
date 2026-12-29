@@ -14,6 +14,13 @@ function textoIpva(estado, carro) {
   return partes.join(' ');
 }
 
+// A conta usa a alíquota de hoje; onde ela muda em 2027, diz para quanto e quando
+function textoIcms(estado, mudancas = []) {
+  const x = estado.icms[1] !== estado.icms[0] && mudancas.find((y) => y.ano === 2027 && y.titulo === `ICMS geral ${noEstado(estado.nome)}`);
+  if (!x) return '';
+  return x.pendente ? ` Pode ir a ${x.depois} em ${x.quando}: falta confirmar.` : ` Vai a ${x.depois} em ${x.quando}.`;
+}
+
 export function calculadora() {
   const salarioUrl = lerConsulta('salario'), depUrl = lerConsulta('dep');
   if (salarioUrl) $('#s-valor').value = salarioUrl;
@@ -94,7 +101,7 @@ export function contaPerfil(m, e) {
       salarioCartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
     }
     if (r.ipva != null) carroCartoes.push(cartao('IPVA do carro por ano', dinheiro(r.ipva), textoIpva(estado, carro)));
-    if (r.icms != null) compraCartoes.push(cartao('ICMS já no preço, por mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
+    if (r.icms != null) compraCartoes.push(cartao('ICMS já no preço, por mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.${textoIcms(estado, m.mudancas)}`));
     if (r.cbs != null) compraCartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS, ${r.icms != null ? 'sobre o valor sem o ICMS' : 'no máximo: escolha o estado para tirar o ICMS da conta'}. Na maior parte, entram no lugar de impostos que já existem.`));
     const grupos = [grupo('Do salário, por mês', salarioCartoes), grupo('Do carro, por ano', carroCartoes), grupo('Nas compras', compraCartoes)].filter(Boolean);
     $('#p-aviso').hidden = grupos.length === 0;
@@ -106,7 +113,7 @@ export function contaPerfil(m, e) {
     $('#p-perfil-painel').hidden = !(salario || estado || carro || compras);
     $('#p-perfil-vazio').hidden = lista.length > 0;
     $('#p-perfil-vazio').textContent = lista.length ? '' : 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.';
-    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.${x.data_aberta ? ' A data pode mudar.' : ''}`)));
+    $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.${x.data_aberta ? ' A data pode mudar.' : ''}${x.pendente ? ' Falta confirmar.' : ''}`)));
     $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
       const busca = $('#f-busca');
       if (!busca) return;

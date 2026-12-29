@@ -68,6 +68,11 @@ const servidor = http.createServer((q, r) => {
     assert.ok(!(await p.locator('#p-perfil').textContent()).includes('Limite do MEI'), `${nome}: resumo sem item fora do perfil`);
     assert.match(await p.textContent('#p-perfil'), /IPVA de carro híbrido em São Paulo/);
     assert.ok(!(await p.locator('#p-perfil').textContent()).includes('Cashback'), `${nome}: cashback fora do perfil de R$ 6 mil`);
+    const ufAntes = await p.inputValue('#p-uf');
+    for (const [uf, texto, perfil] of [['MS', /Vai a 19% em 11 de março/, /ICMS geral em Mato Grosso do Sul/], ['SE', /Pode ir a 20,5% em 1º de abril de 2027: falta confirmar/, /ICMS geral em Sergipe.*Falta confirmar/]]) {
+      await p.selectOption('#p-uf', uf); assert.match(await p.textContent('#p-saida'), texto, `${nome}: avisa da alta do ICMS em ${uf}`); assert.match(await p.textContent('#p-perfil'), perfil);
+    }
+    await p.selectOption('#p-uf', ufAntes);
     await p.fill('#p-salario', 'abc'); assert.ok(await p.isVisible('#p-erro'), `${nome}: perfil inválido`);
     assert.match(await p.textContent('#p-saida'), /R\$\s2\.000,00/);
     await p.fill('#p-salario', '6.000');
