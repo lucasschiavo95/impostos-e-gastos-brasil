@@ -25,6 +25,9 @@ export function impostos(m) {
     $('#contagem').textContent = l.length ? `${l.length} ${l.length === 1 ? 'mudança' : 'mudanças'}` : 'Nenhuma mudança com esses filtros. Tente outra palavra ou volte para "Tudo".';
     $('#lista-mais').hidden = l.length <= VISIVEIS;
     $('#lista-mais').textContent = todas ? 'Mostrar menos' : `Mostrar todas (${l.length})`;
+    const doAno = m.mudancas.filter((x) => x.ano === filtro.ano).length;
+    $('#f-limpar').hidden = l.length === doAno;
+    $('#f-limpar').textContent = `Ver as ${doAno} de ${filtro.ano}`;
     gravarFiltro(filtro);
   };
   const mudar = (k) => (v) => { filtro[k] = v; todas = false; pintar(); };
@@ -36,6 +39,17 @@ export function impostos(m) {
   $('#f-busca').addEventListener('input', (ev) => mudar('busca')(ev.target.value));
   $('#f-certo').checked = filtro.certo;
   $('#f-certo').addEventListener('change', (ev) => mudar('certo')(ev.target.checked));
+  // Quem chega pela busca vê um cartão só: precisa de uma saída para a lista inteira
+  const limpar = () => {
+    $('#f-quem').value = 'todos'; $('#f-busca').value = ''; $('#f-certo').checked = false;
+    Object.assign(filtro, { quem: 'todos', busca: '', certo: false });
+    $('#f-sentido button').click();
+  };
+  $('#f-limpar').addEventListener('click', () => {
+    limpar();
+    $('#contagem').tabIndex = -1; $('#contagem').focus({ preventScroll: true });
+  });
+  $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
   $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes'],
     ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0], x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' ')])]));

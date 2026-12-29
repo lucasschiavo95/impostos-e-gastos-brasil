@@ -66,7 +66,7 @@
       <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"><li><span>CBS sobre o consumo</span><b>10,4%</b></li><li><span>Rendimento de LCI e LCA</span><b>0 → 5%</b></li><li><span>ICMS da gasolina, por litro</span><b>+ R$ 0,07</b></li><li><span>ICMS do botijão de 13 kg</span><b>+ R$ 0,91</b></li></ul></div>
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li></ul></div>
     </div>
-    <p class="placar-resto"><span id="placar-resto">Em 2027, 25 mudanças sobem ou começam, 7 descem ou acabam e 8 estão em aberto.</span> <a href="#impostos">Ver todas, com a fonte</a></p>
+    <p class="placar-resto"><span id="placar-resto">Em 2027, 25 mudanças sobem ou começam, 7 descem ou acabam e 8 estão em aberto.</span> <a href="#impostos" id="ver-todas">Ver todas, com a fonte</a></p>
     <p class="nota"><span id="conferido">Normas conferidas em 28 de dezembro de 2026.</span> <a href="#metodo">De onde vem cada número</a></p>
     <noscript><p>Esta é a versão em texto. Os gráficos e os simuladores funcionam em navegadores com JavaScript.</p></noscript>
   </div></section>
@@ -84,7 +84,7 @@
         <label class="campo">Buscar <input type="search" id="f-busca" maxlength="60" placeholder="gasolina, MEI, IPI…"></label>
         <label class="caixa"><input type="checkbox" id="f-certo"> Só o que já está definido</label>
       </div>
-      <p class="nota" id="contagem" role="status"></p>
+      <div class="contagem"><p class="nota" id="contagem" role="status"></p><button type="button" id="f-limpar" hidden></button></div>
       <ul class="mudancas" id="lista"></ul>
       <div class="controles"><button type="button" id="lista-mais">Mostrar todas</button><button type="button" id="f-csv">Baixar CSV</button></div>
       <div class="dupla">

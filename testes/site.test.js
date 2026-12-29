@@ -384,6 +384,17 @@ const servidor = http.createServer((q, r) => {
   await tablet.waitForFunction(() => document.querySelector('#g-resultados button')?.textContent.startsWith('Imposto sobre herança'));
   await tablet.click('#g-resultados button');
   await tablet.waitForFunction(() => { const c = document.querySelector('#lista li h3'), y = c.getBoundingClientRect().top; return c.textContent === 'Imposto sobre herança e doação' && y > 60 && y < 260; });
+  // E há saída para a lista inteira: pelo botão ao lado da contagem e pelo link da capa
+  const contagem = () => tablet.textContent('#contagem');
+  assert.equal(await contagem(), '1 mudança', 'busca: um cartão');
+  await tablet.click('#f-limpar');
+  const todas = await contagem();
+  assert.match(todas, /^[2-9]\d mudanças$/, 'botão volta à lista inteira');
+  assert.deepEqual([await tablet.isVisible('#f-limpar'), await tablet.inputValue('#f-busca'), new URL(tablet.url()).search], [false, '', ''], 'filtros limpos');
+  await tablet.goto(`${url}?ano=2026&direcao=desce&certo=1&busca=renda`); await tablet.waitForSelector('#t-cartao svg');
+  assert.notEqual(await contagem(), todas);
+  await tablet.click('#ver-todas');
+  assert.equal(await contagem(), todas, 'capa: "Ver todas" mostra todas, mesmo com filtro');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
   await tablet.setViewportSize({ width: 320, height: 256 });

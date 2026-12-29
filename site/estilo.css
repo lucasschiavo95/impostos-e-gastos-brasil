@@ -113,7 +113,9 @@ p { margin: 0 0 .75rem; }
 .atalhos a.atalho-entrada:hover { background: light-dark(#0f2f49, #e8f2fb); }
 .placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .8rem 2.5rem; margin-top: 1.4rem; }
 .capa .placar-resto + .nota { margin-top: .3rem; }
-#lista { scroll-margin-top: 2.6rem; } /* deixa a contagem à vista */
+.contagem { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; min-height: 44px; }
+.contagem .nota { margin: 0; }
+#lista { scroll-margin-top: 3.6rem; } /* deixa a contagem à vista */
 .placar-resto { margin: 1rem 0 0; }
 .placar-resto a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 .placar h2 { font-size: 1rem; margin: 0; padding: .5rem 0; border-bottom: 2px solid; display: flex; gap: .5rem; align-items: baseline; }
