@@ -61,7 +61,13 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#p-saida'), /R\$\s2\.000,00/);
     await p.fill('#p-salario', '6.000');
     assert.equal(await p.locator('#v-governos-tabela tbody tr').count(), 4, `${nome}: quatro governos`);
-    if (nome === 'celular') assert.ok(await p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), `${nome}: quadro dos governos cabe na tela`);
+    if (nome === 'celular') {
+      const cabe = () => p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1);
+      assert.ok(await cabe(), `${nome}: quadro dos governos cabe na tela`);
+      await p.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
+      assert.ok(await cabe(), `${nome}: quadro dos governos cabe com fonte mais larga`);
+      await p.evaluate(() => { document.body.style.fontFamily = ''; });
+    }
     if (nome === 'claro') {
       await p.goto(`${url}#estados`); await p.waitForSelector('#u-tabela tbody tr');
       await p.waitForFunction(() => {
