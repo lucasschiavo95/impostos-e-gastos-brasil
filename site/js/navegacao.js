@@ -207,6 +207,9 @@ export function ajustarRolagem() {
     const id = location.hash.slice(1);
     const alvo = id && document.getElementById(id);
     if (!alvo) return;
+    // Quem já entrou num campo da página não perde o foco nem o lugar
+    const campo = document.activeElement;
+    if (campo?.matches('input, select, textarea') && !campo.closest('.topo')) return;
     alvo.scrollIntoView();
     const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3');
     if (titulo) {

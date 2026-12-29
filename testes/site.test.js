@@ -403,14 +403,20 @@ const servidor = http.createServer((q, r) => {
   await tablet.goto(`${url}?ano=2026&direcao=desce&certo=1&busca=renda`); await tablet.waitForSelector('#t-cartao svg');
   assert.notEqual(await contagem(), todas);
   await tablet.click('#ver-todas');
+  assert.equal(await contagem(), todas, 'capa: "Ver todas" mostra todas, mesmo com filtro');
+  // O clique num link leva o foco ao título um quadro depois: não pode tirá-lo de quem já entrou num campo
+  await tablet.waitForTimeout(200);
+  const focado = await tablet.evaluate(() => new Promise((ok) => {
+    location.hash = '#gastos'; document.querySelector('#f-busca').focus();
+    setTimeout(() => ok(document.activeElement.id), 300);
+  }));
+  assert.equal(focado, 'f-busca', 'o foco fica no campo em uso');
   // Fonte que não abriu aparece no próprio cartão, não só na metodologia
   const parcial = JSON.parse(fs.readFileSync(path.join(__dirname, '../site/dados/mudancas.json'))).mudancas.find((x) => x.parcial && x.ano === 2027);
   if (parcial) {
-    await tablet.fill('#f-busca', parcial.titulo);
+    await tablet.goto(`${url}?busca=${encodeURIComponent(parcial.titulo)}`); await tablet.waitForSelector('#t-cartao svg');
     assert.match(await tablet.textContent('#lista'), /Conferido em parte.*não abriu na última releitura/s, 'cartão: conferido em parte');
-    await tablet.fill('#f-busca', '');
   }
-  assert.equal(await contagem(), todas, 'capa: "Ver todas" mostra todas, mesmo com filtro');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
   await tablet.setViewportSize({ width: 320, height: 256 });
