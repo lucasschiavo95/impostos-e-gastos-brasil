@@ -182,7 +182,7 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#metodo'), /dividido pela média do IPCA/);
     assert.match(await p.textContent('.aviso-capa'), /não é consultoria tributária/);
     assert.ok(await p.locator('.aviso-capa').evaluate((n) => n.getBoundingClientRect().top < innerHeight), `${nome}: aviso da capa na primeira tela`);
-    assert.equal(await p.locator('#m-certeza li').count(), 5); assert.equal(await p.locator('#legenda-certeza li').count(), 5);
+    assert.equal(await p.locator('#m-certeza li').count(), 6); assert.equal(await p.locator('#legenda-certeza li').count(), 6);
     assert.equal(await p.locator('.secao .origem').count(), 11, `${nome}: data e origem no topo de cada parte`);
     assert.ok(await p.locator('.selo.estimado').count() >= 4, `${nome}: estimativas marcadas`);
     // A ordem da página é a do menu, e cada parte de dados diz como ler e que cuidado ter
@@ -191,7 +191,9 @@ const servidor = http.createServer((q, r) => {
     assert.equal(await p.locator('.secao .guia').count(), 9, `${nome}: como ler e cuidado`);
     assert.ok(await p.locator('details > .rolar + button').count() >= 8, `${nome}: CSV nas tabelas`);
     await p.fill('#f-busca', ''); await p.click('#f-ano button:nth-of-type(1)'); await p.click('#f-sentido button:nth-of-type(1)'); await p.check('#f-certo');
-    assert.equal(await p.locator('#lista .selo:not(.definido, .parcial)').count(), 0, `${nome}: só o definido`); assert.match(p.url(), /certo=1/);
+    assert.equal(await p.locator('#lista .selo:not(.definido, .data, .parcial)').count(), 0, `${nome}: só o definido`); assert.match(p.url(), /certo=1/);
+    const cbs = await p.locator('#lista li', { hasText: 'CBS, o novo imposto federal' }).first().textContent();
+    assert.match(cbs, /Regra definida.*Data pode mudar.*plenário do STF ainda vai julgar/s, `${nome}: regra e data têm certezas separadas`);
     await p.selectOption('#u-uf', 'MA'); assert.match(await p.textContent('#u-fonte'), /não abriu para nós/);
     await p.click('#c-acoes-f button:nth-of-type(2)');
     await p.evaluate(() => { document.querySelectorAll('details').forEach((x) => { x.open = true; }); });

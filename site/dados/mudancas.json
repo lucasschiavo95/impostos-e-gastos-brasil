@@ -1,6 +1,6 @@
 {
  "conferido_em": "2026-12-29",
- "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou.",
+ "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou; falta o plenário julgar.",
  "mudancas": [
   {
    "ano": 2027,
@@ -13,7 +13,7 @@
    "depois": "10,4%",
    "texto": "Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O Senado fixou 10,5%, número que aparece no noticiário; a lei desconta 0,1 ponto em 2027, por causa do IBS de teste. O relator estima que as famílias paguem, em média, 7,1%.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Resolução do Senado 61/2026 e LC 214/2025, art. 347",
    "url": "https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html",
    "placar": [
@@ -26,7 +26,8 @@
      "média de 7,1%, na Agência Brasil",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"
     ]
-   ]
+   ],
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -40,14 +41,15 @@
    "depois": "fim",
    "texto": "As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "LC 214/2025, art. 542",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
    "placar": [
     "PIS e Cofins",
     "fim"
    ],
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -61,14 +63,15 @@
    "depois": "0% para quase tudo",
    "texto": "O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
     "IPI da maioria dos produtos",
     "0%"
    ],
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -83,10 +86,11 @@
    "depois": "fim",
    "texto": "O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.",
    "quando": "1º de março de 2027",
-   "situacao": "Já está na Constituição; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já está na Constituição; acordo no STF adiou de janeiro para março",
    "norma": "EC 132/2023, em estudo publicado pela Fazenda",
    "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf",
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -100,14 +104,15 @@
    "depois": "100% da CBS de volta em luz, água e gás",
    "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
    "quando": "Compras feitas a partir de 1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/",
    "placar": [
     "CBS da luz para baixa renda",
     "devolvida"
    ],
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -216,10 +221,11 @@
    "depois": "varia por produto",
    "texto": "Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, barcos, aviões e loterias, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. Minérios e petróleo ficam em zero em 2027. As alíquotas de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de 2 de fevereiro para março",
    "norma": "Ministério da Fazenda e MP 1.399/2026",
    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria",
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -269,7 +275,7 @@
    "depois": "10,4% de CBS",
    "texto": "O imposto zero das passagens vale até 31 de dezembro de 2026, e a CBS começa em março. O governo não disse como ficam janeiro e fevereiro. Conta a alíquota do dia em que o bilhete é emitido, mesmo que o voo seja depois. Empresas aéreas regionais pagam 6,24%. O preço pode subir menos que isso, porque a empresa desconta o imposto do que compra.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; o mês de março depende do acordo no STF, que o plenário ainda vai julgar",
+   "situacao": "Já é lei; acordo no STF adiou a CBS de janeiro para março",
    "norma": "Lei 14.592/2023, art. 2º",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm",
    "inicio": "2027-03-01",
@@ -278,7 +284,8 @@
      "regra da emissão, na LC 242/2026",
      "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm"
     ]
-   ]
+   ],
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -423,7 +430,7 @@
    "titulo": "IPVA no Amazonas",
    "antes": "1,5% ou 2%",
    "depois": "3% ou 4%",
-   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028; até 29 de dezembro não achamos decisão.",
+   "texto": "Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. A alta é discutida na Justiça; até 29 de dezembro não achamos decisão.",
    "quando": "11 de março de 2027",
    "situacao": "Em lei desde 11 de dezembro de 2026; discutida na Justiça",
    "norma": "Lei Complementar 294/2026, do Amazonas",
@@ -439,7 +446,8 @@
      "https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/"
     ]
    ],
-   "parcial": true
+   "parcial": true,
+   "data_aberta": "O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028."
   },
   {
    "ano": 2027,
@@ -535,10 +543,11 @@
    "depois": "0,1%",
    "texto": "Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.",
    "quando": "1º de março de 2027",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "LC 214/2025, art. 344",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
-   "inicio": "2027-03-01"
+   "inicio": "2027-03-01",
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -552,7 +561,7 @@
    "texto": "Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar quem, no próprio ano de 2027, superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.",
    "quando": "1º de março de 2027",
    "inicio": "2027-03-01",
-   "situacao": "Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo",
+   "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Receita Federal, guia do CNPJ para pessoas físicas",
    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf",
    "mais": [
@@ -561,7 +570,8 @@
      "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
     ]
    ],
-   "estimado": true
+   "estimado": true,
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
   },
   {
    "ano": 2027,
@@ -1476,7 +1486,7 @@
   ],
   [
    "1º de março",
-   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. A passagem aérea passa a pagar CBS. O IPI zera para quase tudo. O corte maior nos benefícios fiscais chega às contribuições das empresas. Em 11 de março sobem o ICMS geral de Mato Grosso do Sul e o IPVA do Amazonas."
+   "PIS, Cofins e IOF dos seguros acabam. Começam a CBS, o IBS de teste, o Imposto Seletivo e o cashback. A passagem aérea passa a pagar CBS. O IPI zera para quase tudo. Essas datas dependem de o plenário do STF manter o acordo. O corte maior nos benefícios fiscais chega às contribuições das empresas. Em 11 de março sobem o ICMS geral de Mato Grosso do Sul e o IPVA do Amazonas."
   ],
   [
    "Começo de março",

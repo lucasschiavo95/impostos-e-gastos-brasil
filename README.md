@@ -6,6 +6,16 @@ Site gratuito e de código aberto que mostra o que muda nos impostos em 2027 e p
 
 [![O que muda nos impostos em 2027 e para onde vai o dinheiro](site/compartilhar.png)](https://lucasschiavo95.github.io/impostos-e-gastos-brasil/)
 
+## Como ele aparece
+
+No computador: capa clara, capa escura, busca aberta e a parte de gastos.
+
+![Quatro telas do site no computador, com o cabeçalho em uma linha: marca, cinco seções, busca e tema](imagens/computador.jpg)
+
+No celular: capa, menu aberto, busca, lista de mudanças e capa escura.
+
+![Cinco telas do site no celular, com o cabeçalho em uma linha: marca, busca e menu](imagens/celular.jpg)
+
 ## O que tem no site
 
 - **Impostos:** o que subiu e desceu em 2026 e o que muda em 2027, com a norma e o link de cada mudança. Inclui a CBS e o Imposto Seletivo por produto, o calendário da reforma e boatos desmentidos pela Receita.

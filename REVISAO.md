@@ -19,10 +19,10 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### IPVA no Amazonas (2027)
 
 - **O site diz:** 1,5% ou 2% → 3% ou 4%
-- **Explicação:** Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028; até 29 de dezembro não achamos decisão.
-- **Quando:** 11 de março de 2027
+- **Explicação:** Carro de até 1.000 cilindradas paga 3%; acima disso, 4%. Elétricos e híbridos pagam 2%. O imposto tinha caído pela metade em 2026. A lei vale 90 dias depois da publicação. Para carro usado, o imposto nasce em 1º de janeiro, antes desse prazo. A alta é discutida na Justiça; até 29 de dezembro não achamos decisão.
+- **Quando:** 11 de março de 2027. O Tribunal de Justiça analisa se a alta vale em 2027 ou só em 2028.
 - **Situação:** Em lei desde 11 de dezembro de 2026; discutida na Justiça
-- **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
+- **Grau de certeza:** Regra definida, mas a data pode mudar; conferido em parte: a página oficial não abriu na última releitura
 - **Fonte:** [Lei Complementar 294/2026, do Amazonas](<https://sapl.al.am.leg.br/media/sapl/public/normajuridica/2026/15309/294.pdf>); [ficha da lei na Assembleia](<https://sapl.al.am.leg.br/norma/15309>); [nota do governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/notas/nota-reajuste-do-ipva/>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Amazonas%20%282027%29&mudanca=IPVA%20no%20Amazonas%20%282027%29)
 
@@ -52,9 +52,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** 10,4%
 - **Explicação:** Entra no lugar do PIS e da Cofins, que já estavam embutidos nos preços. Comida da cesta básica paga zero; saúde, educação e a maioria dos remédios pagam 4,16%. O valor passa a aparecer separado na nota. O Senado fixou 10,5%, número que aparece no noticiário; a lei desconta 0,1 ponto em 2027, por causa do IBS de teste. O relator estima que as famílias paguem, em média, 7,1%.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [Resolução do Senado 61/2026 e LC 214/2025, art. 347](<https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html>); [média de 7,1%, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29&mudanca=CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29)
 
@@ -62,9 +62,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** até 9,25% sobre a receita → fim
 - **Explicação:** As duas contribuições sobre a receita das empresas deixam de existir, e a CBS assume o lugar delas. Por isso o fim do PIS e da Cofins não quer dizer, sozinho, que os preços vão cair.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [LC 214/2025, art. 542](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20PIS%20e%20Cofins%20%282027%29&mudanca=PIS%20e%20Cofins%20%282027%29)
 
@@ -72,9 +72,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** varia por produto → 0% para quase tudo
 - **Explicação:** O imposto sobre produtos industrializados zera para quase todos os produtos. Continua para os que têm fabricação incentivada na Zona Franca de Manaus, quando são feitos fora dela. Cigarros, bebidas alcoólicas e veículos trocam o IPI pelo Imposto Seletivo.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPI%20%282027%29&mudanca=IPI%20%282027%29)
 
@@ -82,9 +82,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** cobrado sobre o preço do seguro → fim
 - **Explicação:** O IOF deixa de valer para seguros, e a CBS entra no lugar. O resultado no preço depende de cada seguro e da seguradora. O IOF de empréstimos, câmbio e investimentos continua.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já está na Constituição; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já está na Constituição; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [EC 132/2023, em estudo publicado pela Fazenda](<https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IOF%20dos%20seguros%20%282027%29&mudanca=IOF%20dos%20seguros%20%282027%29)
 
@@ -92,9 +92,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** 100% da CBS de volta em luz, água e gás
 - **Explicação:** Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.
-- **Quando:** Compras feitas a partir de 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** Compras feitas a partir de 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29&mudanca=Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29)
 
@@ -102,9 +102,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** varia por produto
 - **Explicação:** Incide sobre cigarros, bebidas alcoólicas e açucaradas, veículos, barcos, aviões e loterias, no lugar do IPI que esses produtos pagavam. O governo diz que as alíquotas de 2027 mantêm a carga atual. Minérios e petróleo ficam em zero em 2027. As alíquotas de 2028 ainda serão votadas. Veja as alíquotas na tabela abaixo.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de 2 de fevereiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de 2 de fevereiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [Ministério da Fazenda e MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29&mudanca=Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29)
 
@@ -112,9 +112,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** 0,1%
 - **Explicação:** Alíquota de teste: 0,05% para o estado e 0,05% para o município. A partir de 2029 o IBS cresce aos poucos, enquanto ICMS e ISS diminuem, até substituí-los em 2033.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [LC 214/2025, art. 344](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29&mudanca=IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29)
 
@@ -380,9 +380,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** zero de PIS e Cofins → 10,4% de CBS
 - **Explicação:** O imposto zero das passagens vale até 31 de dezembro de 2026, e a CBS começa em março. O governo não disse como ficam janeiro e fevereiro. Conta a alíquota do dia em que o bilhete é emitido, mesmo que o voo seja depois. Empresas aéreas regionais pagam 6,24%. O preço pode subir menos que isso, porque a empresa desconta o imposto do que compra.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; o mês de março depende do acordo no STF, que o plenário ainda vai julgar
-- **Grau de certeza:** Definido
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou a CBS de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar
 - **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29&mudanca=Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29)
 
@@ -460,9 +460,9 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 
 - **O site diz:** só imposto de renda → mais até 3,12% de CBS
 - **Explicação:** Paga quem aluga quatro imóveis ou mais e recebeu acima de R$ 260,5 mil de aluguel em 2026. Também passa a pagar quem, no próprio ano de 2027, superar esse limite em mais de 20%. Os outros donos seguem só no imposto de renda. O aluguel tem 70% de desconto na CBS, o que dá 3,12%, conta deste site. No residencial paga-se menos, porque R$ 600 por mês de cada imóvel, corrigidos pela inflação, ficam fora da conta. No aluguel por temporada, o desconto é menor.
-- **Quando:** 1º de março de 2027
-- **Situação:** Já é lei; acordo no STF adiou de janeiro para março. O plenário ainda vai julgar o acordo
-- **Grau de certeza:** Definido; conta deste site
+- **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
+- **Situação:** Já é lei; acordo no STF adiou de janeiro para março
+- **Grau de certeza:** Regra definida, mas a data pode mudar; conta deste site
 - **Fonte:** [Receita Federal, guia do CNPJ para pessoas físicas](<https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf>); [limite, desconto e abatimento: LC 214/2025, arts. 251, 260 e 261](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29&mudanca=Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29)
 

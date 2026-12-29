@@ -71,7 +71,7 @@ def montar(m):
         for x in itens:
             titulo = f'{x["titulo"]} ({x["ano"]})'
             certeza = 'aberto' if x['sentido'] == 'aberto' else 'pendente' if x.get('pendente') else 'definido'
-            selos = [CERTEZA[certeza]] + ['conferido em parte: a página oficial não abriu na última releitura'] * bool(x.get('parcial')) + ['conta deste site'] * bool(x.get('estimado'))
+            selos = ['Regra definida, mas a data pode mudar' if x.get('data_aberta') and certeza == 'definido' else CERTEZA[certeza]] + ['conferido em parte: a página oficial não abriu na última releitura'] * bool(x.get('parcial')) + ['conta deste site'] * bool(x.get('estimado'))
             fontes = [(x['norma'], x['url'])] + x.get('mais', [])
             r = x.get('revisto')
             revisao = 'falta' if not r else (f'{RESULTADO[r["resultado"]]} por {r["quem"] + " (identificação declarada)" if r["quem"] else "pessoa que preferiu não se identificar"} em {r["data"]}. '
@@ -80,7 +80,7 @@ def montar(m):
                 f'### {titulo}', '',
                 f'- **O site diz:** {x["antes"] + " → " if x.get("antes") else ""}{x["depois"]}',
                 f'- **Explicação:** {x["texto"]}',
-                f'- **Quando:** {x["quando"]}',
+                f'- **Quando:** {x["quando"]}{". " + x["data_aberta"] if x.get("data_aberta") else ""}',
                 f'- **Situação:** {x["situacao"]}',
                 f'- **Grau de certeza:** {"; ".join(selos)}',
                 f'- **Fonte:** {"; ".join(f"[{n}](<{u}>)" for n, u in fontes)}',

@@ -59,11 +59,12 @@ export const SENTIDO = {
 // Que tipo de fonte é, pelo endereço
 export const tipoFonte = (u) => (u.includes('agenciabrasil') ? 'notícia pública' : /planalto\.gov|camara\.leg/.test(u) ? 'texto da lei' : 'página oficial');
 export const CERTEZA = {
-  definido: ['✓ Definido', 'a lei ou a decisão já foi publicada'],
+  definido: ['✓ Definido', 'a lei ou a decisão já foi publicada; aparece como "Regra definida" quando só a data está em aberto'],
   pendente: ['… Falta confirmar', 'falta a sanção, ou só a imprensa mostrou parte da informação'],
   aberto: ['? Depende de decisão', 'ainda não há regra final'],
 };
 // Vale junto com os de cima: a mudança pode estar definida e a nossa leitura, incompleta
+export const DATA_ABERTA = ['◷ Data pode mudar', 'a regra já existe, mas a Justiça ainda vai decidir quando ela começa'];
 export const PARCIAL = ['! Conferido em parte', 'a página oficial não abriu na última releitura; o número bate com outra publicação'];
 export const ESTIMADO = ['≈ Conta do site', 'nós calculamos a partir da lei ou de uma tabela; não há número oficial pronto para comparar'];
 export const QUEM = { pessoas: 'Pessoas', consumo: 'Quem compra', empresas: 'Empresas' };

@@ -3,21 +3,23 @@ import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravar
 import { $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
 import { revisada, textoDaRevisao } from './conta.js';
-import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, PARCIAL, ESTIMADO, QUEM, abrirLista } from './pagina.js';
+import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, DATA_ABERTA, PARCIAL, ESTIMADO, QUEM, abrirLista } from './pagina.js';
 
 export function impostos(m) {
   const filtro = lerFiltro(location.search);
   const VISIVEIS = matchMedia('(max-width: 700px)').matches ? 6 : 9;
   let todas = false;
   const selo = (classe, [nome]) => el('b', { class: `selo ${classe}`, text: nome });
+  // A regra e a data são certezas diferentes: a lei pode estar pronta e o começo ainda depender da Justiça
+  const nivel = (x) => (x.data_aberta && certeza(x) === 'definido' ? ['✓ Regra definida'] : CERTEZA[certeza(x)]);
   const cartao = (x) => {
     const [nome, classe] = SENTIDO[x.sentido];
     return el('li', { class: `mudanca nivel-${certeza(x)}` },
-      el('div', { class: 'selos' }, el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), selo(certeza(x), CERTEZA[certeza(x)]), x.parcial ? selo('parcial', PARCIAL) : null, x.estimado ? selo('estimado', ESTIMADO) : null), el('h3', { text: x.titulo }),
+      el('div', { class: 'selos' }, el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), selo(certeza(x), nivel(x)), x.data_aberta ? selo('data', DATA_ABERTA) : null, x.parcial ? selo('parcial', PARCIAL) : null, x.estimado ? selo('estimado', ESTIMADO) : null), el('h3', { text: x.titulo }),
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
       el('p', { class: 'texto', text: x.texto }),
       el('dl', {},
-        el('dt', { text: 'Quando' }), el('dd', { text: x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando }),
+        el('dt', { text: 'Quando' }), el('dd', {}, x.inicio ? `${x.quando} (${prazo(x.inicio)})` : x.quando, x.data_aberta ? `. ${x.data_aberta}` : ''),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
         ...(x.parcial ? [el('dt', { text: 'Conferência' }), el('dd', { text: 'A página oficial não abriu na última releitura. O número bate com outra publicação. Vale abrir a fonte.' })] : []),
         ...(x.revisto ? [el('dt', { text: 'Revisão' }), el('dd', {}, `${textoDaRevisao(x.revisto)} `, el('a', { href: x.revisto.fonte, text: 'fonte consultada' }), '; ', el('a', { href: x.revisto.registro, text: 'registro público' }))] : []),
@@ -56,7 +58,7 @@ export function impostos(m) {
   $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
   $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes', 'Revisão independente'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, CERTEZA[certeza(x)][0].slice(2), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, [nivel(x)[0].slice(2), x.data_aberta ? DATA_ABERTA[0].slice(2) : ''].filter(Boolean).join('; '), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
   pintar();
 
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
@@ -69,7 +71,7 @@ export function impostos(m) {
   $('#placar-resto').textContent = `Em 2027, ${quantas('sobe')} mudanças sobem ou começam, ${quantas('desce')} descem ou acabam e ${quantas('aberto')} estão em aberto.`;
   const velha = (Date.now() - Date.parse(m.conferido_em)) / 864e5 > 60;
   por('d-normas', dataLonga(m.conferido_em));
-  const niveis = [...Object.entries(CERTEZA).map(([k, v]) => [k, v, (x) => certeza(x) === k]), ['parcial', PARCIAL, (x) => x.parcial], ['estimado', ESTIMADO, (x) => x.estimado]];
+  const niveis = [...Object.entries(CERTEZA).map(([k, v]) => [k, v, (x) => certeza(x) === k]), ['data', DATA_ABERTA, (x) => x.data_aberta], ['parcial', PARCIAL, (x) => x.parcial], ['estimado', ESTIMADO, (x) => x.estimado]];
   $('#legenda-certeza').replaceChildren(...niveis.map(([k, v]) => el('li', {}, selo(k, v), ` ${v[1]}`)));
   $('#m-certeza').replaceChildren(...niveis.map(([k, v, vale]) => {
     const n = m.mudancas.filter(vale).length;

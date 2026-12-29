@@ -112,6 +112,10 @@ conferir(all(OFICIAL.match(u) for _, u in m['aviso']['fontes']), 'Aviso do topo:
 # O cartão fala do ano em que aparece. Os "em aberto" ficam fora: ainda não têm data
 fora = [x['titulo'] for x in m['mudancas'] if x['sentido'] != 'aberto' and (str(x['ano']) not in x['quando'] or x['quando'] == str(x['ano']) or x.get('inicio', str(x['ano']))[:4] != str(x['ano']))]
 conferir(not fora, f'Data de cada mudança bate com o ano do cartão {fora or ""}'.strip())
+# Enquanto o plenário do STF não julga o acordo, tudo que começa em 1º de março avisa que a data pode mudar
+if 'ainda vai julgá-lo' in m['aviso']['texto']:
+    sem = [x['titulo'] for x in m['mudancas'] if x.get('inicio') == '2027-03-01' and 'STF' not in x.get('data_aberta', '')]
+    conferir(not sem, f'Data que depende do STF vem avisada {sem or ""}'.strip())
 titulos = [(x['ano'], x['titulo']) for x in m['mudancas']]
 conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
 for nome in ('cbs_faixas', 'seletivo', 'boatos'):

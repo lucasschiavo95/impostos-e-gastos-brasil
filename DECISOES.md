@@ -5,7 +5,7 @@ Os testes provam que as contas fecham. Não provam que a interpretação está c
 | Escolha | Motivo | O que mudaria com outra escolha |
 |---|---|---|
 | CBS de 10,4%, e não 10,5% | A Resolução 61/2026 do Senado fixou 10,5%. O art. 347 da LC 214/2025 desconta 0,1 ponto em 2027 e 2028, por causa do IBS de teste | Citar 10,5% ignoraria o desconto |
-| Reforma em 1º de março de 2027 | O texto da lei diz janeiro, mas vale o acordo homologado no STF em 21/12/2026. O plenário ainda vai julgá-lo | Se o plenário derrubar o acordo, as datas mudam |
+| Reforma em 1º de março de 2027 | O texto da lei diz janeiro, mas vale o acordo homologado no STF em 21/12/2026. O plenário ainda vai julgá-lo | Se o plenário derrubar o acordo, as datas mudam. Por isso o cartão separa a regra ("Regra definida") da data ("Data pode mudar") |
 | Amortização da dívida fora do total de gastos | Quase toda ela é dívida antiga trocada por nova | O total cresceria muito, sem gasto novo |
 | Justiça, Congresso e Ministério Público em separado | Vêm de outra base, que inclui contas de anos anteriores | Somar misturaria critérios diferentes |
 | Governos comparados só por anos inteiros | 2016 teve dois presidentes, e 2026 ainda não fechou | Um ano incompleto distorceria a média |
