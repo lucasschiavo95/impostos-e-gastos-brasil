@@ -31,6 +31,8 @@ export function prazo(inicio, hoje = new Date()) {
 export const soma = (l) => l.reduce((s, v) => s + v, 0);
 
 // Nomes de programas vêm em maiúsculas e sem acento
+export const nomeOrgao = (n) => n.replace(/^Ministério d[aeo]s? /, '').replace(/ - Orçamento Fiscal.*/, '').replace(', Família e Combate à Fome', '').replace(/^Empreendedorismo.*/, 'Empreendedorismo');
+
 export function frase(s) {
   const t = s.replace(/\s*\((LEI|CF)[^)]*\)?/gi, '').toLowerCase().trim();
   return t.charAt(0).toUpperCase() + t.slice(1);

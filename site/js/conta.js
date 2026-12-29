@@ -79,8 +79,18 @@ export function mudancasDoPerfil(mudancas, { salario, estado, carro, compras }, 
   });
 }
 
+const COM_NO = new Set(['Acre', 'Amapá', 'Amazonas', 'Ceará', 'Espírito Santo', 'Maranhão', 'Pará', 'Paraná', 'Piauí', 'Rio de Janeiro', 'Rio Grande do Norte', 'Rio Grande do Sul', 'Tocantins', 'Distrito Federal']);
+const COM_NA = new Set(['Bahia', 'Paraíba']);
+export function noEstado(nome) {
+  if (!nome) return '';
+  if (COM_NA.has(nome)) return `na ${nome}`;
+  if (COM_NO.has(nome)) return `no ${nome}`;
+  return `em ${nome}`;
+}
+
 // O cartão fala do Norte e do Nordeste. No resto do país, o mesmo encargo cai.
 export function depoisDoPerfil(x, estado) {
+  if (/Cashback/.test(x.titulo)) return `${x.depois}. Só para família no Cadastro Único com renda de até meio salário mínimo por pessoa`;
   if (x.titulo !== 'Encargo que todos pagam na conta de luz' || !estado?.nome) return x.depois;
   return NORTE_NORDESTE.has(estado.nome) ? `sobe 0,67% (${estado.nome})` : `cai 0,71% (${estado.nome})`;
 }
@@ -92,12 +102,12 @@ export function combina(texto, busca) {
 }
 
 // Prefere o nome que começa com a busca; no máximo `limite` resultados
-export function buscarItens(itens, busca, limite = 8) {
+export function buscarItens(itens, busca, limite = 10) {
   const b = semAcento(busca.trim());
   if (!b) return [];
   return itens.map((item) => {
     if (!combina(`${item.nome} ${item.texto ?? ''}`, busca)) return null;
     const n = semAcento(item.nome);
-    return { item, peso: n.startsWith(b) ? 3 : n.includes(b) ? 2 : 1 };
-  }).filter(Boolean).sort((a, c) => c.peso - a.peso || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
+    return { item, peso: item.atalho ? 4 : n.startsWith(b) ? 3 : n.includes(b) ? 2 : 1 };
+  }).filter(Boolean).sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
 }

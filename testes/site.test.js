@@ -61,6 +61,15 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#p-saida'), /R\$\s2\.000,00/);
     await p.fill('#p-salario', '6.000');
     assert.equal(await p.locator('#v-governos-tabela tbody tr').count(), 4, `${nome}: quatro governos`);
+    if (nome === 'celular') assert.ok(await p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), `${nome}: quadro dos governos cabe na tela`);
+    if (nome === 'claro') {
+      await p.goto(`${url}#estados`); await p.waitForSelector('#u-tabela tbody tr');
+      await p.waitForFunction(() => {
+        const h = document.querySelector('#estados h2').getBoundingClientRect();
+        const topo = document.querySelector('.topo').getBoundingClientRect();
+        return h.top >= topo.bottom - 1 && h.top < topo.bottom + 160;
+      });
+    }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
     assert.ok(await p.locator('.grafico + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);

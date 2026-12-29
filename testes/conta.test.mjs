@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, GOVERNOS } from '../site/js/conta.js';
+import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, noEstado, GOVERNOS } from '../site/js/conta.js';
 import { irMensal } from '../site/js/ir.js';
 
 test('gasto do governo deixa de fora dívida amortizada e reserva', () => {
@@ -61,12 +61,17 @@ test('resumo de 2027 respeita o estado e o que foi preenchido', () => {
   assert.ok(!compras.includes('Carro elétrico ou híbrido montado aqui com peças importadas'));
   assert.equal(depoisDoPerfil({ titulo: 'Encargo que todos pagam na conta de luz', depois: '+ 0,67% no Norte e Nordeste' }, { nome: 'Minas Gerais' }), 'cai 0,71% (Minas Gerais)');
   assert.equal(depoisDoPerfil({ titulo: 'Encargo que todos pagam na conta de luz', depois: '+ 0,67% no Norte e Nordeste' }, { nome: 'Bahia' }), 'sobe 0,67% (Bahia)');
+  assert.match(depoisDoPerfil({ titulo: 'Cashback da CBS para famílias de baixa renda', depois: '100% da CBS de volta em luz, água e gás' }, { nome: 'Bahia' }), /Cadastro Único/);
+  assert.equal(noEstado('Bahia'), 'na Bahia');
+  assert.equal(noEstado('Acre'), 'no Acre');
+  assert.equal(noEstado('Minas Gerais'), 'em Minas Gerais');
 });
 
 test('busca ignora acento e prefere o nome', () => {
   const itens = [{ nome: 'Campinas', texto: 'Campinas São Paulo' }, { nome: 'Saúde', texto: 'Ministério da Saúde' }, { nome: 'IPVA', texto: 'IPVA no Amazonas' }];
   assert.equal(buscarItens(itens, 'campinas')[0].nome, 'Campinas');
   assert.equal(buscarItens(itens, 'saude')[0].nome, 'Saúde');
+  assert.equal(buscarItens([{ nome: 'IPVA de carro elétrico em Pernambuco' }, { nome: 'IPVA no Acre' }], 'ipva')[0].nome, 'IPVA no Acre');
   assert.equal(buscarItens(itens, 'xyz').length, 0);
   assert.equal(GOVERNOS.length, 4);
 });

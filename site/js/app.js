@@ -1,7 +1,8 @@
-import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro } from './util.js';
+import { reais, curto, mil, certeza, dinheiro, pct, comSinal, variacao, dataLonga, prazo, soma, frase, filtrar, GRUPOS, lerFiltro, escreverFiltro, nomeOrgao } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV, baixarImagem } from './graficos.js';
 import { irMensal, lerReais } from './ir.js';
-import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, buscarItens } from './conta.js';
+import { GOVERNOS, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, noEstado } from './conta.js';
+import { buscaGlobal, menuCelular, acompanharSecao, voltarAoTopo, ajustarRolagem, trazer } from './navegacao.js';
 
 const buscar = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
 const por = (classe, t) => document.querySelectorAll(`.${classe}`).forEach((n) => { n.textContent = t; });
@@ -263,14 +264,20 @@ function estados(d, e) {
     const u = l.find((x) => x.sigla === $('#u-uf').value), cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
     $('#u-cartoes').replaceChildren(
       cartao('ICMS geral', troca(u), `${u.fundo ? `Já com ${aliquota(u.fundo)} do fundo de combate à pobreza. ` : ''}${u.icms[0] === u.icms[1] ? 'Não achamos mudança para 2027.' : 'Sobe em 2027.'}`),
-      cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}.`}${u.ipva_ano < 2027 ? ' Não achamos página que confirme 2027.' : ''}`),
+      cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}.`}${u.ipva_ano < 2027 ? ' A página da alíquota não diz se esse valor vale para 2027.' : ''}`),
       cartao('ICMS e IPVA por habitante', porPessoa(u.hab), `Em 12 meses, o estado arrecadou ${reais(u.icmsMi)} de ICMS e ${reais(u.ipvaMi)} de IPVA.`));
     $('#u-nota').textContent = u.nota ?? '';
     $('#u-nota').hidden = !u.nota;
     $('#u-fonte').replaceChildren('Fontes: ICMS, ', el('a', { href: u.icms_fonte[1], text: u.icms_fonte[0] }), '; IPVA, ', el('a', { href: u.ipva_fonte[1], text: u.ipva_fonte[0] }), '.',
       u.trecho ? ` A página do ${u.trecho.join(' e a do ')} não abriu para nós; usamos o trecho mostrado pelo buscador. Vale conferir no link.` : '');
   };
-  $('#u-uf').addEventListener('change', mostrar);
+  const destacarEstado = () => {
+    const nome = l.find((x) => x.sigla === $('#u-uf').value)?.nome;
+    $('#u-tabela').querySelectorAll('tr.destaque').forEach((tr) => tr.classList.remove('destaque'));
+    const linha = [...$('#u-tabela').querySelectorAll('tbody tr')].find((tr) => tr.cells[0].textContent === nome);
+    linha?.classList.add('destaque');
+  };
+  $('#u-uf').addEventListener('change', () => { mostrar(); destacarEstado(); });
   mostrar();
 
   const icms = l.map((u) => geral(u, 1)), sobe = l.filter((u) => u.icms[1] > u.icms[0]);
@@ -285,10 +292,11 @@ function estados(d, e) {
     tabela($('#u-tabela'), ['Estado', 'ICMS geral', 'IPVA', 'R$ por pessoa'],
       l.toSorted(f).map((u) => [u.nome, marca(u.icms[1] > u.icms[0], aliquota(geral(u, 1)), aliquota(geral(u, 0))), marca(u.muda === 'ipva-geral', faixa(u.ipva)), porPessoa(u.hab).slice(3)]), 'ICMS e IPVA em cada estado em 2027');
   };
-  $('#u-ordem').addEventListener('change', pintar);
+  $('#u-ordem').addEventListener('change', () => { pintar(); destacarEstado(); });
   $('#u-csv').addEventListener('click', () => baixarCSV('icms-e-ipva-por-estado.csv', [['Estado', 'ICMS geral 2026 (%)', 'ICMS geral 2027 (%)', 'Fundo de pobreza incluído (%)', 'IPVA de carro comum', 'Ano da fonte do IPVA', 'Observação', 'ICMS em 12 meses (R$ mi)', 'IPVA em 12 meses (R$ mi)', 'Por habitante (R$)', 'Fonte do ICMS', 'Fonte do IPVA', 'Página que não conseguimos abrir'],
     ...l.map((u) => [u.nome, ...[geral(u, 0), geral(u, 1), u.fundo ?? 0].map((v) => String(v).replace('.', ',')), u.ipva, u.ipva_ano, u.nota ?? '', ...[u.icmsMi, u.ipvaMi, u.hab].map((v) => v.toFixed(1).replace('.', ',')), u.icms_fonte[1], u.ipva_fonte[1], (u.trecho ?? []).join(' e ')])]));
   pintar();
+  destacarEstado();
 }
 
 // ---------- Justiça, Congresso e Ministério Público ----------
@@ -325,7 +333,6 @@ function poderes(d) {
 
 // ---------- cortes ----------
 const seta = (v, t = comSinal(v)) => (v == null ? '–' : el('span', { class: `cresce ${Math.abs(v) < 0.05 ? '' : v > 0 ? 'sobe' : 'desce'}`, text: `${Math.abs(v) < 0.05 ? '' : v > 0 ? '▲ ' : '▼ '}${t}` }));
-const nomeOrgao = (n) => n.replace(/^Ministério d[aeo]s? /, '').replace(/ - Orçamento Fiscal.*/, '').replace(', Família e Combate à Fome', '').replace(/^Empreendedorismo.*/, 'Empreendedorismo');
 function cortes(d, m) {
   const ano = d.anos.at(-1), ant = ano - 1;
   const c = m.contencao;
@@ -408,8 +415,6 @@ function transparencia(d) {
 
 // Tabela mais larga que a tela: dá para rolar também pelo teclado
 // Emendas por cidade e por autor. Os arquivos só são baixados quando alguém procura
-const guardado = {};
-const trazer = (u) => (guardado[u] ??= buscar(u).catch((erro) => { delete guardado[u]; throw erro; }));
 function procurarEmendas(e) {
   const falhou = (no) => (erro) => { console.error(erro); no.replaceChildren(el('p', { class: 'erro', text: 'Não foi possível carregar. Tente de novo em alguns instantes.' })); };
   const vazio = (texto) => new Option(texto, '');
@@ -495,7 +500,7 @@ function contaPerfil(m, e) {
       cartoes.push(cartao('INSS por mês', dinheiro(r.inss), `${dinheiro(r.inssAno)} em 12 meses.`));
     }
     if (r.ipva != null) cartoes.push(cartao('IPVA do carro', dinheiro(r.ipva), `${estado.nome}: ${String(estado.ipva_menor).replace('.', ',')}% sobre o valor informado.`));
-    if (r.icms != null) cartoes.push(cartao('ICMS nas compras do mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, em ${estado.nome}.`));
+    if (r.icms != null) cartoes.push(cartao('ICMS nas compras do mês', dinheiro(r.icms), `${String(r.icmsAliquota).replace('.', ',')}% já dentro do preço, ${noEstado(estado.nome)}.`));
     if (r.cbs != null) cartoes.push(cartao('CBS e IBS a partir de março de 2027', dinheiro(r.cbs + r.ibs), `${dinheiro(r.cbs)} de CBS e ${dinheiro(r.ibs)} de IBS. Na maior parte, entram no lugar de impostos que já existem.`));
     $('#p-saida').replaceChildren(cartoes.length ? el('div', { class: 'cartoes' }, ...cartoes) : el('p', { class: 'nota', text: 'Preencha o salário, o carro ou as compras para ver cada imposto em separado.' }));
     const perfil = { salario, estado, carro, compras };
@@ -532,75 +537,6 @@ function governos(d) {
     'Média anual de gasto e arrecadação em cada governo, com inflação');
 }
 
-// ---------- busca global ----------
-function buscaGlobal(d, m, e) {
-  const campo = $('#g-busca'), lista = $('#g-resultados');
-  const itens = [];
-  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: x.titulo, texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
-  for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
-  for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
-  let extra = null;
-  const carregarExtra = async () => {
-    if (extra) return extra;
-    const [em, ...cidades] = await Promise.all([trazer('dados/emendas.json'), ...Object.keys(e.ufs ?? {}).map((uf) => trazer(`dados/cidades/${uf}.json`).then((c) => [uf, c]))]);
-    extra = [];
-    for (const [n, x] of Object.entries(em.autores ?? {})) extra.push({ tipo: x.tipo === 'parlamentar' ? 'Parlamentar' : x.tipo === 'bancada' ? 'Bancada' : 'Comissão', nome: n, texto: n, ir: () => irAutor(n) });
-    for (const [uf, mapa] of cidades) for (const nome of Object.keys(mapa)) if (nome !== 'Governo do estado') extra.push({ tipo: 'Cidade', nome, detalhe: e.ufs[uf].nome, texto: `${nome} ${e.ufs[uf].nome} ${uf}`, ir: () => irCidade(uf, nome) });
-    return extra;
-  };
-  const fechar = () => { lista.hidden = true; lista.replaceChildren(); };
-  const irImposto = (x) => {
-    $('#f-ano button:nth-of-type(1)')?.click();
-    if (x.ano === 2026) $('#f-ano button:nth-of-type(2)')?.click();
-    $('#f-sentido button:nth-of-type(1)')?.click();
-    const busca = $('#f-busca');
-    busca.value = x.titulo; busca.dispatchEvent(new Event('input'));
-    location.hash = '#impostos';
-  };
-  const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); location.hash = '#estados'; };
-  const irMinisterio = (nome) => { location.hash = '#cortes'; document.dispatchEvent(new CustomEvent('mostrar-ministerio', { detail: nome })); };
-  const irAutor = async (n) => {
-    const autor = $('#q-autor');
-    autor.dispatchEvent(new Event('focus'));
-    await new Promise((ok) => { const t = setInterval(() => { if ([...autor.options].some((o) => o.value === n)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
-    autor.value = n; autor.dispatchEvent(new Event('change'));
-    location.hash = '#transparencia';
-  };
-  const irCidade = async (uf, nome) => {
-    $('#q-uf').value = uf; $('#q-uf').dispatchEvent(new Event('change'));
-    await new Promise((ok) => { const t = setInterval(() => { if (!$('#q-cidade').disabled && [...$('#q-cidade').options].some((o) => o.value === nome)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
-    $('#q-cidade').value = nome; $('#q-cidade').dispatchEvent(new Event('change'));
-    location.hash = '#transparencia';
-  };
-  let espera = 0;
-  const pintar = async () => {
-    const q = campo.value.trim();
-    if (q.length < 2) { fechar(); return; }
-    let todos = itens;
-    try { todos = itens.concat(await carregarExtra()); } catch (erro) { console.error(erro); }
-    if (campo.value.trim() !== q) return;
-    const achados = buscarItens(todos, q);
-    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => { fechar(); campo.value = item.nome; item.ir(); } }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })))) : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado com essa palavra.' }))]));
-    lista.hidden = false;
-  };
-  campo.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(pintar, 160); });
-  campo.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); if (ev.key === 'Enter') lista.querySelector('button')?.click(); });
-  document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
-}
-
-function menuCelular() {
-  const botao = $('#menu-btn'), nav = $('#menu-secoes');
-  if (!botao || !nav) return;
-  const fechar = () => { nav.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); };
-  botao.addEventListener('click', () => {
-    const aberto = nav.classList.toggle('aberto');
-    botao.setAttribute('aria-expanded', String(aberto));
-  });
-  nav.addEventListener('click', (ev) => { if (ev.target.closest('a')) fechar(); });
-  addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechar(); });
-  document.addEventListener('click', (ev) => { if (!ev.target.closest('.topo')) fechar(); });
-}
-
 function botoesImagem() {
   document.querySelectorAll('.grafico').forEach((n) => {
     if (n.nextElementSibling?.dataset?.imagem) return;
@@ -627,6 +563,9 @@ function rolaveis() {
   const ver = (n) => {
     const passa = n.scrollWidth > n.clientWidth + 1;
     for (const [k, v] of Object.entries({ tabindex: '0', role: 'region', 'aria-label': n.querySelector('caption')?.textContent ?? 'Tabela' })) passa ? n.setAttribute(k, v) : n.removeAttribute(k);
+    let aviso = n.nextElementSibling?.classList?.contains('lado') ? n.nextElementSibling : null;
+    if (passa && !aviso) { aviso = el('p', { class: 'nota lado', text: 'Arraste a tabela para o lado para ver o resto.' }); n.after(aviso); }
+    if (aviso) aviso.hidden = !passa;
   };
   const obs = new ResizeObserver((l) => l.forEach((e) => ver(e.target)));
   document.querySelectorAll('.rolar').forEach((n) => obs.observe(n));
@@ -645,6 +584,9 @@ try {
   }
   try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
   menuCelular();
+  acompanharSecao();
+  voltarAoTopo();
+  ajustarRolagem()();
   buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
   botoesImagem();

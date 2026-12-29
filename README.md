@@ -7,7 +7,7 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 - **Seu salário:** calculadora do imposto de renda, antes e depois da isenção até R$ 5 mil.
 - **Sua conta:** salário, estado, carro e compras na mesma conta, com as mudanças de 2027 que cabem nesse perfil.
 - **Governos:** média anual de gastos e de impostos federais, já com a inflação, nos anos inteiros de cada presidente.
-- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no campo do alto da página. Os gráficos podem ser baixados como imagem.
+- **Busca:** imposto, estado, ministério, parlamentar ou cidade, no campo do alto da página. Na primeira tela há atalhos para o salário, a conta do perfil e o ICMS e o IPVA do estado. Os gráficos podem ser baixados como imagem.
 - **Arrecadação:** quanto cada tributo federal rende, desde 2019, o peso dos impostos no PIB e o que o governo deixa de cobrar.
 - **Estados:** ICMS geral e IPVA de carro comum nos 27, o que muda em 2027 e quanto cada estado arrecada por habitante.
 - **Gastos:** para onde vai o dinheiro do governo federal, desde 2014.
