@@ -239,6 +239,13 @@ const servidor = http.createServer((q, r) => {
   await largo.fill('#g-busca', 'campinas'); await largo.waitForSelector('#g-resultados button');
   assert.ok(await largo.locator('#g-resultados button').first().evaluate((x) => { const r = x.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 'computador: busca funciona no meio da página');
   await largo.keyboard.press('Escape'); await largo.fill('#g-busca', '');
+  // Cada tema vale para a tela inteira: no claro, barra e capa também são claras
+  const luz = () => largo.evaluate(() => ['.topo', '.capa', 'body'].map((s) => { const [r, g, b] = getComputedStyle(document.querySelector(s)).backgroundColor.match(/[\d.]+/g).map(Number); return (r * 299 + g * 587 + b * 114) / 1000; }));
+  await largo.emulateMedia({ colorScheme: 'light' });
+  assert.ok((await luz()).every((v) => v > 225), 'tema claro: barra, capa e página claras');
+  await largo.emulateMedia({ colorScheme: 'dark' });
+  assert.ok((await luz()).every((v) => v < 50), 'tema escuro: barra, capa e página escuras');
+  await largo.emulateMedia({ colorScheme: null });
   // Tema: troca, fica guardado e volta a seguir o aparelho
   const fundo = () => largo.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const claro = await fundo();
