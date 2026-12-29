@@ -102,7 +102,7 @@
    "rotulo": "▼ Dinheiro de volta",
    "titulo": "Cashback da CBS para famílias de baixa renda",
    "depois": "100% da CBS de volta em luz, água e gás",
-   "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
+   "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
    "quando": "Compras feitas a partir de 1º de março de 2027",
    "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
@@ -112,7 +112,13 @@
     "devolvida"
    ],
    "inicio": "2027-03-01",
-   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data.",
+   "mais": [
+    [
+     "LC 214/2025, arts. 112 a 118, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -628,13 +634,19 @@
    "titulo": "INSS patronal de 17 setores",
    "antes": "10% da folha",
    "depois": "15% da folha",
-   "texto": "Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa.",
+   "texto": "Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa. Para usar essa regra, a empresa precisa manter pelo menos 75% da média de empregados do ano anterior; o 13º fica fora da conta da folha.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei; mantida pelo STF em abril de 2026",
    "norma": "Decisão do STF, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027",
    "inicio": "2027-01-01",
-   "busca": "desoneração da folha de pagamento"
+   "busca": "desoneração da folha de pagamento",
+   "mais": [
+    [
+     "Lei 14.973/2024, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2024/lei-14973-16-setembro-2024-796242-publicacaooriginal-173011-pl.html"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -1006,15 +1018,19 @@
    "titulo": "\"Taxa das blusinhas\"",
    "antes": "20%",
    "depois": "0% até US$ 50",
-   "texto": "O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.",
-   "quando": "13 de maio de 2026",
-   "situacao": "Começou por medida provisória; é lei desde setembro de 2026. O governo diz que a taxa não volta em 2027",
-   "norma": "Conversão da MP 1.357/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva",
+   "texto": "O imposto de importação zerou nas compras de até US$ 50 feitas em sites do programa Remessa Conforme, da Receita. Neles, de US$ 50 a US$ 3 mil, continua em 60%, com desconto de US$ 30. Em sites fora do programa são 60% em qualquer valor. A lei permite ao Ministério da Fazenda baixar para 30% a faixa acima de US$ 50, mas não achamos norma que tenha feito isso. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.",
+   "quando": "12 de maio de 2026",
+   "situacao": "Em vigor por portaria do Ministério da Fazenda, que uma lei de setembro de 2026 autoriza. O ministério pode mudar a alíquota sem nova lei; o governo diz que a taxa não volta em 2027",
+   "norma": "Alíquotas em vigor, na Receita Federal",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras",
    "mais": [
     [
-     "medida provisória de maio, no Senado",
-     "https://www12.senado.leg.br/noticias/materias/2026/05/13/medida-provisoria-zera-taxa-das-blusinhas-para-importacoes-de-ate-us-50"
+     "Lei 15.502/2026, na Câmara",
+     "https://www2.camara.leg.br/legin/fed/lei/2026/lei-15502-10-setembro-2026-799916-publicacaooriginal-181312-pl.html"
+    ],
+    [
+     "aprovação no Senado, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva"
     ]
    ]
   },
@@ -1642,6 +1658,16 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "\"Taxa das blusinhas\"",
+   "O cartão dizia que o imposto das compras de US$ 50 a US$ 3 mil tinha caído de 60% para 30%. Estava errado: a lei só permite essa queda. Continuam os 60%, com desconto de US$ 30. Também faltava dizer que o zero só vale em sites do programa Remessa Conforme e que o Ministério da Fazenda pode mudá-lo sem nova lei."
+  ],
+  [
+   "29/12/2026",
+   "Cashback e INSS de 17 setores",
+   "No cashback, faltava dizer que produtos com Imposto Seletivo não contam. No INSS dos 17 setores, faltava a exigência de manter pelo menos 75% dos empregados."
+  ],
   [
    "29/12/2026",
    "Aluguel, MEI, LCI e CIDE-Digital",

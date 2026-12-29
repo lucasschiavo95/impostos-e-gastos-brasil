@@ -91,11 +91,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Cashback da CBS para famílias de baixa renda (2027)
 
 - **O site diz:** 100% da CBS de volta em luz, água e gás
-- **Explicação:** Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.
+- **Explicação:** Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.
 - **Quando:** Compras feitas a partir de 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>)
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, arts. 112 a 118, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29&mudanca=Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29)
 
 ### Imposto Seletivo sobre cigarro, bebida e outros (2027)
@@ -195,11 +195,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### INSS patronal de 17 setores (2027)
 
 - **O site diz:** 10% da folha → 15% da folha
-- **Explicação:** Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa.
+- **Explicação:** Setores como tecnologia, têxtil, construção e transporte voltam aos poucos à contribuição de 20% sobre os salários. A parte cobrada sobre a receita cai: era 60% da alíquota antiga e passa a 40%. Em 2028 a volta fica completa. Para usar essa regra, a empresa precisa manter pelo menos 75% da média de empregados do ano anterior; o 13º fica fora da conta da folha.
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei; mantida pelo STF em abril de 2026
 - **Grau de certeza:** Definido
-- **Fonte:** [Decisão do STF, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027>)
+- **Fonte:** [Decisão do STF, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/stf-mantem-reoneracao-gradual-da-folha-de-pagamento-ate-2027>); [Lei 14.973/2024, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2024/lei-14973-16-setembro-2024-796242-publicacaooriginal-173011-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20INSS%20patronal%20de%2017%20setores%20%282027%29&mudanca=INSS%20patronal%20de%2017%20setores%20%282027%29)
 
 ### CSLL dos bancos (2027)
@@ -539,11 +539,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### "Taxa das blusinhas" (2026)
 
 - **O site diz:** 20% → 0% até US$ 50
-- **Explicação:** O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.
-- **Quando:** 13 de maio de 2026
-- **Situação:** Começou por medida provisória; é lei desde setembro de 2026. O governo diz que a taxa não volta em 2027
+- **Explicação:** O imposto de importação zerou nas compras de até US$ 50 feitas em sites do programa Remessa Conforme, da Receita. Neles, de US$ 50 a US$ 3 mil, continua em 60%, com desconto de US$ 30. Em sites fora do programa são 60% em qualquer valor. A lei permite ao Ministério da Fazenda baixar para 30% a faixa acima de US$ 50, mas não achamos norma que tenha feito isso. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.
+- **Quando:** 12 de maio de 2026
+- **Situação:** Em vigor por portaria do Ministério da Fazenda, que uma lei de setembro de 2026 autoriza. O ministério pode mudar a alíquota sem nova lei; o governo diz que a taxa não volta em 2027
 - **Grau de certeza:** Definido
-- **Fonte:** [Conversão da MP 1.357/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>); [medida provisória de maio, no Senado](<https://www12.senado.leg.br/noticias/materias/2026/05/13/medida-provisoria-zera-taxa-das-blusinhas-para-importacoes-de-ate-us-50>)
+- **Fonte:** [Alíquotas em vigor, na Receita Federal](<https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/regras-futuras>); [Lei 15.502/2026, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15502-10-setembro-2026-799916-publicacaooriginal-181312-pl.html>); [aprovação no Senado, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20%22Taxa%20das%20blusinhas%22%20%282026%29&mudanca=%22Taxa%20das%20blusinhas%22%20%282026%29)
 
 ### Primeiro corte nos benefícios fiscais (2026)
