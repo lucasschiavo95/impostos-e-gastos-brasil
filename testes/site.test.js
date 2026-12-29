@@ -73,6 +73,14 @@ const servidor = http.createServer((q, r) => {
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
     assert.ok(await p.locator('.grafico + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);
+    await p.fill('#g-busca', 'IPVA');
+    await p.waitForSelector('#g-resultados:not([hidden]) button');
+    const buscaIpva = await p.textContent('#g-resultados');
+    assert.match(buscaIpva, /IPVA no Amazonas · 2026/);
+    assert.match(buscaIpva, /IPVA no Amazonas · 2027/);
+    assert.match(buscaIpva, /IPVA no Acre em 2028/);
+    assert.doesNotMatch(buscaIpva, /IPVA no Acre em 2028 · 2027/);
+    await p.keyboard.press('Escape');
     await p.fill('#g-busca', 'Campinas');
     await p.waitForSelector('#g-resultados:not([hidden]) button');
     assert.match(await p.textContent('#g-resultados'), /Campinas/);

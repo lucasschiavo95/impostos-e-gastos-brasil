@@ -12,7 +12,13 @@ export function buscaGlobal(d, m, e) {
   const itens = [
     { tipo: 'Estado', nome: 'IPVA e ICMS por estado', texto: 'IPVA ICMS estados alíquota', atalho: true, ir: () => { location.hash = '#estados'; } },
   ];
-  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: String(x.titulo).includes(String(x.ano)) ? x.titulo : `${x.titulo} · ${x.ano}`, texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
+  const repetidos = new Set();
+  const vistos = new Set();
+  for (const x of m.mudancas ?? []) {
+    if (vistos.has(x.titulo)) repetidos.add(x.titulo);
+    vistos.add(x.titulo);
+  }
+  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano}`, ir: () => irImposto(x) });
   for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
   for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
