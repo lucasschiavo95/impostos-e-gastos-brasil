@@ -224,7 +224,7 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await largo.locator('#menu-btn').isVisible(), false, 'computador: menu de seções recolhido');
   assert.equal(await largo.locator('#menu-secoes > a').count(), 5, 'computador: cinco partes no menu');
   assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: impostos à vista');
-  assert.equal(await largo.locator('#g-busca').isVisible(), true, 'computador: busca à vista');
+  assert.deepEqual(await largo.locator('.topo button').evaluateAll((ns) => ns.filter((n) => n.offsetParent).map((n) => n.id)), ['busca-btn', 'tema-btn'], 'computador: à direita, só os ícones de busca e tema');
   assert.ok(await largo.locator('#datas-capa').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight && /Gastos até/.test(n.textContent)), 'computador: datas da capa na primeira tela');
   // A barra é sempre a mesma: mesma altura, mesmo lugar e mesmos itens, no alto, no meio e depois de abrir um link
   const barra = (p) => p.evaluate(() => { const r = document.querySelector('.topo').getBoundingClientRect(); return [r.top, r.height, [...document.querySelectorAll('.topo :is(a, input, button)')].filter((n) => n.offsetParent).length]; });
@@ -236,9 +236,13 @@ const servidor = http.createServer((q, r) => {
     await largo.mouse.wheel(0, passo); await largo.waitForTimeout(250);
     assert.deepEqual(await barra(largo), noAlto, 'computador: cabeçalho igual ao rolar');
   }
+  await largo.click('#busca-btn');
+  assert.equal(await largo.evaluate(() => document.activeElement.id), 'g-busca', 'computador: a busca abre pronta para digitar');
+  assert.equal((await barra(largo))[1], noAlto[1], 'computador: abrir a busca não muda a altura da barra');
   await largo.fill('#g-busca', 'campinas'); await largo.waitForSelector('#g-resultados button');
   assert.ok(await largo.locator('#g-resultados button').first().evaluate((x) => { const r = x.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 'computador: busca funciona no meio da página');
-  await largo.keyboard.press('Escape'); await largo.fill('#g-busca', '');
+  await largo.fill('#g-busca', ''); await largo.keyboard.press('Escape');
+  assert.deepEqual(await largo.evaluate(() => [document.activeElement.id, !!document.querySelector('#g-busca').offsetParent]), ['busca-btn', false], 'computador: Escape fecha a busca e volta ao ícone');
   // Cada tema vale para a tela inteira: no claro, barra e capa também são claras
   const luz = () => largo.evaluate(() => ['.topo', '.capa', 'body'].map((s) => { const [r, g, b] = getComputedStyle(document.querySelector(s)).backgroundColor.match(/[\d.]+/g).map(Number); return (r * 299 + g * 587 + b * 114) / 1000; }));
   await largo.emulateMedia({ colorScheme: 'light' });
@@ -259,7 +263,7 @@ const servidor = http.createServer((q, r) => {
   assert.deepEqual([await fundo(), await largo.evaluate(() => localStorage.getItem('tema'))], [claro, null], 'tema: volta a seguir o aparelho');
   await largo.evaluate(() => scrollTo(0, 0));
   await largo.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-  assert.ok(await largo.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#menu-secoes > a, #g-busca')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'computador: cabeçalho cabe com a letra em dobro');
+  assert.ok(await largo.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#menu-secoes > a, #busca-btn, #tema-btn')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'computador: cabeçalho cabe com a letra em dobro');
   await largo.evaluate(() => { document.documentElement.style.fontSize = ''; });
   await largo.click('#menu-secoes a[href="#metodo"]');
   await largo.waitForFunction(() => document.activeElement?.textContent?.startsWith('Metodologia'));
