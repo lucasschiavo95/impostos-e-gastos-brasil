@@ -226,7 +226,32 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await largo.locator('#menu-secoes > a[href="#impostos"]').isVisible(), true, 'computador: impostos à vista');
   assert.equal(await largo.locator('#g-busca').isVisible(), true, 'computador: busca à vista');
   assert.ok(await largo.locator('#datas-capa').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight && /Gastos até/.test(n.textContent)), 'computador: datas da capa na primeira tela');
-  assert.ok(await largo.locator('.topo').evaluate((n) => n.offsetHeight < 72), 'computador: cabeçalho em uma linha');
+  assert.ok(await largo.locator('.topo').evaluate((n) => n.offsetHeight < 112), 'computador: cabeçalho em duas linhas');
+  // Ao descer fica só a linha das partes; ao subir a busca volta; por um link, o título aparece abaixo do cabeçalho inteiro
+  const visivel = () => largo.locator('.topo').evaluate((n) => Math.round(n.getBoundingClientRect().bottom));
+  const inteiro = await visivel();
+  await largo.mouse.move(640, 500); await largo.mouse.wheel(0, 1500);
+  await largo.waitForFunction(() => document.querySelector('.topo').getBoundingClientRect().bottom < 60);
+  assert.ok(await largo.locator('#menu-secoes > a[href="#metodo"]').evaluate((n) => n.getBoundingClientRect().top >= 0), 'computador: partes à vista com o cabeçalho encolhido');
+  await largo.mouse.wheel(0, -200);
+  await largo.waitForFunction((h) => document.querySelector('.topo').getBoundingClientRect().bottom >= h - 1, inteiro);
+  await largo.mouse.wheel(0, 600);
+  await largo.waitForFunction(() => document.querySelector('.topo').getBoundingClientRect().bottom < 60);
+  await largo.focus('#g-busca');
+  await largo.waitForFunction((h) => document.querySelector('.topo').getBoundingClientRect().bottom >= h - 1, inteiro);
+  await largo.evaluate(() => document.activeElement.blur());
+  // Tema: troca, fica guardado e volta a seguir o aparelho
+  const fundo = () => largo.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const claro = await fundo();
+  await largo.click('#tema-btn');
+  const escuro = await fundo();
+  assert.notEqual(claro, escuro, 'tema: o botão troca as cores');
+  assert.equal(await largo.textContent('#tema-btn'), 'Usar tema claro', 'tema: o botão diz o que faz');
+  await largo.reload(); await largo.waitForSelector('#t-cartao svg');
+  assert.equal(await fundo(), escuro, 'tema: a escolha fica guardada');
+  await largo.click('#tema-btn');
+  assert.deepEqual([await fundo(), await largo.evaluate(() => localStorage.getItem('tema'))], [claro, null], 'tema: volta a seguir o aparelho');
+  await largo.evaluate(() => scrollTo(0, 0));
   await largo.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   assert.ok(await largo.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#menu-secoes > a, #g-busca')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'computador: cabeçalho cabe com a letra em dobro');
   await largo.evaluate(() => { document.documentElement.style.fontSize = ''; });
@@ -342,6 +367,8 @@ const servidor = http.createServer((q, r) => {
   assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 72), '320: cabeçalho em uma linha');
   await estreito.locator('#conta').scrollIntoViewIfNeeded();
   assert.equal(await estreito.locator('.marca').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '320: nome do site cabe com buscar e seções');
+  await estreito.evaluate(() => scrollTo(0, 800));
+  await estreito.waitForTimeout(100);
   await estreito.evaluate(() => scrollTo(0, 1200));
   await estreito.waitForTimeout(200);
   assert.equal(await estreito.locator('#ao-topo').isVisible(), false, '320: Topo não cobre os números de quem está descendo');
@@ -353,7 +380,13 @@ const servidor = http.createServer((q, r) => {
   await baixo.evaluate(() => scrollTo(0, 1500));
   await baixo.click('#menu-btn');
   await baixo.waitForTimeout(500);
+  for (const w of [320, 360, 375, 390, 430]) {
+    await baixo.setViewportSize({ width: w, height: 640 });
+    assert.ok(await baixo.locator('.marca > span').evaluate((n) => n.offsetHeight < 26), `${w}: nome do site em uma linha com o menu aberto`);
+  }
+  await baixo.setViewportSize({ width: 360, height: 640 });
   assert.equal(await baixo.textContent('#menu-btn'), 'Fechar', '360x640: menu aberto mostra como fechar');
+  assert.equal(await baixo.locator('#tema-btn').evaluate((n) => { const r = n.getBoundingClientRect(); return r.height >= 44 && r.bottom <= innerHeight; }), true, '360x640: tema no fim do menu');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.classList.contains('aberto')), true, '360x640: menu abre com a página rolada');
   assert.equal(await baixo.locator('#menu-secoes').evaluate((n) => n.scrollWidth <= n.clientWidth + 1), true, '360x640: menu em uma coluna');
   await baixo.locator('#menu-secoes').evaluate((n) => { n.scrollTop = n.scrollHeight; });

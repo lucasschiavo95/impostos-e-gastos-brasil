@@ -1,7 +1,7 @@
 /* Abre o site: carrega os dados e liga cada parte. */
 import { dataLonga, atraso } from './util.js';
 import { $, el } from './graficos.js';
-import { buscaGlobal, menuSecoes, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
+import { buscaGlobal, menuSecoes, tema, encolherTopo, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
 import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia, camposDeValor } from './pagina.js';
 import { impostos } from './impostos.js';
 import { calculadora, contaPerfil } from './simuladores.js';
@@ -24,7 +24,9 @@ try {
     try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
   }
   try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
+  tema();
   menuSecoes();
+  encolherTopo();
   acompanharSecao();
   voltarAoTopo();
   buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });

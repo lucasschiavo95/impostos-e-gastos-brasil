@@ -1,0 +1,20 @@
+name: Número ou interpretação errada
+description: Aponte um dado, uma data ou uma leitura da lei que parece errada
+title: "Conferir: "
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Onde está no site
+      description: A seção e o número ou a frase
+    validations: { required: true }
+  - type: textarea
+    id: certo
+    attributes:
+      label: O que deveria dizer
+    validations: { required: true }
+  - type: input
+    id: fonte
+    attributes:
+      label: Link da fonte oficial
+    validations: { required: true }

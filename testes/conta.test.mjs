@@ -96,3 +96,12 @@ test('busca acha pela sigla, pela palavra curta e pela parte do site, e perdoa u
   assert.equal(buscarItens(itens, '--').length, 0);
   assert.equal(buscarItens([{ nome: 'Energia solar' }], 'dolar').length, 0);
 });
+
+test('busca continua rápida com dez vezes mais itens', () => {
+  const muitos = Array.from({ length: 56000 }, (_, i) => ({ nome: `Cidade ${i} São João` }));
+  muitos.push({ nome: 'Campinas' });
+  const antes = performance.now();
+  assert.equal(buscarItens(muitos, 'campinas')[0].nome, 'Campinas');
+  assert.equal(buscarItens(muitos, 'campnas')[0].nome, 'Campinas');
+  assert.ok(performance.now() - antes < 2000);
+});

@@ -1,0 +1,30 @@
+# Todo dia: abre o site publicado, no computador e no celular, e confere se os dados e os gráficos aparecem.
+# Tenta três vezes, com intervalo, para não acusar uma queda de segundos. Se falhar, o GitHub avisa o dono por e-mail.
+name: Vigiar o site
+on:
+  schedule:
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["testes/vigia.js", ".github/workflows/vigiar-site.yml"]
+permissions:
+  contents: read
+jobs:
+  vigiar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Preparar o navegador
+        working-directory: testes
+        run: |
+          npm install --no-fund --no-audit
+          npx playwright install --with-deps chromium
+      - name: Abrir o site publicado
+        working-directory: testes
+        run: |
+          for i in 1 2 3; do node vigia.js && exit 0; sleep 60; done
+          exit 1

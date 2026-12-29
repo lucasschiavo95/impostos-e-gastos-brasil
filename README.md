@@ -58,7 +58,7 @@ Testes: `cd testes && npm install && npm test`.
 Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
 campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
-GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site.
+GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site. Todo dia, `vigiar-site.yml` abre a página publicada e avisa por e-mail se algo não carregar.
 
 Em `mudancas.json` e `estados.json`, dois campos dizem quanto confiar: `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou, e `trecho` marca a página que não abriu e foi lida só pelo trecho do buscador.
 
@@ -77,6 +77,8 @@ Das planilhas do Tesouro só são baixados o ano corrente e o anterior. Os anos 
 - **Setembro:** renúncias fiscais em `site/dados/contexto.json`, com o projeto de orçamento.
 
 ## Cuidados na leitura
+
+As escolhas de método, com o motivo de cada uma, estão em [DECISOES.md](DECISOES.md).
 
 - Os gastos por área cobrem o Poder Executivo federal. Justiça, Congresso e Ministério Público vêm de outra base, que inclui contas de anos anteriores pagas no ano: não some os dois.
 - A amortização da dívida fica separada: quase toda ela é dívida antiga trocada por nova.

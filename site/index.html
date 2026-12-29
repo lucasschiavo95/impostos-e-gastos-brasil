@@ -17,16 +17,22 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173f5f'/%3E%3Cpath d='M10 24V9m-4 4 4-4 4 4M22 8v15m-4-4 4 4 4-4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="icone-180.png">
+  <script>try { const t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* sem armazenamento, vale o tema do aparelho */ }</script>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo"><div class="topo-dentro">
-    <a class="marca" href="#">Impostos e gastos <span class="marca-pais">do Brasil</span></a>
+    <a class="marca" href="#"><svg class="marca-sinal" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M10 24V9m-4 4 4-4 4 4M22 8v15m-4-4 4 4 4-4"/></svg><span>Impostos e gastos <span class="marca-pais">do Brasil</span></span></a>
     <div class="acoes-topo">
-      <button type="button" class="busca-btn" id="busca-btn" aria-expanded="false" aria-controls="busca-painel" aria-label="Buscar no site">Buscar</button>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-secoes">Seções</button>
+      <button type="button" class="busca-btn" id="busca-btn" aria-expanded="false" aria-controls="busca-painel" aria-label="Buscar no site"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20 20"/></svg></button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-secoes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
+    <div class="busca-global" id="busca-painel">
+      <label class="campo"><span class="busca-rotulo">Buscar no site</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3 20 20"/></svg><input type="search" id="g-busca" maxlength="60" placeholder="Imposto, cidade, área…" autocomplete="off"></label>
+      <ul id="g-resultados" hidden></ul>
+    </div>
+    <button type="button" class="tema-btn" id="tema-btn" hidden><svg class="ico ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico ico-sol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span></span></button>
     <nav id="menu-secoes" aria-label="Seções">
       <a href="#impostos">Impostos</a>
       <a href="#salario">Simuladores</a>
@@ -34,10 +40,6 @@
       <a href="#transparencia">Transparência</a>
       <a href="#metodo">Metodologia</a>
     </nav>
-    <div class="busca-global" id="busca-painel">
-      <label class="campo"><span class="busca-rotulo">Buscar no site</span> <input type="search" id="g-busca" maxlength="60" placeholder="IPVA, Campinas, Saúde…" autocomplete="off"></label>
-      <ul id="g-resultados" hidden></ul>
-    </div>
   </div></header>
 
   <section class="capa" aria-label="Resumo"><div class="capa-dentro">
@@ -405,7 +407,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">29/12/2026</p><p>Às 14h13, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">375 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">29/12/2026</p><p>Às 14h28, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">375 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">28 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">
@@ -414,7 +416,7 @@
           <li><b>Inflação:</b> o valor corrigido de um ano é o valor da época vezes o IPCA do último mês publicado, dividido pela média do IPCA daquele ano. Assim todos os anos ficam em reais de <span class="mes-ipca">novembro de 2026</span>.</li>
           <li><b>Gastos:</b> entram as despesas do Poder Executivo federal. Justiça, Congresso e Ministério Público vêm de outra base e não se somam a esse total. A amortização da dívida fica de fora, porque na maior parte é dívida antiga trocada por nova.</li>
           <li><b>Renúncia:</b> é a estimativa oficial de quanto o governo deixa de arrecadar por desconto ou isenção. Acabar com o desconto não traria necessariamente o mesmo valor.</li>
-          <li><b>Dado que falta:</b> mês ou órgão que a fonte ainda não publicou fica de fora. O ano em curso mostra só o que já saiu, e o gráfico marca esse trecho em tracejado. O site não completa o que falta com estimativa. Se um arquivo não carrega, só aquela parte avisa e o resto da página continua.</li>
+          <li><b>Dado que falta:</b> mês ou órgão que a fonte ainda não publicou fica de fora. O ano em curso mostra só o que já saiu, e o gráfico marca esse trecho em tracejado. O site não completa o que falta com estimativa. Se um arquivo de apoio não carrega, só aquela parte avisa; se faltar um dos principais, a página mostra um aviso em vez de número.</li>
           <li><b>Lei e conta do site:</b> cada mudança de imposto diz se a norma já vale, se falta confirmar ou se ainda depende de decisão. As calculadoras usam as tabelas e alíquotas desta página; o texto de cada conta diz o que ficou de fora.</li>
         </ul>
       </div>
@@ -478,7 +480,7 @@
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
         </ul></details>
         <details><summary>Baixar todos os dados</summary>
-          <p>Os quadros têm um botão "Baixar CSV", que abre no Excel. Quem programa pode usar os arquivos completos: <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/site/dados">dados</a> e <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/scripts">scripts que montam tudo</a>. O uso é livre, com a citação deste projeto.</p>
+          <p>Os quadros têm um botão "Baixar CSV", que abre no Excel. Quem programa pode usar os arquivos completos: <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/site/dados">dados</a> e <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/scripts">scripts que montam tudo</a>. As escolhas de método estão em <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/blob/main/DECISOES.md">decisões</a>. O uso é livre, com a citação deste projeto.</p>
         </details>
       </div>
       <div class="dupla">

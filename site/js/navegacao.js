@@ -135,15 +135,15 @@ const compacto = () => matchMedia('(max-width: 767px)').matches;
 // Aberto, o próprio botão diz que serve para fechar
 function estadoBotao(b, aberto, nome) {
   b.setAttribute('aria-expanded', String(aberto));
-  b.textContent = aberto ? 'Fechar' : nome;
-  b.setAttribute('aria-label', aberto ? `Fechar ${nome === 'Buscar' ? 'a busca' : 'as seções'}` : nome === 'Buscar' ? 'Buscar no site' : nome);
+  if (nome === 'Buscar') b.setAttribute('aria-label', aberto ? 'Fechar a busca' : 'Buscar no site');
+  else b.querySelector('span').textContent = aberto ? 'Fechar' : nome;
 }
 
 export function menuSecoes() {
   const botao = $('#menu-btn'), nav = $('#menu-secoes'), buscaBtn = $('#busca-btn'), painel = $('.topo-dentro');
   if (!botao || !nav || !buscaBtn || !painel) return;
   let abrirAte = 0;
-  const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); estadoBotao(botao, false, 'Seções'); };
+  const fecharMenu = () => { nav.classList.remove('aberto'); painel.classList.remove('menu-aberto'); estadoBotao(botao, false, 'Menu'); };
   const fecharBusca = () => {
     if (!compacto()) return;
     painel.classList.remove('busca-aberta');
@@ -160,7 +160,7 @@ export function menuSecoes() {
     fecharBusca();
     const aberto = nav.classList.toggle('aberto');
     painel.classList.toggle('menu-aberto', aberto);
-    estadoBotao(botao, aberto, 'Seções');
+    estadoBotao(botao, aberto, 'Menu');
     if (aberto) abrirAte = performance.now() + 400;
   });
   buscaBtn.addEventListener('click', () => {
@@ -183,17 +183,63 @@ export function menuSecoes() {
   ajustar();
 }
 
+// O tema segue o aparelho até a pessoa escolher outro; voltar ao do aparelho apaga a escolha
+export function tema() {
+  const botao = $('#tema-btn'), nav = $('#menu-secoes'), raiz = document.documentElement;
+  if (!botao || !nav) return;
+  const aparelho = matchMedia('(prefers-color-scheme: dark)'), estreita = matchMedia('(max-width: 767px)');
+  const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : aparelho.matches);
+  const pintar = () => {
+    botao.classList.toggle('escuro', escuro());
+    botao.querySelector('span').textContent = escuro() ? 'Usar tema claro' : 'Usar tema escuro';
+    botao.title = botao.textContent;
+    botao.setAttribute('aria-label', botao.textContent);
+  };
+  // No celular ele é o último item do menu; a ordem do teclado acompanha
+  const lugar = () => (estreita.matches ? nav.after(botao) : nav.before(botao));
+  botao.addEventListener('click', () => {
+    const novo = escuro() ? 'light' : 'dark', igual = (novo === 'dark') === aparelho.matches;
+    if (igual) delete raiz.dataset.theme; else raiz.dataset.theme = novo;
+    try { if (igual) localStorage.removeItem('tema'); else localStorage.setItem('tema', novo); } catch { /* sem armazenamento, vale só nesta visita */ }
+    pintar();
+  });
+  aparelho.addEventListener('change', pintar);
+  estreita.addEventListener('change', lugar);
+  lugar(); pintar();
+  botao.hidden = false;
+}
+
+// Ao descer, a linha do nome e da busca sai da tela; ao subir, volta
+let saltoAte = 0;
+export function encolherTopo() {
+  const topo = $('.topo');
+  let antes = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, passo = y - antes;
+    if (y < 120 || performance.now() < saltoAte) topo.classList.remove('compacto');
+    else if (Math.abs(passo) < 6) return;
+    else topo.classList.toggle('compacto', passo > 0 && $('#g-resultados').hidden);
+    antes = y;
+  }, { passive: true });
+}
+
 export function ajustarRolagem() {
   const topo = $('.topo');
   if (!topo) return () => {};
   const aplicar = () => {
-    document.documentElement.style.scrollPaddingTop = `${Math.ceil(topo.offsetHeight) + 10}px`;
+    const raiz = document.documentElement.style;
+    raiz.scrollPaddingTop = `${Math.ceil(topo.offsetHeight) + 10}px`;
+    raiz.setProperty('--topo', `${topo.offsetHeight}px`);
+    raiz.setProperty('--linha-de-cima', `${$('#menu-secoes').offsetTop}px`);
   };
   const irAoHash = () => {
     aplicar();
     const id = location.hash.slice(1);
     const alvo = id && document.getElementById(id);
     if (!alvo) return;
+    // Quem chega por um link vê o cabeçalho inteiro, com o título logo abaixo
+    saltoAte = performance.now() + 300;
+    topo.classList.remove('compacto');
     alvo.scrollIntoView();
     const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3');
     if (titulo) {
