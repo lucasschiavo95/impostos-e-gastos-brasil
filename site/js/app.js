@@ -8,63 +8,36 @@ import { calculadora, contaPerfil } from './simuladores.js';
 import { arrecadacao, peso, governos, estados, gastos, encargos, poderes, contas, cortes } from './orcamento.js';
 import { transparencia, procurarEmendas } from './transparencia.js';
 
-// Cada arquivo carrega sozinho: o que não chega vira null e derruba só as partes que dependem dele
-const ler = (n) => buscar(`dados/${n}.json`).catch((erro) => { console.error(erro); return null; });
-const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map(ler));
-const deNovo = () => el('button', { type: 'button', text: 'Tentar de novo', onclick: () => location.reload() });
-// Na parte que falhou ficam só o título e o aviso
-const falhou = (raiz) => {
-  raiz.classList.add('falhou');
-  const titulo = raiz.querySelector('h2, h3'), aviso = el('p', { class: 'erro' }, 'Esta parte não carregou. ', deNovo());
-  if (titulo) titulo.after(aviso); else raiz.prepend(aviso);
-};
-const secao = (id) => [$(`#${id}`)], paineis = (...ids) => [...new Set(ids.map((id) => $(id).closest('.painel')))];
-
-const datas = () => {
+try {
+  const [d, m, c, e] = await Promise.all(['contas', 'mudancas', 'contexto', 'estados'].map((n) => buscar(`dados/${n}.json`).catch((erro) => { if (n === 'contas' || n === 'mudancas') throw erro; console.error(erro); return {}; })));
+  $('#lede').textContent = m.abertura;
   $('#datas-capa').replaceChildren(el('span', { text: `Gastos até ${dataLonga(d.atualizado)}. Arrecadação até ${dataLonga(d.ultima_receita)}.` }), el('a', { href: '#metodo', text: 'Todas as datas' }));
   por('d-orcamento', dataLonga(d.atualizado)); por('d-receita', dataLonga(d.ultima_receita)); por('d-cartao', dataLonga(d.mes_cartao));
-  por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('mes-uf', dataLonga(d.estados.mes)); por('ano-atual', d.anos.at(-1));
+  por('mes-bcb', dataLonga(d.contas_publicas.mes)); por('mes-ipca', dataLonga(d.mes_ipca)); por('ano-atual', d.anos.at(-1));
   $('#m-parcial').hidden = !d.parcial;
-};
-if (m) $('#lede').textContent = m.abertura;
-const partes = [
-  [[], datas],
-  [secao('impostos'), () => impostos(m)],
-  [secao('salario'), calculadora],
-  [secao('conta'), () => contaPerfil(m ?? {}, e ?? {})],
-  [paineis('#r-ano', '#r-grafico'), () => arrecadacao(d)],
-  [paineis('#p-carga', '#n-barras'), () => peso(c)],
-  [secao('governos'), () => governos(d)],
-  [secao('estados'), () => estados(d, e)],
-  [secao('gastos'), () => { gastos(d); encargos(d, m); }],
-  [secao('poderes'), () => poderes(d)],
-  [secao('divida'), () => contas(d)],
-  [secao('cortes'), () => cortes(d, m)],
-  [paineis('#t-emendas', '#t-cartao', '#e-areas'), () => transparencia(d)],
-  [paineis('#q-uf'), () => procurarEmendas(e ?? {})],
-  [[], () => buscaGlobal(d ?? {}, m ?? {}, e ?? {})],
-];
-for (const [raizes, fn] of partes) {
-  try { fn(); } catch (erro) { console.error(erro); raizes.forEach(falhou); }
-}
-if (![d, m, c, e].every(Boolean)) {
-  $('#falha-dados').replaceChildren([d, m, c, e].some(Boolean) ? 'Uma parte dos dados não carregou. O resto da página funciona. ' : 'Não foi possível carregar os dados. Só a calculadora do salário funciona agora. ', deNovo());
+  // Se uma parte falhar, as outras continuam de pé
+  const partes = { impostos: () => impostos(m), salario: calculadora, conta: () => contaPerfil(m, e), arrecadacao: () => { arrecadacao(d); peso(c); }, governos: () => governos(d), estados: () => estados(d, e), gastos: () => { gastos(d); encargos(d, m); }, poderes: () => poderes(d), divida: () => contas(d), cortes: () => cortes(d, m), transparencia: () => { transparencia(d); procurarEmendas(e); } };
+  for (const [id, fn] of Object.entries(partes)) {
+    try { fn(); } catch (erro) { console.error(id, erro); $(`#${id} .sub`).textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; }
+  }
+  try { buscaGlobal(d, m, e); } catch (erro) { console.error('busca', erro); }
+  menuSecoes();
+  acompanharSecao();
+  voltarAoTopo();
+  buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
+  botoesCSV();
+  botoesImagem();
+  rolaveis();
+  camposDeValor();
+  // Por último: botões e avisos mudam a altura da página. Dois quadros depois, acerta o que ainda mudou, se ninguém rolou
+  const irAoHash = ajustarRolagem();
+  irAoHash();
+  const y = scrollY;
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(scrollY - y) < 2) irAoHash(); }));
+} catch (e) {
+  console.error(e);
+  $('#falha-dados').textContent = 'Os gráficos e os simuladores não carregaram. Recarregue a página em alguns instantes.';
   $('#falha-dados').hidden = false;
+  document.querySelectorAll('.grafico').forEach((n) => n.replaceChildren(el('p', { class: 'erro', text: 'O gráfico não carregou.' })));
+  document.querySelectorAll('.secao .sub').forEach((n) => { n.textContent = 'Esta parte não carregou. Recarregue a página em alguns instantes.'; });
 }
-if (!m) {
-  $('#m-certeza').replaceChildren(el('li', { text: 'Esta lista não carregou.' }));
-  $('#m-correcoes').replaceChildren(el('dd', { text: 'Esta lista não carregou.' }));
-}
-menuSecoes();
-acompanharSecao();
-voltarAoTopo();
-buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
-botoesCSV();
-botoesImagem();
-rolaveis();
-camposDeValor();
-// Por último: botões e avisos mudam a altura da página. Dois quadros depois, acerta o que ainda mudou, se ninguém rolou
-const irAoHash = ajustarRolagem();
-irAoHash();
-const y = scrollY;
-requestAnimationFrame(() => requestAnimationFrame(() => { if (Math.abs(scrollY - y) < 2) irAoHash(); }));

@@ -197,23 +197,9 @@ const servidor = http.createServer((q, r) => {
       assert.ok(await p.locator('#lista .desce').count() && !(await p.locator('#lista .sobe').count()));
     }
     if (nome === 'claro') { // Um arquivo que falha derruba só a seção dele
-      const semArquivo = async (arquivo, caidas, inteiras) => {
-        await p.route(arquivo, (r) => r.abort()); await p.goto(url); await p.waitForSelector('#falha-dados:not([hidden])'); await p.waitForSelector('#s-cartoes .cartao', { state: 'attached' });
-        assert.deepEqual(await p.$$eval('.secao.falhou', (l) => l.map((n) => n.id)), caidas, `${arquivo}: partes que caem`);
-        for (const id of inteiras) assert.ok(await p.locator(id).isVisible(), `${arquivo}: ${id} continua`);
-        assert.doesNotMatch(await p.evaluate(() => [...document.querySelectorAll('p, span, li, td, h3')].filter((n) => n.checkVisibility()).map((n) => n.textContent).join('\n')), /Carregando|undefined|NaN/, arquivo);
-        assert.equal(await p.locator('#metodo td span:empty').count(), 0, `${arquivo}: data vazia`);
-        await p.unroute(arquivo);
-      };
-      await semArquivo('**/estados.json', ['estados'], ['#t-cartao svg', '#o-barras', '#lista']);
-      await semArquivo('**/contexto.json', [], ['#r-grafico svg', '#lista']);
-      await semArquivo('**/mudancas.json', ['impostos', 'cortes'], ['#r-grafico svg', '#u-cartoes', '#t-cartao svg']);
-      await semArquivo('**/contas.json', ['governos', 'estados', 'gastos', 'poderes', 'divida', 'cortes'], ['#lista', '#p-carga svg', '#q-uf']);
-      await p.route('**/js/impostos.js', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#falha-dados:not([hidden])');
-      assert.match(await p.textContent('#p-carga'), /não carregou/, 'código que não chega');
-      await p.unroute('**/js/impostos.js');
-      await p.click('#falha-dados button'); await p.waitForSelector('#t-cartao svg');
-      assert.equal(await p.locator('#falha-dados').isVisible(), false, 'tentar de novo recupera a página');
+      await p.route('**/estados.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#t-cartao svg');
+      assert.match(await p.textContent('#estados .sub'), /não carregou/); assert.ok(await p.locator('#o-barras li').count() === 14);
+      await p.unroute('**/estados.json');
       await p.goto(`${url}?salario=5.000&dep=1#salario`); await p.waitForSelector('#s-cartoes .cartao');
       assert.equal(await p.inputValue('#s-valor'), '5.000');
       assert.equal(await p.inputValue('#s-dep'), '1');
@@ -225,6 +211,10 @@ const servidor = http.createServer((q, r) => {
       await p.goto(`${url}?ano=2026&direcao=sobe&salario=5.000#impostos`); await p.waitForSelector('#t-cartao svg');
       assert.match(p.url(), /ano=2026/); assert.match(p.url(), /salario=5\.000/);
       await p.fill('#s-valor', 'abc'); assert.equal(await p.locator('#s-copiar').isVisible(), false);
+      await p.route('**/contas.json', (r) => r.abort()); await p.goto(url); await p.waitForSelector('#falha-dados:not([hidden])');
+      assert.match(await p.innerText('#falha-dados'), /não carregaram/);
+      assert.match(await p.textContent('#gastos .sub'), /não carregou/);
+      assert.match(await p.textContent('#r-grafico'), /não carregou/);
     }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
@@ -303,7 +293,7 @@ const servidor = http.createServer((q, r) => {
   // Quem lê sem JavaScript (buscadores, leitores automáticos) recebe a abertura e as datas, e nenhum aviso de falha
   const cru = await nav.newPage({ javaScriptEnabled: false }), pronta = await nav.newPage();
   await cru.goto(url); await pronta.goto(url); await pronta.waitForSelector('#t-cartao svg');
-  const semJs = (await cru.content()).replace(/<script[\s\S]*?<\/script>/g, '');
+  const semJs = await cru.content();
   assert.ok(!/Não foi possível|não carregou|não carregaram|Carregando|Nenhum programa/.test(semJs), 'sem JavaScript: sem aviso de falha na página');
   for (const id of ['#lede', '#datas-capa', '#placar-sobe', '#placar-desce']) assert.equal(await cru.textContent(id), await pronta.textContent(id), `sem JavaScript: ${id} igual ao da página pronta (rode scripts/escrever_pagina.py)`);
   const datas = (p) => p.locator('[class^="d-"], [class^="mes-"], .ano-atual').evaluateAll((ns) => ns.map((n) => `${n.className}: ${n.textContent}`));

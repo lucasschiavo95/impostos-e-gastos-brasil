@@ -39,8 +39,7 @@ def main():
 
     def placar(sentidos):
         itens = [x['placar'] for x in m['mudancas'] if x['ano'] == 2027 and x.get('placar') and x['sentido'] in sentidos]
-        # Como no site: o R$ não se separa do número no fim da linha
-        return re.sub(r'R\$ (?=\d)', 'R$\u00a0', ''.join(f'<li><span>{escape(a)}</span><b>{escape(b)}</b></li>' for a, b in itens))
+        return ''.join(f'<li><span>{escape(a)}</span><b>{escape(b)}</b></li>' for a, b in itens)
 
     pagina = trocar(pagina, '<p class="lede" id="lede">', escape(m['abertura'], quote=False))
     pagina = trocar(pagina, '<p class="nota" id="datas-capa">',

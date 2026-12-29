@@ -50,8 +50,8 @@
     <p class="lede" id="lede">Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou. Combustíveis, bancos e parte dos investimentos pagam mais. Quem ganhou até R$ 60 mil em 2026 fica livre do imposto de renda na declaração, e famílias de baixa renda vão receber parte da CBS de volta.</p>
     <p class="nota" id="lede-ajuda">CBS é o imposto federal novo sobre as compras. Ele entra no lugar do PIS e da Cofins. ICMS é o imposto do estado, já cobrado dentro do preço.</p>
     <div class="placar">
-      <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"><li><span>CBS sobre o consumo</span><b>10,4%</b></li><li><span>Rendimento de LCI e LCA</span><b>0 → 5%</b></li><li><span>ICMS da gasolina, por litro</span><b>+ R$ 0,07</b></li><li><span>ICMS do diesel, por litro</span><b>+ R$ 0,13</b></li><li><span>ICMS do botijão de 13 kg</span><b>+ R$ 0,91</b></li><li><span>INSS do MEI, por mês</span><b>+ R$ 6,10</b></li><li><span>CBS na passagem aérea</span><b>0 → 10,4%</b></li><li><span>Importação de elétrico desmontado</span><b>14 → 35%</b></li><li><span>Rede para quem tem energia solar</span><b>60 → 75%</b></li><li><span>INSS da folha de 17 setores</span><b>10 → 15%</b></li><li><span>CSLL dos bancos</span><b>20 → 25%</b></li><li><span>CIDE das big techs</span><b>5%</b></li></ul></div>
-      <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>IOF dos seguros</span><b>fim</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li><li><span>Limite do MEI, por ano</span><b>81 → 110 mil</b></li></ul></div>
+      <div class="p-sobe"><h2><span aria-hidden="true">▲</span> Sobe ou começa em 2027</h2><ul id="placar-sobe"><li><span>CBS sobre o consumo</span><b>10,4%</b></li><li><span>Rendimento de LCI e LCA</span><b>0 → 5%</b></li><li><span>ICMS da gasolina, por litro</span><b>+ R$ 0,07</b></li><li><span>ICMS do diesel, por litro</span><b>+ R$ 0,13</b></li><li><span>ICMS do botijão de 13 kg</span><b>+ R$ 0,91</b></li><li><span>INSS do MEI, por mês</span><b>+ R$ 6,10</b></li><li><span>CBS na passagem aérea</span><b>0 → 10,4%</b></li><li><span>Importação de elétrico desmontado</span><b>14 → 35%</b></li><li><span>Rede para quem tem energia solar</span><b>60 → 75%</b></li><li><span>INSS da folha de 17 setores</span><b>10 → 15%</b></li><li><span>CSLL dos bancos</span><b>20 → 25%</b></li><li><span>CIDE das big techs</span><b>5%</b></li></ul></div>
+      <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>IOF dos seguros</span><b>fim</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li><li><span>Limite do MEI, por ano</span><b>81 → 110 mil</b></li></ul></div>
     </div>
     <p class="nota">Cada mudança traz a fonte e o link para conferir. <a href="#metodo">Veja de onde vem cada número</a>. <span id="conferido">Normas conferidas em 28 de dezembro de 2026.</span></p>
     <noscript><p>Os gráficos e os simuladores precisam de JavaScript, que está desligado neste navegador.</p></noscript>
@@ -159,7 +159,7 @@
           <ul class="barras" id="r-barras"></ul>
         </div>
         <div class="painel">
-          <h3 id="r-titulo">Ano a ano</h3><p class="nota" id="r-sub"></p>
+          <h3 id="r-titulo"></h3><p class="nota" id="r-sub"></p>
           <div class="grafico" id="r-grafico"></div>
           <details><summary>Ver em tabela</summary><div class="rolar" id="r-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, relatório mensal da arrecadação, até <span class="d-receita">novembro de 2026</span>. Royalties do petróleo não entram. Em "Outros" está o imposto sobre a exportação de petróleo, criado em 2026.</p>
@@ -381,7 +381,7 @@
         </div>
       </div>
       <div class="painel">
-        <h3>Para onde foram as emendas <span id="e-ano"></span></h3>
+        <h3>Para onde foram as emendas de <span id="e-ano"></span></h3>
         <p class="nota">A cor cheia é o que já foi pago; a clara, o que está reservado (empenhado).</p>
         <ul class="barras" id="e-areas"></ul>
         <p id="e-leitura"></p>
@@ -500,15 +500,6 @@
   <footer><div>Impostos e gastos do Brasil. Conteúdo informativo, sem vínculo com o governo. Código sob licença MIT; dados do projeto sob CC BY 4.0. Veja também <a href="https://segurancapublicabr.vercel.app/">Segurança pública no Brasil</a>.</div></footer>
   <button type="button" class="ao-topo" id="ao-topo" hidden aria-label="Voltar ao topo">Topo</button>
   <div class="dica" id="dica" hidden></div>
-  <script>
-    // O código do site não chegou inteiro: avisa, em vez de deixar os gráficos esperando para sempre
-    function semCodigo() {
-      var aviso = document.getElementById('falha-dados');
-      aviso.innerHTML = 'Os gráficos e os simuladores não carregaram. <button type="button" onclick="location.reload()">Tentar de novo</button>';
-      aviso.hidden = false;
-      document.querySelectorAll('.grafico').forEach(function (n) { n.textContent = 'O gráfico não carregou.'; });
-    }
-  </script>
-  <script type="module" src="js/app.js" onerror="semCodigo()"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

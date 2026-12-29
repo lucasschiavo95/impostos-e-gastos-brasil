@@ -17,7 +17,7 @@ Site gratuito e de código aberto que mostra, em linguagem comum:
 - **Transparência:** emendas parlamentares, por tipo, área, estado, cidade e parlamentar, e a parte sigilosa do cartão corporativo.
 - **Metodologia:** de onde vem cada número e até que data, quanto confiar em cada mudança, a comparação com outra fonte oficial, glossário e erros já corrigidos. A capa mostra até quando vão os gastos e a arrecadação.
 
-O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados e cada parte da página fica no seu arquivo. Se um arquivo não carrega, só as partes que dependem dele avisam, com um botão para tentar de novo.
+O site fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados e cada parte da página fica no seu arquivo.
 
 Site publicado: https://lucasschiavo95.github.io/impostos-e-gastos-brasil/
 
