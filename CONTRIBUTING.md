@@ -29,7 +29,7 @@ O resultado chega por um aviso público no GitHub, que serve de registro. Quem c
 ```
 
 - `resultado` é `confirmado`, `corrigido` (o site mudou por causa da revisão) ou `inconclusivo`. O inconclusivo aparece no cartão, mas não conta como conferido.
-- `quem` só leva nome com autorização da pessoa, dada no próprio aviso. Sem ela, use `null`.
+- `quem` só leva nome com autorização da pessoa, dada no próprio aviso. Sem ela, use `null`. Nome e profissão são declarados: o projeto não confere diploma nem registro profissional.
 - Se `depois` não bate mais com o cartão, os testes param: o número mudou e precisa de outra revisão.
 
 ## Mudar o código ou os dados

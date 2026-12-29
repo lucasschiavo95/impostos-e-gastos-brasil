@@ -233,7 +233,7 @@
    "antes": "R$ 81 mil",
    "depois": "R$ 110 mil por ano",
    "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.",
-   "quando": "2027",
+   "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "LC 238/2026, na Agência Brasil",
    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei",
@@ -352,7 +352,7 @@
    "titulo": "Encargo que todos pagam na conta de luz",
    "depois": "+ 0,67% no Norte e Nordeste",
    "texto": "No Sul, Sudeste e Centro-Oeste, cai 0,71%. É só o efeito da CDE, o fundo que paga descontos e programas do setor elétrico, para casas e pequenos comércios. O reajuste completo de cada distribuidora sai em outra data.",
-   "quando": "2027",
+   "quando": "Nas tarifas de 2027",
    "situacao": "Aprovado pela Aneel",
    "norma": "Aneel, 16/12/2026",
    "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel"
@@ -496,7 +496,7 @@
    "antes": "3,5%",
    "depois": "7% do arrecadado",
    "texto": "É o que a Receita retém por cobrar as contribuições de Sesi, Senai, Sesc, Senac, Sest, Senat, Senar e Sescoop. As empresas pagam o mesmo, e as entidades recebem menos.",
-   "quando": "2027",
+   "quando": "A partir de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, art. 35",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm",
@@ -590,10 +590,11 @@
    "antes": "20%",
    "depois": "25% do lucro",
    "texto": "É a contribuição sobre o lucro, cobrada além do imposto de renda da empresa.",
-   "quando": "Abril de 2027",
+   "quando": "1º de abril de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs"
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
+   "inicio": "2027-04-01"
   },
   {
    "ano": 2027,
@@ -604,10 +605,11 @@
    "titulo": "CIDE-Digital, sobre as big techs",
    "depois": "5% da receita no Brasil",
    "texto": "Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.",
-   "quando": "Abril de 2027",
+   "quando": "1º de abril de 2027",
    "situacao": "Já é lei",
    "norma": "Lei 15.588/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs"
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs",
+   "inicio": "2027-04-01"
   },
   {
    "ano": 2027,
@@ -817,7 +819,7 @@
    "titulo": "IPVA no Paraná",
    "antes": "3,5%",
    "depois": "1,9%",
-   "texto": "Vale para carros, motos acima de 170 cilindradas e caminhonetes. É a menor alíquota geral do país em 2027.",
+   "texto": "Vale para carros, motos acima de 170 cilindradas e caminhonetes. O estado manteve os 1,9% no IPVA de 2027.",
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor",
    "norma": "Governo do Paraná",
@@ -833,7 +835,7 @@
    "titulo": "IPVA no Amazonas",
    "antes": "3% ou 4%",
    "depois": "1,5% ou 2%",
-   "texto": "O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%.",
+   "texto": "O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%. O cartão de 2027 explica desde quando.",
    "quando": "1º de janeiro de 2026",
    "situacao": "Em vigor até a nova lei valer",
    "norma": "LC 280/2025, no governo do Amazonas",
@@ -933,10 +935,16 @@
    "antes": "20%",
    "depois": "0% até US$ 50",
    "texto": "O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.",
-   "quando": "2026",
-   "situacao": "Já é lei; o governo diz que a taxa não volta em 2027",
+   "quando": "13 de maio de 2026",
+   "situacao": "Começou por medida provisória; é lei desde setembro de 2026. O governo diz que a taxa não volta em 2027",
    "norma": "Conversão da MP 1.357/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva"
+   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva",
+   "mais": [
+    [
+     "medida provisória de maio, no Senado",
+     "https://www12.senado.leg.br/noticias/materias/2026/05/13/medida-provisoria-zera-taxa-das-blusinhas-para-importacoes-de-ate-us-50"
+    ]
+   ]
   },
   {
    "ano": 2026,
@@ -1540,6 +1548,11 @@
   ]
  },
  "correcoes": [
+  [
+   "29/12/2026",
+   "IPVA no Paraná",
+   "O site dizia que 1,9% era a menor alíquota do país em 2027. Tiramos a comparação: no Amazonas, a Justiça ainda analisa se o carro usado paga mais em 2027 ou só em 2028."
+  ],
   [
    "29/12/2026",
    "IPVA de carro novo no Acre",

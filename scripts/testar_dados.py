@@ -109,6 +109,9 @@ for x in m['mudancas']:
         mes = ('janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro')[i.month - 1]
         conferir(x['quando'] == '2027' or mes in x['quando'], f'{x["titulo"]}: data de início bate com o texto')
 conferir(all(OFICIAL.match(u) for _, u in m['aviso']['fontes']), 'Aviso do topo: fontes oficiais')
+# O cartão fala do ano em que aparece. Os "em aberto" ficam fora: ainda não têm data
+fora = [x['titulo'] for x in m['mudancas'] if x['sentido'] != 'aberto' and (str(x['ano']) not in x['quando'] or x['quando'] == str(x['ano']) or x.get('inicio', str(x['ano']))[:4] != str(x['ano']))]
+conferir(not fora, f'Data de cada mudança bate com o ano do cartão {fora or ""}'.strip())
 titulos = [(x['ano'], x['titulo']) for x in m['mudancas']]
 conferir(len(titulos) == len(set(titulos)), 'Nenhuma mudança repetida')
 for nome in ('cbs_faixas', 'seletivo', 'boatos'):

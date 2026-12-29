@@ -117,7 +117,7 @@ export const revisada = (x) => ['confirmado', 'corrigido'].includes(x.revisto?.r
 export function textoDaRevisao(r) {
   const itens = r.conferiu.map((k) => ESCOPO[k]);
   const lista = itens.length > 1 ? `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}` : itens[0];
-  return `${RESULTADO[r.resultado]} por ${r.quem || 'pessoa que preferiu não se identificar'}, de fora do projeto, em ${r.data.split('-').reverse().join('/')}. Conferiu ${lista}.`;
+  return `${RESULTADO[r.resultado]} por ${r.quem ? `${r.quem} (identificação declarada)` : 'pessoa que preferiu não se identificar'}, de fora do projeto, em ${r.data.split('-').reverse().join('/')}. Conferiu ${lista}.`;
 }
 
 const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);

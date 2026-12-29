@@ -10,6 +10,8 @@ O site mostra 55 mudanças de impostos. **Conferidas por alguém de fora do proj
 
 O resultado fica num aviso público do GitHub, e o cartão do site passa a mostrar quem conferiu, quando, o quê e o link desse aviso. Se o número mudar depois, a revisão antiga deixa de valer e os testes pedem outra. O formato do registro está no [CONTRIBUTING.md](CONTRIBUTING.md#conferir-uma-mudança-de-imposto).
 
+Nome e profissão são declarados por quem revisou. O projeto não confere diploma nem registro profissional, e a revisão não é um certificado.
+
 <!-- Daqui para baixo, gerado por scripts/lista_de_revisao.py -->
 
 ## 1. Fonte que não abriu na última releitura
@@ -37,7 +39,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 ### IPVA no Paraná (2026)
 
 - **O site diz:** 3,5% → 1,9%
-- **Explicação:** Vale para carros, motos acima de 170 cilindradas e caminhonetes. É a menor alíquota geral do país em 2027.
+- **Explicação:** Vale para carros, motos acima de 170 cilindradas e caminhonetes. O estado manteve os 1,9% no IPVA de 2027.
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Em vigor
 - **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
@@ -174,7 +176,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** R$ 81 mil → R$ 110 mil por ano
 - **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. O MEI também passa a poder ter dois empregados. Em 2028 o limite vai a R$ 140 mil.
-- **Quando:** 2027
+- **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
 - **Fonte:** [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
@@ -204,7 +206,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** 20% → 25% do lucro
 - **Explicação:** É a contribuição sobre o lucro, cobrada além do imposto de renda da empresa.
-- **Quando:** Abril de 2027
+- **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
@@ -345,7 +347,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 ### IPVA no Amazonas (2026)
 
 - **O site diz:** 3% ou 4% → 1,5% ou 2%
-- **Explicação:** O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%.
+- **Explicação:** O corte pela metade durou pouco: uma lei de dezembro de 2026 devolve os 3% e 4% aos carros comuns. Elétricos e híbridos, que pagavam 3% antes do corte e 1,5% em 2026, vão a 2%. O cartão de 2027 explica desde quando.
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Em vigor até a nova lei valer
 - **Grau de certeza:** Definido
@@ -418,7 +420,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** + 0,67% no Norte e Nordeste
 - **Explicação:** No Sul, Sudeste e Centro-Oeste, cai 0,71%. É só o efeito da CDE, o fundo que paga descontos e programas do setor elétrico, para casas e pequenos comércios. O reajuste completo de cada distribuidora sai em outra data.
-- **Quando:** 2027
+- **Quando:** Nas tarifas de 2027
 - **Situação:** Aprovado pela Aneel
 - **Grau de certeza:** Definido
 - **Fonte:** [Aneel, 16/12/2026](<https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/orcamento-da-cde-2027-de-r-56-4-bilhoes-e-aprovado-pela-aneel>)
@@ -438,7 +440,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** 3,5% → 7% do arrecadado
 - **Explicação:** É o que a Receita retém por cobrar as contribuições de Sesi, Senai, Sesc, Senac, Sest, Senat, Senar e Sescoop. As empresas pagam o mesmo, e as entidades recebem menos.
-- **Quando:** 2027
+- **Quando:** A partir de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.588/2026, art. 35](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm>); [Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mudanca-aprovada-no-congresso-pode-cortar-300-mil-vagas-do-senai>)
@@ -468,7 +470,7 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** 5% da receita no Brasil
 - **Explicação:** Atinge empresas de serviços digitais com receita global de pelo menos 750 milhões de euros e de R$ 100 milhões no Brasil.
-- **Quando:** Abril de 2027
+- **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
@@ -538,10 +540,10 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 - **O site diz:** 20% → 0% até US$ 50
 - **Explicação:** O imposto de importação acabou nas compras de até US$ 50. De US$ 50 a US$ 3 mil, caiu de 60% para 30%. O ICMS do estado continua. A partir de março de 2027, a CBS também incide sobre importados.
-- **Quando:** 2026
-- **Situação:** Já é lei; o governo diz que a taxa não volta em 2027
+- **Quando:** 13 de maio de 2026
+- **Situação:** Começou por medida provisória; é lei desde setembro de 2026. O governo diz que a taxa não volta em 2027
 - **Grau de certeza:** Definido
-- **Fonte:** [Conversão da MP 1.357/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>)
+- **Fonte:** [Conversão da MP 1.357/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva>); [medida provisória de maio, no Senado](<https://www12.senado.leg.br/noticias/materias/2026/05/13/medida-provisoria-zera-taxa-das-blusinhas-para-importacoes-de-ate-us-50>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20%22Taxa%20das%20blusinhas%22%20%282026%29&mudanca=%22Taxa%20das%20blusinhas%22%20%282026%29)
 
 ### Primeiro corte nos benefícios fiscais (2026)

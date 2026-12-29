@@ -61,6 +61,7 @@ def montar(m):
         '3. Use o link "mandar o resultado" da mudança, também se estiver tudo certo ou se não deu para concluir. Seu nome só aparece no site se você quiser.', '',
         'O resultado fica num aviso público do GitHub, e o cartão do site passa a mostrar quem conferiu, quando, o quê e o link desse aviso. '
         'Se o número mudar depois, a revisão antiga deixa de valer e os testes pedem outra. O formato do registro está no [CONTRIBUTING.md](CONTRIBUTING.md#conferir-uma-mudança-de-imposto).', '',
+        'Nome e profissão são declarados por quem revisou. O projeto não confere diploma nem registro profissional, e a revisão não é um certificado.', '',
         '<!-- Daqui para baixo, gerado por scripts/lista_de_revisao.py -->', '',
     ]
     for nome, itens in grupos.items():
@@ -73,7 +74,7 @@ def montar(m):
             selos = [CERTEZA[certeza]] + ['conferido em parte: a página oficial não abriu na última releitura'] * bool(x.get('parcial')) + ['conta deste site'] * bool(x.get('estimado'))
             fontes = [(x['norma'], x['url'])] + x.get('mais', [])
             r = x.get('revisto')
-            revisao = 'falta' if not r else (f'{RESULTADO[r["resultado"]]} por {r["quem"] or "pessoa que preferiu não se identificar"} em {r["data"]}. '
+            revisao = 'falta' if not r else (f'{RESULTADO[r["resultado"]]} por {r["quem"] + " (identificação declarada)" if r["quem"] else "pessoa que preferiu não se identificar"} em {r["data"]}. '
                                              f'Conferiu {", ".join(ESCOPO[k] for k in r["conferiu"])} [nesta fonte](<{r["fonte"]}>). [Registro](<{r["registro"]}>)')
             linhas += [
                 f'### {titulo}', '',

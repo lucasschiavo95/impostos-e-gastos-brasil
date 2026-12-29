@@ -43,4 +43,4 @@ body:
     id: assinatura
     attributes:
       label: Como quer aparecer no site
-      description: O que você escrever aqui sai no cartão, com um link para este aviso. Pode ser nome, profissão ou os dois. Em branco, sai sem identificação
+      description: O que você escrever aqui sai no cartão, com um link para este aviso. Pode ser nome, profissão ou os dois. Em branco, sai sem identificação. O site avisa que isso é declarado por você e não foi verificado

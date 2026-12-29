@@ -425,9 +425,10 @@ const servidor = http.createServer((q, r) => {
   });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   const revisto = tablet.locator('#lista .mudanca').first();
-  assert.match(await revisto.textContent(), /Confirmada por Pessoa de teste, de fora do projeto, em 10\/01\/2027\. Conferiu o valor e a data\. fonte consultada; registro público/, 'cartão: revisão de fora');
+  assert.match(await revisto.textContent(), /Confirmada por Pessoa de teste \(identificação declarada\), de fora do projeto, em 10\/01\/2027\. Conferiu o valor e a data\. fonte consultada; registro público/, 'cartão: revisão de fora');
   assert.equal(await revisto.locator('a[href="https://github.com/exemplo/issues/1"]').count(), 1);
   assert.match(await tablet.textContent('#m-revisao'), /^1 das \d+ mudanças/);
+  assert.match(await tablet.textContent('#revisao'), /declarados por quem revisou.*não confere diploma/, 'credencial é declarada, não certificada');
   await tablet.unroute('**/dados/mudancas.json');
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   // Em tela baixa, o botão Topo não cobre o menu aberto
