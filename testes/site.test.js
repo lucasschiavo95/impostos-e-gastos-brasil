@@ -342,6 +342,13 @@ const servidor = http.createServer((q, r) => {
   assert.equal(await pronta.locator('#m-comparacao tbody tr').count(), conf.itens.length, 'tabela de comparação completa');
   await pronta.clock.setFixedTime(new Date('2027-06-01T12:00:00')); await pronta.reload(); await pronta.waitForSelector('#m-atraso:not([hidden])');
   assert.match(await pronta.textContent('#m-atraso'), /parados há \d+ dias/, 'aviso quando a atualização para');
+  for (const width of [390, 1280]) {
+    await cru.setViewportSize({ width, height: 800 });
+    for (const b of ['#menu-btn', '#busca-btn', '#g-busca', '#tema-btn']) assert.equal(await cru.isVisible(b), false, `sem JavaScript ${width}: ${b} não aparece, porque não funcionaria`);
+    assert.equal(await cru.locator('#menu-secoes a:visible').count(), 5, `sem JavaScript ${width}: categorias à vista`);
+  }
+  await pronta.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  assert.deepEqual(await pronta.evaluate(() => ['.capa h1', '.capa .lede', '.capa .nota', '#placar-sobe'].map((s) => getComputedStyle(document.querySelector(s)).color)), Array(4).fill('rgb(26, 26, 26)'), 'impressão: texto da capa escuro');
   await cru.close(); await pronta.close();
   console.log('ok sem JavaScript');
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
@@ -349,6 +356,13 @@ const servidor = http.createServer((q, r) => {
   for (const b of ['#busca-btn', '#tema-btn', '#menu-btn']) assert.equal(await tablet.locator(b).isVisible(), true, `tablet: ${b} à vista`);
   assert.ok(await tablet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tablet: sem rolagem lateral');
   assert.ok(await tablet.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 64), 'tablet: cabeçalho em uma linha');
+  // Em tela baixa, o botão Topo não cobre o menu aberto
+  await tablet.setViewportSize({ width: 320, height: 256 });
+  for (const y of [3000, 2800]) { await tablet.evaluate((v) => scrollTo(0, v), y); await tablet.waitForTimeout(150); }
+  await tablet.waitForSelector('#ao-topo:not([hidden])');
+  await tablet.click('#menu-btn');
+  assert.equal(await tablet.evaluate(() => { const r = document.querySelector('#ao-topo').getBoundingClientRect(); return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('#menu-secoes'); }), true, 'tela baixa: o botão Topo fica atrás do menu');
+  await tablet.keyboard.press('Escape'); await tablet.evaluate(() => scrollTo(0, 0)); await tablet.setViewportSize({ width: 768, height: 1024 });
   // O menu abre por cima: a página não se mexe, o foco entra nele e o Escape devolve ao botão
   const tituloEm = () => tablet.locator('h1').evaluate((x) => x.getBoundingClientRect().top);
   const antesDoMenu = await tituloEm();

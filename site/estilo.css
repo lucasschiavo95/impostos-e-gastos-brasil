@@ -78,7 +78,7 @@ p { margin: 0 0 .75rem; }
 .busca-global button { width: 100%; text-align: left; border: 0; background: transparent; min-height: 40px; }
 .busca-global button:hover, .busca-global button:focus-visible, .busca-global button.ativo { background: var(--trilho); }
 .busca-global small { display: block; color: var(--texto-2); font-weight: 400; }
-.ao-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 8; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: var(--sombra); background: var(--painel); }
+.ao-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: var(--sombra); background: var(--painel); }
 .grafico + button, .grafico + .leitura { margin-top: .7rem; }
 #p-perfil { margin-top: .6rem; }
 
@@ -279,7 +279,13 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 @media (max-width: 700px) {
   #c-orgaos :is(th, td):last-child { display: none; }
 }
-@media print { .topo, .controles, .ao-topo { display: none; } }
+/* No papel não há fundo azul: a capa sai em texto escuro, com qualquer tema */
+@media print {
+  .topo, .controles, .ao-topo { display: none; }
+  :root:root:root { color-scheme: light; }
+  .capa { background: none; }
+  .capa, .capa :not(svg, svg *) { color: #1a1a1a !important; }
+}
 
 /* Tabelas no celular: número nunca quebra e sai a coluna que dá para deduzir */
 td, thead th:not(:first-child) { white-space: nowrap; }

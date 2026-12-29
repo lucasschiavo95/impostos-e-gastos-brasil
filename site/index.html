@@ -19,6 +19,15 @@
   <link rel="apple-touch-icon" href="icone-180.png">
   <script>try { const t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* sem armazenamento, vale o tema do aparelho */ }</script>
   <link rel="stylesheet" href="estilo.css">
+  <!-- Sem JavaScript: some o que não funcionaria, e as categorias viram links comuns -->
+  <noscript><style>
+    .acoes-topo, .busca-global { display: none; }
+    @media (max-width: 60.99em) {
+      .topo { position: static; }
+      #menu-secoes { display: flex; position: static; flex-flow: row wrap; width: 100%; padding: 0 0 .4rem; border: 0; box-shadow: none; }
+      #menu-secoes > a { min-height: 44px; border: 0; }
+    }
+  </style></noscript>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
