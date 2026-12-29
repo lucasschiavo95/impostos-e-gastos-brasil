@@ -6,7 +6,7 @@ import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, QUEM, ab
 
 export function impostos(m) {
   const filtro = lerFiltro(location.search);
-  const VISIVEIS = 9;
+  const VISIVEIS = matchMedia('(max-width: 700px)').matches ? 6 : 9;
   let todas = false;
   const cartao = (x) => {
     const [nome, classe] = SENTIDO[x.sentido];

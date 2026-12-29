@@ -48,9 +48,10 @@ p { margin: 0 0 .75rem; }
 #menu-secoes > a { flex: none; min-height: 44px; padding: .35rem .55rem; color: var(--texto-2); text-decoration: none; display: inline-flex; align-items: center; border-radius: 7px; white-space: nowrap; }
 #menu-secoes > a:hover, #menu-secoes a[aria-current="true"] { color: var(--texto); background: var(--trilho); }
 #menu-secoes a[aria-current="true"] { font-weight: 650; }
-.nesta-parte { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin: 0 0 .7rem; }
-.nesta-parte a { min-height: 44px; display: inline-flex; align-items: center; color: var(--texto-2); text-decoration: none; }
-.nesta-parte a[aria-current="true"] { color: var(--texto); font-weight: 650; }
+.nesta-parte { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: 0 0 1.1rem; font-size: .92rem; border-bottom: 1px solid var(--linha); }
+.nesta-parte a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.nesta-parte a:hover { border-color: var(--eixo); }
+.nesta-parte a[aria-current="true"] { color: var(--texto); font-weight: 650; border-color: var(--destaque); }
 .menu-btn, .busca-btn { display: none; }
 .busca-global { grid-area: busca; position: relative; width: 100%; justify-self: end; }
 .busca-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -101,7 +102,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 .leitura { font-size: 1.05rem; margin: .9rem 0; }
 .painel > button, .painel > .grupo, .painel > .rolar + .nota { margin-top: .9rem; }
 .rolar + .nota { margin-bottom: 0; }
-.legenda + p, .grafico + p { margin-top: .9rem; }
+.legenda + p, .grafico + p, .painel > button + p, .acoes-conta + p { margin-top: .9rem; }
 
 .controles { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: .9rem 0; }
 .campo { display: grid; justify-items: start; gap: .2rem; font-size: .85rem; color: var(--texto-2); }
@@ -111,6 +112,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 #k-tipo-nome, #p-cbs-nome { display: block; }
 #conta .controles, #salario .controles { align-items: start; }
 select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--eixo); border-radius: 7px; background: var(--painel); color: var(--texto); max-width: 100%; }
+select, input:not([type="checkbox"]) { font-size: 1rem; } /* abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
 button { cursor: pointer; }
 .topo .menu-btn, .topo .busca-btn { border-color: transparent; background: transparent; }
 .topo .menu-btn, .topo .busca-btn { border-color: var(--eixo); background: var(--painel); }
@@ -166,6 +168,7 @@ input[aria-invalid="true"] { border-color: var(--sobe); }
 .legenda li { display: flex; align-items: center; gap: .4rem; }
 .legenda i { width: 12px; height: 12px; border-radius: 3px; }
 
+.grafico:empty { min-height: 16rem; }
 .grafico:empty::before { content: "Carregando o gráfico…"; color: var(--texto-2); font-size: .9rem; }
 @media (scripting: none) { .grafico:empty::before { content: "Este gráfico precisa de JavaScript."; } }
 .grafico svg { display: block; width: 100%; overflow: visible; }
@@ -182,7 +185,8 @@ th, td { text-align: right; padding: .45rem .5rem; border-bottom: 1px solid var(
 th:first-child, td:first-child { text-align: left; }
 thead th { color: var(--texto-2); font-weight: 600; font-size: .85rem; }
 tbody th { font-weight: 400; }
-details { margin-top: .8rem; } summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--destaque); }
+details { margin-top: .8rem; } summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .4rem; color: var(--destaque); }
+summary::before { content: "▸"; } [open] > summary::before { content: "▾"; }
 .partes { margin-top: .8rem; border-top: 1px solid var(--linha); }
 .partes details { margin: 0; padding: .35rem 0; border-bottom: 1px solid var(--linha); }
 .partes summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .8rem; min-height: 40px; color: inherit; font-weight: 600; }
@@ -201,6 +205,8 @@ details { margin-top: .8rem; } summary { cursor: pointer; min-height: 44px; disp
 .cartao .n { color: var(--texto); font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin: .1rem 0; letter-spacing: -.01em; }
 .cartao p { margin: 0; font-size: .92rem; color: var(--texto-2); }
 .cartao h3 { font-size: .95rem; }
+/* Títulos de uma ou duas linhas: os valores ficam na mesma altura */
+@media (min-width: 700px) { #s-cartoes .cartao h3 { min-height: 2.4em; } }
 .links { padding-left: 1.1rem; } .links li { margin-bottom: .5rem; }
 .dica { position: fixed; z-index: 20; pointer-events: none; background: var(--painel); border: 1px solid var(--eixo); border-radius: 8px; box-shadow: var(--sombra); padding: .5rem .7rem; font-size: .86rem; max-width: 17rem; }
 .dica strong { display: block; }
@@ -334,3 +340,9 @@ details > button { margin-top: .5rem; }
   #t-tabela td:nth-child(6)::before { content: "De relator: "; color: var(--texto-2); }
   #t-tabela td:nth-child(7)::before { content: "Total: "; color: var(--texto-2); }
 }
+
+/* Lado a lado, o gráfico acompanha quem percorre a lista */
+@media (min-width: 960px) { .dupla > .painel:has(> #r-grafico, > #g-grafico, > #o-grafico) { position: sticky; top: 4.6rem; } }
+.painel > button.volta { border: 0; background: none; padding: 0; margin: -.5rem 0 0; color: var(--destaque); display: block; }
+.depois-da-lista { margin-top: .9rem; }
+@media (max-width: 360px) { .painel { padding-inline: .75rem; } select { padding-inline: .5rem; } }

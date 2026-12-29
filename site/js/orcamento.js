@@ -21,7 +21,7 @@ export function arrecadacao(d) {
     const l = Object.entries(r).filter(([, v]) => v > 50).sort((a, b) => (a[0].startsWith('Outros') - b[0].startsWith('Outros')) || b[1] - a[1]);
     const consumo = (r.Cofins ?? 0) + (r['PIS/Pasep'] ?? 0);
     $('#r-leitura').textContent = `O governo federal arrecadou ${reais(total)} em tributos ${receitaParcial(d, ano) ? `de janeiro a ${dataLonga(d.ultima_receita)}` : `em ${ano}`}. PIS e Cofins, que a CBS substitui em 2027, foram ${pct(consumo / total * 100, 0)} disso.`;
-    barras($('#r-barras'), l.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / total * 100)}`, cheia: v, etiqueta: FIM[nome] })), { ativo: escolhido, aoEscolher: (n) => { escolhido = n; pintar(); evolucao(); } });
+    barras($('#r-barras'), l.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / total * 100)}`, cheia: v, etiqueta: FIM[nome] })), { detalhe: '#r-titulo', ativo: escolhido, aoEscolher: (n) => { escolhido = n; pintar(); evolucao(); } });
   };
   opcoes($('#r-ano'), anos.toReversed().map((a) => [a, receitaParcial(d, a) ? `${a} (até agora)` : a]), anos.at(-1));
   $('#r-ano').addEventListener('change', pintar);
@@ -81,7 +81,7 @@ export function gastos(d) {
     const p = (k) => Math.round((d.areas[ano][k]?.[3] ?? 0) / total * 100);
     $('#g-leitura').textContent = `De cada R$ 100 pagos em ${ano}${ehParcial(d, ano) ? ' até agora' : ''}, R$ ${p('Previdência social')} foram para a Previdência, R$ ${p('Juros da dívida')} para juros da dívida, R$ ${p('Saúde')} para saúde e R$ ${p('Educação')} para educação.${d.estados ? ` Tudo somado, são ${dinheiro(total * 1e6 / soma(Object.values(d.estados.uf).map((v) => v[3]))).replace(/,\d+$/, '')} por habitante.` : ''}`;
     const vis = todas ? l.filter(([, v]) => v[3] > 0.5) : l.slice(0, 12);
-    barras($('#g-barras'), vis.map(([nome, v]) => ({ nome, valor: `${curto(v[3])} · ${pct(v[3] / total * 100)}`, cheia: v[3], oca: v[1], dica: `Autorizado: ${reais(v[1])}` })), { ativo: escolhida, aoEscolher: (n) => { escolhida = n; pintar(); evolucao(); } });
+    barras($('#g-barras'), vis.map(([nome, v]) => ({ nome, valor: `${curto(v[3])} · ${pct(v[3] / total * 100)}`, cheia: v[3], oca: v[1], dica: `Autorizado: ${reais(v[1])}` })), { detalhe: '#g-titulo', ativo: escolhida, aoEscolher: (n) => { escolhida = n; pintar(); evolucao(); } });
     $('#g-mais').textContent = todas ? 'Mostrar só as maiores' : 'Mostrar todas as áreas';
   };
   opcoes($('#g-ano'), d.anos.toReversed().map((a) => [String(a), ehParcial(d, a) ? `${a} (até agora)` : String(a)]), String(d.anos.at(-1)));
@@ -191,7 +191,7 @@ export function poderes(d) {
   const pintar = () => {
     const ano = $('#o-ano').value, tot = de(ano, TODOS), t = tipos(ano, TODOS);
     $('#o-leitura').textContent = `${parcial(ano) ? `De janeiro a ${dataLonga(P.mes)}` : `Em ${ano}`}, custaram ${reais(tot)}, ou ${dinheiro(tot * 1e6 / habitantes).replace(/,\d+$/, '')} por habitante. De cada R$ 100, R$ ${Math.round(t['Salários'] / tot * 100)} foram para salários e R$ ${Math.round(t['Aposentadorias e pensões'] / tot * 100)} para aposentadorias e pensões.`;
-    barras($('#o-barras'), Object.keys(P.anos[ano]).map((o) => [o, de(ano, o)]).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100)}`, cheia: v })), { ativo: escolhido, aoEscolher: escolher });
+    barras($('#o-barras'), Object.keys(P.anos[ano]).map((o) => [o, de(ano, o)]).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100)}`, cheia: v })), { detalhe: '#o-titulo', ativo: escolhido, aoEscolher: escolher });
     $('#o-todos').hidden = escolhido === TODOS;
   };
   const escolher = (n) => { escolhido = n; pintar(); evolucao(); };

@@ -91,8 +91,9 @@ export function contaPerfil(m, e) {
     $('#p-saida').replaceChildren(...(grupos.length ? grupos : [el('p', { class: 'nota', text: 'Preencha o salário, o carro ou as compras para ver cada imposto em separado.' })]));
     const perfil = { salario, estado, carro, compras };
     const lista = mudancasDoPerfil(m.mudancas ?? [], perfil, nomes);
-    $('#p-perfil-vazio').hidden = lista.length > 0 || !(salario || estado || carro || compras);
-    $('#p-perfil-vazio').textContent = lista.length ? '' : (salario || estado || carro || compras) ? 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.' : 'Preencha o salário, o estado, o carro ou as compras para ver as mudanças.';
+    $('#p-perfil-painel').hidden = !(salario || estado || carro || compras);
+    $('#p-perfil-vazio').hidden = lista.length > 0;
+    $('#p-perfil-vazio').textContent = lista.length ? '' : 'Nenhuma mudança de 2027 desta lista cabe nesse perfil.';
     $('#p-perfil').replaceChildren(...lista.map((x) => el('li', {}, el('a', { href: '#impostos', text: x.titulo }), ` — ${depoisDoPerfil(x, estado)}. ${x.quando}.`)));
     $('#p-perfil').querySelectorAll('a').forEach((a, i) => a.addEventListener('click', () => {
       const busca = $('#f-busca');

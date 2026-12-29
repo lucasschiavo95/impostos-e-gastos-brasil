@@ -33,7 +33,7 @@ const servidor = http.createServer((q, r) => {
     assert.equal(await p.locator('#v-governos-gasto li').count(), 4, `${nome}: gasto dos governos`);
     assert.equal(await p.locator('#v-governos-receita li').count(), 2, `${nome}: arrecadação dos governos`);
     for (const s of ['#i-cbs tr', '#i-seletivo tr', '#i-calendario li', '#i-boatos dt', '#p-bases li', '#n-barras li', '#e-areas li', '#s-cartoes .cartao']) assert.ok(await p.locator(s).count() > 3, `${nome}: ${s}`);
-    assert.equal(await p.locator('#lista > li').count(), 9, `${nome}: começa com 9 cartões`);
+    { const n = nome === 'celular' ? 6 : 9; assert.equal(await p.locator('#lista > li').count(), n, `${nome}: começa com ${n} cartões`); }
     await p.click('#lista-mais');
     const total = await p.locator('#lista > li').count();
     await p.click('#f-sentido button:nth-of-type(2)');
@@ -262,6 +262,20 @@ const servidor = http.createServer((q, r) => {
     await p.locator('#g-resultados li button').first().click();
     // O foco no título é o último passo da navegação: antes dele a página ainda pode rolar
     await p.waitForFunction(() => { const c = document.querySelector('#cartao'), y = c.getBoundingClientRect().top; return y >= 0 && y < 200 && c.contains(document.activeElement); });
+    // Tocar numa barra mostra o gráfico dela na tela, sem perder o lugar na lista
+    for (const x of ['r', 'g', 'o']) {
+      const barra = p.locator(`#${x}-barras button`).nth(6), item = await barra.locator('.nome').evaluate((n) => n.firstChild.textContent);
+      await barra.evaluate((n) => n.scrollIntoView({ block: 'center' }));
+      await barra.click();
+      await p.waitForFunction((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, `#${x}-titulo`, { timeout: 5000 });
+      assert.equal((await p.textContent(`#${x}-titulo`)).trim(), item.trim(), `${nome}: gráfico de ${item}`);
+      if (await p.locator('.volta').count()) {
+        await p.locator('.volta').click();
+        await p.waitForFunction((s) => { const n = document.querySelector(s), r = n.getBoundingClientRect(); return n === document.activeElement && r.top >= 0 && r.bottom <= innerHeight; }, `#${x}-barras [aria-pressed="true"]`, { timeout: 5000 });
+      } else assert.ok(await p.locator(`#${x}-barras [aria-pressed="true"]`).evaluate((n) => n === document.activeElement), `${nome}: foco fica na barra escolhida`);
+    }
+    await p.evaluate(() => new Promise((ok) => { let y = -1, n = 0; const t = setInterval(() => { n = scrollY === y ? n + 1 : 0; y = scrollY; if (n > 4) { clearInterval(t); ok(); } }, 50); })); // a volta à lista rola aos poucos
+    assert.ok(await p.locator('input:not([type="checkbox"]), select').evaluateAll((ns) => ns.every((n) => parseFloat(getComputedStyle(n).fontSize) >= 16)), `${nome}: campos sem zoom automático no iPhone`);
     for (const id of ['#lista-mais', '#g-mais', '#c-mais']) {
       const meio = () => p.locator(id).evaluate((n) => { n.scrollIntoView({ block: 'center' }); return [scrollY, n.getBoundingClientRect().top]; });
       const [y] = await meio();

@@ -56,12 +56,35 @@ function desenhar(no, fn) {
   fn();
 }
 
+// Em tela estreita o gráfico fica abaixo da lista inteira: leva até ele e oferece a volta, para o toque ter resposta à vista
+const comMovimento = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+function irAoDetalhe(lista, titulo) {
+  const painel = titulo.closest('.painel'), topo = painel.getBoundingClientRect().top;
+  if (painel.contains(lista) || (topo >= 0 && topo < innerHeight / 2)) return;
+  let volta = painel.querySelector('.volta');
+  if (!volta) { volta = el('button', { type: 'button', class: 'volta', text: '← Voltar à lista' }); titulo.before(volta); }
+  volta.onclick = () => {
+    const barra = lista.querySelector('[aria-pressed="true"]');
+    barra.scrollIntoView({ block: 'center', behavior: comMovimento() });
+    barra.focus({ preventScroll: true });
+    volta.remove();
+  };
+  titulo.tabIndex = -1;
+  titulo.focus({ preventScroll: true });
+  painel.scrollIntoView({ block: 'start', behavior: comMovimento() });
+}
+
 // itens: [{nome, valor, cheia, oca, etiqueta}]; cheia e oca na mesma escala
-export function barras(no, itens, { ativo, aoEscolher, maximo } = {}) {
+export function barras(no, itens, { ativo, aoEscolher, maximo, detalhe } = {}) {
+  const escolher = (nome) => {
+    aoEscolher(nome);
+    no.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }); // a lista é redesenhada: o foco volta para a barra
+    if (detalhe) irAoDetalhe(no, $(detalhe));
+  };
   const max = maximo ?? Math.max(...itens.map((i) => Math.max(i.cheia, i.oca ?? 0)));
   no.replaceChildren(...itens.map((i) => {
     const larg = (v) => `width:${Math.max(0, (v / max) * 100).toFixed(2)}%`;
-    const [tag, attrs] = aoEscolher ? ['button', { type: 'button', 'aria-pressed': String(i.nome === ativo), onclick: () => aoEscolher(i.nome) }] : ['div', { class: 'item' }];
+    const [tag, attrs] = aoEscolher ? ['button', { type: 'button', 'aria-pressed': String(i.nome === ativo), onclick: () => escolher(i.nome) }] : ['div', { class: 'item' }];
     return el('li', {}, el(tag, { ...attrs, title: i.dica },
       el('span', { class: 'nome' }, i.nome, i.etiqueta ? el('span', { class: 'etiqueta', text: i.etiqueta }) : null),
       el('span', { class: 'valor', text: i.valor }),

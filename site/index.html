@@ -141,9 +141,9 @@
         <p class="acoes-conta"><button type="button" id="p-copiar" hidden>Copiar link desta conta</button> <span class="nota" id="p-copiado" role="status"></span></p>
         <p class="nota">O imposto de renda e o INSS são os de 2026, por mês e em 12 meses, sem o 13º. O IPVA usa a menor alíquota de carro comum do estado.</p>
       </div>
-      <div class="painel">
+      <div class="painel" id="p-perfil-painel" hidden>
         <h3>O que muda em 2027 para esse perfil</h3>
-        <p class="nota" id="p-perfil-vazio">Preencha o salário, o estado, o carro ou as compras para ver as mudanças.</p>
+        <p class="nota" id="p-perfil-vazio" hidden></p>
         <ul class="links" id="p-perfil"></ul>
       </div>
     </section>
@@ -169,8 +169,8 @@
         <div class="painel">
           <h3>O Brasil paga muito imposto?</h3>
           <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
+          <p class="leitura" id="p-leitura"></p>
           <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
-          <p id="p-leitura"></p>
           <h4>De onde vem</h4>
           <ul class="barras" id="p-bases"></ul>
           <details><summary>Ver em tabela</summary><div class="rolar" id="p-tabela"></div></details>
@@ -192,13 +192,13 @@
       <p class="sub">Média por ano dos anos inteiros, em reais de <span class="mes-ipca">novembro de 2026</span>. Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</p>
       <div class="painel">
         <h3>Gasto médio por ano</h3>
+          <p class="leitura" id="v-governos-leitura"></p>
         <ul class="barras" id="v-governos-gasto"></ul>
         <h3>Arrecadação média por ano</h3>
         <p class="nota">Só entram os governos com arrecadação federal nesta base, a partir de 2019.</p>
         <ul class="barras" id="v-governos-receita"></ul>
-        <p class="leitura" id="v-governos-leitura"></p>
         <div class="rolar" id="v-governos-tabela"></div>
-        <p class="nota">O gasto é o que o Poder Executivo federal pagou, sem a amortização da dívida e sem a reserva de contingência. A arrecadação federal começa em 2019 nesta base. 2016 fica de fora da média porque Dilma Rousseff e Michel Temer governaram no mesmo ano. 2026 ainda não fechou e também fica de fora. Os anos de Dilma antes de 2014 não estão no site.</p>
+        <p class="nota depois-da-lista">O gasto é o que o Poder Executivo federal pagou, sem a amortização da dívida e sem a reserva de contingência. A arrecadação federal começa em 2019 nesta base. 2016 fica de fora da média porque Dilma Rousseff e Michel Temer governaram no mesmo ano. 2026 ainda não fechou e também fica de fora. Os anos de Dilma antes de 2014 não estão no site.</p>
         <p class="fonte">Fontes: <a href="https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa">Portal da Transparência</a>, gastos até <span class="d-orcamento">25 de dezembro de 2026</span>; <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/arrecadacao-federal">Receita Federal</a>, arrecadação até <span class="d-receita">novembro de 2026</span>; inflação pelo <a href="https://sidra.ibge.gov.br/tabela/1737">IPCA do IBGE</a>, até <span class="mes-ipca">novembro de 2026</span>.</p>
       </div>
     </section>
@@ -292,14 +292,14 @@
         <div class="painel">
           <h3>Tamanho da dívida</h3>
           <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <p class="leitura" id="v-divida-leitura"></p>
           <div class="grafico" id="v-divida"></div>
-          <p id="v-divida-leitura"></p>
         </div>
         <div class="painel">
           <h3>Quanto faltou no ano</h3>
           <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <p class="leitura" id="v-deficit-leitura"></p>
           <div class="grafico" id="v-deficit"></div>
-          <p id="v-deficit-leitura"></p>
         </div>
       </div>
       <div class="painel">
@@ -366,16 +366,16 @@
         <div class="painel">
           <h3>Emendas parlamentares</h3>
           <p class="nota">Verba que deputados e senadores escolhem onde aplicar. Valor reservado (empenhado) por ano, em bilhões de reais de <span class="mes-ipca">novembro de 2026</span>.</p>
+          <p class="leitura" id="t-emendas-leitura"></p>
           <div class="grafico" id="t-emendas"></div><ul class="legenda" id="t-legenda"></ul>
-          <p id="t-emendas-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento">25 de dezembro de 2026</span>.</p>
         </div>
         <div class="painel" id="cartao">
           <h3>Cartão corporativo: quanto é sigiloso</h3>
           <p class="nota">Parte do gasto no cartão de pagamento do governo federal em que a compra não é divulgada, por ano.</p>
+          <p class="leitura" id="t-cartao-leitura"></p>
           <div class="grafico" id="t-cartao"></div>
-          <p id="t-cartao-leitura"></p>
           <details><summary>Ver em tabela</summary><div class="rolar" id="t-cartao-tabela"></div></details>
           <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/cpgf">Portal da Transparência (CGU)</a>, cartão de pagamento até <span class="d-cartao">outubro de 2026</span>.</p>
         </div>
@@ -383,8 +383,8 @@
       <div class="painel">
         <h3>Para onde foram as emendas de <span id="e-ano"></span></h3>
         <p class="nota">A cor cheia é o que já foi pago; a clara, o que está reservado (empenhado).</p>
+          <p class="leitura" id="e-leitura"></p>
         <ul class="barras" id="e-areas"></ul>
-        <p id="e-leitura"></p>
         <details><summary>Ver por estado</summary><div class="rolar" id="e-tabela"></div></details>
         <p class="fonte">Fonte: <a href="https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares">Portal da Transparência (CGU)</a>, emendas parlamentares, até <span class="d-orcamento">25 de dezembro de 2026</span>. O valor pago inclui restos a pagar.</p>
       </div>
