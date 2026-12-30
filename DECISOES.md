@@ -68,6 +68,8 @@ A paleta é a do Saúde Brasil: azul-petróleo (`#144d6e`; `#80c1e1` no escuro) 
 
 Laranja sobe e azul desce: é a direção do imposto, não um julgamento de bom ou ruim, por isso não há verde e vermelho. A barra escolhida é a mais forte, sem usar o laranja de "sobe". A cor nunca vai sozinha: há sempre símbolo, palavra ou legenda, e os gráficos têm tabela. Os pares foram medidos nos dois temas: 4,5 de contraste para texto, 3 para gráfico e borda de campo (WCAG 2.2, nível AA), e as cinco cores de série seguem distinguíveis nos tipos mais comuns de daltonismo. `testes/util.test.mjs` confere o contraste a cada envio.
 
+**Botões:** são três famílias, para a pessoa saber o que cada um faz antes de clicar. O principal é cheio, e há um só na capa. As outras ações (baixar, copiar, mostrar mais) têm fundo azul suave e texto na cor dos links. As opções de filtro são neutras como os campos e ficam cheias quando ligadas. Todos têm o mesmo canto, pelo menos 44 px de altura e um tom próprio ao passar o mouse e ao apertar, com o texto sempre em 4,5 de contraste ou mais.
+
 ## Conferência dos simuladores
 
 Em 29/12/2026 o imposto do salário foi refeito por um programa à parte, que lê as tabelas nas páginas da [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) e do [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) e não usa nada do código do site. Em 176 casos, de R$ 1.500 a R$ 50 mil e com até 5 dependentes, os dois deram o mesmo valor ao centavo.

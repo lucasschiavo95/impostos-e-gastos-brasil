@@ -19,6 +19,13 @@
   --capa-traco: light-dark(#c9d6e2, #2f3944);
   --marca: light-dark(#144d6e, #80c1e1);
   --sobre-marca: light-dark(#f3f9ff, #07121e);
+  /* Botões. Cada par diz normal, ao passar o mouse e ao apertar: cheio para o principal, suave para as outras ações */
+  --marca-2: light-dark(#103d57, #a3d3eb);
+  --marca-3: light-dark(#0a2a3d, #c3e3f4);
+  --suave: light-dark(#d3edf6, #1f3641);
+  --suave-2: light-dark(#bee1ee, #254350);
+  --suave-3: light-dark(#a8d3e3, #2b4b58);
+  --raio: 10px;
   --sobe: light-dark(#b54b23, #e88a5f);
   --desce: light-dark(#144d6e, #80c1e1);
   /* Dado de uma série só e item escolhido: a cor principal. Item que dá para escolher: um tom abaixo */
@@ -75,7 +82,8 @@ p { margin: 0 0 .75rem; }
 #menu-secoes a[aria-current="true"] { color: var(--claro); box-shadow: inset 0 -3px 0 var(--claro); }
 .acoes-topo { display: flex; margin-right: -.7rem; }
 .topo .acoes-topo button { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; border: 0; background: transparent; color: var(--claro); }
-.topo .acoes-topo button:hover, .topo .acoes-topo [aria-expanded="true"] { background: light-dark(#d3edf6, #1f3641); }
+.topo .acoes-topo button:hover, .topo .acoes-topo [aria-expanded="true"] { background: var(--suave); }
+.topo .acoes-topo button:active { background: var(--suave-2); }
 .topo .acoes-topo button[hidden] { display: none; }
 .ico-x, [aria-expanded="true"] > .ico:not(.ico-x), .ico-sol, .escuro > .ico-lua { display: none; }
 [aria-expanded="true"] > .ico-x, .escuro > .ico-sol { display: block; }
@@ -93,10 +101,10 @@ p { margin: 0 0 .75rem; }
 .busca-global input[type="search"] { width: 100%; min-width: 0; min-height: 44px; padding-left: 2.35rem; color: var(--capa-texto); background: light-dark(#fbfeff, #222f3c); border-color: var(--campo); }
 .busca-global input::placeholder { color: var(--claro-2); opacity: 1; }
 .busca-global ul { margin: .5rem 0 0; padding: .3rem; list-style: none; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; max-height: min(26rem, calc(100dvh - 10rem)); overflow: auto; overscroll-behavior: contain; }
-.busca-global button { width: 100%; text-align: left; border: 0; background: transparent; min-height: 40px; }
+.busca-global button { width: 100%; text-align: left; border: 0; background: transparent; color: var(--texto); font-weight: 400; min-height: 40px; }
 .busca-global button:hover, .busca-global button:focus-visible, .busca-global button.ativo { background: var(--trilho); }
 .busca-global small { display: block; color: var(--texto-2); font-weight: 400; }
-.ao-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: var(--sombra); background: var(--painel); }
+.ao-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: var(--sombra); background: var(--painel); border-color: var(--campo); }
 .grafico + button, .legenda + button, .grafico + .leitura { margin-top: .7rem; }
 #p-perfil { margin-top: .6rem; }
 
@@ -115,8 +123,12 @@ p { margin: 0 0 .75rem; }
 .mais-consultas a { display: inline-flex; align-items: center; min-height: 44px; }
 .capa .erro { color: light-dark(#a3341a, #ffd2c2); }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
-.atalhos a { color: var(--sobre-marca); background: var(--marca); border: 1px solid var(--marca); font-weight: 650; border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.atalhos a:hover { background: light-dark(#103d57, #a3d3eb); }
+.atalhos a { color: var(--sobre-marca); background: var(--marca); border: 1px solid var(--marca); font-weight: 650; border-radius: var(--raio); padding: .45rem 1rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.atalhos a:hover { background: var(--marca-2); border-color: var(--marca-2); }
+.atalhos a:active { background: var(--marca-3); border-color: var(--marca-3); }
+/* Um botão principal só: o segundo caminho é igual às outras ações da página, com contorno para aparecer sobre a capa */
+.atalhos a + a { color: var(--destaque); background: var(--suave); border-color: var(--destaque); }
+.atalhos a + a:hover { background: var(--suave-2); } .atalhos a + a:active { background: var(--suave-3); }
 @media (max-width: 30em) {
   .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .atalhos a { justify-content: center; text-align: center; line-height: 1.2; padding: .4rem .5rem; font-size: .95rem; }
@@ -154,7 +166,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 .filtros { margin-top: 1rem; padding: 1rem 1.25rem .4rem; border-radius: 10px; background: var(--trilho); }
 .filtros .controles { margin: .5rem 0; }
 :is(.nota, .fonte, .leitura, .links li) { max-width: 46rem; }
-.guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: .35rem 2rem; margin: .8rem 0 1.2rem; max-width: 60rem; font-size: .95rem; }
+.guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .35rem 2rem; margin: .8rem 0 1.2rem; max-width: 64rem; font-size: .95rem; }
 .guia > div { border-left: 3px solid var(--linha); padding-left: .75rem; }
 .guia dt { display: inline; font-weight: 650; } .guia dt::after { content: ": "; }
 .guia dd { display: inline; margin: 0; }
@@ -174,16 +186,25 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 .campo .nota { display: block; justify-self: stretch; }
 #k-tipo-nome, #p-cbs-nome { display: block; }
 #conta .controles, #salario .controles { align-items: start; }
-select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--campo); border-radius: 7px; background: var(--painel); color: var(--texto); max-width: 100%; }
+select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--campo); border-radius: var(--raio); background: var(--painel); color: var(--texto); max-width: 100%; }
+/* Botão que faz algo (baixar, copiar, mostrar mais) não pode parecer campo nem filtro: fundo suave, na cor dos links */
+button { cursor: pointer; border-color: transparent; background: var(--suave); color: var(--destaque); font-weight: 600; }
+button:hover { background: var(--suave-2); } button:active { background: var(--suave-3); }
 select, input:not([type="checkbox"]) { font-size: 1rem; } /* abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
-button { cursor: pointer; }
 ::placeholder { color: var(--texto-2); opacity: 1; }
-button:hover, select:hover { border-color: var(--texto-2); }
+select:hover, input:not([type="checkbox"]):hover { border-color: var(--texto); }
 .grupo { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; }
 .grupo legend { font-size: .85rem; color: var(--texto-2); padding: 0; margin-bottom: .2rem; }
+/* Escolha entre opções: neutra como os campos, e cheia quando ligada */
+.grupo button { border-color: var(--campo); background: var(--painel); color: var(--texto); font-weight: 400; }
+.grupo button:hover { border-color: var(--texto); background: var(--suave); } .grupo button:active { background: var(--suave-2); }
 .grupo button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
 .caixa { display: flex; gap: .5rem; align-items: center; min-height: 44px; font-size: .92rem; }
-.caixa input { accent-color: var(--marca); width: 1.1rem; height: 1.1rem; }
+/* Desenhada aqui porque a do navegador, no tema escuro, é cinza-marrom, fora da paleta */
+.caixa input { appearance: none; flex: none; display: grid; place-content: center; width: 1.25rem; height: 1.25rem; margin: 0; border: 1.5px solid var(--campo); border-radius: 5px; background: var(--painel); cursor: pointer; }
+.caixa input::before { content: ""; width: .75rem; height: .75rem; clip-path: polygon(14% 44%, 0 60%, 38% 96%, 100% 20%, 84% 6%, 37% 64%); }
+.caixa input:hover { border-color: var(--texto); }
+.caixa input:checked { background: var(--marca); border-color: var(--marca); } .caixa input:checked::before { background: var(--sobre-marca); }
 
 /* Mudanças de impostos */
 .mudancas { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
@@ -410,12 +431,13 @@ details > button { margin-top: .5rem; }
 
 /* Lado a lado, o gráfico acompanha quem percorre a lista */
 @media (min-width: 960px) { .dupla > .painel:has(> #r-grafico, > #g-grafico, > #o-grafico) { position: sticky; top: calc(var(--topo, 3.85rem) + .75rem); } }
-.painel > button.volta { border: 0; background: none; padding: 0; margin: -.5rem 0 0; color: var(--destaque); display: block; }
+.painel > button.volta { border: 0; background: none; font-weight: 400; padding: 0; margin: -.5rem 0 0; color: var(--destaque); display: block; }
 .depois-da-lista, #m-situacao + .nota { margin-top: .9rem; }
 @media (max-width: 360px) { .painel { padding-inline: .75rem; } select { padding-inline: .5rem; } }
 
 /* Alto contraste do sistema: o navegador apaga os fundos, e com eles iam as barras, as cores da legenda e o botão ligado */
 @media (forced-colors: active) {
+  .caixa input { appearance: auto; } .caixa input::before { content: none; }
   .barras :is(.cheia, .oca), .legenda i { forced-color-adjust: none; }
   .barras :is(button, .item) .cheia { background: CanvasText; } .barras .oca, .barras button[aria-pressed="true"] .oca { background: Canvas; border: 1px solid CanvasText; }
   .barras button[aria-pressed="true"] { outline: 2px solid Highlight; }

@@ -119,6 +119,8 @@ test('cores: contraste mínimo nos dois temas (4,5 para texto; 3 para gráfico e
   const pares = [
     ...['texto', 'texto-2', 'destaque', 'sobe', 'desce', 'neutra'].flatMap((c) => [[c, 'fundo', 4.5], [c, 'painel', 4.5]]),
     ['capa-texto', 'capa', 4.5], ['capa-texto-2', 'capa', 4.5], ['sobre-marca', 'marca', 4.5],
+    // Botões: normal, com o mouse em cima e apertado
+    ['sobre-marca', 'marca-2', 4.5], ['sobre-marca', 'marca-3', 4.5], ['destaque', 'suave', 4.5], ['destaque', 'suave-2', 4.5], ['destaque', 'suave-3', 4.5], ['texto', 'suave', 4.5], ['texto', 'suave-2', 4.5],
     ['campo', 'painel', 3], ['campo', 'fundo', 3], ['escolhivel', 'painel', 3], ['escolhivel', 'trilho', 3], ['escolha', 'trilho', 3], ['escolha', 'painel', 3], ['texto-2', 'trilho', 4.5], ['campo', 'trilho', 3],
     ...[1, 2, 3, 4, 5].map((n) => [`serie-${n}`, 'painel', 3]),
   ];

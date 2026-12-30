@@ -7,11 +7,12 @@ const FOTOS = process.env.FOTOS;
 (async () => {
   const { url, fechar } = await servir();
   const nav = await chromium.launch();
-  for (const [nome, opc] of Object.entries({
+  const formatos = {
     claro: { viewport: { width: 1280, height: 900 }, colorScheme: 'light' },
     escuro: { viewport: { width: 1280, height: 900 }, colorScheme: 'dark' },
     celular: { viewport: { width: 360, height: 740 }, colorScheme: 'light', hasTouch: true, isMobile: true },
-  })) {
+  };
+  const formato = async ([nome, opc]) => {
     const p = await nav.newPage(opc), erros = [];
     p.on('pageerror', (e) => erros.push(e.message));
     p.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
@@ -248,7 +249,8 @@ const FOTOS = process.env.FOTOS;
     }
     console.log('ok', nome, `(${total} mudanças em 2027)`);
     await p.close();
-  }
+  };
+  const computador = async () => {
   const largo = await nav.newPage({ viewport: { width: 1280, height: 900 } });
   await largo.goto(url); await largo.waitForSelector('#t-cartao svg');
   assert.equal(await largo.locator('#menu-btn').isVisible(), false, 'computador: menu de seções recolhido');
@@ -274,6 +276,15 @@ const FOTOS = process.env.FOTOS;
   await largo.fill('#g-busca', ''); await largo.keyboard.press('Escape');
   assert.deepEqual(await largo.evaluate(() => [document.activeElement.id, !!document.querySelector('#g-busca').offsetParent]), ['busca-btn', false], 'computador: Escape fecha a busca e volta ao ícone');
   // Cada tema vale para a tela inteira: no claro, barra e capa também são claras
+  // Botão principal, ação e escolha têm de ser diferentes à vista, e todos reagem ao mouse
+  const botoes = await largo.evaluate(() => ['.atalhos a', '.atalhos a + a', '#f-csv', '#filtros .grupo [aria-pressed="false"]', '#filtros .grupo [aria-pressed="true"]'].map((s) => { const c = getComputedStyle(document.querySelector(s)); return { fundo: c.backgroundColor, borda: c.borderTopColor, canto: c.borderRadius }; }));
+  assert.equal(new Set(botoes.map((b) => b.canto)).size, 1, 'botões: mesmo canto');
+  assert.equal(new Set([botoes[0], botoes[2], botoes[3]].map((b) => b.fundo)).size, 3, 'botões: principal, ação e escolha com fundos diferentes');
+  assert.equal(botoes[1].fundo, botoes[2].fundo, 'botões: um principal só na capa');
+  assert.notEqual(botoes[3].fundo, botoes[4].fundo, 'botões: opção ligada diferente da desligada');
+  await largo.locator('#f-csv').hover();
+  assert.notEqual(await largo.locator('#f-csv').evaluate((n) => getComputedStyle(n).backgroundColor), botoes[2].fundo, 'botões: reagem ao mouse');
+  await largo.evaluate(() => scrollTo(0, 0));
   const luz = () => largo.evaluate(() => ['.topo', '.capa', 'body'].map((s) => { const [r, g, b] = getComputedStyle(document.querySelector(s)).backgroundColor.match(/[\d.]+/g).map(Number); return (r * 299 + g * 587 + b * 114) / 1000; }));
   await largo.emulateMedia({ colorScheme: 'light' });
   assert.ok((await luz()).every((v) => v > 225), 'tema claro: barra, capa e página claras');
@@ -314,8 +325,10 @@ const FOTOS = process.env.FOTOS;
   await largo.waitForFunction(() => document.querySelector('#menu-secoes a[href="#impostos"]')?.getAttribute('aria-current') === 'true');
   assert.equal(await largo.locator('#estados .nesta-parte a[href="#estados"]').getAttribute('aria-current'), 'true', 'computador: estados marca impostos');
   await largo.close();
+  };
   // Como visitante, no computador e no celular: busca, listas que abrem, link da cidade e do estado
-  for (const [nome, opc] of Object.entries({ computador: { viewport: { width: 1280, height: 800 } }, celular: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } })) {
+  const telas = { computador: { viewport: { width: 1280, height: 800 } }, celular: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };
+  const visitante = async ([nome, opc]) => {
     const p = await nav.newPage(opc);
     await p.goto(url); await p.waitForSelector('#t-cartao svg');
     assert.ok(await p.locator('.capa a[href="#conta"]').evaluate((n) => n.getBoundingClientRect().bottom < innerHeight * 0.75), `${nome}: simuladores logo na abertura`);
@@ -375,7 +388,8 @@ const FOTOS = process.env.FOTOS;
     }
     await p.close();
     console.log('ok visitante', nome);
-  }
+  };
+  const celularPequeno = async () => {
   // No celular pequeno, escolher na busca leva à resposta, sem precisar rolar
   const pequeno = await nav.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
   for (const [q, resposta] of [['contagem', '#q-cidade-saida .leitura'], ['nikolas', '#q-autor-saida'], ['bahia', '#u-cartoes']]) {
@@ -425,6 +439,8 @@ const FOTOS = process.env.FOTOS;
     for (const parte of [...partes, new URL(url).host]) assert.ok(texto.includes(parte), `imagem de ${g} traz "${parte}": ${texto}`);
   }
   await pequeno.close(); console.log('ok busca leva à resposta');
+  };
+  const girar = async () => {
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await giro.goto(url); await giro.waitForSelector('#t-cartao svg');
@@ -440,6 +456,8 @@ const FOTOS = process.env.FOTOS;
   assert.equal(await giro.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'letra em 200% cabe na tela');
   await giro.close(); console.log('ok girar e letra grande');
 
+  };
+  const semJavaScript = async () => {
   // Quem lê sem JavaScript (buscadores, leitores automáticos) recebe a abertura e as datas, e nenhum aviso de falha
   const cru = await nav.newPage({ javaScriptEnabled: false }), pronta = await nav.newPage();
   await cru.goto(url); await pronta.goto(url); await pronta.waitForSelector('#t-cartao svg');
@@ -479,6 +497,8 @@ const FOTOS = process.env.FOTOS;
   assert.deepEqual(await pronta.evaluate(() => ['.capa h1', '.capa .lede', '.capa .nota', '#placar-sobe'].map((s) => getComputedStyle(document.querySelector(s)).color)), Array(4).fill('rgb(26, 26, 26)'), 'impressão: texto da capa escuro');
   await cru.close(); await pronta.close();
   console.log('ok sem JavaScript');
+  };
+  const tabletE320 = async () => {
   const tablet = await nav.newPage({ viewport: { width: 768, height: 1024 } });
   await tablet.goto(url); await tablet.waitForSelector('#t-cartao svg');
   assert.deepEqual(await tablet.locator('.topo button').evaluateAll((ns) => ns.filter((n) => n.offsetParent).map((n) => n.id)), ['busca-btn', 'menu-btn'], 'tablet: na barra, só busca e menu');
@@ -611,5 +631,9 @@ const FOTOS = process.env.FOTOS;
   assert.ok(cabeTipo, '320: tipo de compra cabe no campo');
   await estreito.close();
   console.log('ok tablet e 320');
+  };
+  // Três por vez: cada etapa abre as próprias páginas e não depende das outras
+  const fila = [...Object.entries(formatos).map((f) => () => formato(f)), ...Object.entries(telas).map((t) => () => visitante(t)), tabletE320, celularPequeno, computador, semJavaScript, girar];
+  await Promise.all([1, 2, 3].map(async () => { while (fila.length) await fila.shift()(); }));
   await nav.close(); fechar();
 })().catch((e) => { console.error(e); process.exit(1); });
