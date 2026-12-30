@@ -1,17 +1,11 @@
 // Abre o site em três formatos e confere: sem erro, sem rolagem lateral, filtros e gráficos funcionando.
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const servir = require('./servir');
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const RAIZ = path.join(__dirname, '..', 'site'), FOTOS = process.env.FOTOS;
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
-const servidor = http.createServer((q, r) => {
-  const arq = path.join(RAIZ, q.url.split('?')[0].replace(/\/$/, '/index.html'));
-  if (!arq.startsWith(RAIZ) || !fs.existsSync(arq)) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': TIPOS[path.extname(arq)] || 'application/octet-stream' }); fs.createReadStream(arq).pipe(r);
-});
+const FOTOS = process.env.FOTOS;
 (async () => {
-  await new Promise((ok) => servidor.listen(0, ok));
-  const url = `http://localhost:${servidor.address().port}/`;
+  const { url, fechar } = await servir();
   const nav = await chromium.launch();
   for (const [nome, opc] of Object.entries({
     claro: { viewport: { width: 1280, height: 900 }, colorScheme: 'light' },
@@ -617,5 +611,5 @@ const servidor = http.createServer((q, r) => {
   assert.ok(cabeTipo, '320: tipo de compra cabe no campo');
   await estreito.close();
   console.log('ok tablet e 320');
-  await nav.close(); servidor.close();
+  await nav.close(); fechar();
 })().catch((e) => { console.error(e); process.exit(1); });

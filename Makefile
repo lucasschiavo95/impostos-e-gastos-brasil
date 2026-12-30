@@ -8,6 +8,8 @@ dados:
 
 testar:
 	python3 scripts/testar_dados.py
+	python3 scripts/recontar.py
+	python3 scripts/testar_conferencia.py
 	python3 scripts/escrever_pagina.py
 	cd testes && npm install --no-fund --no-audit && npm test
 

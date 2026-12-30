@@ -52,6 +52,12 @@ Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezemb
 
 Os arquivos baixados não ficam no repositório, porque passam de 100 MB. A cada atualização semanal, uma cópia de todos fica guardada por 90 dias na página da execução, na aba Actions do GitHub. Sem prazo, fica a impressão digital de cada um (tamanho e sha256), em `site/dados/bases.json`, escrita junto com os números. Quando um número muda, o mesmo commit mostra se o arquivo da fonte mudou ou se foi o cálculo. Quem baixar os arquivos pode comparar com `sha256sum`. A CGU e o Tesouro trocam os arquivos do ano em curso, então um código antigo pode não ter mais arquivo igual na fonte.
 
+## Segunda contagem e teste do teste
+
+`scripts/recontar.py` lê os mesmos arquivos brutos e refaz os números sem usar nada do `montar_dados.py`: contas em SQL, valores inteiros em centavos e outro leitor de planilha. Compara gastos, inflação, emendas por autor e cidade, cartão, arrecadação, outros Poderes, Banco Central e estados. Pega erro de conta, de leitura e linha perdida. Não pega regra mal escolhida, como o que entra em cada área, porque as regras são as mesmas e os dois programas são do mesmo projeto. A divisão interna dos "encargos especiais" é conferida só pela soma.
+
+`scripts/testar_conferencia.py` planta um erro por vez numa cópia dos dados e exige que `testar_dados.py` aponte o motivo certo. Na primeira rodada, em 30/12/2026, um passou: um fator de inflação errado não era percebido. O número do site estava certo, e a conferência ganhou esse teste. `testes/larguras.test.js` faz o mesmo no navegador, com seis defeitos plantados na página.
+
 ## Média por governo
 
 A média junta anos muito diferentes, como 2020, da pandemia. Por isso o texto e a tabela mostram também o ano de menor e o de maior gasto de cada governo. A série inteira, ano a ano e por área, está em "Para onde vai o dinheiro".

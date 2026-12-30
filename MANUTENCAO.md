@@ -13,6 +13,8 @@ Alguns campos dizem quanto confiar. Em `mudancas.json`, `pendente` marca o que a
 
 `emendas.json` e `cidades/` saem do `montar_dados.py`; `conferencia.json` sai do `testar_dados.py`. Nenhum deles deve ser editado à mão.
 
+Ao criar um teste novo em `testar_dados.py`, plante o erro que ele deve pegar em `scripts/testar_conferencia.py`. Se `montar_dados.py` mudar uma regra, mude também `scripts/recontar.py`, escrito à parte.
+
 As alíquotas dos estados ficam em `site/dados/estados.json`: `icms` traz o ano atual e o seguinte, e `ipva_ano` diz de que ano é a
 fonte. Estado que muda o ICMS geral precisa ter também um cartão em `mudancas.json`; o teste confere.
 

@@ -87,6 +87,13 @@ for parte, itens in d['encargos'].items():
     area = d['areas'][str(d['anos'][-1])][parte]
     conferir(sum(i[2] for i in itens) <= area[1] + 1 and sum(i[3] for i in itens) <= area[3] + 1, f'{parte}: itens cabem no total')
 
+# Inflação média de cada ano, refeita com a série 433 do Banco Central. Nos outros anos, só um intervalo possível
+IPCA_MEDIO = {'2020': 3.2, '2021': 8.3, '2022': 9.3, '2023': 4.6, '2024': 4.4}
+for a, b in zip(list(d['fator']), list(d['fator'])[1:]):
+    alta = (d['fator'][a] / d['fator'][b] - 1) * 100
+    certo = abs(alta - IPCA_MEDIO[b]) < 0.1 if b in IPCA_MEDIO else 1 < alta < 12
+    conferir(certo and d['fator'][b] >= 1, f'Inflação média de {b}: {alta:.1f}%')
+
 # 4. Contas públicas: resultado sem juros + juros = resultado final
 for a, (divida, sem_juros, juros, final) in d['contas_publicas']['anos'].items():
     conferir(abs(sem_juros + juros - final) < 0.05 and 30 < divida < 150, f'Contas públicas {a}: {sem_juros} + {juros} = {final}% do PIB; dívida {divida}%')

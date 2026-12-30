@@ -35,6 +35,9 @@ jobs:
       - name: Conferir os dados
         if: github.event_name == 'push' || steps.bases.outcome == 'success'
         run: python3 scripts/testar_dados.py
+      - name: Refazer os números por outro caminho e plantar erros na conferência
+        if: github.event_name == 'push' || steps.bases.outcome == 'success'
+        run: python3 scripts/recontar.py && python3 scripts/testar_conferencia.py
       - name: Escrever a abertura, as datas e a situação dos dados na página
         if: github.event_name == 'push' || steps.bases.outcome == 'success'
         run: python3 scripts/escrever_pagina.py
