@@ -392,11 +392,23 @@ def contas_publicas():
     return {'mes': meses[-1], 'anos': {m[:4]: [s[m] for s in series] for m in escolhidos}}
 
 
+def meses_seguidos(meses):
+    """Só até o primeiro buraco: em dezembro de 2026 a CGU publicou o cartão de dezembro sem o de novembro."""
+    seguidos = []
+    for m in sorted(meses):
+        if seguidos and int(m[:4]) * 12 + int(m[4:]) != int(seguidos[-1][:4]) * 12 + int(seguidos[-1][4:]) + 1:
+            print(f'AVISO  cartão: falta um mês entre {seguidos[-1]} e {m}; os dados param em {seguidos[-1]}')
+            break
+        seguidos.append(m)
+    return seguidos
+
+
 def cartao():
     C = defaultdict(lambda: [0.0, 0.0, 0])
     ultimo = ''
-    for arq in sorted((BRUTOS / 'cartao').glob('*.zip')):
-        ultimo = arq.stem
+    for mes in meses_seguidos(p.stem for p in (BRUTOS / 'cartao').glob('*.zip')):
+        arq = BRUTOS / 'cartao' / f'{mes}.zip'
+        ultimo = mes
         c = C[arq.stem[:4]]
         c[2] += 1
         for r in ler(arq):

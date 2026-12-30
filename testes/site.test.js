@@ -398,6 +398,13 @@ const servidor = http.createServer((q, r) => {
   assert.notEqual(await corDeFundo('#gastos .barras .cheia'), await corDeFundo('body'), 'alto contraste: as barras aparecem');
   assert.notEqual(await corDeFundo('#f-ano button[aria-pressed="true"]'), await corDeFundo('#f-ano button[aria-pressed="false"]'), 'alto contraste: o filtro ligado se distingue');
   assert.notEqual(await corDeFundo('#t-legenda li:nth-child(1) i'), await corDeFundo('#t-legenda li:nth-child(2) i'), 'alto contraste: a legenda tem as cores');
+  // Escolher uma área, trocar o ano e só então tocar em "Voltar à lista": a volta ainda funciona
+  await pequeno.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' });
+  const falhas = []; pequeno.on('pageerror', (e) => falhas.push(e.message));
+  await pequeno.locator('#gastos .barras button').nth(2).click(); await pequeno.waitForSelector('#gastos .volta');
+  const ano = pequeno.locator('#gastos select').first(); await ano.selectOption({ index: 1 }); await pequeno.waitForTimeout(150);
+  await pequeno.locator('#gastos .volta').first().click(); await pequeno.waitForTimeout(250);
+  assert.deepEqual(falhas, [], 'voltar à lista depois de trocar o ano'); assert.ok(await pequeno.evaluate(() => !!document.activeElement.closest('#gastos .barras')), 'voltar à lista: o foco chega à lista');
   await pequeno.close(); console.log('ok busca leva à resposta');
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -518,7 +525,7 @@ const servidor = http.createServer((q, r) => {
   await tablet.waitForSelector('#ao-topo:not([hidden])');
   await tablet.click('#menu-btn');
   assert.equal(await tablet.evaluate(() => { const r = document.querySelector('#ao-topo').getBoundingClientRect(); return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('#menu-secoes'); }), true, 'tela baixa: o botão Topo fica atrás do menu');
-  await tablet.keyboard.press('Escape'); await tablet.evaluate(() => scrollTo(0, 0)); await tablet.setViewportSize({ width: 768, height: 1024 });
+  await tablet.keyboard.press('Escape'); await tablet.evaluate(() => scrollTo(0, 0)); await tablet.waitForTimeout(200); await tablet.setViewportSize({ width: 768, height: 1024 }); await tablet.waitForTimeout(300);
   // O menu abre por cima: a página não se mexe, o foco entra nele e o Escape devolve ao botão
   const tituloEm = () => tablet.locator('h1').evaluate((x) => x.getBoundingClientRect().top);
   const antesDoMenu = await tituloEm();

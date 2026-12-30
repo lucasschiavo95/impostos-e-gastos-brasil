@@ -64,7 +64,9 @@ function irAoDetalhe(lista, titulo) {
   let volta = painel.querySelector('.volta');
   if (!volta) { volta = el('button', { type: 'button', class: 'volta', text: '← Voltar à lista' }); titulo.before(volta); }
   volta.onclick = () => {
-    const barra = lista.querySelector('[aria-pressed="true"]');
+    // Trocar o ano redesenha a lista sem nada escolhido: a volta leva ao começo dela
+    const barra = lista.querySelector('[aria-pressed="true"]') ?? lista.querySelector('button');
+    if (!barra) return;
     barra.scrollIntoView({ block: 'center', behavior: comMovimento() });
     barra.focus({ preventScroll: true });
     volta.remove();

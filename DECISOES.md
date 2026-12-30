@@ -44,6 +44,10 @@ A releitura foi feita pelo próprio projeto, com ajuda de inteligência artifici
 
 Em 30/12/2026 foi lida a Lei 15.621/2026, com os benefícios fiscais da Copa do Mundo Feminina de 2027. Ficou de fora por valer para a FIFA e quem trabalha no evento, não para o público em geral.
 
+## Mês faltando na fonte
+
+Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezembro, mas não o de novembro (o endereço dá erro). O site soma só até o último mês sem buraco, então continua em outubro até novembro sair. `testar_dados.py` barra a publicação se faltar um mês no meio.
+
 ## Cores
 
 Laranja sobe e azul desce: é a direção do imposto, não um julgamento de bom ou ruim, por isso não há verde e vermelho. A cor nunca vai sozinha: há sempre símbolo, palavra ou legenda, e os gráficos têm tabela. Os pares foram medidos nos dois temas: 4,5 de contraste para texto, 3 para gráfico e borda de campo (WCAG 2.2, nível AA), e as cinco cores de série seguem distinguíveis nos tipos mais comuns de daltonismo. `testes/util.test.mjs` confere o contraste a cada envio.

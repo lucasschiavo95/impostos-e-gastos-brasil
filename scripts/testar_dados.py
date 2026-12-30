@@ -69,6 +69,10 @@ for a in map(str, d['anos']):
     s1, s2 = (sum(x[3] for x in d[k][a].values()) for k in ('areas', 'grupos'))
     conferir(abs(s1 - s2) < 5, f'Despesa paga {a}: soma por área = soma por grupo')
 conferir(all(0 < c[1] < c[0] for c in d['cartao'].values()), 'Cartão: parte sigilosa menor que o total')
+fim_cartao = [int(x) for x in d['mes_cartao'].split('-')]
+conferir({int(a): c[2] for a, c in d['cartao'].items()} == {a: 12 for a in range(2019, fim_cartao[0])} | {fim_cartao[0]: fim_cartao[1]}, f"Cartão: nenhum mês faltando de 2019 a {d['mes_cartao']}")
+atraso = (date.today().year - fim_cartao[0]) * 12 + date.today().month - fim_cartao[1]
+conferir(atraso <= 8, f'Cartão: o último mês é de {atraso} meses atrás')
 
 for nome in ('emendas_area', 'emendas_uf'):
     s1, s2 = sum(v[0] for v in d[nome].values()), sum(v[0] for v in d['emendas'][max(d['emendas'])].values())
