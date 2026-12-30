@@ -1,4 +1,4 @@
-// Abre a página inteira, com tudo expandido, em dez larguras, nos dois temas e com letra ampliada. Em cada uma procura
+// Abre a página inteira, com tudo expandido, em dez larguras, nos dois temas, com letra ampliada e com fonte larga. Em cada uma procura
 // rolagem lateral, texto cortado ou fora da tela, rótulo de gráfico sobreposto, botão pequeno demais no celular e falhas do axe.
 // No fim planta seis defeitos numa página boa e exige que a procura ache cada um: um teste que nunca reclama não prova nada.
 const { chromium } = require('playwright');
@@ -6,8 +6,9 @@ const fs = require('fs'), assert = require('assert');
 const servir = require('./servir');
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-// [largura, tema, ampliação da letra]
-const TELAS = [[320, 'light', 1], [360, 'dark', 1], [390, 'light', 1.5], [430, 'light', 1], [600, 'light', 1], [768, 'light', 1], [820, 'dark', 1], [1024, 'light', 1], [1280, 'dark', 2], [1920, 'light', 1]];
+// [largura, tema, ampliação da letra, fonte]. A fonte do sistema muda de um aparelho para outro; a DejaVu é das mais largas
+const TELAS = [[320, 'light', 1], [360, 'dark', 1], [390, 'light', 1.5], [430, 'light', 1], [600, 'light', 1], [768, 'light', 1], [820, 'dark', 1], [1024, 'light', 1], [1280, 'dark', 2], [1920, 'light', 1],
+  [320, 'light', 1, 'DejaVu Sans'], [390, 'light', 1.5, 'DejaVu Sans'], [820, 'dark', 1, 'DejaVu Sans']];
 
 const DEFEITOS = {
   'ROLAGEM': () => { const d = document.createElement('div'); d.style.cssText = 'width:3000px;height:9px'; document.querySelector('main').append(d); },
@@ -18,10 +19,12 @@ const DEFEITOS = {
   'color-contrast': () => { const p = document.createElement('p'); p.textContent = 'Texto apagado'; p.style.cssText = 'color:#ccc;background:#fff'; document.querySelector('main').append(p); },
 };
 
-async function abrir(nav, url, [largura, tema, letra]) {
+async function abrir(nav, url, [largura, tema, letra, fonte]) {
   const celular = largura < 800;
   const contexto = await nav.newContext({ viewport: { width: largura, height: 800 }, isMobile: celular, hasTouch: celular, colorScheme: tema });
   const p = await contexto.newPage();
+  // Antes de a página desenhar, porque os gráficos medem o espaço ao abrir
+  if (fonte) await p.addInitScript((f) => addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: `body { font-family: "${f}", sans-serif !important }` }))), fonte);
   await p.goto(url, { waitUntil: 'networkidle' });
   if (letra > 1) await p.addStyleTag({ content: `html{font-size:${letra * 100}%!important}` });
   for (const s of ['#lista-mais', '#g-mais', '#c-mais']) await p.click(s);
@@ -70,7 +73,7 @@ const procurar = (p) => p.evaluate(async () => {
   const problemas = [];
   const conferir = async (tela) => {
     const p = await abrir(nav, url, tela), achados = await procurar(p);
-    const rotulo = `${tela[0]}px, ${tela[1] === 'dark' ? 'escuro' : 'claro'}${tela[2] > 1 ? `, letra ${tela[2] * 100}%` : ''}`;
+    const rotulo = `${tela[0]}px, ${tela[1] === 'dark' ? 'escuro' : 'claro'}${tela[2] > 1 ? `, letra ${tela[2] * 100}%` : ''}${tela[3] ? ', fonte larga' : ''}`;
     console.log(achados.length ? `ERRO ${rotulo}` : `ok ${rotulo}`);
     problemas.push(...achados.map((a) => `${rotulo}: ${a}`));
     await p.context().close();

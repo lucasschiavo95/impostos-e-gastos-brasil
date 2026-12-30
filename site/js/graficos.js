@@ -189,7 +189,11 @@ export function colunas(no, pontos, series, { formato, rotulo, dica, maximo, rot
         base += v;
       }
       // Coluna estreita: rótulo ano sim, ano não, contando do último
-      if (rotulos?.(p, i) && (passo > 34 || (pontos.length - 1 - i) % 2 === 0)) g.append(svg('text', { x: cx, y: y(base) - 7, 'text-anchor': 'middle', class: 'forte' }, formato(base)));
+      if (rotulos?.(p, i) && (passo > 34 || (pontos.length - 1 - i) % 2 === 0)) {
+        // Em tela estreita com fonte larga, o rótulo da última coluna sairia do gráfico: encosta na borda
+        const t = formato(base), cabe = cx + t.length * 4.6 < w;
+        g.append(svg('text', { x: cabe ? cx : w, y: y(base) - 7, 'text-anchor': cabe ? 'middle' : 'end', class: 'forte' }, t));
+      }
       g.append(svg('text', { x: cx, y: h - 6, 'text-anchor': 'middle' }, nomeAno(p, i, pontos.length, w - m.l - m.r)));
       g.append(svg('rect', { x: cx - passo / 2, width: passo, y: 0, height: h, fill: 'transparent' }));
       ligarDica(g, (ev) => mostrarDica(ev, p.ano + (p.parcial ? ' (até agora)' : ''), dica(p)));

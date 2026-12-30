@@ -36,7 +36,7 @@ O código fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js
 Esta é a primeira versão pública, aberta a revisão. O conteúdo previsto está pronto. A fase agora é de validação, não de função nova.
 
 - **Feito:** cada mudança tem a norma ou a página oficial, relida pelo projeto; as que não abriram na última releitura estão marcadas no site. Os simuladores batem com os exemplos publicados pela Receita Federal e com uma segunda conta, escrita à parte. O site é testado em computador e celular, no Chromium, no Firefox e no motor do Safari.
-- **Testado a cada envio:** `testar_dados.py` confere somas, datas e fontes. `recontar.py` refaz mais de 10 mil números a partir dos arquivos baixados, por outro caminho. `testar_conferencia.py` estraga uma cópia dos dados de 34 maneiras e exige que cada erro seja percebido. No navegador, o site passa por dez larguras, nos dois temas e com letra ampliada, com a checagem de acessibilidade do axe em cada uma.
+- **Testado a cada envio:** `testar_dados.py` confere somas, datas e fontes. `recontar.py` refaz mais de 10 mil números a partir dos arquivos baixados, por outro caminho. `testar_conferencia.py` estraga uma cópia dos dados de 34 maneiras e exige que cada erro seja percebido. No navegador, o site passa por dez larguras, nos dois temas e com letra ampliada, com a checagem de acessibilidade do axe em cada uma. Três delas repetem com uma fonte mais larga, como a de alguns aparelhos.
 - **Falta:** a conferência por alguém de fora, que é a ajuda mais importante. A [lista de revisão](REVISAO.md) mostra por onde começar em meia hora. Falta também ver [pessoas usando o site](testes/COM-PESSOAS.md) sem ajuda.
 
 ## Como rodar

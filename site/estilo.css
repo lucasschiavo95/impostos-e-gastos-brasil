@@ -385,7 +385,7 @@ td:first-child, tbody th { white-space: normal; }
 @media (max-width: 560px) { .estados .antes { display: none; } .rolar .estados { font-size: .8rem; } .rolar .estados :is(th, td) { padding-inline: .1rem; } }
 #t-tabela thead th { white-space: normal; }
 @media (max-width: 560px) { .barras .etiqueta { white-space: normal; border-radius: 6px; display: inline-block; margin-left: 0; } }
-.selo { display: inline-block; font-size: .8125rem; font-weight: 600; line-height: 1.5; padding: 0 .5rem; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.selo { display: inline-block; font-size: .8125rem; font-weight: 600; line-height: 1.5; padding: 0 .5rem; border-radius: .8rem; border: 1px solid currentColor; max-width: 100%; }
 .selo.pendente, .selo.aberto, .selo.data, .selo.emcurso { border-style: dashed; }
 .selo.pendente, .selo.aberto, .selo.data, .selo.parcial, .selo.emcurso { background: var(--trilho); color: var(--texto); }
 .selo.parcial { border: 2px solid var(--sobe); }
