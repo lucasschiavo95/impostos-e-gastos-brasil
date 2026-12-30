@@ -36,16 +36,6 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Fonte:** [Lei 18.065/2024, de São Paulo](<https://legislacao.fazenda.sp.gov.br/Paginas/Lei-18065-de-2024.aspx>); [limite de 2027, na Fazenda de São Paulo](<https://www.sfp.sp.gov.br/sefaz/noticias/veiculos_hibridos_e_a_hidrogenio_terao_aliquota_reduzida_de_ipva_em_2027>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20h%C3%ADbrido%20em%20S%C3%A3o%20Paulo%20%282027%29&mudanca=IPVA%20de%20carro%20h%C3%ADbrido%20em%20S%C3%A3o%20Paulo%20%282027%29)
 
-### IPVA no Paraná (2026)
-
-- **O site diz:** 3,5% → 1,9%
-- **Explicação:** Vale para carros, motos acima de 170 cilindradas e caminhonetes. O estado manteve os 1,9% no IPVA de 2027.
-- **Quando:** 1º de janeiro de 2026
-- **Situação:** Em vigor
-- **Grau de certeza:** Definido; conferido em parte: a página oficial não abriu na última releitura
-- **Fonte:** [Governo do Paraná](<https://www.parana.pr.gov.br/aen/Noticia/Com-19-Parana-tera-IPVA-mais-barato-do-Brasil-veja-tabela-dos-outros-estados>)
-- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Paran%C3%A1%20%282026%29&mudanca=IPVA%20no%20Paran%C3%A1%20%282026%29)
-
 ## 2. Reforma: CBS, IBS, Imposto Seletivo e cashback
 
 ### CBS, o novo imposto federal sobre o consumo (2027)
@@ -137,7 +127,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
+- **Fonte:** [Lei 15.588/2026](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29&mudanca=LCI%2C%20LCA%20e%20outros%20investimentos%20isentos%20%282027%29)
 
 ### Dividendos acima de R$ 50 mil por mês (2026)
@@ -179,7 +169,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 238/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>); [LC 238/2026, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html>)
+- **Fonte:** [LC 238/2026](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Limite%20do%20MEI%20%282027%29&mudanca=Limite%20do%20MEI%20%282027%29)
 
 ### Mensalidade do MEI (2027)
@@ -209,7 +199,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
+- **Fonte:** [Lei 15.588/2026](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CSLL%20dos%20bancos%20%282027%29&mudanca=CSLL%20dos%20bancos%20%282027%29)
 
 ### Tabela do INSS de 2027 (2027)
@@ -344,6 +334,16 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Fonte:** [Emenda Constitucional 137/2025, na Câmara](<https://www2.camara.leg.br/legin/fed/emecon/2025/emendaconstitucional-137-9-dezembro-2025-798457-publicacaooriginal-177326-pl.html>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29&mudanca=IPVA%20de%20carro%20com%2020%20anos%20ou%20mais%20%282026%29)
 
+### IPVA no Paraná (2026)
+
+- **O site diz:** 3,5% → 1,9%
+- **Explicação:** Vale para carros, caminhonetes e motos acima de 170 cilindradas. Motos até 170 cilindradas são isentas. Ônibus, caminhões, veículos de aluguel e carros a gás natural (GNV) continuam em 1%. O estado manteve os 1,9% no IPVA de 2027.
+- **Quando:** 1º de janeiro de 2026
+- **Situação:** Em vigor
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 22.645/2025, do Paraná](<https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/112202522645.pdf>); [lei do IPVA atualizada, arts. 4º e 14](<https://www.sefanet.pr.gov.br/dados/SEFADOCUMENTOS/12200314260.pdf>); [alíquota mantida em 2027, governo do Paraná](<https://www.parana.pr.gov.br/aen/Noticia/Estado-divulga-calendario-de-vencimentos-do-IPVA-2027-confira-datas>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Paran%C3%A1%20%282026%29&mudanca=IPVA%20no%20Paran%C3%A1%20%282026%29)
+
 ### IPVA no Amazonas (2026)
 
 - **O site diz:** 3% ou 4% → 1,5% ou 2%
@@ -351,7 +351,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Quando:** 1º de janeiro de 2026
 - **Situação:** Em vigor até a nova lei valer
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 280/2025, no governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>); [texto da LC 280/2025, na Fazenda do Amazonas](<https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=55cd9884-c370-4dbb-8721-b50b36865f92>)
+- **Fonte:** [LC 280/2025, do Amazonas](<https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=55cd9884-c370-4dbb-8721-b50b36865f92>); [governo do Amazonas](<https://www.agenciaamazonas.am.gov.br/noticias/com-reducao-do-ipva-em-2026-o-amazonas-lidera-como-o-estado-com-a-aliquota-mais-baixa-do-brasil/>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPVA%20no%20Amazonas%20%282026%29&mudanca=IPVA%20no%20Amazonas%20%282026%29)
 
 ### ICMS geral em Alagoas (2026)
@@ -469,11 +469,11 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### CIDE-Digital, sobre as big techs (2027)
 
 - **O site diz:** 5% da receita de certos serviços digitais
-- **Explicação:** Incide sobre três atividades com usuários no Brasil: publicidade digital, intermediação entre usuários (como marketplaces, lojas de aplicativos e redes sociais) e venda de dados. Na intermediação, conta só a comissão da plataforma. Paga quem faturou no ano anterior, somando as empresas do grupo, pelo menos 750 milhões de euros no mundo e R$ 100 milhões com esses serviços no Brasil. Ficam de fora, entre outros, serviços financeiros, telecomunicações, publicidade em sites jornalísticos e a venda de produtos próprios e de conteúdo próprio ou licenciado.
+- **Explicação:** Incide sobre três atividades com usuários no Brasil: publicidade digital, intermediação entre usuários (como marketplaces, lojas de aplicativos e redes sociais) e exploração de dados dos usuários (vender, ceder, licenciar, transmitir ou dar acesso a terceiros). Na intermediação, conta só a comissão da plataforma. Paga quem faturou no ano anterior, somando as empresas do grupo, pelo menos 750 milhões de euros no mundo e R$ 100 milhões com esses serviços no Brasil. Ficam de fora, entre outros, serviços de instituições autorizadas pelo Banco Central ou pela CVM, telecomunicações e a venda de produtos próprios e de conteúdo próprio ou licenciado. A publicidade em veículo jornalístico só escapa se o site ou aplicativo existir principalmente para oferecer jornalismo sob responsabilidade editorial da própria empresa ou do grupo dela.
 - **Quando:** 1º de abril de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 15.588/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
+- **Fonte:** [Lei 15.588/2026](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29&mudanca=CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29)
 
 ### Corte nos benefícios fiscais (2027)

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gastoPago, mediaGoverno, contaPessoal, mudancasDoPerfil, depoisDoPerfil, estadoNoTitulo, buscarItens, noEstado, revisada, textoDaRevisao, GOVERNOS } from '../site/js/conta.js';
+import { singular } from '../site/js/util.js';
 import { irMensal } from '../site/js/ir.js';
 
 test('revisão de fora diz quem, quando, o quê e o resultado', () => {
@@ -103,6 +104,19 @@ test('busca acha pela sigla, pela palavra curta e pela parte do site, e perdoa u
   assert.equal(buscarItens(itens, 'mei').some((x) => x.nome === 'Limeira'), false);
   assert.equal(buscarItens(itens, '--').length, 0);
   assert.equal(buscarItens([{ nome: 'Energia solar' }], 'dolar').length, 0);
+});
+
+test('busca entende singular e plural e põe o imposto antes de quem só o cita', () => {
+  const itens = [
+    { tipo: 'Parte do site', atalho: true, nome: 'Imposto Seletivo por produto', texto: 'cigarro óleo diesel gasolina carros' },
+    { tipo: 'Imposto', nome: 'ICMS dos combustíveis', texto: 'gasolina e diesel posto', ano: 2026 }, { tipo: 'Imposto', nome: 'ICMS do diesel', texto: '', ano: 2027 },
+    { tipo: 'Imposto', nome: 'Exportação de petróleo bruto', texto: '' }, { tipo: 'Imposto', nome: 'Encargo na conta de luz', texto: '' }, { tipo: 'Imposto', nome: 'Bets: proibidas', texto: '' },
+    ...['Luz', 'Betim', 'Campinas', 'Campina Grande'].map((nome) => ({ tipo: 'Cidade', nome, texto: nome })),
+  ];
+  for (const [q, nome] of [['combustivel', 'ICMS dos combustíveis'], ['combustíveis', 'ICMS dos combustíveis'], ['exportações', 'Exportação de petróleo bruto'], ['diesel', 'ICMS do diesel'], ['luz', 'Encargo na conta de luz'], ['bet', 'Bets: proibidas'],
+    ['posto', 'ICMS dos combustíveis'], ['imposto', 'Imposto Seletivo por produto'], ['carro', 'Imposto Seletivo por produto'], ['betim', 'Betim'], ['campinas', 'Campinas']]) assert.equal(buscarItens(itens, q)[0]?.nome, nome, q);
+  assert.equal(buscarItens(itens, 'campinas').length, 1);
+  for (const [p, s] of [['combustiveis', 'combustivel'], ['exportacoes', 'exportacao'], ['imoveis', 'imovel'], ['carros', 'carro'], ['pneus', 'pneu'], ['sal', 'sal'], ['bens', 'bem']]) assert.equal(singular(p), s);
 });
 
 test('busca continua rápida com dez vezes mais itens', () => {

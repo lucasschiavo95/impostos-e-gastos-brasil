@@ -1,6 +1,6 @@
 /* Conta pessoal, mudanças que cabem num perfil, comparação entre governos e busca. */
 import { irMensal } from './ir.js';
-import { semAcento } from './util.js';
+import { semAcento, singular } from './util.js';
 
 const centavos = (v) => Math.round((v + 1e-9) * 100) / 100;
 
@@ -127,12 +127,23 @@ const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);
 const contem = (alvo, p) => (p.length <= 3 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));
 const parecida = (alvo, p) => contem(alvo, p) || (p.length >= 5 && alvo.some((x) => x[0] === p[0] && Math.abs(x.length - p.length) <= 1 && distancia(x, p) <= 1));
 
+// Singular e plural só se igualam nos impostos e nas partes do site: "Campinas" não é o plural de "Campina Grande"
+const flexiona = (item) => item.atalho || item.tipo === 'Imposto';
+const comSingular = (ps) => [...new Set([...ps, ...ps.map(singular)])];
+
 function peso(item, b, palavras) {
   const nome = palavrasDe(item.nome), inteiro = nome.join(' ');
   if (item.sigla && semAcento(item.sigla) === b) return 7;
-  if (inteiro === b) return 6;
-  if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 6.5 : 5; // uma parte do site
-  if (item.tipo === 'Estado' && inteiro.startsWith(b)) return 4;
+  if (flexiona(item)) {
+    const formas = comSingular(nome), tem = (serve) => palavras.every((p) => serve(p) || serve(singular(p)));
+    const noTitulo = tem((p) => formas.includes(p));
+    // "posto" está dentro de "imposto", mas não é disso que a pessoa fala
+    if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 6.6 : noTitulo ? 6.5 : !tem((p) => item.alvo.some((x) => x.startsWith(p))) ? 0.5 : item.simulador ? 5.6 : 5;
+    // O imposto com a palavra no título vem antes da parte do site que só a cita e da cidade de mesmo nome
+    return noTitulo ? 5.5 : tem((p) => nome.some((x) => x.startsWith(p))) ? 5.3 : tem((p) => contem(nome, p)) ? 2 : 1;
+  }
+  if (inteiro === b) return item.tipo === 'Cidade' || item.tipo === 'Parlamentar' ? 5.2 : 6;
+  if (item.tipo === 'Estado' && inteiro.startsWith(b)) return 5.4;
   if (palavras.every((p) => nome.includes(p))) return 3.5;
   if (inteiro.startsWith(b)) return 3;
   return palavras.every((p) => contem(nome, p)) ? 2 : 1;
@@ -143,8 +154,9 @@ export function buscarItens(itens, busca, limite = 10) {
   const palavras = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), b = palavrasDe(busca).join(' ');
   if (!palavras.length) return [];
   const achar = (serve) => itens.map((item) => {
-    const alvo = item.alvo ??= palavrasDe(`${item.nome} ${item.texto ?? ''}`);
-    return palavras.every((p) => serve(alvo, p)) ? { item, peso: peso(item, b, palavras) } : null;
+    const flex = flexiona(item);
+    const alvo = item.alvo ??= (flex ? comSingular : (x) => x)(palavrasDe(`${item.nome} ${item.texto ?? ''}`));
+    return palavras.every((p) => serve(alvo, p) || (flex && serve(alvo, singular(p)))) ? { item, peso: peso(item, b, palavras) } : null;
   }).filter(Boolean);
   const exatos = achar(contem);
   return (exatos.length ? exatos : achar(parecida))

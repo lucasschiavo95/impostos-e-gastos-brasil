@@ -104,8 +104,12 @@ for x in m['mudancas']:
     conferir(x['sentido'] in ('sobe', 'novo', 'desce', 'acaba', 'aberto') and set(x['quem']) <= {'pessoas', 'consumo', 'empresas'}, f'{x["titulo"]}: categorias válidas')
     conferir(all(OFICIAL.match(u) for u in [x['url'], *(u for _, u in x.get('mais', []))]), f'{x["titulo"]}: fonte oficial')
 # Notícia envelhece: a do diesel zerado dizia "até dezembro", e o decreto parou em maio. Todo cartão aponta também para a norma ou o órgão
-NOTICIA = re.compile(r'agenciabrasil\.ebc|agenciaamazonas|/noticias/materias/|camara\.leg\.br/noticias')
-so_noticia = [x['titulo'] for x in m['mudancas'] if all(NOTICIA.search(u) for u in [x['url'], *(u for _, u in x.get('mais', []))])]
+# (qualquer agência ou página de notícia, com maiúscula ou não). Só escapa o que ainda não virou lei, porque não há norma para apontar
+NOTICIA = re.compile(r'agencia|not[ií]cia|/aen/|/notas?/|/imprensa/', re.I)
+for u in ('https://www.parana.pr.gov.br/aen/Noticia/x', 'https://agenciabrasil.ebc.com.br/x', 'https://agencia.ac.gov.br/x', 'https://www.gov.br/fazenda/pt-br/assuntos/noticias/x'):
+    conferir(bool(NOTICIA.search(u)), f'Reconhece notícia: {u}')
+conferir(not NOTICIA.search('https://www.in.gov.br/web/dou/-/decreto-n-1'), 'Diário Oficial não é notícia')
+so_noticia = [x['titulo'] for x in m['mudancas'] if not (x['sentido'] == 'aberto' and x.get('pendente')) and all(NOTICIA.search(u) for u in [x['url'], *(u for _, u in x.get('mais', []))])]
 conferir(not so_noticia, f'Nenhum cartão só com notícia {so_noticia or ""}'.strip())
 # Portaria MF 3.543/2026: CBS do GLP a R$ 0,1840 por quilo; o botijão tem 13 kg
 gas = next(x['texto'] for x in m['mudancas'] if x['titulo'] == 'ICMS do gás de cozinha')

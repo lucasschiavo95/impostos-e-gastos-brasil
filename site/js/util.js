@@ -54,6 +54,12 @@ export function marcas(max, n = 4) {
   return l;
 }
 export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Singular de uma palavra já sem acento: "combustiveis" e "combustivel" têm de achar a mesma coisa
+export function singular(p) {
+  if (p.length <= 3) return p;
+  for (const [fim, troca] of [['oes', 'ao'], ['aes', 'ao'], ['veis', 'vel'], ['ais', 'al'], ['ns', 'm'], ['res', 'r'], ['zes', 'z'], ['s', '']]) if (p.endsWith(fim)) return p.slice(0, -fim.length) + troca;
+  return p;
+}
 // Direção na tela → sentidos nos dados
 export const GRUPOS = { sobe: ['sobe', 'novo'], desce: ['desce', 'acaba'], aberto: ['aberto'] };
 // Quanto dá para confiar: norma publicada e lida, falta um passo (sanção ou lei que só a imprensa mostrou) ou sem decisão
@@ -61,7 +67,7 @@ export const certeza = (x) => (x.sentido === 'aberto' ? 'aberto' : x.pendente ? 
 export function filtrar(lista, { ano, sentido, quem, busca = '', certo = false }) {
   const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
   return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || GRUPOS[sentido].includes(m.sentido)) && (quem === 'todos' || m.quem.includes(quem)) && (!certo || certeza(m) === 'definido')
-    && palavras.every((p) => semAcento(`${m.titulo} ${m.texto} ${m.depois}`).includes(p)));
+    && palavras.every((p) => { const t = semAcento(`${m.titulo} ${m.texto} ${m.depois} ${m.busca ?? ''}`); return t.includes(p) || t.split(/[^a-z0-9]+/).some((x) => singular(x).includes(singular(p))); }));
 }
 // Filtros no endereço da página, para compartilhar. Valor desconhecido vira o padrão
 export function lerFiltro(consulta) {

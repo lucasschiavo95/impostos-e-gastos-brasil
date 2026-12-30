@@ -36,7 +36,7 @@ export function buscaGlobal(d, m, e) {
     ['avisar', 'Avisar um erro', 'erro errado corrigir contato denunciar reclamar ajuda'],
     ['revisao', 'Quem já conferiu', 'revisão contador advogado tributarista confiável'],
     ['metodo', 'De onde vêm os números', 'metodologia fontes glossário confiável'],
-  ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, ir: () => irSecao(id) }));
+  ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, simulador: id === 'salario' || id === 'conta', ir: () => irSecao(id) }));
   const repetidos = new Set();
   const vistos = new Set();
   for (const x of m.mudancas ?? []) {
