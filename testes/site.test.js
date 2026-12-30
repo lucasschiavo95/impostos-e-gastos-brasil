@@ -121,6 +121,8 @@ const servidor = http.createServer((q, r) => {
       });
     }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
+    assert.equal(await p.locator('footer a[href="#quem-faz"]').count(), 1);
+    assert.match(await p.textContent('#quem-faz + p'), /projeto pessoal.*Não tem financiamento nem anúncios/);
     assert.match(await p.textContent('#v-governos-leitura'), /A média esconde a diferença entre os anos.*, em 20\d\d, a R\$ .*, em 20\d\d; no segundo/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
     assert.ok(await p.locator(':is(.grafico, .legenda) + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);

@@ -27,7 +27,7 @@ No celular: capa, menu aberto, busca, lista de mudanças e capa escura.
 
 A busca, no alto da página, acha imposto, estado, cidade, ministério e parlamentar. Os gráficos podem ser baixados como imagem, e as tabelas, em CSV.
 
-Os dados do orçamento são atualizados toda segunda-feira e só vão ao ar se passarem nos testes. O tamanho e o sha256 de cada arquivo baixado ficam em [`bases.json`](site/dados/bases.json); o histórico dele mostra qual arquivo da fonte mudou quando um número muda. O site é independente, sem vínculo com o governo, e não é consultoria tributária.
+Os dados do orçamento são atualizados toda segunda-feira e só vão ao ar se passarem nos testes. O tamanho e o sha256 de cada arquivo baixado ficam em [`bases.json`](site/dados/bases.json); o histórico dele mostra qual arquivo da fonte mudou quando um número muda. É um projeto pessoal, sem financiamento, sem anúncios e sem ligação com governo, partido ou empresa. Não é consultoria tributária.
 
 O código fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados, e cada parte da página fica no seu arquivo.
 
