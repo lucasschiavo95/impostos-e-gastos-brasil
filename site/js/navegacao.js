@@ -259,8 +259,11 @@ export function ajustarRolagem() {
 // Girar o celular muda a altura de tudo: sem isto, a pessoa cai em outra parte da página
 export function manterLugar() {
   const topo = $('.topo');
-  let largura = innerWidth, lugar = null, espera;
+  let largura = innerWidth, lugar = null, pedido = 0;
   const guardar = () => {
+    pedido = 0;
+    if (innerWidth !== largura) return; // a rolagem que o próprio giro provoca não conta
+    lugar = null;
     if (scrollY < 200) return;
     const base = topo.offsetHeight + 24, em = (y, quais) => document.elementFromPoint(innerWidth / 2, y)?.closest(quais);
     // Quanto menor o trecho marcado, mais exata a volta; a seção inteira é o último recurso
@@ -274,14 +277,11 @@ export function manterLugar() {
     const r = lugar.alvo.getBoundingClientRect();
     scrollTo({ top: scrollY + r.top + r.height * lugar.parte - topo.offsetHeight - 24 - lugar.desce, behavior: 'instant' });
   };
-  addEventListener('scroll', () => {
-    if (innerWidth !== largura) return; // a rolagem que o próprio giro provoca não conta
-    lugar = null; // rolou: o lugar antigo não vale mais
-    clearTimeout(espera); espera = setTimeout(guardar, 120);
-  }, { passive: true });
+  // Guarda a cada quadro, sem esperar a rolagem parar: em aparelho lento, o giro chegaria antes
+  addEventListener('scroll', () => { pedido ||= requestAnimationFrame(guardar); }, { passive: true });
+  guardar();
   addEventListener('resize', () => {
     if (innerWidth === largura) return; // teclado ou barra do navegador: só muda a altura
-    clearTimeout(espera);
     requestAnimationFrame(() => { voltar(); setTimeout(() => { voltar(); largura = innerWidth; }, 200); });
   });
 }
