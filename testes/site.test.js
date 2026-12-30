@@ -282,6 +282,13 @@ const servidor = http.createServer((q, r) => {
   await largo.click('#tema-btn');
   assert.deepEqual([await fundo(), await largo.evaluate(() => localStorage.getItem('tema'))], [claro, null], 'tema: volta a seguir o aparelho');
   await largo.evaluate(() => scrollTo(0, 0));
+  // Notebook com zoom de 150% ainda mostra as cinco partes; abaixo de 56em, vira menu. Nada se encosta
+  for (const [width, menu] of [[1280, false], [910, false], [896, false], [895, true]]) {
+    await largo.setViewportSize({ width, height: 800 });
+    assert.equal(await largo.locator('#menu-btn').isVisible(), menu, `cabeçalho em ${width}`);
+    if (!menu) assert.ok(await largo.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return r('.marca-nome').right + 12 <= r('#menu-secoes').left && r('#menu-secoes').right + 12 <= r('.acoes-topo').left && r('.topo').height < 70; }), `cabeçalho em ${width}: uma linha, com espaço`);
+  }
+  await largo.setViewportSize({ width: 1280, height: 800 });
   await largo.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   assert.ok(await largo.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#menu-secoes > a, #busca-btn, #tema-btn')].every((n) => n.getBoundingClientRect().right <= innerWidth)), 'computador: cabeçalho cabe com a letra em dobro');
   await largo.evaluate(() => { document.documentElement.style.fontSize = ''; });
@@ -313,7 +320,7 @@ const servidor = http.createServer((q, r) => {
       return p.locator('#g-resultados li button').first().evaluate((b) => b.firstChild.textContent);
     };
     for (const [q, espera] of [['rj', 'Rio de Janeiro'], ['ipva sp', 'São Paulo'], ['mei', 'Limite do MEI'], ['ir', 'Calculadora do imposto no salário'], ['stf', 'Justiça, Congresso e Ministério Público'], ['arroz', 'CBS em cada compra'], ['pix', 'Boatos sobre impostos'], ['divida', 'Dívida e déficit do governo'],
-      ['cerveja', 'Imposto Seletivo por produto'], ['aposentadoria', 'Para onde vai o dinheiro'], ['campinnas', 'Campinas'], ['nikolas', 'Nikolas Ferreira'], ['cartao corporativo', 'Cartão corporativo']]) assert.equal(await procurar(q), espera, `${nome}: busca "${q}"`);
+      ['cerveja', 'Imposto Seletivo por produto'], ['aposentadoria', 'Para onde vai o dinheiro'], ['campinnas', 'Campinas'], ['nikolas', 'Nikolas Ferreira'], ['shein', '"Taxa das blusinhas"'], ['supermercado', 'CBS em cada compra'], ['quando começa a cbs?', 'Calendário da reforma tributária'], ['quanto vou pagar de ipva', 'ICMS e IPVA por estado'], ['minha cidade', 'Emendas parlamentares'], ['bitcoin', 'O que ainda não está aqui'], ['cartao corporativo', 'Cartão corporativo']]) assert.equal(await procurar(q), espera, `${nome}: busca "${q}"`);
     await p.locator('#g-resultados li button').first().click();
     // O foco no título é o último passo da navegação: antes dele a página ainda pode rolar
     await p.waitForFunction(() => { const c = document.querySelector('#cartao'), y = c.getBoundingClientRect().top; return y >= 0 && y < 200 && c.contains(document.activeElement); });

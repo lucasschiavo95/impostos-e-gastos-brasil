@@ -81,7 +81,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### Cashback da CBS para famílias de baixa renda (2027)
 
 - **O site diz:** 100% da CBS de volta em luz, água e gás
-- **Explicação:** Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.
+- **Explicação:** Para famílias do Cadastro Único com renda de até meio salário mínimo por pessoa. O responsável precisa morar no Brasil e ter CPF regular. Volta toda a CBS do botijão de até 13 kg e das contas de luz, água, esgoto, gás encanado e telefone ou internet, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada; o resto é depositado. A inclusão é automática para quem cumpre as condições: não há inscrição à parte. Peça a nota com o CPF de alguém da família, para a compra entrar na conta. O CPF na nota, sozinho, não dá direito.
 - **Quando:** Compras feitas a partir de 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
@@ -235,7 +235,7 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 ### INSS da empresa no primeiro emprego (2026)
 
 - **O site diz:** 20% do salário → 10% do salário
-- **Explicação:** Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos e nunca teve emprego formal. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais. As outras contribuições sobre a folha não mudam.
+- **Explicação:** Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos, nunca teve emprego formal e está em uma destas situações: estuda (faculdade, curso técnico ou profissional, ou educação de jovens e adultos); já concluiu a faculdade ou o curso profissional; ou parou de estudar e volta às aulas em até dois meses. Contrato de experiência, trabalho intermitente e avulso não contam como emprego anterior. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais.
 - **Quando:** 29 de dezembro de 2026
 - **Situação:** Em vigor; o Congresso derrubou o veto
 - **Grau de certeza:** Definido

@@ -17,33 +17,33 @@ export function buscaGlobal(d, m, e) {
   // As partes do site, com as palavras que as pessoas usam
   const nomes = (linhas) => (linhas ?? []).map(([n]) => n).join(' ');
   const itens = [
-    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite simulador calculadora isenção 5 mil dependentes filhos'],
+    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite contracheque CLT simulador calculadora isenção 5 mil dependentes filhos'],
     ['conta', 'Conta do seu perfil', 'simulador calculadora perfil carro compras IPVA ICMS'],
     ['estados', 'ICMS e IPVA por estado', 'IPVA ICMS estados alíquota'],
-    ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço Simples Nacional ${nomes(m.cbs_faixas?.linhas)}`],
+    ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço Simples Nacional mercado supermercado padaria feira farmácia celular computador eletrodoméstico móveis Netflix médico dentista comprar casa apartamento ${nomes(m.cbs_faixas?.linhas)}`],
     ['imposto-seletivo', 'Imposto Seletivo por produto', `imposto do pecado bebida ${nomes(m.seletivo?.linhas)}`],
-    ['calendario', 'Calendário da reforma tributária', 'reforma tributária datas quando começa IBS CBS'],
-    ['boatos', 'Boatos sobre impostos', `boatos fake news mentira ${nomes(m.boatos?.itens)}`],
+    ['calendario', 'Calendário da reforma tributária', 'reforma tributária datas quando começa IBS CBS IVA'],
+    ['boatos', 'Boatos sobre impostos', `boatos fake news mentira autônomo ${nomes(m.boatos?.itens)}`],
     ['arrecadacao', 'Quanto cada imposto arrecada', 'arrecadação receita carga tributária PIB isenções renúncias descontos'],
     ['governos', 'Gastos e impostos em cada governo', 'governo presidente Lula Bolsonaro Temer Dilma comparação'],
-    ['gastos', 'Para onde vai o dinheiro', `gastos despesas orçamento governo federal aposentadoria INSS Bolsa Família juros ${Object.keys(d.areas?.[d.anos?.at(-1)] ?? {}).join(' ')}`],
+    ['gastos', 'Para onde vai o dinheiro', `gastos despesas orçamento governo federal aposentadoria INSS Bolsa Família juros aposentado pensão pensionista SUS exército militares forças armadas BPC ${Object.keys(d.areas?.[d.anos?.at(-1)] ?? {}).join(' ')}`],
     ['poderes', 'Justiça, Congresso e Ministério Público', `STF STJ TSE TST TCU MPU DPU tribunal juiz deputado senador ${Object.keys(Object.values(d.poderes?.anos ?? {}).at(-1) ?? {}).join(' ')}`],
     ['divida', 'Dívida e déficit do governo', 'dívida pública déficit juros PIB'],
     ['cortes', 'Cortes no orçamento', 'cortes bloqueio contingenciamento ministérios programas verba'],
-    ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura'],
-    ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo presidente'],
+    ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura', 'cidade município prefeitura'],
+    ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo gasta presidente'],
     ['fora', 'O que ainda não está aqui', 'IPTU ISS ITBI imposto da cidade prefeitura municipal taxas locais'],
     ['avisar', 'Avisar um erro', 'erro errado corrigir contato denunciar reclamar ajuda'],
     ['revisao', 'Quem já conferiu', 'revisão contador advogado tributarista confiável'],
     ['metodo', 'De onde vêm os números', 'metodologia fontes glossário confiável'],
-  ].map(([id, nome, texto]) => ({ tipo: 'Parte do site', nome, texto, atalho: true, simulador: id === 'salario' || id === 'conta', ir: () => irSecao(id) }));
+  ].map(([id, nome, texto, chave]) => ({ tipo: 'Parte do site', nome, texto: `${texto} ${chave ?? ''}`, chave, atalho: true, simulador: id === 'salario' || id === 'conta', datas: id === 'calendario', fora: id === 'fora', ir: () => irSecao(id) }));
   const repetidos = new Set();
   const vistos = new Set();
   for (const x of m.mudancas ?? []) {
     if (vistos.has(x.titulo)) repetidos.add(x.titulo);
     vistos.add(x.titulo);
   }
-  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', ano: x.ano, nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano} ${x.busca ?? ''}`, ir: () => irImposto(x) });
+  for (const x of m.mudancas ?? []) itens.push({ tipo: 'Imposto', ano: x.ano, nome: repetidos.has(x.titulo) ? `${x.titulo} · ${x.ano}` : x.titulo, detalhe: String(x.ano), texto: `${x.titulo} ${x.texto} ${x.depois} ${x.ano} ${x.busca ?? ''}`, chave: x.busca, ir: () => irImposto(x) });
   for (const [sigla, u] of Object.entries(e.ufs ?? {})) itens.push({ tipo: 'Estado', sigla, nome: u.nome, texto: `${u.nome} ${sigla} ICMS IPVA`, ir: () => irEstado(sigla) });
   for (const o of d.orgaos ?? []) itens.push({ tipo: 'Ministério', nome: nomeOrgao(o.nome), texto: o.nome, ir: () => irMinisterio(nomeOrgao(o.nome)) });
   let extra = null;
@@ -109,9 +109,10 @@ export function buscaGlobal(d, m, e) {
     }
     mostrar(buscarItens(itens.concat(extra ?? []), q), false);
   };
+  const botao = (item) => el('li', {}, el('button', { type: 'button', onclick: () => escolher(item) }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })));
   const mostrar = (achados, procurando) => {
     const espere = el('li', {}, el('p', { class: 'nota', text: 'Procurando cidades e parlamentares…' }));
-    lista.replaceChildren(...(achados.length ? achados.map((item) => el('li', {}, el('button', { type: 'button', onclick: () => escolher(item) }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })))) : procurando ? [] : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado. Tente um imposto, um estado, uma cidade ou um parlamentar.' }))]), ...(procurando ? [espere] : []));
+    lista.replaceChildren(...(achados.length ? achados.map(botao) : procurando ? [] : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado. Tente uma palavra só, como gasolina, IPVA ou o nome da sua cidade.' })), ...itens.filter((x) => x.fora).map(botao)]), ...(procurando ? [espere] : []));
     lista.hidden = false;
   };
   campo.addEventListener('focus', () => carregarExtra().catch(() => {}));
@@ -197,7 +198,7 @@ function menuSecoes() {
 function tema() {
   const botao = $('#tema-btn'), raiz = document.documentElement;
   if (!botao) return;
-  const aparelho = matchMedia('(prefers-color-scheme: dark)'), recolhido = matchMedia('(max-width: 60.99em)');
+  const aparelho = matchMedia('(prefers-color-scheme: dark)'), recolhido = matchMedia('(max-width: 55.99em)');
   const escuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : aparelho.matches);
   const pintar = () => {
     botao.classList.toggle('escuro', escuro());

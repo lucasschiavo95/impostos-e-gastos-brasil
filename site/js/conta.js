@@ -94,7 +94,7 @@ export function noEstado(nome) {
 
 // O cartão fala do Norte e do Nordeste. No resto do país, o mesmo encargo cai.
 export function depoisDoPerfil(x, estado) {
-  if (/Cashback/.test(x.titulo)) return `${x.depois}. Só para família no Cadastro Único com renda de até meio salário mínimo por pessoa`;
+  if (/Cashback/.test(x.titulo)) return `${x.depois}. Só para família no Cadastro Único com renda de até meio salário mínimo por pessoa e CPF regular`;
   if (x.titulo !== 'Encargo que todos pagam na conta de luz' || !estado?.nome) return x.depois;
   return NORTE_NORDESTE.has(estado.nome) ? `sobe 0,67% (${estado.nome})` : `cai 0,71% (${estado.nome})`;
 }
@@ -123,8 +123,8 @@ export function textoDaRevisao(r) {
 }
 
 const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);
-// Palavra curta ("ir", "rj", "mei") só vale no começo de outra: senão "ir" acha "Limeira"
-const contem = (alvo, p) => (p.length <= 3 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));
+// Palavra curta ("ir", "mei", "lula") só vale no começo de outra: senão "ir" acha "Limeira" e "lula" acha "celular"
+const contem = (alvo, p) => (p.length <= 4 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));
 const parecida = (alvo, p) => contem(alvo, p) || (p.length >= 5 && alvo.some((x) => x[0] === p[0] && Math.abs(x.length - p.length) <= 1 && distancia(x, p) <= 1));
 
 // Singular e plural só se igualam nos impostos e nas partes do site: "Campinas" não é o plural de "Campina Grande"
@@ -137,6 +137,9 @@ function peso(item, b, palavras) {
   if (flexiona(item)) {
     const formas = comSingular(nome), tem = (serve) => palavras.every((p) => serve(p) || serve(singular(p)));
     const noTitulo = tem((p) => formas.includes(p));
+    // "chave": o apelido popular do item, como "tigrinho" para as bets
+    const naChave = item.chave && tem((p) => (item.chaves ??= comSingular(palavrasDe(item.chave))).includes(p));
+    if (naChave && !noTitulo) return item.atalho ? 6.4 : 5.4;
     // "posto" está dentro de "imposto", mas não é disso que a pessoa fala
     if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 6.6 : noTitulo ? 6.5 : !tem((p) => item.alvo.some((x) => x.startsWith(p))) ? 0.5 : item.simulador ? 5.6 : 5;
     // O imposto com a palavra no título vem antes da parte do site que só a cita e da cidade de mesmo nome
@@ -149,14 +152,24 @@ function peso(item, b, palavras) {
   return palavras.every((p) => contem(nome, p)) ? 2 : 1;
 }
 
+// "Quanto vou pagar de IPVA?" é uma busca por "IPVA". O "para" só sai de uma pergunta: sozinho pode ser o estado
+const PERGUNTA = new Set('quando quanto quantos quanta qual quais como onde quem que porque vou vai eu meu minha meus minhas pago paga pagar muda mudar mudou mudam comeca custa ter tem ser sera'.split(' '));
+const LIGACAO = new Set('o a os as um uma em no na nos nas ao pra e'.split(' '));
+function semPergunta(palavras) {
+  const pergunta = palavras.some((p) => PERGUNTA.has(p));
+  const resto = palavras.filter((p) => !PERGUNTA.has(p) && !LIGACAO.has(p) && !(pergunta && p === 'para'));
+  return resto.length ? resto : palavras;
+}
+
 // As partes do site e o nome mais próximo vêm primeiro; no empate, o ano mais novo. Sem nenhum resultado, aceita uma letra errada
 export function buscarItens(itens, busca, limite = 10) {
-  const palavras = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), b = palavrasDe(busca).join(' ');
+  const todas = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), palavras = semPergunta(todas), b = palavrasDe(busca).join(' ');
+  const quando = todas.includes('quando') || todas.includes('comeca');
   if (!palavras.length) return [];
   const achar = (serve) => itens.map((item) => {
     const flex = flexiona(item);
     const alvo = item.alvo ??= (flex ? comSingular : (x) => x)(palavrasDe(`${item.nome} ${item.texto ?? ''}`));
-    return palavras.every((p) => serve(alvo, p) || (flex && serve(alvo, singular(p)))) ? { item, peso: peso(item, b, palavras) } : null;
+    return palavras.every((p) => serve(alvo, p) || (flex && serve(alvo, singular(p)))) ? { item, peso: peso(item, b, palavras) + (quando && item.datas ? 2 : 0) } : null;
   }).filter(Boolean);
   const exatos = achar(contem);
   return (exatos.length ? exatos : achar(parecida))

@@ -27,7 +27,8 @@
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"
     ]
    ],
-   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data.",
+   "busca": "nota fiscal IVA"
   },
   {
    "ano": 2027,
@@ -108,7 +109,7 @@
    "rotulo": "▼ Dinheiro de volta",
    "titulo": "Cashback da CBS para famílias de baixa renda",
    "depois": "100% da CBS de volta em luz, água e gás",
-   "texto": "Quem está no Cadastro Único com renda de até meio salário mínimo por pessoa recebe de volta toda a CBS do botijão e das contas de luz, água, esgoto, gás e telefone, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada. Não há cadastro: basta pedir a nota com CPF.",
+   "texto": "Para famílias do Cadastro Único com renda de até meio salário mínimo por pessoa. O responsável precisa morar no Brasil e ter CPF regular. Volta toda a CBS do botijão de até 13 kg e das contas de luz, água, esgoto, gás encanado e telefone ou internet, e 20% da CBS das outras compras. Produtos com Imposto Seletivo, como cigarro e bebida alcoólica, não contam. Nas contas, o desconto vem na fatura, até R$ 37 cada; o resto é depositado. A inclusão é automática para quem cumpre as condições: não há inscrição à parte. Peça a nota com o CPF de alguém da família, para a compra entrar na conta. O CPF na nota, sozinho, não dá direito.",
    "quando": "Compras feitas a partir de 1º de março de 2027",
    "situacao": "Já é lei; acordo no STF adiou de janeiro para março",
    "norma": "Cartilha da CBS, Receita Federal",
@@ -302,7 +303,8 @@
      "notícia da Agência Brasil",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei"
     ]
-   ]
+   ],
+   "busca": "microempreendedor autônomo PJ freelancer"
   },
   {
    "ano": 2027,
@@ -320,7 +322,8 @@
    "norma": "Decreto 13.219/2026, salário mínimo de 2027",
    "url": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
    "inicio": "2027-01-01",
-   "estimado": true
+   "estimado": true,
+   "busca": "microempreendedor DAS autônomo"
   },
   {
    "ano": 2027,
@@ -650,7 +653,8 @@
    "norma": "LC 214/2025, art. 344",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
    "inicio": "2027-03-01",
-   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data."
+   "data_aberta": "O plenário do STF ainda vai julgar o acordo que fixou essa data.",
+   "busca": "IVA"
   },
   {
    "ano": 2027,
@@ -840,7 +844,8 @@
      "alíquota de 2027, LC 224/2025",
      "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
     ]
-   ]
+   ],
+   "busca": "aposta tigrinho cassino online"
   },
   {
    "ano": 2027,
@@ -934,7 +939,8 @@
      "quem fica fora do aumento, governo do Acre",
      "https://agencia.ac.gov.br/carros-novos-e-veiculos-de-aplicativo-nao-devem-ter-aumento-na-aliquota-do-ipva-no-acre/"
     ]
-   ]
+   ],
+   "busca": "Uber 99"
   },
   {
    "ano": 2026,
@@ -1136,7 +1142,8 @@
      "aprovação no Senado, na Agência Brasil",
      "https://agenciabrasil.ebc.com.br/politica/noticia/2026-09/senado-aprova-mp-da-taxa-das-blusinhas-e-isencao-se-torna-definitiva"
     ]
-   ]
+   ],
+   "busca": "Shein Shopee AliExpress Temu Amazon compra internacional site estrangeiro encomenda importado"
   },
   {
    "ano": 2026,
@@ -1163,7 +1170,7 @@
    "titulo": "INSS da empresa no primeiro emprego",
    "antes": "20% do salário",
    "depois": "10% do salário",
-   "texto": "Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos e nunca teve emprego formal. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais. As outras contribuições sobre a folha não mudam.",
+   "texto": "Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos, nunca teve emprego formal e está em uma destas situações: estuda (faculdade, curso técnico ou profissional, ou educação de jovens e adultos); já concluiu a faculdade ou o curso profissional; ou parou de estudar e volta às aulas em até dois meses. Contrato de experiência, trabalho intermitente e avulso não contam como emprego anterior. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais.",
    "quando": "29 de dezembro de 2026",
    "situacao": "Em vigor; o Congresso derrubou o veto",
    "norma": "Lei 15.601/2026, no Diário Oficial",
@@ -1790,7 +1797,12 @@
  },
  "correcoes": [
   [
-   "30/12/2026",
+   "29/12/2026",
+   "Primeiro emprego e cashback",
+   "O cartão do primeiro emprego dizia que bastava ter de 18 a 29 anos e nunca ter tido emprego formal. Faltava a condição de estudar, já ter concluído um curso ou voltar às aulas em até dois meses. O do cashback dizia só que não havia cadastro; agora explica quem tem direito, que o botijão é o de até 13 kg e que o CPF na nota, sozinho, não basta."
+  ],
+  [
+   "29/12/2026",
    "CIDE-Digital",
    "O cartão falava só em \"venda de dados\" e dizia que publicidade em site jornalístico ficava de fora. A lei é mais ampla nos dados: também alcança ceder, licenciar, transmitir ou dar acesso. E é mais restrita no jornalismo: o site ou aplicativo precisa existir principalmente para isso e ter responsabilidade editorial própria."
   ],

@@ -119,6 +119,20 @@ test('busca entende singular e plural e põe o imposto antes de quem só o cita'
   for (const [p, s] of [['combustiveis', 'combustivel'], ['exportacoes', 'exportacao'], ['imoveis', 'imovel'], ['carros', 'carro'], ['pneus', 'pneu'], ['sal', 'sal'], ['bens', 'bem']]) assert.equal(singular(p), s);
 });
 
+test('busca aceita pergunta inteira', () => {
+  const itens = [
+    { tipo: 'Parte do site', atalho: true, nome: 'ICMS e IPVA por estado', texto: '' }, { tipo: 'Parte do site', atalho: true, nome: 'CBS em cada compra', texto: '' },
+    { tipo: 'Parte do site', atalho: true, datas: true, nome: 'Calendário da reforma tributária', texto: 'CBS' }, { tipo: 'Imposto', nome: 'Limite do MEI', texto: '' },
+    { tipo: 'Imposto', nome: 'INSS da empresa', texto: 'que muda para MEI' }, { tipo: 'Estado', sigla: 'PA', nome: 'Pará', texto: 'IPVA' },
+  ];
+  for (const [q, nome] of [['Quanto vou pagar de IPVA?', 'ICMS e IPVA por estado'], ['quando começa a CBS', 'Calendário da reforma tributária'], ['o que é CBS', 'CBS em cada compra'], ['o que muda para MEI', 'Limite do MEI'],
+    ['para', 'Pará'], ['ipva para', 'Pará']]) assert.equal(buscarItens(itens, q)[0]?.nome, nome, q);
+  assert.equal(buscarItens(itens, 'quando').length, 0);
+  const popular = [{ tipo: 'Cidade', nome: 'Tigrinhos', texto: 'Tigrinhos' }, { tipo: 'Imposto', nome: 'Bets', texto: 'tigrinho', chave: 'tigrinho' }, { tipo: 'Parte do site', atalho: true, nome: 'CBS', texto: 'celular' }];
+  assert.equal(buscarItens(popular, 'tigrinho')[0].nome, 'Bets');
+  assert.equal(buscarItens(popular, 'lula').length, 0);
+});
+
 test('busca continua rápida com dez vezes mais itens', () => {
   const muitos = Array.from({ length: 56000 }, (_, i) => ({ nome: `Cidade ${i} São João` }));
   muitos.push({ nome: 'Campinas' });

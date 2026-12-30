@@ -276,14 +276,14 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 #m-comparacao small { font-size: .8125rem; }
 .so-celular { display: none; }
 .so-largo { display: inline; }
-@media (min-width: 61em) {
+@media (min-width: 56em) {
   #menu-btn, #tema-btn > span { display: none !important; }
 }
 /* No computador, a busca abre num painel logo abaixo do ícone, na mesma margem da página */
-@media (min-width: 61em) {
+@media (min-width: 56em) {
   .busca-global { left: auto; right: max(1.25rem, calc((100% - 1120px) / 2 + 1.25rem)); width: 28rem; padding: .75rem; border: 1px solid var(--traco); border-top: 0; border-radius: 0 0 10px 10px; }
 }
-@media (max-width: 60.99em) {
+@media (max-width: 55.99em) {
   #menu-secoes { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; font-size: 1.05rem; padding: .3rem 1.25rem .6rem; background: var(--barra); border-bottom: 1px solid var(--traco); box-shadow: var(--sombra); max-height: calc(100dvh - 61px); overflow: auto; overscroll-behavior: contain; }
   #menu-secoes.aberto { display: flex; }
   #menu-secoes > a { min-height: 50px; padding: 0; border-bottom: 1px solid var(--traco); }

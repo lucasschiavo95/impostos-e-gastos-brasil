@@ -145,6 +145,9 @@ LEI_15588 = {'Refrigerantes e outras bebidas açucaradas': (2.6, 1), 'Cerveja': 
 no_site = {n: float(a.split('%')[0].replace(',', '.')) for n, a in m['seletivo']['linhas'] if n in LEI_15588}
 conferir(len(no_site) == len(LEI_15588) and all(abs(no_site[n] - b * f) <= 0.051 for n, (b, f) in LEI_15588.items()), 'Imposto Seletivo: base x fator de conversão da lei; nos carros, só com o ajuste do motor')
 conferir(all(len(x) == 3 and all(x) for x in m['correcoes']), 'Correções completas')
+# O relógio do servidor é UTC: à noite ele já está no dia seguinte
+hoje = datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+conferir(all(datetime.strptime(x[0], '%d/%m/%Y').date() <= hoje for x in m['correcoes']) and date.fromisoformat(m['conferido_em']) <= hoje, 'Datas pelo horário de Brasília, nenhuma no futuro')
 ruins = [f'{x["titulo"]}: {p}' for x in m['mudancas'] if 'revisto' in x for p in problemas_da_revisao(x)]
 conferir(not ruins, f'Revisões de fora completas e ainda válidas {ruins or ""}'.strip())
 conferir((RAIZ / 'REVISAO.md').read_text(encoding='utf-8') == montar_revisao(m), 'REVISAO.md em dia (rode scripts/lista_de_revisao.py)')
