@@ -136,6 +136,8 @@ export function buscaGlobal(d, m, e) {
     if (ev.key === 'Escape') { fechar(); campo.focus(); }
   });
   document.addEventListener('click', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
+  // Quem sai da busca com Tab não pode ficar com a lista aberta por cima do que vem depois
+  document.addEventListener('focusin', (ev) => { if (!ev.target.closest('.busca-global')) fechar(); });
 }
 
 // Enquanto os dados não chegam, a busca diz isso em vez de ficar muda; o que já foi digitado vale depois
@@ -192,7 +194,9 @@ function menuSecoes() {
     if (buscaAberta()) { busca(false); buscaBtn.focus(); }
     if (menuAberto()) { menu(false); botao.focus(); }
   });
-  document.addEventListener('click', (ev) => { if (!ev.target.closest('.topo')) { menu(false); if (buscaAberta()) busca(false); } });
+  const recolher = (ev) => { if (!ev.target.closest?.('.topo')) { if (menuAberto()) menu(false); if (buscaAberta()) busca(false); } };
+  document.addEventListener('click', recolher);
+  document.addEventListener('focusin', recolher);
   addEventListener('scroll', () => { if (menuAberto() && performance.now() > abrirAte) menu(false); }, { passive: true });
   // Se a tela alarga e o botão some, o painel não pode ficar aberto
   addEventListener('resize', () => {

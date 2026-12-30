@@ -607,6 +607,17 @@ const FOTOS = process.env.FOTOS;
   assert.ok(await estreito.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '320: sem rolagem lateral');
   assert.match(await estreito.locator('.marca').innerText(), /Impostos e gastos/);
   await estreito.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
+  // Só com teclado: ao sair do menu ou da busca com Tab, o painel fecha e não cobre o que recebeu o foco
+  for (const [botao, painel] of [['#menu-btn', '#menu-secoes'], ['#busca-btn', '#g-busca']]) {
+    await estreito.evaluate(() => scrollTo(0, 0));
+    await estreito.locator(botao).focus(); await estreito.keyboard.press('Enter');
+    await estreito.locator(painel).waitFor({ state: 'visible' });
+    if (painel === '#g-busca') await estreito.keyboard.type('ipva');
+    for (let i = 0; i < 40 && await estreito.evaluate(() => Boolean(document.activeElement.closest('.topo'))); i++) await estreito.keyboard.press('Tab');
+    assert.equal(await estreito.evaluate(() => Boolean(document.activeElement.closest('main, .capa'))), true, `320: Tab sai de ${painel}`);
+    assert.equal(await estreito.locator(painel).isVisible(), false, `320: ${painel} fecha quando o foco sai dele`);
+    assert.equal(await estreito.locator(botao).getAttribute('aria-expanded'), 'false', `320: ${botao} avisa que fechou`);
+  }
   // Quem ouve a página ou copia o texto não pode receber "INSSobrigatória" nem "CuidadoNão"
   assert.deepEqual(await estreito.evaluate(() => [...document.querySelectorAll('.etiqueta, .guia dd')].filter((n) => n.previousSibling && !/\s$/.test(n.previousSibling.textContent)).map((n) => n.parentElement.textContent.slice(0, 60))), [], 'etiqueta ou aviso colado na palavra anterior');
   assert.deepEqual(await estreito.evaluate(() => [...document.querySelectorAll('[title]')].map((n) => n.title).filter((t) => /(cao|coes)\b|\bsaude\b/.test(t))), [], 'nome de programa sem acento');
