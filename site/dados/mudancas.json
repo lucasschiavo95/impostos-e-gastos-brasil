@@ -332,7 +332,7 @@
    "titulo": "Limite do MEI",
    "antes": "R$ 81 mil",
    "depois": "R$ 110 mil por ano",
-   "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil.",
+   "texto": "Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil.\nPerdão de dívidas: em 1º de janeiro a União cancela, sem pedido nem taxa, o INSS do MEI vencido até 13 de outubro de 2026, com juros e multa. ICMS e ISS não entram, e quem discute a dívida na Justiça precisa desistir da ação. Quem segue como MEI perde o perdão se atrasar as mensalidades de janeiro a junho de 2027.",
    "quando": "1º de janeiro de 2027",
    "situacao": "Já é lei",
    "norma": "LC 238/2026",
@@ -340,11 +340,19 @@
    "inicio": "2027-01-01",
    "mais": [
     [
+     "perdão das dívidas, na Procuradoria da Fazenda",
+     "https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei"
+    ],
+    [
+     "meses que não podem atrasar, na Procuradoria da Fazenda",
+     "https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/perdao-de-dividas-do-mei-pela-pgfn-sera-automatico"
+    ],
+    [
      "notícia da Agência Brasil",
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei"
     ]
    ],
-   "busca": "microempreendedor autônomo PJ freelancer"
+   "busca": "microempreendedor autônomo PJ freelancer dívida perdão perdoada remissão cancelamento Prospera"
   },
   {
    "ano": 2027,

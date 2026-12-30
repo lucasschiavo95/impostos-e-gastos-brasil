@@ -227,7 +227,7 @@ select:hover, input:not([type="checkbox"]):hover { border-color: var(--texto); }
 .explica-selos { margin-top: 0; font-size: .92rem; } .explica-selos ul { margin: 0 0 .6rem; }
 .legenda-certeza { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: .35rem 1.5rem; font-size: .86rem; color: var(--texto-2); }
 .legenda-certeza .selo { color: var(--texto); }
-.mudanca p.texto { font-size: .95rem; }
+.mudanca p.texto { font-size: .95rem; } .mudanca p.texto + p.texto { margin-top: .6rem; }
 .mudanca dl { margin: auto 0 0; padding-top: .6rem; border-top: 1px solid var(--linha); font-size: .86rem; display: grid; grid-template-columns: auto 1fr; gap: .15rem .7rem; }
 .mudanca dt { color: var(--texto-2); } .mudanca dd { margin: 0; }
 

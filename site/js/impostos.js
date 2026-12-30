@@ -17,7 +17,7 @@ export function impostos(m) {
     return el('li', { class: `mudanca nivel-${certeza(x)}` },
       el('div', { class: 'selos' }, el('p', { class: `sentido ${classe}`, text: x.rotulo ?? nome }), selo(certeza(x), nivel(x)), x.data_aberta ? selo('data', DATA_ABERTA) : null, x.parcial ? selo('parcial', PARCIAL) : null, x.estimado ? selo('estimado', ESTIMADO) : null), el('h3', { text: x.titulo }),
       el('p', { class: 'troca' }, x.antes ? el('span', { class: 'de', text: `${x.antes} →` }) : null, el('span', { class: 'para', text: x.depois })),
-      el('p', { class: 'texto', text: x.texto }),
+      ...x.texto.split('\n').map((text) => el('p', { class: 'texto', text })),
       el('dl', {},
         el('dt', { text: 'Quando' }), el('dd', {}, x.inicio ? `${x.quando} (${prazo(x.inicio, new Date(), certeza(x) === 'definido' && !x.data_aberta)})` : x.quando, x.data_aberta ? `. ${x.data_aberta}` : ''),
         el('dt', { text: 'Situação' }), el('dd', { text: x.situacao }),
@@ -67,7 +67,7 @@ export function impostos(m) {
   $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
   $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes', 'Revisão independente'],
-    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, [nivel(x)[0].slice(2), x.data_aberta ? DATA_ABERTA[0].slice(2) : ''].filter(Boolean).join('; '), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
+    ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto.replaceAll('\n', ' '), x.quando, [nivel(x)[0].slice(2), x.data_aberta ? DATA_ABERTA[0].slice(2) : ''].filter(Boolean).join('; '), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
   pintar();
 
   // Cada linha da capa leva ao cartão, com a data e a fonte

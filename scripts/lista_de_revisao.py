@@ -118,7 +118,7 @@ def montar(m):
             linhas += [
                 f'### {titulo}', '',
                 f'- **O site diz:** {x["antes"] + " → " if x.get("antes") else ""}{x["depois"]}',
-                f'- **Explicação:** {x["texto"]}',
+                f'- **Explicação:** {x["texto"].replace(chr(10), " ")}',
                 f'- **Quando:** {x["quando"]}{". " + x["data_aberta"] if x.get("data_aberta") else ""}',
                 f'- **Situação:** {x["situacao"]}',
                 f'- **Grau de certeza:** {"; ".join(selos)}',

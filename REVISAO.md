@@ -212,11 +212,11 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 ### Limite do MEI (2027)
 
 - **O site diz:** R$ 81 mil → R$ 110 mil por ano
-- **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil.
+- **Explicação:** Mais gente pode pagar o valor fixo do microempreendedor em vez dos impostos de empresa comum. Quem abrir o MEI durante 2027 tem limite proporcional: R$ 9.166,67 por mês de atividade, contando o mês de abertura inteiro. O MEI também passa a poder ter dois empregados, cada um ganhando um salário mínimo ou o piso da categoria. Em 2028 o limite vai a R$ 140 mil. Perdão de dívidas: em 1º de janeiro a União cancela, sem pedido nem taxa, o INSS do MEI vencido até 13 de outubro de 2026, com juros e multa. ICMS e ISS não entram, e quem discute a dívida na Justiça precisa desistir da ação. Quem segue como MEI perde o perdão se atrasar as mensalidades de janeiro a junho de 2027.
 - **Quando:** 1º de janeiro de 2027
 - **Situação:** Já é lei
 - **Grau de certeza:** Definido
-- **Fonte:** [LC 238/2026](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
+- **Fonte:** [LC 238/2026](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-238-21-outubro-2026-800071-publicacaooriginal-181678-pl.html>); [perdão das dívidas, na Procuradoria da Fazenda](<https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei>); [meses que não podem atrasar, na Procuradoria da Fazenda](<https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/perdao-de-dividas-do-mei-pela-pgfn-sera-automatico>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/sancionada-lei-que-perdoa-divida-e-aumenta-limite-de-mei>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Limite%20do%20MEI%20%282027%29&mudanca=Limite%20do%20MEI%20%282027%29)
 
 ### Mensalidade do MEI (2027)
