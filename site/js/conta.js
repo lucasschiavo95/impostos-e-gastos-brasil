@@ -125,7 +125,7 @@ export function textoDaRevisao(r) {
 const palavrasDe = (s) => semAcento(s).split(/[^a-z0-9]+/).filter(Boolean);
 // Palavra curta ("ir", "mei", "lula") só vale no começo de outra: senão "ir" acha "Limeira" e "lula" acha "celular"
 const contem = (alvo, p) => (p.length <= 4 ? alvo.some((x) => x.startsWith(p)) : alvo.some((x) => x.includes(p)));
-const parecida = (alvo, p) => contem(alvo, p) || (p.length >= 5 && alvo.some((x) => x[0] === p[0] && Math.abs(x.length - p.length) <= 1 && distancia(x, p) <= 1));
+const parecida = (alvo, p) => contem(alvo, p) || (p.length >= 6 && alvo.some((x) => x[0] === p[0] && Math.abs(x.length - p.length) <= 1 && distancia(x, p) <= 1));
 
 // Singular e plural só se igualam nos impostos e nas partes do site: "Campinas" não é o plural de "Campina Grande"
 const flexiona = (item) => item.atalho || item.tipo === 'Imposto';
@@ -161,6 +161,20 @@ function semPergunta(palavras) {
   return resto.length ? resto : palavras;
 }
 
+// Ninguém tem tudo o que foi digitado: vale quem tem mais palavras que dizem algo. "A gasolina vai subir" fica com "gasolina"
+const VAGAS = new Set('sou estou esta estao vao ha isso esse essa este mais menos muito ficar fica sobe subir sobem subiu aumenta aumentar desce descer baixa baixar cair caro cara barato novo nova criou fez faz preciso posso quero saber sobre com sem por ate acaba acabar imposto impostos valor preco dinheiro'.split(' '));
+function maisProximos(itens, palavras) {
+  const fortes = palavras.filter((p) => p.length >= 3 && !VAGAS.has(p));
+  const usar = fortes.length ? fortes : palavras.filter((p) => /^(impostos?|precos?|dinheiro)$/.test(p));
+  return itens.map((item) => {
+    const flex = flexiona(item);
+    // Palavra inteira, e no imposto só no título ou no apelido: citar de passagem no texto não é estar perto
+    const onde = item.perto ??= (flex ? comSingular : (x) => x)(palavrasDe(`${item.nome} ${(item.atalho ? item.texto : item.chave) ?? ''}`));
+    const achadas = usar.filter((p) => onde.includes(p) || (flex && onde.includes(singular(p))));
+    return achadas.length ? { item, peso: achadas.length * 10 + Math.max(...achadas.map((p) => peso(item, p, [p]))) } : null;
+  }).filter(Boolean);
+}
+
 // As partes do site e o nome mais próximo vêm primeiro; no empate, o ano mais novo. Sem nenhum resultado, aceita uma letra errada
 export function buscarItens(itens, busca, limite = 10) {
   const todas = palavrasDe(busca).filter((p, _, l) => l.length === 1 || !/^(d[aeo]s?|e)$/.test(p)), palavras = semPergunta(todas), b = palavrasDe(busca).join(' ');
@@ -172,6 +186,9 @@ export function buscarItens(itens, busca, limite = 10) {
     return palavras.every((p) => serve(alvo, p) || (flex && serve(alvo, singular(p)))) ? { item, peso: peso(item, b, palavras) + (quando && item.datas ? 2 : 0) } : null;
   }).filter(Boolean);
   const exatos = achar(contem);
-  return (exatos.length ? exatos : achar(parecida))
-    .sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || (c.item.ano ?? 0) - (a.item.ano ?? 0) || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, limite).map((x) => x.item);
+  let achados = exatos.length ? exatos : achar(parecida);
+  const aproximado = !achados.length && todas.length > 1;
+  if (aproximado) achados = maisProximos(itens, palavras);
+  const lista = achados.sort((a, c) => c.peso - a.peso || a.item.nome.length - c.item.nome.length || (c.item.ano ?? 0) - (a.item.ano ?? 0) || a.item.nome.localeCompare(c.item.nome, 'pt-BR')).slice(0, aproximado ? 5 : limite).map((x) => x.item);
+  return Object.assign(lista, { aproximado: aproximado && lista.length > 0 });
 }

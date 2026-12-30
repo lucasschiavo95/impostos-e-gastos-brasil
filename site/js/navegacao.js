@@ -17,9 +17,9 @@ export function buscaGlobal(d, m, e) {
   // As partes do site, com as palavras que as pessoas usam
   const nomes = (linhas) => (linhas ?? []).map(([n]) => n).join(' ');
   const itens = [
-    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite contracheque CLT simulador calculadora isenção 5 mil dependentes filhos'],
+    ['salario', 'Calculadora do imposto no salário', 'salário imposto de renda IR IRPF INSS desconto holerite contracheque CLT isenção isento 5 mil 5000 simulador calculadora isenção 5 mil dependentes filhos'],
     ['conta', 'Conta do seu perfil', 'simulador calculadora perfil carro compras IPVA ICMS'],
-    ['estados', 'ICMS e IPVA por estado', 'IPVA ICMS estados alíquota'],
+    ['estados', 'ICMS e IPVA por estado', 'IPVA ICMS estados alíquota imposto do carro moto veículo', 'imposto carro veículo'],
     ['cbs-por-compra', 'CBS em cada compra', `CBS alíquota comida alimentos produtos preço Simples Nacional mercado supermercado padaria feira farmácia celular computador eletrodoméstico móveis Netflix médico dentista comprar casa apartamento ${nomes(m.cbs_faixas?.linhas)}`],
     ['imposto-seletivo', 'Imposto Seletivo por produto', `imposto do pecado bebida ${nomes(m.seletivo?.linhas)}`],
     ['calendario', 'Calendário da reforma tributária', 'reforma tributária datas quando começa IBS CBS IVA'],
@@ -28,9 +28,9 @@ export function buscaGlobal(d, m, e) {
     ['governos', 'Gastos e impostos em cada governo', 'governo presidente Lula Bolsonaro Temer Dilma comparação'],
     ['gastos', 'Para onde vai o dinheiro', `gastos despesas orçamento governo federal aposentadoria INSS Bolsa Família juros aposentado pensão pensionista SUS exército militares forças armadas BPC ${Object.keys(d.areas?.[d.anos?.at(-1)] ?? {}).join(' ')}`],
     ['poderes', 'Justiça, Congresso e Ministério Público', `STF STJ TSE TST TCU MPU DPU tribunal juiz deputado senador ${Object.keys(Object.values(d.poderes?.anos ?? {}).at(-1) ?? {}).join(' ')}`],
-    ['divida', 'Dívida e déficit do governo', 'dívida pública déficit juros PIB'],
+    ['divida', 'Dívida e déficit do governo', 'dívida pública déficit juros PIB deve devendo'],
     ['cortes', 'Cortes no orçamento', 'cortes bloqueio contingenciamento ministérios programas verba'],
-    ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura', 'cidade município prefeitura'],
+    ['transparencia', 'Emendas parlamentares', 'emendas Pix deputado senador cidade prefeitura estado', 'cidade município prefeitura'],
     ['cartao', 'Cartão corporativo', 'cartão corporativo sigilo gasta presidente'],
     ['fora', 'O que ainda não está aqui', 'IPTU ISS ITBI imposto da cidade prefeitura municipal taxas locais'],
     ['avisar', 'Avisar um erro', 'erro errado corrigir contato denunciar reclamar ajuda'],
@@ -112,7 +112,9 @@ export function buscaGlobal(d, m, e) {
   const botao = (item) => el('li', {}, el('button', { type: 'button', onclick: () => escolher(item) }, item.nome, el('small', { text: item.detalhe ? `${item.tipo} · ${item.detalhe}` : item.tipo })));
   const mostrar = (achados, procurando) => {
     const espere = el('li', {}, el('p', { class: 'nota', text: 'Procurando cidades e parlamentares…' }));
-    lista.replaceChildren(...(achados.length ? achados.map(botao) : procurando ? [] : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado. Tente uma palavra só, como gasolina, IPVA ou o nome da sua cidade.' })), ...itens.filter((x) => x.fora).map(botao)]), ...(procurando ? [espere] : []));
+    const perto = achados.aproximado && !procurando ? [el('li', {}, el('p', { class: 'nota', text: 'Nada com todas essas palavras. O mais próximo:' }))] : [];
+    if (achados.aproximado && procurando) achados = []; // pode haver uma cidade com esse nome
+    lista.replaceChildren(...perto, ...(achados.length ? [...achados, ...(perto.length ? itens.filter((x) => x.fora && !achados.includes(x)) : [])].map(botao) : procurando ? [] : [el('li', {}, el('p', { class: 'nota', text: 'Nada encontrado. Tente uma palavra só, como gasolina, IPVA ou o nome da sua cidade.' })), ...itens.filter((x) => x.fora).map(botao)]), ...(procurando ? [espere] : []));
     lista.hidden = false;
   };
   campo.addEventListener('focus', () => carregarExtra().catch(() => {}));

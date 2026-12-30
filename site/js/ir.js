@@ -33,9 +33,11 @@ export function erroDeValor(texto, { max, zero = true }) {
   if (v >= max) return 'Esse valor é grande demais para esta conta. Confira os zeros.';
   return v === 0 && !zero ? 'Digite um valor maior que zero.' : '';
 }
-// Aceita "5000", "5.000", "5.000,50", "5000.50", "5,000.00" e "R$ 5.000"; o resto vira null
+// Aceita "5000", "5.000", "5.000,50", "5000.50", "5,000.00", "R$ 5.000" e "3,5 mil"; o resto vira null
 export function lerReais(texto) {
-  let t = String(texto).replace(/R\$|\s/g, '');
+  let t = String(texto).replace(/R\$|\s|reais$/gi, '');
+  const mil = /^(\d{1,4})([.,]\d{1,3})?mil$/i.exec(t);
+  if (mil) return Math.round(Number(mil[1] + (mil[2] ?? '').replace(',', '.')) * 1000);
   if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '').replace(/\.$/, '');
   else if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');

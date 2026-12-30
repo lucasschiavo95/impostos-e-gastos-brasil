@@ -133,6 +133,15 @@ test('busca aceita pergunta inteira', () => {
   assert.equal(buscarItens(popular, 'lula').length, 0);
 });
 
+test('busca sem todas as palavras mostra o mais próximo e avisa', () => {
+  const itens = [{ tipo: 'Imposto', nome: 'ICMS da gasolina', texto: 'vai valer em janeiro' }, { tipo: 'Imposto', nome: 'Limite do MEI', texto: '' }, { tipo: 'Cidade', nome: 'Contagem', texto: '' }, { tipo: 'Cidade', nome: 'Subirá', texto: '' }];
+  for (const [q, nome] of [['a gasolina vai subir', 'ICMS da gasolina'], ['sou mei quanto vou pagar', 'Limite do MEI'], ['quanto a prefeitura de contagem recebeu', 'Contagem']]) {
+    const r = buscarItens(itens, q); assert.deepEqual([r.length, r[0]?.nome, r.aproximado], [1, nome, true], q);
+  }
+  assert.equal(buscarItens(itens, 'gasolina').aproximado, false);
+  assert.equal(buscarItens(itens, 'conta bitcoin').length, 0);
+});
+
 test('busca continua rápida com dez vezes mais itens', () => {
   const muitos = Array.from({ length: 56000 }, (_, i) => ({ nome: `Cidade ${i} São João` }));
   muitos.push({ nome: 'Campinas' });
