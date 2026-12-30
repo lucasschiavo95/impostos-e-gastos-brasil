@@ -47,7 +47,8 @@ jobs:
       # Cópia datada dos arquivos baixados, para comparar se um número mudar. O sha256 de cada um fica em site/dados/bases.json, sem prazo
       - name: Guardar as bases desta semana por 90 dias
         if: github.event_name != 'push'
-        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
         with:
           name: bases-${{ github.run_id }}
           path: dados/brutos
