@@ -1,5 +1,5 @@
 /* Lista das mudanças de impostos, CBS, calendário e boatos. */
-import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, gravarFiltro } from './util.js';
+import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, escreverFiltro, gravarFiltro } from './util.js';
 import { $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
 import { revisada, textoDaRevisao } from './conta.js';
@@ -55,6 +55,15 @@ export function impostos(m) {
     limpar();
     $('#contagem').tabIndex = -1; $('#contagem').focus({ preventScroll: true });
   });
+  // Voltar e avançar no navegador trazem também os filtros daquele endereço
+  addEventListener('popstate', () => {
+    const antes = lerFiltro(location.search);
+    if (escreverFiltro(antes) === escreverFiltro(filtro)) return;
+    document.querySelectorAll('#f-ano button')[antes.ano === 2027 ? 0 : 1].click();
+    document.querySelectorAll('#f-sentido button')[1 + Object.keys(GRUPOS).indexOf(antes.sentido)].click(); // "Tudo" é o primeiro
+    $('#f-quem').value = antes.quem; $('#f-busca').value = antes.busca; $('#f-certo').checked = antes.certo;
+    Object.assign(filtro, antes); todas = false; pintar();
+  });
   $('#ver-todas').addEventListener('click', () => { limpar(); $('#f-ano button').click(); });
   abrirLista($('#lista-mais'), () => { todas = !todas; pintar(); return todas; });
   $('#f-csv').addEventListener('click', () => baixarCSV('mudancas-de-impostos.csv', [['Ano', 'Direção', 'Mudança', 'Antes', 'Depois', 'Explicação', 'Quando', 'Certeza', 'Conferência', 'Situação', 'Fonte', 'Tipo de fonte', 'Endereço', 'Outras fontes', 'Revisão independente'],
@@ -62,13 +71,20 @@ export function impostos(m) {
   pintar();
 
   // Cada linha da capa leva ao cartão, com a data e a fonte
-  const irCartao = (x) => {
+  const enderecoDe = (x) => `${escreverFiltro({ ano: x.ano, sentido: 'tudo', quem: 'todos', busca: x.titulo, certo: false })}#lista`;
+  const irCartao = (x) => (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // nova aba: o endereço da linha já abre o cartão
+    ev.preventDefault();
+    location.hash = '#lista'; // antes do filtro: o botão voltar encontra a capa e a lista inteira
     limpar(); $('#f-ano button').click();
     $('#f-busca').value = x.titulo; mudar('busca')(x.titulo);
+    $('#lista').scrollIntoView();
+    const titulo = $('#lista h3, #lista h4');
+    if (titulo) { titulo.tabIndex = -1; titulo.focus({ preventScroll: true }); } // o teclado segue do cartão
   };
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
     .filter((x) => x.ano === 2027 && x.placar && sentidos.includes(x.sentido))
-    .map((x) => el('li', {}, el('a', { href: '#lista', onclick: () => irCartao(x) }, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] })))));
+    .map((x) => el('li', {}, el('a', { href: enderecoDe(x), onclick: irCartao(x) }, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] })))));
   placar('#placar-sobe', GRUPOS.sobe);
   placar('#placar-desce', GRUPOS.desce);
   // A capa mostra poucas, metade de cada lado: a conta inteira ao lado evita parecer que sobem e descem na mesma medida

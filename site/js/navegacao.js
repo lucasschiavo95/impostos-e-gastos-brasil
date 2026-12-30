@@ -11,7 +11,11 @@ export function buscaGlobal(d, m, e) {
   const campo = $('#g-busca'), lista = $('#g-resultados');
   const irSecao = (id) => {
     const alvo = document.getElementById(id);
-    if (location.hash === `#${id}`) alvo?.scrollIntoView();
+    if (location.hash === `#${id}`) {
+      alvo?.scrollIntoView();
+      const titulo = alvo?.querySelector('h2, h3, h4');
+      if (titulo) { titulo.tabIndex = -1; titulo.focus({ preventScroll: true }); }
+    }
     else location.hash = `#${id}`;
   };
   // As partes do site, com as palavras que as pessoas usam
@@ -61,6 +65,7 @@ export function buscaGlobal(d, m, e) {
     if ($('#busca-btn').getAttribute('aria-expanded') === 'true') $('#busca-btn').click();
   };
   const irImposto = (x) => {
+    if (location.hash !== '#lista') location.hash = '#lista'; // antes do filtro: o botão voltar encontra a lista como estava
     $('#f-ano button:nth-of-type(1)')?.click();
     if (x.ano === 2026) $('#f-ano button:nth-of-type(2)')?.click();
     $('#f-sentido button:nth-of-type(1)')?.click();

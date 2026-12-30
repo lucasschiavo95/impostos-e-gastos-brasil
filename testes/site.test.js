@@ -384,6 +384,20 @@ const servidor = http.createServer((q, r) => {
     const [titulo, alto] = await pequeno.evaluate(() => { const c = document.querySelector('#lista > li'); return [c.querySelector('h3, h4').textContent.replace(/\s/g, ' '), c.getBoundingClientRect().top]; });
     assert.equal(titulo, esperados[nome], `capa: ${nome} abre o seu cartão`); assert.ok(alto > 40 && alto < 260, `capa: ${nome} deixa o cartão na tela (${Math.round(alto)})`);
   }
+  // Voltar traz a capa com a lista inteira; avançar traz o cartão; o endereço da linha abre o cartão em outra aba
+  const quantas = () => pequeno.textContent('#contagem');
+  await pequeno.goto('about:blank'); await pequeno.goto(url); await pequeno.waitForSelector('.placar li a');
+  const gasolina = pequeno.locator('.placar li a', { hasText: 'gasolina' }), endereco = await gasolina.getAttribute('href');
+  await gasolina.click(); await pequeno.waitForFunction(() => document.querySelector('#contagem').textContent === '1 mudança');
+  await pequeno.goBack(); await pequeno.waitForFunction(() => document.querySelector('#contagem').textContent !== '1 mudança'); assert.equal(await pequeno.inputValue('#f-busca'), '');
+  await pequeno.goForward(); await pequeno.waitForFunction(() => document.querySelector('#contagem').textContent === '1 mudança'); assert.equal(await pequeno.textContent('#lista h3, #lista h4'), 'ICMS da gasolina');
+  await pequeno.goto('about:blank'); await pequeno.goto(new URL(endereco, url).href); await pequeno.waitForSelector('#lista > li'); assert.equal(await quantas(), '1 mudança', 'capa: a linha aberta em outra aba mostra o seu cartão');
+  // Alto contraste do sistema: barra, legenda e filtro ligado continuam visíveis
+  await pequeno.emulateMedia({ forcedColors: 'active' });
+  const corDeFundo = (s) => pequeno.evaluate((x) => getComputedStyle(document.querySelector(x)).backgroundColor, s);
+  assert.notEqual(await corDeFundo('#gastos .barras .cheia'), await corDeFundo('body'), 'alto contraste: as barras aparecem');
+  assert.notEqual(await corDeFundo('#f-ano button[aria-pressed="true"]'), await corDeFundo('#f-ano button[aria-pressed="false"]'), 'alto contraste: o filtro ligado se distingue');
+  assert.notEqual(await corDeFundo('#t-legenda li:nth-child(1) i'), await corDeFundo('#t-legenda li:nth-child(2) i'), 'alto contraste: a legenda tem as cores');
   await pequeno.close(); console.log('ok busca leva à resposta');
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

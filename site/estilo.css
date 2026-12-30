@@ -421,3 +421,15 @@ details > button { margin-top: .5rem; }
 .painel > button.volta { border: 0; background: none; padding: 0; margin: -.5rem 0 0; color: var(--destaque); display: block; }
 .depois-da-lista, #m-situacao + .nota { margin-top: .9rem; }
 @media (max-width: 360px) { .painel { padding-inline: .75rem; } select { padding-inline: .5rem; } }
+
+/* Alto contraste do sistema: o navegador apaga os fundos, e com eles iam as barras, as cores da legenda e o botão ligado */
+@media (forced-colors: active) {
+  .barras :is(.cheia, .oca), .legenda i { forced-color-adjust: none; }
+  .barras .cheia { background: CanvasText; } .barras .oca, .barras button[aria-pressed="true"] .oca { background: Canvas; border: 1px solid CanvasText; }
+  .barras button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .barras button[aria-pressed="true"] .cheia { background: Highlight; }
+  .grupo button[aria-pressed="true"], .busca-global button.ativo { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .busca-global button.ativo * { color: inherit; }
+  .nesta-parte a:not([aria-current="true"]) { border-color: Canvas; }
+  #menu-secoes a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
+}
