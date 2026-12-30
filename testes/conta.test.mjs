@@ -110,7 +110,7 @@ test('busca entende singular e plural e põe o imposto antes de quem só o cita'
   const itens = [
     { tipo: 'Parte do site', atalho: true, nome: 'Imposto Seletivo por produto', texto: 'cigarro óleo diesel gasolina carros' },
     { tipo: 'Imposto', nome: 'ICMS dos combustíveis', texto: 'gasolina e diesel posto', ano: 2026 }, { tipo: 'Imposto', nome: 'ICMS do diesel', texto: '', ano: 2027 },
-    { tipo: 'Imposto', nome: 'Exportação de petróleo bruto', texto: '' }, { tipo: 'Imposto', nome: 'Encargo na conta de luz', texto: '' }, { tipo: 'Imposto', nome: 'Bets: proibidas', texto: '' },
+    { tipo: 'Imposto', nome: 'Exportação de petróleo bruto', texto: '' }, { tipo: 'Imposto', nome: 'Encargo na conta de luz', texto: '' }, { tipo: 'Imposto', nome: 'Bets: proibidas', texto: '' }, { tipo: 'Imposto', nome: 'Imposto de renda no salário', texto: '', ano: 2027 },
     ...['Luz', 'Betim', 'Campinas', 'Campina Grande'].map((nome) => ({ tipo: 'Cidade', nome, texto: nome })),
   ];
   for (const [q, nome] of [['combustivel', 'ICMS dos combustíveis'], ['combustíveis', 'ICMS dos combustíveis'], ['exportações', 'Exportação de petróleo bruto'], ['diesel', 'ICMS do diesel'], ['luz', 'Encargo na conta de luz'], ['bet', 'Bets: proibidas'],

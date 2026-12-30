@@ -140,7 +140,7 @@ function peso(item, b, palavras) {
     // "posto" está dentro de "imposto", mas não é disso que a pessoa fala
     if (item.atalho) return palavras.every((p) => nome.includes(p)) ? 6.6 : noTitulo ? 6.5 : !tem((p) => item.alvo.some((x) => x.startsWith(p))) ? 0.5 : item.simulador ? 5.6 : 5;
     // O imposto com a palavra no título vem antes da parte do site que só a cita e da cidade de mesmo nome
-    return noTitulo ? 5.5 : tem((p) => nome.some((x) => x.startsWith(p))) ? 5.3 : tem((p) => contem(nome, p)) ? 2 : 1;
+    return noTitulo ? 5.5 : tem((p) => nome.some((x) => x.startsWith(p))) ? 5.3 : tem((p) => item.alvo.includes(p)) ? 2.5 : tem((p) => contem(nome, p)) ? 2 : 1;
   }
   if (inteiro === b) return item.tipo === 'Cidade' || item.tipo === 'Parlamentar' ? 5.2 : 6;
   if (item.tipo === 'Estado' && inteiro.startsWith(b)) return 5.4;
