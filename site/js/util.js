@@ -71,7 +71,7 @@ export function filtrar(lista, { ano, sentido, quem, busca = '', certo = false }
       const t = semAcento(`${m.titulo} ${m.texto} ${m.depois} ${m.busca ?? ''}`);
       // Compara com o começo das palavras: "cide" não é "decide" e "posto" não é "imposto". Valor com pontuação ("1,9%") procura no texto
       return /[^a-z0-9]/.test(p) ? t.includes(p) : t.split(/[^a-z0-9]+/).some((x) => x.startsWith(p) || singular(x).startsWith(singular(p)));
-    }));
+    })).sort((a, b) => (semAcento(b.titulo) === semAcento(busca).trim()) - (semAcento(a.titulo) === semAcento(busca).trim())); // o de título igual vem primeiro
 }
 // Filtros no endereço da página, para compartilhar. Valor desconhecido vira o padrão
 export function lerFiltro(consulta) {

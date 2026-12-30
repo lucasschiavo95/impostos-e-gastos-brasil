@@ -375,6 +375,15 @@ const servidor = http.createServer((q, r) => {
     const [alto, tela, barra] = await pequeno.evaluate((s) => [document.querySelector(s).getBoundingClientRect().top, innerHeight, document.querySelector('.topo').offsetHeight], resposta);
     assert.ok(alto >= barra && alto < tela - 80, `busca por ${q}: a resposta aparece na tela (${Math.round(alto)} de ${tela})`);
   }
+  // Cada linha da capa abre o seu cartão, com data e fonte à vista
+  await pequeno.goto('about:blank'); await pequeno.goto(url); await pequeno.waitForSelector('.placar li a');
+  const esperados = await pequeno.evaluate(async () => { const m = await (await fetch('dados/mudancas.json')).json(); return Object.fromEntries(m.mudancas.filter((x) => x.ano === 2027 && x.placar).map((x) => [x.placar[0], x.titulo])); });
+  assert.equal(await pequeno.locator('.placar li a').count(), 8);
+  for (const linha of await pequeno.locator('.placar li a').all()) {
+    const nome = (await linha.locator('span').textContent()).replace(/\s/g, ' '); await linha.click(); await pequeno.waitForTimeout(250);
+    const [titulo, alto] = await pequeno.evaluate(() => { const c = document.querySelector('#lista > li'); return [c.querySelector('h3, h4').textContent.replace(/\s/g, ' '), c.getBoundingClientRect().top]; });
+    assert.equal(titulo, esperados[nome], `capa: ${nome} abre o seu cartão`); assert.ok(alto > 40 && alto < 260, `capa: ${nome} deixa o cartão na tela (${Math.round(alto)})`);
+  }
   await pequeno.close(); console.log('ok busca leva à resposta');
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

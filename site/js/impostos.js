@@ -61,9 +61,14 @@ export function impostos(m) {
     ...m.mudancas.map((x) => [x.ano, (x.rotulo ?? SENTIDO[x.sentido][0]).slice(2), x.titulo, x.antes ?? '', x.depois, x.texto, x.quando, [nivel(x)[0].slice(2), x.data_aberta ? DATA_ABERTA[0].slice(2) : ''].filter(Boolean).join('; '), [x.parcial ? PARCIAL[0].slice(2) : 'Fonte aberta', x.estimado ? ESTIMADO[0].slice(2) : ''].filter(Boolean).join('; '), x.situacao, x.norma, tipoFonte(x.url), x.url, (x.mais ?? []).map(([, u]) => u).join(' '), x.revisto ? `${textoDaRevisao(x.revisto)} ${x.revisto.registro}` : 'Não revisada'])]));
   pintar();
 
+  // Cada linha da capa leva ao cartão, com a data e a fonte
+  const irCartao = (x) => {
+    limpar(); $('#f-ano button').click();
+    $('#f-busca').value = x.titulo; mudar('busca')(x.titulo);
+  };
   const placar = (id, sentidos) => $(id).replaceChildren(...m.mudancas
     .filter((x) => x.ano === 2027 && x.placar && sentidos.includes(x.sentido))
-    .map((x) => el('li', {}, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] }))));
+    .map((x) => el('li', {}, el('a', { href: '#lista', onclick: () => irCartao(x) }, el('span', { text: x.placar[0] }), el('b', { text: x.placar[1] })))));
   placar('#placar-sobe', GRUPOS.sobe);
   placar('#placar-desce', GRUPOS.desce);
   // A capa mostra poucas, metade de cada lado: a conta inteira ao lado evita parecer que sobem e descem na mesma medida

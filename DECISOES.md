@@ -44,6 +44,10 @@ A releitura foi feita pelo próprio projeto, com ajuda de inteligência artifici
 
 Em 30/12/2026 foi lida a Lei 15.621/2026, com os benefícios fiscais da Copa do Mundo Feminina de 2027. Ficou de fora por valer para a FIFA e quem trabalha no evento, não para o público em geral.
 
+## Cores
+
+Laranja sobe e azul desce: é a direção do imposto, não um julgamento de bom ou ruim, por isso não há verde e vermelho. A cor nunca vai sozinha: há sempre símbolo, palavra ou legenda, e os gráficos têm tabela. Os pares foram medidos nos dois temas: 4,5 de contraste para texto, 3 para gráfico e borda de campo (WCAG 2.2, nível AA), e as cinco cores de série seguem distinguíveis nos tipos mais comuns de daltonismo. `testes/util.test.mjs` confere o contraste a cada envio.
+
 ## Conferência dos simuladores
 
 Em 29/12/2026 o imposto do salário foi refeito por um programa à parte, que lê as tabelas nas páginas da [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) e do [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) e não usa nada do código do site. Em 176 casos, de R$ 1.500 a R$ 50 mil e com até 5 dependentes, os dois deram o mesmo valor ao centavo.

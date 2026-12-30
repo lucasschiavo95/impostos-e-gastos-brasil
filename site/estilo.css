@@ -9,6 +9,7 @@
   --linha: light-dark(#e1dfda, #30343a);
   --grade: light-dark(#ebe9e4, #2a2d32);
   --eixo: light-dark(#b9b6ae, #575b62);
+  --campo: light-dark(#85827a, #7a7f87);
   --destaque: light-dark(#245c86, #6fa8d6);
   /* Barra e capa: claras no tema claro, escuras no escuro. O azul da marca fica no símbolo e nos botões principais */
   --barra: light-dark(#ffffff, #10283b);
@@ -18,14 +19,14 @@
   --capa-traco: light-dark(#c5d3df, #40525f);
   --marca: light-dark(#173f5f, #ffffff);
   --sobre-marca: light-dark(#ffffff, #173f5f);
-  --sobe: light-dark(#c2552b, #e88a5f);
+  --sobe: light-dark(#b54b23, #e88a5f);
   --desce: light-dark(#1b64be, #6aabf1);
   --neutra: light-dark(#6d6a63, #a09c94);
   --serie-1: light-dark(#257de0, #338ced);
-  --serie-2: light-dark(#f47230, #e76624);
-  --serie-3: light-dark(#00b894, #00a888);
-  --serie-4: light-dark(#f2a600, #d28e05);
-  --serie-5: light-dark(#ee7fac, #e24d8b);
+  --serie-2: light-dark(#d9540f, #e76624);
+  --serie-3: light-dark(#009e80, #00a888);
+  --serie-4: light-dark(#bd7d00, #d28e05);
+  --serie-5: light-dark(#d9508c, #e24d8b);
   --trilho: light-dark(#eceae5, #2a2d32);
   --sombra: 0 6px 24px light-dark(rgb(20 20 30 / .12), rgb(0 0 0 / .5));
 }
@@ -124,9 +125,15 @@ p { margin: 0 0 .75rem; }
 .placar-resto { margin: 1rem 0 0; }
 .placar-resto a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 .placar h2 { font-size: 1rem; margin: 0; padding: .5rem 0; border-bottom: 2px solid; display: flex; gap: .5rem; align-items: baseline; }
-.placar .p-sobe h2 { border-color: light-dark(#c2552b, #f0905f); } .placar .p-desce h2 { border-color: light-dark(#1b64be, #7cb8f5); }
+.placar .p-sobe h2 { border-color: light-dark(#b54b23, #f0905f); } .placar .p-desce h2 { border-color: light-dark(#1b64be, #7cb8f5); }
 .placar ul { list-style: none; margin: 0; padding: 0; }
-.placar li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--capa-traco); }
+.placar li { border-bottom: 1px solid var(--capa-traco); }
+.placar li, .placar li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) { .placar li, .placar li a { min-height: 2.5rem; } }
+.placar li a { flex: 1; color: inherit; text-decoration: none; }
+.placar li a > span { flex: 1; }
+.placar li a::after { content: "›"; content: "›" / ""; margin-left: -.4rem; opacity: .7; }
+.placar li a:hover > span { text-decoration: underline; }
 .placar li b { flex: none; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
 main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
@@ -164,9 +171,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 .campo .nota { display: block; justify-self: stretch; }
 #k-tipo-nome, #p-cbs-nome { display: block; }
 #conta .controles, #salario .controles { align-items: start; }
-select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--eixo); border-radius: 7px; background: var(--painel); color: var(--texto); max-width: 100%; }
+select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--campo); border-radius: 7px; background: var(--painel); color: var(--texto); max-width: 100%; }
 select, input:not([type="checkbox"]) { font-size: 1rem; } /* abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
 button { cursor: pointer; }
+::placeholder { color: var(--texto-2); opacity: 1; }
 button:hover, select:hover { border-color: var(--texto-2); }
 .grupo { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; }
 .grupo legend { font-size: .85rem; color: var(--texto-2); padding: 0; margin-bottom: .2rem; }

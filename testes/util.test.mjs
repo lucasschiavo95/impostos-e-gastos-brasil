@@ -109,3 +109,21 @@ test('aviso de atualização parada', () => {
   assert.equal(atraso('2026-12-25', new Date(2027, 0, 8, 12)), 0);
   assert.equal(atraso('2026-12-25', new Date(2027, 0, 20)), 26);
 });
+
+test('cores: contraste mínimo nos dois temas (4,5 para texto; 3 para gráfico e borda de campo)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../site/estilo.css', import.meta.url), 'utf8');
+  const cor = Object.fromEntries([...css.matchAll(/--([\w-]+): light-dark\((#\w{6}), (#\w{6})\)/g)].map(([, n, a, b]) => [n, [a, b]]));
+  const luz = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const pares = [
+    ...['texto', 'texto-2', 'destaque', 'sobe', 'desce', 'neutra'].flatMap((c) => [[c, 'fundo', 4.5], [c, 'painel', 4.5]]),
+    ['capa-texto', 'capa', 4.5], ['capa-texto-2', 'capa', 4.5], ['sobre-marca', 'marca', 4.5],
+    ['campo', 'painel', 3], ['campo', 'fundo', 3], ['serie-1', 'trilho', 3], ['serie-2', 'trilho', 3],
+    ...[1, 2, 3, 4, 5].map((n) => [`serie-${n}`, 'painel', 3]),
+  ];
+  for (const [a, b, minimo] of pares) for (const t of [0, 1]) {
+    assert.ok(cor[a] && cor[b], `cor ${a} ou ${b} não achada`);
+    assert.ok(contraste(cor[a][t], cor[b][t]) >= minimo, `${a} sobre ${b}, tema ${t ? 'escuro' : 'claro'}: ${contraste(cor[a][t], cor[b][t]).toFixed(2)}`);
+  }
+});
