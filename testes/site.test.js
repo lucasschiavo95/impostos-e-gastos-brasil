@@ -644,6 +644,16 @@ const FOTOS = process.env.FOTOS;
   await baixo.locator('#menu-secoes').evaluate((n) => { n.scrollTop = n.scrollHeight; });
   assert.equal(await baixo.locator('#menu-secoes a[href="#metodo"]').evaluate((n) => { const r = n.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }), true, '360x640: Metodologia alcançável rolando o menu');
   await baixo.close();
+  // Navegador de dentro de um aplicativo, com a tela mais baixa: cada atalho da capa deixa o campo à vista
+  const app = await nav.newPage({ viewport: { width: 360, height: 560 }, isMobile: true, hasTouch: true });
+  await app.goto(url); await app.waitForSelector('#t-cartao svg');
+  for (const [atalho, campo] of [['#salario', '#s-valor'], ['#conta', '#p-salario'], ['#estado-escolhido', '#u-uf'], ['#cbs-por-compra', '#k-valor'], ['#emendas-cidade', '#q-uf']]) {
+    await app.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await app.locator(`.capa a[href="${atalho}"]`).first().tap();
+    await app.waitForFunction((c) => { const r = document.querySelector(c).getBoundingClientRect(); return r.top >= document.querySelector('.topo').offsetHeight && r.bottom <= innerHeight; }, campo, { timeout: 5000 })
+      .catch(() => assert.fail(`360x560: o atalho ${atalho} não deixa ${campo} à vista`));
+  }
+  await app.close();
   const cabeTipo = await estreito.locator('#p-cbs').evaluate((s) => {
     document.body.style.fontFamily = '"DejaVu Sans", sans-serif';
     const cs = getComputedStyle(s), ctx = document.createElement('canvas').getContext('2d');

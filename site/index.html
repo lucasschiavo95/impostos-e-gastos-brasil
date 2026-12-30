@@ -77,7 +77,7 @@
       <div class="p-desce"><h2><span aria-hidden="true">▼</span> Desce ou acaba em 2027</h2><ul id="placar-desce"><li><span>PIS e Cofins</span><b>fim</b></li><li><span>IPI da maioria dos produtos</span><b>0%</b></li><li><span>CBS da luz para baixa renda</span><b>devolvida</b></li><li><span>IR de quem ganha até R$ 60 mil/ano</span><b>zero</b></li></ul></div>
     </div>
     <p class="placar-resto"><span id="placar-resto">Em 2027, 25 mudanças sobem ou começam, 7 descem ou acabam e 8 estão em aberto.</span> <a href="#impostos" id="ver-todas">Ver todas, com a fonte</a></p>
-    <p class="mais-consultas"><b>Consulte também:</b> <a href="#estados">ICMS e IPVA do estado</a> <a href="#cbs-por-compra">CBS de uma compra</a> <a href="#emendas-cidade">Emendas da cidade</a></p>
+    <p class="mais-consultas"><b>Consulte também:</b> <a href="#estado-escolhido">ICMS e IPVA do estado</a> <a href="#cbs-por-compra">CBS de uma compra</a> <a href="#emendas-cidade">Emendas da cidade</a></p>
     <div class="rodape-capa"><p class="nota"><span id="conferido">Normas conferidas em 29 de dezembro de 2026.</span> <a href="#metodo">De onde vem cada número</a></p><p class="nota" id="datas-capa"><span>Gastos até 25 de dezembro de 2026. Arrecadação até novembro de 2026.</span><a href="#situacao">Situação dos dados</a></p></div>
     <noscript><p>Esta é a versão em texto. Os gráficos e os simuladores funcionam em navegadores com JavaScript.</p></noscript>
   </div></section>
@@ -185,7 +185,8 @@
       <p class="origem">Alíquotas conferidas em <span class="d-estados">28 de dezembro de 2026</span>. Origem: <b>fazendas e assembleias dos estados</b>.</p>
       <p class="sub">Quanto o seu estado cobra nas compras e no carro, e o que muda em 2027.</p>
       <dl class="guia"><div><dt>Como ler</dt><dd>O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</dd></div><div><dt>Cuidado</dt><dd>É a alíquota geral. Comida, remédio, energia e combustível costumam ter outra.</dd></div></dl>
-      <div class="painel" id="estado-escolhido" role="group" aria-label="ICMS e IPVA do estado escolhido">
+      <div class="painel" id="estado-escolhido" role="group" aria-labelledby="u-titulo">
+        <h3 id="u-titulo">Quanto o seu estado cobra</h3>
         <label class="campo">Estado <select id="u-uf"></select></label>
         <div aria-live="polite"><div class="cartoes" id="u-cartoes"></div><p id="u-nota"></p></div>
         <p class="fonte" id="u-fonte"></p>
@@ -459,7 +460,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 17h48, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">411 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 18h53, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">411 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">29 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">
