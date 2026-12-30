@@ -123,7 +123,10 @@ export function impostos(m) {
   $('#k-valor').addEventListener('input', compra);
   $('#k-tipo').addEventListener('change', compra);
   compra();
-  $('#m-correcoes').replaceChildren(...m.correcoes.flatMap(([dia, t, x]) => [el('dt', { text: `${t} (${dia})` }), el('dd', { text: x })]));
+  // As três mais novas à vista; as outras, recolhidas, para não empurrar o "Achou um erro?" para longe no celular
+  const correcoes = (l) => el('dl', { class: 'boatos' }, ...l.flatMap(([dia, t, x]) => [el('dt', { text: `${t} (${dia})` }), el('dd', { text: x })]));
+  const outras = m.correcoes.slice(3);
+  $('#m-correcoes').replaceChildren(correcoes(m.correcoes.slice(0, 3)), ...(outras.length ? [el('details', {}, el('summary', { text: `Ver as outras ${outras.length} correções` }), correcoes(outras))] : []));
   tabela($('#i-seletivo'), ['Produto', 'Imposto Seletivo'], m.seletivo.linhas, 'Imposto Seletivo por produto em 2027');
   $('#i-seletivo-fonte').replaceChildren(...fonte(m.seletivo));
   $('#i-calendario').replaceChildren(...m.calendario.map(([quando, oque]) => el('li', {}, el('b', { text: quando }), el('span', { text: oque }))));
