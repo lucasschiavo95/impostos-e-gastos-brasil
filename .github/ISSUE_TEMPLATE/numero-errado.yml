@@ -2,6 +2,9 @@ name: Número ou interpretação errada
 description: Aponte um dado, uma data ou uma leitura da lei que parece errada
 title: "Conferir: "
 body:
+  - type: markdown
+    attributes:
+      value: "Este aviso é público: não coloque dados pessoais, como CPF ou salário."
   - type: input
     id: onde
     attributes:
@@ -16,5 +19,5 @@ body:
   - type: input
     id: fonte
     attributes:
-      label: Link da fonte oficial
-    validations: { required: true }
+      label: Link da fonte oficial, se tiver
+      description: Ajuda a conferir mais rápido
