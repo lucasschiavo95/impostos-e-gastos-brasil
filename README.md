@@ -2,9 +2,9 @@
 
 Site gratuito e de código aberto que mostra o que muda nos impostos em 2027 e para onde vai o dinheiro do governo federal, com a fonte de cada número.
 
-**[Abrir o site](https://lucasschiavo95.github.io/impostos-e-gastos-brasil/)** · [De onde vêm os dados](#de-onde-vêm-os-dados) · [Decisões de método](DECISOES.md) · [Apontar um erro](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new/choose)
+**[Abrir o site](https://impostosegastosbr.vercel.app/)** · [De onde vêm os dados](#de-onde-vêm-os-dados) · [Decisões de método](DECISOES.md) · [Apontar um erro](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new/choose)
 
-[![O que muda nos impostos em 2027 e para onde vai o dinheiro](site/compartilhar.png)](https://lucasschiavo95.github.io/impostos-e-gastos-brasil/)
+[![O que muda nos impostos em 2027 e para onde vai o dinheiro](site/compartilhar.png)](https://impostosegastosbr.vercel.app/)
 
 ## Como ele aparece
 

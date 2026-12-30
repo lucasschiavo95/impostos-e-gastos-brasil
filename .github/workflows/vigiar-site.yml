@@ -1,4 +1,5 @@
 # Todo dia: abre o site publicado, no computador e no celular, e confere se os dados e os gráficos aparecem.
+# Confere o endereço principal, na Vercel, e a cópia testada, no GitHub Pages.
 # Tenta três vezes, com intervalo, para não acusar uma queda de segundos. Se falhar, o GitHub avisa o dono por e-mail.
 name: Vigiar o site
 on:
@@ -26,5 +27,6 @@ jobs:
       - name: Abrir o site publicado
         working-directory: testes
         run: |
-          for i in 1 2 3; do node vigia.js && exit 0; sleep 60; done
-          exit 1
+          vigiar() { for i in 1 2 3; do node vigia.js "$1" && return 0; sleep 60; done; return 1; }
+          vigiar https://impostosegastosbr.vercel.app/
+          vigiar https://lucasschiavo95.github.io/impostos-e-gastos-brasil/

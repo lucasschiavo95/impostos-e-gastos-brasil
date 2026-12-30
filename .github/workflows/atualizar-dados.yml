@@ -1,6 +1,7 @@
 # Toda segunda: baixa as bases, remonta site/dados/contas.json, confere e testa. Só publica se tudo passar.
 # As mudanças de impostos (site/dados/mudancas.json) são escritas à mão e não mudam aqui.
-# O site publicado fica em https://lucasschiavo95.github.io/impostos-e-gastos-brasil/
+# O endereço principal é https://impostosegastosbr.vercel.app/
+# A Vercel só publica o que já saiu daqui, testado, no GitHub Pages (scripts/esperar_testes.sh)
 name: Atualizar dados
 on:
   schedule:
@@ -66,6 +67,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza os dados do orçamento"
           git push
+      # O que está no commit, e não a pasta de trabalho, que os testes mexem: é o que a Vercel recebe
+      - name: Registrar a versão testada
+        run: |
+          mkdir "$RUNNER_TEMP/commit" && git archive HEAD site | tar x -C "$RUNNER_TEMP/commit"
+          scripts/versao.sh "$RUNNER_TEMP/commit/site" | tee site/versao.txt
       - name: Preparar o site publicado
         uses: actions/upload-pages-artifact@v5
         with:

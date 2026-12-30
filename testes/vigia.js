@@ -2,7 +2,7 @@
 // Uso: node vigia.js [endereço]
 const { chromium } = require('playwright');
 const assert = require('assert');
-const URL = process.argv[2] ?? 'https://lucasschiavo95.github.io/impostos-e-gastos-brasil/';
+const URL = process.argv[2] ?? 'https://impostosegastosbr.vercel.app/';
 const GRAFICOS = ['#r-grafico', '#t-cartao'];
 
 async function visitar(nav, nome, tela) {
@@ -10,7 +10,11 @@ async function visitar(nav, nome, tela) {
   const erros = [];
   p.on('pageerror', (e) => erros.push(e.message));
   p.on('response', (r) => { if (r.status() >= 400) erros.push(`${r.status()} ${r.url()}`); });
+  // A proteção da Vercel às vezes barra robôs. Isso não é queda: avisa e segue, sem tentar passar
+  let barrado = false;
+  p.on('response', (r) => { if (r.headers()['x-vercel-mitigated']) barrado = true; });
   const r = await p.goto(URL, { waitUntil: 'load', timeout: 60000 });
+  if (barrado) { console.log(`::warning::${nome}: a Vercel barrou o robô; a página não foi conferida neste endereço`); return p.close(); }
   assert.equal(r.status(), 200, `${nome}: a página responde`);
   for (const g of GRAFICOS) await p.waitForSelector(`${g} svg`, { state: 'attached', timeout: 60000 });
   const s = await p.evaluate(() => ({

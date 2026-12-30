@@ -7,7 +7,7 @@ Para quem cuida do projeto.
 Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
 campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
 última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
-GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site. Todo dia, `vigiar-site.yml` abre a página publicada e avisa por e-mail se algo não carregar.
+GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica uma cópia no GitHub Pages. O endereço principal é o da Vercel, que espera essa cópia aparecer antes de publicar a mesma versão (`scripts/esperar_testes.sh`). Se um teste falha, a Vercel mostra o envio como erro depois de 20 minutos e o site anterior continua no ar. Todo dia, `vigiar-site.yml` abre os dois endereços e avisa por e-mail se algo não carregar.
 
 Alguns campos dizem quanto confiar. Em `mudancas.json`, `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou; `parcial`, a mudança cuja página oficial não abriu na última releitura; `estimado`, o número que o site calculou por não haver um oficial; e `revisto`, a que alguém de fora conferiu, com o resultado, a fonte e o registro público (o formato está no [CONTRIBUTING.md](CONTRIBUTING.md)). Em `estados.json`, `trecho` marca a página lida só pelo trecho do buscador. Depois de mudar `mudancas.json`, rode `python3 scripts/lista_de_revisao.py`, que refaz a [lista de revisão](REVISAO.md).
 
