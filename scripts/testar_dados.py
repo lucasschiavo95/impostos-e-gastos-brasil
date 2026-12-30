@@ -151,6 +151,8 @@ conferir(all(datetime.strptime(x[0], '%d/%m/%Y').date() <= hoje for x in m['corr
 ruins = [f'{x["titulo"]}: {p}' for x in m['mudancas'] if 'revisto' in x for p in problemas_da_revisao(x)]
 conferir(not ruins, f'Revisões de fora completas e ainda válidas {ruins or ""}'.strip())
 conferir((RAIZ / 'REVISAO.md').read_text(encoding='utf-8') == montar_revisao(m), 'REVISAO.md em dia (rode scripts/lista_de_revisao.py)')
+rapidas = re.findall(r'^- \*\*(.+) \((\d{4})\)\*\*$', (RAIZ / 'REVISAO.md').read_text(encoding='utf-8'), re.M)
+conferir(len(rapidas) == 8 and all(any(x['titulo'] == t and x['ano'] == int(a) for x in m['mudancas']) for t, a in rapidas), 'Revisão rápida: as mudanças citadas existem')
 dias = (date.today() - date.fromisoformat(m['conferido_em'])).days
 if dias > 60:
     print(f'AVISO  mudancas.json foi conferido há {dias} dias: revise as normas')

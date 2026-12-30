@@ -12,6 +12,28 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 Nome e profissão são declarados por quem revisou. O projeto não confere diploma nem registro profissional, e a revisão não é um certificado.
 
+## Só tem meia hora?
+
+Estas alcançam mais gente. Conferir uma já ajuda:
+
+- **CBS, o novo imposto federal sobre o consumo (2027)**
+- **Cashback da CBS para famílias de baixa renda (2027)**
+- **Imposto Seletivo sobre cigarro, bebida e outros (2027)**
+- **LCI, LCA e outros investimentos isentos (2027)**
+- **Limite do MEI (2027)**
+- **Aluguel de quem tem quatro imóveis ou mais (2027)**
+- **Imposto de renda no salário (2026)**
+- **Dividendos acima de R$ 50 mil por mês (2026)**
+
+Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com as tabelas de 2026, o site dá:
+
+| Caso | Resultado no site |
+|---|---|
+| Salário de R$ 3.500, sem dependentes | INSS de R$ 308,60 e imposto de renda zero |
+| Salário de R$ 6.000, sem dependentes | INSS de R$ 641,51 e imposto de renda de R$ 385,10 |
+| Salário de R$ 10.000, com 2 dependentes | INSS de R$ 988,09 e imposto de renda de R$ 1.465,27 |
+| Compra de R$ 100, sem imposto, a partir de março de 2027 | CBS de R$ 10,40 e IBS de R$ 0,10 |
+
 <!-- Daqui para baixo, gerado por scripts/lista_de_revisao.py -->
 
 ## 1. Fonte que não abriu na última releitura

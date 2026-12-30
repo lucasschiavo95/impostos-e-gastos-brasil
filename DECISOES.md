@@ -41,3 +41,11 @@ No mesmo dia essas 9 foram comparadas com outra publicação, vista pelo buscado
 Na mesma noite foram lidas as leis publicadas em 23 e 29/12/2026, muitas delas de vetos derrubados. A Lei 15.601/2026 (primeiro emprego) entrou no site como 56ª mudança. Duas ficaram de fora por alcançarem pouca gente: a isenção de importação para material de atletas de competição (Lei 14.597/2023, art. 104) e a não cobrança do adicional de frete da Marinha Mercante no Norte e no Nordeste, prorrogada só até 8 de janeiro de 2027 (Lei 15.599/2026).
 
 A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente. A [lista de revisão](REVISAO.md) mostra o que falta e como ajudar.
+
+## Conferência dos simuladores
+
+Em 29/12/2026 o imposto do salário foi refeito por um programa à parte, que lê as tabelas nas páginas da [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) e do [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) e não usa nada do código do site. Em 176 casos, de R$ 1.500 a R$ 50 mil e com até 5 dependentes, os dois deram o mesmo valor ao centavo.
+
+**Uma diferença que parece erro e não é:** para um salário de R$ 6 mil, os [exemplos da Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/exemplos-de-aplicacao-da-lei-15-270-2025) dão R$ 382,88, e o site, R$ 385,10. Os exemplos saíram em dezembro de 2025 e descontam R$ 649,60 de INSS, pela tabela de 2025. Em 2026 o desconto é de R$ 641,51. Com os R$ 649,60, o site também dá R$ 382,88.
+
+Os programas foram feitos pelo mesmo projeto. A prova de fora continua sendo a de um contador ou de uma folha de pagamento real.

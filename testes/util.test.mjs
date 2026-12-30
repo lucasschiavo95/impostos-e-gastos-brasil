@@ -46,6 +46,14 @@ test('filtros vão e voltam pelo endereço', () => {
   assert.equal(escreverFiltro(lerFiltro('')), '');
   assert.deepEqual(lerFiltro('?ano=1999&direcao=__proto__&quem=<b>'), { ano: 2027, sentido: 'tudo', quem: 'todos', busca: '', certo: false });
 });
+// Os casos que REVISAO.md pede para comparar com uma folha de pagamento, vindos de uma conta feita à parte
+test('salários de exemplo da lista de revisão', () => {
+  for (const [salario, dependentes, desconto, imposto] of [[3500, 0, 308.60, 0], [6000, 0, 641.51, 385.10], [10000, 2, 988.09, 1465.27]]) {
+    const r = irMensal(salario, { dependentes });
+    assert.deepEqual([r.inss, r.agora], [desconto, imposto], `salário de ${salario}`);
+  }
+});
+
 // Exemplos publicados pela Receita em "Exemplos de Aplicação da Lei 15.270/2025"
 test('imposto de renda igual ao dos exemplos da Receita', () => {
   for (const [salario, previdencia, antes, agora] of [[3036, 257.73, 0, 0], [4000, 373.41, 114.76, 0], [5000, 509.60, 312.89, 0], [6000, 649.60, 562.63, 382.88], [7607.20, 0, 1016.27, 1016.27]]) {

@@ -31,6 +31,13 @@ Os dados do orçamento são atualizados toda segunda-feira e só vão ao ar se p
 
 O código fica em `site/`: HTML, CSS e JavaScript puros, sem etapa de build. `js/app.js` carrega os dados, e cada parte da página fica no seu arquivo.
 
+## Em que pé está
+
+O conteúdo previsto está pronto. A fase agora é de validação, não de função nova.
+
+- **Feito:** cada mudança tem a norma ou a página oficial, relida pelo projeto; as que não abriram na última releitura estão marcadas no site. Os simuladores batem com os exemplos publicados pela Receita Federal e com uma segunda conta, escrita à parte. O site é testado em computador e celular, no Chromium e no motor do Safari.
+- **Falta:** a conferência por alguém de fora, que é a ajuda mais importante. A [lista de revisão](REVISAO.md) mostra por onde começar em meia hora. Falta também ver [pessoas usando o site](testes/COM-PESSOAS.md) sem ajuda.
+
 ## Como rodar
 
 ```bash
@@ -45,7 +52,7 @@ python3 scripts/montar_dados.py && python3 scripts/testar_dados.py && python3 sc
 python3 -m http.server -d site 8000
 ```
 
-Testes: `cd testes && npm install && npm test`.
+Testes: `cd testes && npm install && npm test`. Como atualizar os dados e o que revisar todo ano: [MANUTENCAO.md](MANUTENCAO.md).
 
 ## De onde vêm os dados
 
@@ -62,29 +69,6 @@ Testes: `cd testes && npm install && npm test`.
 | Tabelas do imposto de renda e do INSS | Receita Federal e INSS |
 | Conferência dos totais | Tesouro Nacional, relatório fiscal (RREO) no Siconfi |
 | Mudanças de impostos | Texto das leis, páginas oficiais e Agência Brasil, conferidos à mão |
-
-## Como atualizar as mudanças de impostos
-
-Elas ficam em `site/dados/mudancas.json`. Ao mudar algo, leia a norma no site oficial, preencha todos os
-campos e atualize `conferido_em`. Se houver dia certo para começar, preencha `inicio`: o site conta os dias e troca para "já vale". O `testar_dados.py` recusa mudança sem fonte oficial e avisa quando a
-última conferência tem mais de 60 dias. Os números do orçamento são atualizados sozinhos toda semana pelo
-GitHub (`.github/workflows/atualizar-dados.yml`). Depois dos testes, o mesmo fluxo publica o site. Todo dia, `vigiar-site.yml` abre a página publicada e avisa por e-mail se algo não carregar.
-
-Alguns campos dizem quanto confiar. Em `mudancas.json`, `pendente` marca o que ainda depende de sanção ou que só a imprensa mostrou; `parcial`, a mudança cuja página oficial não abriu na última releitura; `estimado`, o número que o site calculou por não haver um oficial; e `revisto`, a que alguém de fora conferiu, com o resultado, a fonte e o registro público (o formato está no [CONTRIBUTING.md](CONTRIBUTING.md)). Em `estados.json`, `trecho` marca a página lida só pelo trecho do buscador. Depois de mudar `mudancas.json`, rode `python3 scripts/lista_de_revisao.py`, que refaz a [lista de revisão](REVISAO.md).
-
-`emendas.json` e `cidades/` saem do `montar_dados.py`; `conferencia.json` sai do `testar_dados.py`. Nenhum deles deve ser editado à mão.
-
-As alíquotas dos estados ficam em `site/dados/estados.json`: `icms` traz o ano atual e o seguinte, e `ipva_ano` diz de que ano é a
-fonte. Estado que muda o ICMS geral precisa ter também um cartão em `mudancas.json`; o teste confere.
-
-Das planilhas do Tesouro só são baixados o ano corrente e o anterior. Os anos mais antigos são mantidos a partir do próprio
-`site/dados/contas.json`: não apague esse arquivo.
-
-## O que revisar todo ano
-
-- **Janeiro:** sanção do orçamento em `mudancas.json` e do ICMS de Sergipe e do IPVA do Acre; IPVA dos estados com fonte anterior a 2027. Nas duas primeiras semanas o site segue em 2026; o ano novo entra sozinho quando houver orçamento e um mês de gastos. Revise as tabelas do imposto de renda e do INSS em `site/js/ir.js`, com os testes em `testes/util.test.mjs`.
-- **Março a abril:** carga tributária em `site/dados/contexto.json`, quando o Tesouro publica o boletim.
-- **Setembro:** renúncias fiscais em `site/dados/contexto.json`, com o projeto de orçamento.
 
 ## Cuidados na leitura
 
