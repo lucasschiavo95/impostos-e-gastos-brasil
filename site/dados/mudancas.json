@@ -219,6 +219,10 @@
     [
      "ratificação pelos estados",
      "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
+    ],
+    [
+     "valor de hoje, Convênios ICMS 112 e 113/2025",
+     "https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176"
     ]
    ],
    "busca": "combustíveis posto"
@@ -243,6 +247,10 @@
     [
      "ratificação pelos estados",
      "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
+    ],
+    [
+     "valor de hoje, Convênios ICMS 112 e 113/2025",
+     "https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176"
     ]
    ],
    "busca": "combustíveis posto"
@@ -278,6 +286,10 @@
     [
      "isenção de hoje, Decreto 5.059/2004",
      "https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html"
+    ],
+    [
+     "valor de hoje, Convênios ICMS 112 e 113/2025",
+     "https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176"
     ]
    ],
    "busca": "GLP combustíveis"
@@ -351,7 +363,13 @@
    "url": "https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372",
    "inicio": "2027-01-01",
    "estimado": true,
-   "busca": "microempreendedor DAS autônomo"
+   "busca": "microempreendedor DAS autônomo",
+   "mais": [
+    [
+     "5% e valor de 2026, tabela do INSS",
+     "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal"
+    ]
+   ]
   },
   {
    "ano": 2027,
@@ -880,12 +898,16 @@
    "texto": "Uma medida provisória de 25 de setembro de 2026 proibiu as apostas online, e por isso o imposto delas deixou de ser cobrado na prática. Se o Congresso não aprovar a medida, ela perde a validade no começo de março. Nesse caso, a lei anterior prevê 14% sobre a receita das casas de apostas em 2027.",
    "quando": "O Congresso tem até o começo de março de 2027",
    "situacao": "Proibição em vigor, à espera do Congresso e do STF",
-   "norma": "MP 1.394/2026, na Agência Brasil",
-   "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line",
+   "norma": "MP 1.394/2026, no Planalto",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/Mpv/mpv1394.htm",
    "mais": [
     [
      "alíquota de 2027, LC 224/2025",
      "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+    ],
+    [
+     "prazo no Congresso, na Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line"
     ]
    ],
    "busca": "aposta tigrinho cassino online"
@@ -1076,7 +1098,13 @@
    "quando": "1º de abril de 2026",
    "situacao": "Em vigor",
    "norma": "Lei 9.776/2025, de Alagoas",
-   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf"
+   "url": "https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf",
+   "mais": [
+    [
+     "alíquota anterior, portal nacional do Difal",
+     "https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas"
+    ]
+   ]
   },
   {
    "ano": 2026,

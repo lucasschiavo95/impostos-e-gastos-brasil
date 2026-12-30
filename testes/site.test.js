@@ -502,6 +502,9 @@ const FOTOS = process.env.FOTOS;
   await pronta.emulateMedia({ media: 'print', colorScheme: 'dark' });
   assert.equal(await pronta.locator('.atalhos').isVisible(), false, 'impressão: sem botões, que no papel não levam a nada');
   assert.deepEqual(await pronta.evaluate(() => ['.capa h1', '.capa .lede', '.capa .nota', '#placar-sobe'].map((s) => getComputedStyle(document.querySelector(s)).color)), Array(4).fill('rgb(26, 26, 26)'), 'impressão: texto da capa escuro');
+  // O navegador não imprime fundos: sem o aviso no estilo, sumiam as barras e as cores da legenda
+  assert.deepEqual(await pronta.evaluate(() => ['.barras .cheia', '.barras .oca', '.legenda i'].map((s) => getComputedStyle(document.querySelector(s)).printColorAdjust)), Array(3).fill('exact'), 'impressão: barras e legenda com cor');
+  assert.deepEqual(await pronta.evaluate(() => [...document.querySelectorAll('main button')].filter((b) => b.checkVisibility() && !b.closest('.barras') && b.getAttribute('aria-pressed') !== 'true').map((b) => b.textContent)), [], 'impressão: nenhum botão sem uso no papel');
   await cru.close(); await pronta.close();
   console.log('ok sem JavaScript');
   };

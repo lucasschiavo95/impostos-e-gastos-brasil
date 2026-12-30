@@ -362,7 +362,13 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
 }
 /* No papel não há fundo azul: a capa sai em texto escuro, com qualquer tema */
 @media print {
-  .topo, .controles, .ao-topo, .atalhos { display: none; }
+  .topo, .controles, .ao-topo, .atalhos, .nesta-parte { display: none; }
+  /* Botão não serve no papel; ficam os que são conteúdo: as linhas das barras e a opção ligada */
+  main button:not(.barras button, .grupo [aria-pressed="true"]) { display: none; }
+  /* O navegador não imprime fundos, e com eles iam as barras e as cores da legenda */
+  .barras :is(button, .cheia, .oca), .legenda i, .grupo button { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cartao, .grafico, .barras li, .legenda, tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
   :root:root:root { color-scheme: light; }
   .capa { background: none; }
   .capa, .capa :not(svg, svg *) { color: #1a1a1a !important; }

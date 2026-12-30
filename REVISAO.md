@@ -226,7 +226,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** A partir da competência de janeiro de 2027
 - **Situação:** Decorre do novo salário mínimo, já publicado
 - **Grau de certeza:** Definido; conta deste site
-- **Fonte:** [Decreto 13.219/2026, salário mínimo de 2027](<https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372>)
+- **Fonte:** [Decreto 13.219/2026, salário mínimo de 2027](<https://www.in.gov.br/web/dou/-/decreto-n-13.219-de-23-de-dezembro-de-2026-752400372>); [5% e valor de 2026, tabela do INSS](<https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Mensalidade%20do%20MEI%20%282027%29&mudanca=Mensalidade%20do%20MEI%20%282027%29)
 
 ### INSS patronal de 17 setores (2027)
@@ -308,7 +308,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de fevereiro de 2027
 - **Situação:** Aprovado e ratificado pelos estados
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS 127/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>)
+- **Fonte:** [Convênio ICMS 127/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>); [valor de hoje, Convênios ICMS 112 e 113/2025](<https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20da%20gasolina%20%282027%29&mudanca=ICMS%20da%20gasolina%20%282027%29)
 
 ### ICMS do diesel (2027)
@@ -318,7 +318,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de fevereiro de 2027
 - **Situação:** Aprovado e ratificado pelos estados; em outubro eles estudavam reduzir o aumento
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>)
+- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>); [valor de hoje, Convênios ICMS 112 e 113/2025](<https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20diesel%20%282027%29&mudanca=ICMS%20do%20diesel%20%282027%29)
 
 ### ICMS do gás de cozinha (2027)
@@ -328,7 +328,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de fevereiro de 2027
 - **Situação:** Aprovado e ratificado pelos estados
 - **Grau de certeza:** Definido
-- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>); [CBS dos combustíveis, Portaria MF 3.543/2026](<https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417>); [isenção de hoje, Decreto 5.059/2004](<https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html>)
+- **Fonte:** [Convênio ICMS 128/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/despacho-n-50-de-27-de-outubro-de-2026-740656710>); [ratificação pelos estados](<https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579>); [CBS dos combustíveis, Portaria MF 3.543/2026](<https://www.in.gov.br/web/dou/-/portaria-mf-n-3.543-de-30-de-novembro-de-2026-747561417>); [isenção de hoje, Decreto 5.059/2004](<https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5059-30-abril-2004-531838-normaatualizada-pe.html>); [valor de hoje, Convênios ICMS 112 e 113/2025](<https://www.in.gov.br/web/dou/-/despacho-n-27-de-5-de-setembro-de-2025-653617176>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29&mudanca=ICMS%20do%20g%C3%A1s%20de%20cozinha%20%282027%29)
 
 ### ICMS geral em Mato Grosso do Sul (2027)
@@ -418,7 +418,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de abril de 2026
 - **Situação:** Em vigor
 - **Grau de certeza:** Definido
-- **Fonte:** [Lei 9.776/2025, de Alagoas](<https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf>)
+- **Fonte:** [Lei 9.776/2025, de Alagoas](<https://sapl.al.al.leg.br/media/sapl/public/normajuridica/2025/3699/lei_no_9.776_de_22_de_dezembro_de_2025.pdf>); [alíquota anterior, portal nacional do Difal](<https://dfe-portal.svrs.rs.gov.br/Difal/aliquotas>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20ICMS%20geral%20em%20Alagoas%20%282026%29&mudanca=ICMS%20geral%20em%20Alagoas%20%282026%29)
 
 ### ICMS dos combustíveis (2026)
@@ -560,7 +560,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** O Congresso tem até o começo de março de 2027
 - **Situação:** Proibição em vigor, à espera do Congresso e do STF
 - **Grau de certeza:** Depende de decisão
-- **Fonte:** [MP 1.394/2026, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line>); [alíquota de 2027, LC 224/2025](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>)
+- **Fonte:** [MP 1.394/2026, no Planalto](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/Mpv/mpv1394.htm>); [alíquota de 2027, LC 224/2025](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html>); [prazo no Congresso, na Agência Brasil](<https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-brasil-trabalha-para-zerar-apostas-line>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Bets%3A%20proibidas%2C%20por%20enquanto%20%282027%29&mudanca=Bets%3A%20proibidas%2C%20por%20enquanto%20%282027%29)
 
 ### Imposto de exportação do petróleo (2027)
