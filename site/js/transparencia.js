@@ -41,7 +41,12 @@ export function transparencia(d) {
 // Tabela mais larga que a tela: dá para rolar também pelo teclado
 // Emendas por cidade e por autor. Os arquivos só são baixados quando alguém procura
 export function procurarEmendas(e) {
-  const falhou = (no) => (erro) => { console.error(erro); no.replaceChildren(el('p', { class: 'erro', text: 'Não foi possível carregar. Tente de novo em alguns instantes.' })); };
+  // Sem o botão não havia como tentar: escolher a mesma opção outra vez não avisa a página
+  const falhou = (no, campo, refazer) => (erro) => {
+    console.error(erro);
+    const tentar = async () => { no.replaceChildren(); await refazer(); (no.querySelector('.erro + button') ?? $(campo)).focus(); };
+    no.replaceChildren(el('p', { class: 'erro', text: 'Não foi possível carregar. Confira a internet.' }), el('button', { type: 'button', text: 'Tentar de novo', onclick: tentar }));
+  };
   const vazio = (texto) => new Option(texto, '');
   const lista = (no, titulo, itens) => { const ul = el('ul', { class: 'barras' }); no.append(el('h4', { text: titulo }), ul); barras(ul, itens.map(([nome, v]) => ({ nome, valor: mil(v), cheia: v }))); };
   const saidaC = $('#q-cidade-saida'), saidaA = $('#q-autor-saida');
@@ -66,12 +71,12 @@ export function procurarEmendas(e) {
       if ($('#q-uf').value !== uf) return;
       s.replaceChildren(vazio('Escolha a cidade'), ...Object.keys(cidades).map((n) => new Option(n, n)));
       s.disabled = false;
-    } catch (erro) { s.replaceChildren(vazio('Não carregou')); falhou(saidaC)(erro); }
+    } catch (erro) { s.replaceChildren(vazio('Não carregou')); falhou(saidaC, '#q-cidade', carregarCidades)(erro); }
   };
   const escolherCidade = () => {
     const uf = $('#q-uf').value, nome = $('#q-cidade').value;
     gravarConsulta({ cidade: nome ? `${uf}:${nome}` : null });
-    return nome ? mostrarCidade(uf, nome).catch(falhou(saidaC)) : saidaC.replaceChildren();
+    return nome ? mostrarCidade(uf, nome).catch(falhou(saidaC, '#q-cidade', escolherCidade)) : saidaC.replaceChildren();
   };
   $('#q-uf').addEventListener('change', () => { gravarConsulta({ cidade: null }); carregarCidades(); });
   $('#q-cidade').addEventListener('change', escolherCidade);
@@ -89,7 +94,8 @@ export function procurarEmendas(e) {
     const em = await trazer('dados/emendas.json');
     autor.replaceChildren(vazio('Escolha um nome'), ...Object.entries(GRUPO).map(([k, t]) => el('optgroup', { label: t }, ...Object.entries(em.autores).filter(([, x]) => x.tipo === k).map(([n]) => new Option(n, n)))));
   };
-  const chegou = () => { olho.disconnect(); autor.removeEventListener('focus', chegou); encher().catch((erro) => { autor.replaceChildren(vazio('Não carregou')); falhou(saidaA)(erro); }); };
+  const pedirAutores = () => encher().catch((erro) => { autor.replaceChildren(vazio('Não carregou')); falhou(saidaA, '#q-autor', pedirAutores)(erro); });
+  const chegou = () => { olho.disconnect(); autor.removeEventListener('focus', chegou); pedirAutores(); };
   const olho = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) chegou(); }, { rootMargin: '1200px' });
   olho.observe(autor);
   autor.addEventListener('focus', chegou);

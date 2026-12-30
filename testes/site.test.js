@@ -494,6 +494,18 @@ const FOTOS = process.env.FOTOS;
   await lenta.waitForSelector('#g-resultados button'); assert.match(await lenta.textContent('#g-resultados'), /ICMS da gasolina/);
   assert.equal(await lenta.evaluate(() => document.activeElement.id), 'g-busca', 'rede lenta: a chegada dos dados não tira a pessoa da busca');
   await lenta.close();
+  // A internet cai no meio: o aviso traz como tentar de novo, e o foco não se perde
+  const semRede = await nav.newPage(); let caiu = true;
+  await semRede.route(/dados\/(cidades\/|emendas\.json)/, (r) => (caiu ? r.abort() : r.continue()));
+  await semRede.goto(url); await semRede.waitForSelector('#t-cartao svg');
+  await semRede.locator('#q-autor').focus(); await semRede.waitForSelector('#q-autor-saida .erro + button');
+  await semRede.selectOption('#q-uf', 'CE'); await semRede.waitForSelector('#q-cidade-saida .erro + button');
+  await semRede.click('#q-cidade-saida button'); await semRede.waitForFunction(() => document.activeElement?.matches('#q-cidade-saida .erro + button'));
+  caiu = false;
+  await semRede.click('#q-cidade-saida button'); await semRede.waitForSelector('#q-cidade:not([disabled]):focus');
+  await semRede.click('#q-autor-saida button'); await semRede.waitForFunction(() => document.activeElement?.id === 'q-autor' && document.activeElement.options.length > 500);
+  assert.equal(await semRede.locator('#q-cidade-saida .erro, #q-autor-saida .erro').count(), 0, 'a rede voltou: some o aviso');
+  await semRede.close();
   const depois = await nav.newPage();
   await depois.clock.setFixedTime(new Date('2027-04-15T12:00:00-03:00')); await depois.goto(url); await depois.waitForSelector('#t-cartao svg'); await depois.click('#lista-mais');
   const vale = (nome) => depois.locator('#lista li', { hasText: nome }).first().locator('dl').textContent();
