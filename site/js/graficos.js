@@ -14,7 +14,7 @@ export function el(tag, attrs = {}, ...filhos) {
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v);
   }
-  e.append(...filhos.filter((f) => f != null).map(juntar));
+  e.append(...filhos.flat().filter((f) => f != null).map(juntar));
   return e;
 }
 const svg = (tag, attrs = {}, texto) => {
@@ -89,7 +89,7 @@ export function barras(no, itens, { ativo, aoEscolher, maximo, detalhe } = {}) {
     const larg = (v) => `width:${Math.max(0, (v / max) * 100).toFixed(2)}%`;
     const [tag, attrs] = aoEscolher ? ['button', { type: 'button', 'aria-pressed': String(i.nome === ativo), onclick: () => escolher(i.nome) }] : ['div', { class: 'item' }];
     return el('li', {}, el(tag, { ...attrs, title: i.dica },
-      el('span', { class: 'nome' }, i.nome, i.etiqueta ? el('span', { class: 'etiqueta', text: i.etiqueta }) : null),
+      el('span', { class: 'nome' }, i.nome, i.etiqueta ? [' ', el('span', { class: 'etiqueta', text: i.etiqueta })] : null),
       el('span', { class: 'valor', text: i.valor }),
       el('span', { class: 'trilho', 'aria-hidden': 'true' },
         i.oca != null ? el('span', { class: 'oca', style: larg(i.oca) }) : null, el('span', { class: 'cheia', style: larg(i.cheia) }))));

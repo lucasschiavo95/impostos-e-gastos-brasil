@@ -1,4 +1,6 @@
 /* Cálculos e formatos, sem mexer na página (testados em testes/util.test.mjs). */
+import { ACENTOS, NOMES, TRECHOS } from './acentos.js';
+
 const nf = (c) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
 const N0 = nf(0), N1 = nf(1), N2 = nf(2);
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -37,11 +39,15 @@ export function prazo(inicio, hoje = new Date(), certo = true) {
 }
 export const soma = (l) => l.reduce((s, v) => s + v, 0);
 
+export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // Nomes de programas vêm em maiúsculas e sem acento
 export const nomeOrgao = (n) => n.replace(/^Ministério d[aeo]s? /, '').replace(/ - Orçamento Fiscal.*/, '').replace(', Família e Combate à Fome', '').replace(/^Empreendedorismo.*/, 'Empreendedorismo');
 
+const FORMA = new Map(`${ACENTOS} ${NOMES}`.trim().split(/\s+/).map((p) => [semAcento(p), p]));
 export function frase(s) {
-  const t = s.replace(/\s*\((LEI|CF)[^)]*\)?/gi, '').toLowerCase().trim();
+  const palavras = s.replace(/\s*\((LEI|CF|MP|EC|MEDIDA|ADCT|STF)\b[^)]*\)?/gi, '').toLowerCase().trim()
+    .replace(/[a-zà-ÿ]+/g, (p) => FORMA.get(p) ?? p.replace(/cao$/, 'ção').replace(/coes$/, 'ções'));
+  const t = TRECHOS.reduce((x, [de, para]) => x.replace(de, para), palavras);
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
@@ -54,7 +60,6 @@ export function marcas(max, n = 4) {
   for (let v = 0; v < max + passo * 0.999; v += passo) l.push(+v.toPrecision(12));
   return l;
 }
-export const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // Singular de uma palavra já sem acento: "combustiveis" e "combustivel" têm de achar a mesma coisa
 export function singular(p) {
   if (p.length <= 3) return p;

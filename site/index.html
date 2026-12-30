@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23144d6e'/%3E%3Cpath d='M10 24V9m-4 4 4-4 4 4M22 8v15m-4-4 4 4 4-4' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="icone-180.png">
+  <link rel="modulepreload" href="js/acentos.js">
   <link rel="modulepreload" href="js/conta.js">
   <link rel="modulepreload" href="js/graficos.js">
   <link rel="modulepreload" href="js/impostos.js">
@@ -88,7 +89,7 @@
       <h2>Impostos: o que sobe e o que desce</h2>
       <p class="origem">Normas conferidas em <span class="d-normas">29 de dezembro de 2026</span>. Origem: <b>leis e órgãos públicos</b>, com o link em cada cartão. <span id="i-revisao">Lidas pelo projeto, com ajuda de inteligência artificial; <a href="#revisao">nenhuma revisada por alguém de fora ainda</a>.</span></p>
       <p class="sub">Que imposto sobe, desce ou acaba, quando começa e se já é certo.</p>
-      <dl class="guia"><div><dt>Siglas</dt><dd>CBS é o imposto federal novo sobre as compras. ICMS é o imposto do estado, já cobrado dentro do preço.</dd></div><div><dt>Como ler</dt><dd>Laranja sobe e azul desce. A cor mostra a direção da alíquota, não se a mudança é boa ou ruim.</dd></div><div><dt>Cuidado</dt><dd>O preço final depende também de quanto as empresas repassam.</dd></div></dl>
+      <dl class="guia"><div><dt>Siglas</dt> <dd>CBS é o imposto federal novo sobre as compras. ICMS é o imposto do estado, já cobrado dentro do preço.</dd></div><div><dt>Como ler</dt> <dd>Laranja sobe e azul desce. A cor mostra a direção da alíquota, não se a mudança é boa ou ruim.</dd></div><div><dt>Cuidado</dt> <dd>O preço final depende também de quanto as empresas repassam.</dd></div></dl>
       <p class="pulos"><b>Vá direto:</b> <a href="#filtros">lista de mudanças</a> <a href="#cbs-por-compra">CBS de uma compra</a> <a href="#imposto-seletivo">Imposto Seletivo</a> <a href="#calendario">calendário</a> <a href="#boatos">boatos</a></p>
       <div class="painel aviso" id="i-aviso"></div>
       <div class="filtros" id="filtros">
@@ -142,7 +143,7 @@
       <h2>Quanto cada imposto arrecada</h2>
       <p class="origem">Dados até <span class="d-receita">novembro de 2026</span>. Origem: <b>Receita Federal</b>.</p>
       <p class="sub">Quanto o governo federal recebe de cada imposto e como isso mudou com os anos.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>Toque num imposto para ver a evolução. A porcentagem é a parte dele no total.</dd></div><div><dt>Cuidado</dt><dd>Só entram tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>Toque num imposto para ver a evolução. A porcentagem é a parte dele no total.</dd></div><div><dt>Cuidado</dt> <dd>Só entram tributos federais. ICMS e IPVA estão em <a href="#estados">Estados</a>; ISS e IPTU, das prefeituras, não aparecem.</dd></div></dl>
       <div class="dupla">
         <div class="painel">
           <label class="campo">Ano <select id="r-ano"></select></label>
@@ -184,7 +185,7 @@
       <h2>ICMS e IPVA no seu estado</h2>
       <p class="origem">Alíquotas conferidas em <span class="d-estados">28 de dezembro de 2026</span>. Origem: <b>fazendas e assembleias dos estados</b>.</p>
       <p class="sub">Quanto o seu estado cobra nas compras e no carro, e o que muda em 2027.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</dd></div><div><dt>Cuidado</dt><dd>É a alíquota geral. Comida, remédio, energia e combustível costumam ter outra.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>O ICMS já vem dentro do preço: com alíquota de 20%, R$ 20 de cada R$ 100 da compra são imposto. O IPVA é cobrado todo ano sobre o valor do veículo.</dd></div><div><dt>Cuidado</dt> <dd>É a alíquota geral. Comida, remédio, energia e combustível costumam ter outra.</dd></div></dl>
       <div class="painel" id="estado-escolhido" role="group" aria-labelledby="u-titulo">
         <h3 id="u-titulo">Quanto o seu estado cobra</h3>
         <label class="campo">Estado <select id="u-uf"></select></label>
@@ -260,7 +261,7 @@
       <h2>Para onde vai o dinheiro</h2>
       <p class="origem">Dados até <span class="d-orcamento">25 de dezembro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub">Em que áreas o governo federal gasta e quanto vai para cada uma.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento. Toque numa área para ver a evolução.</dd></div><div><dt>Cuidado</dt><dd>É só o Poder Executivo federal. A amortização da dívida fica de fora, mas você pode incluir.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>A cor cheia é o que já foi pago; a clara, o que está autorizado no orçamento. Toque numa área para ver a evolução.</dd></div><div><dt>Cuidado</dt> <dd>É só o Poder Executivo federal. A amortização da dívida fica de fora, mas você pode incluir.</dd></div></dl>
       <div class="dupla">
         <div class="painel">
           <div class="controles">
@@ -293,7 +294,7 @@
       <h2>Gastos e impostos em cada governo</h2>
       <p class="origem">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span>, arrecadação até <span class="d-receita">novembro de 2026</span>. Origem: <b>Portal da Transparência e Receita Federal</b>.</p>
       <p class="sub">Quanto cada governo gastou e arrecadou por ano, em média.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>São médias dos anos inteiros, em reais de <span class="mes-ipca">novembro de 2026</span>, já com a inflação.</dd></div><div><dt>Cuidado</dt><dd>Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>São médias dos anos inteiros, em reais de <span class="mes-ipca">novembro de 2026</span>, já com a inflação.</dd></div><div><dt>Cuidado</dt> <dd>Não é uma nota do governo: pandemia, crise e regra de cada imposto mudam o total.</dd></div></dl>
       <div class="painel">
         <h3>Gasto médio por ano</h3>
           <p class="leitura" id="v-governos-leitura"></p>
@@ -312,7 +313,7 @@
       <h2>Quanto custam a Justiça, o Congresso e o Ministério Público</h2>
       <p class="origem">Dados até <span class="mes-poderes">novembro de 2026</span>. Origem: <b>Tesouro Nacional</b>.</p>
       <p class="sub">Quanto cada órgão gasta e em quê: salários, aposentadorias e funcionamento.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>Toque num órgão para ver a evolução.</dd></div><div><dt>Cuidado</dt><dd>Só os órgãos federais. Tribunais, assembleias e promotorias dos estados e as câmaras de vereadores têm orçamento próprio e não entram.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>Toque num órgão para ver a evolução.</dd></div><div><dt>Cuidado</dt> <dd>Só os órgãos federais. Tribunais, assembleias e promotorias dos estados e as câmaras de vereadores têm orçamento próprio e não entram.</dd></div></dl>
       <div class="dupla">
         <div class="painel">
           <label class="campo">Ano <select id="o-ano"></select></label>
@@ -337,7 +338,7 @@
       <h2>Dívida e contas no vermelho</h2>
       <p class="origem">Dados até <span class="mes-bcb">novembro de 2026</span>. Origem: <b>Banco Central</b>.</p>
       <p class="sub">Quando gasta mais do que recebe, o governo pega emprestado, e a dívida cresce.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>Tudo é comparado ao PIB, que é o que o país produz no ano.</dd></div><div><dt>Cuidado</dt><dd>Os números somam União, estados e municípios.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>Tudo é comparado ao PIB, que é o que o país produz no ano.</dd></div><div><dt>Cuidado</dt> <dd>Os números somam União, estados e municípios.</dd></div></dl>
       <div class="dupla">
         <div class="painel">
           <h3>Tamanho da dívida</h3>
@@ -364,7 +365,7 @@
       <h2>Transparência</h2>
       <p class="origem">Emendas até <span class="d-orcamento">25 de dezembro de 2026</span>, cartão até <span class="d-cartao">outubro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub">Quem mandou dinheiro para a sua cidade, e o que o governo ainda não mostra.</p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>Escolha a cidade ou o parlamentar. Reservado é o que foi prometido; pago é o que já saiu.</dd></div><div><dt>Cuidado</dt><dd>Valor maior não quer dizer mais trabalho: cada parlamentar tem quase a mesma cota por ano.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>Escolha a cidade ou o parlamentar. Reservado é o que foi prometido; pago é o que já saiu.</dd></div><div><dt>Cuidado</dt> <dd>Valor maior não quer dizer mais trabalho: cada parlamentar tem quase a mesma cota por ano.</dd></div></dl>
       <div class="painel" id="emendas-cidade">
         <h3>Emendas: quem mandou e quem recebeu</h3>
         <p class="nota">Emenda é a verba que deputados e senadores escolhem onde aplicar. Procure a sua cidade ou um parlamentar.</p>
@@ -426,7 +427,7 @@
       <h2>Cortes no orçamento</h2>
       <p class="origem">Dados até <span class="d-orcamento">25 de dezembro de 2026</span>. Origem: <b>Portal da Transparência</b>.</p>
       <p class="sub" id="c-intro"></p>
-      <dl class="guia"><div><dt>Como ler</dt><dd>▼ é verba que diminuiu desde o começo do ano; ▲ é verba que aumentou.</dd></div><div><dt>Cuidado</dt><dd>Nem toda queda é corte: às vezes a previsão foi refeita ou o dinheiro mudou de programa.</dd></div></dl>
+      <dl class="guia"><div><dt>Como ler</dt> <dd>▼ é verba que diminuiu desde o começo do ano; ▲ é verba que aumentou.</dd></div><div><dt>Cuidado</dt> <dd>Nem toda queda é corte: às vezes a previsão foi refeita ou o dinheiro mudou de programa.</dd></div></dl>
       <div class="cartoes" id="c-cartoes"></div>
       <div class="painel">
         <h3>Ministérios em <span class="ano-atual">2026</span>: verba aprovada e verba de agora</h3>
@@ -460,7 +461,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 18h53, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">411 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 20h32, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">411 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">29 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">
@@ -517,20 +518,20 @@
       </div>
       <div class="painel">
         <details><summary>O que quer dizer cada palavra</summary><dl class="boatos">
-          <dt>Alíquota</dt><dd>A porcentagem, ou o valor fixo, que se cobra de imposto.</dd>
-          <dt>CBS e IBS</dt><dd>Os impostos novos sobre o consumo. A CBS é federal e entra no lugar do PIS e da Cofins. O IBS é de estados e municípios e vai substituir o ICMS e o ISS até 2033.</dd>
-          <dt>ICMS</dt><dd>Imposto estadual que já vem no preço de quase tudo que se compra.</dd>
-          <dt>Orçamento autorizado</dt><dd>O máximo que o governo pode gastar naquele item no ano. Não quer dizer que vai gastar.</dd>
-          <dt>Empenhado, ou reservado</dt><dd>O governo separou o dinheiro para uma compra ou repasse, mas ainda não pagou.</dd>
-          <dt>Liquidado</dt><dd>A etapa entre empenhar e pagar: o governo confirmou que recebeu o produto ou o serviço. O site mostra o empenhado e o pago, não esta etapa.</dd>
-          <dt>Pago</dt><dd>O dinheiro saiu.</dd>
-          <dt>Restos a pagar</dt><dd>Contas de um ano que ficaram para pagar nos anos seguintes.</dd>
-          <dt>Contingenciar e bloquear</dt><dd>Segurar parte da verba durante o ano. Pode ser desfeito.</dd>
-          <dt>Emenda parlamentar</dt><dd>Verba do orçamento que deputados e senadores escolhem onde aplicar.</dd>
-          <dt>Renúncia</dt><dd>Imposto que o governo deixa de cobrar por causa de um desconto ou isenção.</dd>
-          <dt>Déficit</dt><dd>O que faltou quando se gasta mais do que se arrecada.</dd>
-          <dt>PIB</dt><dd>Tudo o que o país produz em um ano. Serve de régua para comparar anos diferentes.</dd>
-          <dt>Sanção</dt><dd>A assinatura do presidente ou governador que transforma em lei o que foi votado.</dd>
+          <dt>Alíquota</dt> <dd>A porcentagem, ou o valor fixo, que se cobra de imposto.</dd>
+          <dt>CBS e IBS</dt> <dd>Os impostos novos sobre o consumo. A CBS é federal e entra no lugar do PIS e da Cofins. O IBS é de estados e municípios e vai substituir o ICMS e o ISS até 2033.</dd>
+          <dt>ICMS</dt> <dd>Imposto estadual que já vem no preço de quase tudo que se compra.</dd>
+          <dt>Orçamento autorizado</dt> <dd>O máximo que o governo pode gastar naquele item no ano. Não quer dizer que vai gastar.</dd>
+          <dt>Empenhado, ou reservado</dt> <dd>O governo separou o dinheiro para uma compra ou repasse, mas ainda não pagou.</dd>
+          <dt>Liquidado</dt> <dd>A etapa entre empenhar e pagar: o governo confirmou que recebeu o produto ou o serviço. O site mostra o empenhado e o pago, não esta etapa.</dd>
+          <dt>Pago</dt> <dd>O dinheiro saiu.</dd>
+          <dt>Restos a pagar</dt> <dd>Contas de um ano que ficaram para pagar nos anos seguintes.</dd>
+          <dt>Contingenciar e bloquear</dt> <dd>Segurar parte da verba durante o ano. Pode ser desfeito.</dd>
+          <dt>Emenda parlamentar</dt> <dd>Verba do orçamento que deputados e senadores escolhem onde aplicar.</dd>
+          <dt>Renúncia</dt> <dd>Imposto que o governo deixa de cobrar por causa de um desconto ou isenção.</dd>
+          <dt>Déficit</dt> <dd>O que faltou quando se gasta mais do que se arrecada.</dd>
+          <dt>PIB</dt> <dd>Tudo o que o país produz em um ano. Serve de régua para comparar anos diferentes.</dd>
+          <dt>Sanção</dt> <dd>A assinatura do presidente ou governador que transforma em lei o que foi votado.</dd>
         </dl></details>
         <details><summary>Cuidados ao ler os números</summary><ul class="links">
           <li><b>Impostos:</b> cada mudança foi conferida à mão na fonte que aparece no cartão: o texto da lei, a página do órgão ou, quando indicado, notícia da Agência Brasil, que é pública. O cartão diz o tipo de fonte. Quando só a imprensa confirma parte da informação, o texto avisa. As que ainda dependem de decisão estão marcadas como em aberto.</li>

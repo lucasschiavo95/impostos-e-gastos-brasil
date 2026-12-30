@@ -22,7 +22,12 @@ test('variações', () => {
 test('datas e nomes', () => {
   assert.equal(dataLonga('2026-12-01'), '1º de dezembro de 2026');
   assert.equal(dataLonga('2026-11'), 'novembro de 2026');
-  assert.equal(frase('SUBVENCAO AO PRONAF (LEI N. 8.427, DE 1992)'), 'Subvencao ao pronaf');
+  assert.equal(frase('SUBVENCAO AO PRONAF (LEI N. 8.427, DE 1992)'), 'Subvenção ao Pronaf');
+  assert.equal(frase('ESTRUTURACAO DE UNIDADES DE ATENCAO ESPECIALIZADA EM SAUDE'), 'Estruturação de unidades de atenção especializada em saúde');
+  assert.equal(frase('PRECATORIOS E ACOES EM QUE O INSS FIGURE (MP N. 1.391, DE 2026)'), 'Precatórios e ações em que o INSS figure');
+  assert.equal(frase('PAGAMENTO PARA A UNIAO'), 'Pagamento para a União');
+  assert.equal(frase('PISO DE ATENCAO PRIMARIA A SAUDE DO DISTRITO FEDERAL'), 'Piso de atenção primária à saúde do Distrito Federal');
+  assert.equal(frase('RECURSOS PARA GESTAO DO SUS E PARA A GESTAO DA REDE'), 'Recursos para gestão do SUS e para a gestão da rede');
 });
 test('eixo cobre o máximo', () => {
   for (const v of [3, 97, 1056, 24.4]) assert.ok(marcas(v).at(-1) >= v && marcas(v).length <= 7, String(v));

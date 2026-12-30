@@ -607,6 +607,9 @@ const FOTOS = process.env.FOTOS;
   assert.ok(await estreito.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '320: sem rolagem lateral');
   assert.match(await estreito.locator('.marca').innerText(), /Impostos e gastos/);
   await estreito.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
+  // Quem ouve a página ou copia o texto não pode receber "INSSobrigatória" nem "CuidadoNão"
+  assert.deepEqual(await estreito.evaluate(() => [...document.querySelectorAll('.etiqueta, .guia dd')].filter((n) => n.previousSibling && !/\s$/.test(n.previousSibling.textContent)).map((n) => n.parentElement.textContent.slice(0, 60))), [], 'etiqueta ou aviso colado na palavra anterior');
+  assert.deepEqual(await estreito.evaluate(() => [...document.querySelectorAll('[title]')].map((n) => n.title).filter((t) => /(cao|coes)\b|\bsaude\b/.test(t))), [], 'nome de programa sem acento');
   assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 64), '320: cabeçalho cabe com fonte mais larga');
   await estreito.evaluate(() => { document.body.style.fontFamily = ''; });
   assert.ok(await estreito.locator('.topo').evaluate((n) => n.getBoundingClientRect().height < 64), '320: cabeçalho em uma linha');
