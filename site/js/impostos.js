@@ -1,6 +1,6 @@
 /* Lista das mudanças de impostos, CBS, calendário e boatos. */
 import { certeza, dinheiro, dataLonga, prazo, filtrar, GRUPOS, lerFiltro, escreverFiltro, gravarFiltro } from './util.js';
-import { $, el, tabela, baixarCSV } from './graficos.js';
+import { escrever, $, el, tabela, baixarCSV } from './graficos.js';
 import { lerReais } from './ir.js';
 import { revisada, textoDaRevisao } from './conta.js';
 import { por, botoes, opcoes, rotuloFaixa, SENTIDO, tipoFonte, CERTEZA, DATA_ABERTA, PARCIAL, ESTIMADO, QUEM, abrirLista } from './pagina.js';
@@ -118,7 +118,7 @@ export function impostos(m) {
     const ok = v != null && v > 0 && v < 1e9;
     $('#k-valor').setAttribute('aria-invalid', String(!ok && !!$('#k-valor').value.trim()));
     const cbs = v * a / 100, ibs = cbs / 104;
-    $('#k-saida').textContent = !ok ? 'Digite só o valor, como 100 ou 99,90.' : a ? `${dinheiro(cbs)} de CBS e ${dinheiro(ibs)} de IBS. Na nota: ${dinheiro(v + cbs + ibs)}.` : `Nada de CBS nem de IBS. Na nota: ${dinheiro(v)}.`;
+    escrever('#k-saida', !ok ? 'Digite só o valor, como 100 ou 99,90.' : a ? `${dinheiro(cbs)} de CBS e ${dinheiro(ibs)} de IBS. Na nota: ${dinheiro(v + cbs + ibs)}.` : `Nada de CBS nem de IBS. Na nota: ${dinheiro(v)}.`);
   };
   $('#k-valor').addEventListener('input', compra);
   $('#k-tipo').addEventListener('change', compra);

@@ -4,6 +4,7 @@ import { marcas } from './util.js';
 export const $ = (s) => document.querySelector(s);
 // Não deixa o R$ se separar do número no fim da linha
 const juntar = (t) => (typeof t === 'string' ? t.replace(/R\$ (?=\d)/g, 'R$\u00a0') : t);
+export const escrever = (s, t) => { $(s).textContent = juntar(t); };
 export function el(tag, attrs = {}, ...filhos) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -102,7 +103,7 @@ function eixos(no, h, m, pontos, max, formato) {
   const y = (v) => h - m.b - (v / topo) * (h - m.t - m.b);
   for (const v of ms) {
     s.append(svg('line', { x1: m.l, x2: w - m.r, y1: y(v), y2: y(v), class: v ? 'grade' : 'base' }));
-    s.append(svg('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, v ? formato(v) : formato(0).replace(/ mi$/, '')));
+    s.append(svg('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, v ? formato(v).replace(/,0(?= |$)/, '') : formato(0).replace(/ mi$/, '')));
   }
   return { s, w, y };
 }
@@ -210,7 +211,7 @@ export function tabela(no, cabecalho, linhas, legenda) {
     el('thead', {}, el('tr', {}, ...cabecalho.map((c) => el('th', { scope: 'col', text: c })))),
     el('tbody', {}, ...linhas.map((l) => el('tr', {}, ...l.map((c, i) => {
       const cel = el(i ? 'td' : 'th', i ? { 'data-c': cabecalho[i] } : { scope: 'row' }); // data-c: o nome da coluna, que no celular vai ao lado do valor
-      cel.append(c);
+      cel.append(juntar(c));
       return cel;
     })))));
   if (t !== no) no.replaceChildren(t);

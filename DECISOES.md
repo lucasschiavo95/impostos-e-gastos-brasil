@@ -56,7 +56,7 @@ Os arquivos baixados não ficam no repositório, porque passam de 100 MB. A cada
 
 `scripts/recontar.py` lê os mesmos arquivos brutos e refaz os números sem usar nada do `montar_dados.py`: contas em SQL, valores inteiros em centavos e outro leitor de planilha. Compara gastos, inflação, emendas por autor e cidade, cartão, arrecadação, outros Poderes, Banco Central e estados. Pega erro de conta, de leitura e linha perdida. Não pega regra mal escolhida, como o que entra em cada área, porque as regras são as mesmas e os dois programas são do mesmo projeto. A divisão interna dos "encargos especiais" é conferida só pela soma.
 
-`scripts/testar_conferencia.py` planta um erro por vez numa cópia dos dados e exige que `testar_dados.py` aponte o motivo certo. Na primeira rodada, em 30/12/2026, um passou: um fator de inflação errado não era percebido. O número do site estava certo, e a conferência ganhou esse teste. `testes/larguras.test.js` faz o mesmo no navegador, com seis defeitos plantados na página.
+`scripts/testar_conferencia.py` planta um erro por vez numa cópia dos dados e exige que `testar_dados.py` aponte o motivo certo. Na primeira rodada, em 30/12/2026, um passou: um fator de inflação errado não era percebido. O número do site estava certo, e a conferência ganhou esse teste. `testes/larguras.test.js` faz o mesmo no navegador, com sete defeitos plantados na página.
 
 ## Média por governo
 

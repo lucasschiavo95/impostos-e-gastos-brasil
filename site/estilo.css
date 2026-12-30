@@ -53,7 +53,8 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); letter-spacing: -.01em; margin: 0 0 .35rem; }
 h3 { font-size: 1.15rem; margin: 0 0 .3rem; }
 p { margin: 0 0 .75rem; }
-:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+a:focus-visible, summary:focus-visible { border-radius: 3px; }
 /* Título que recebe o foco pelo link: serve ao leitor de tela, mas a moldura parecia um campo de digitar */
 :is(h2, h3, h4, [role="group"])[tabindex="-1"]:focus-visible { outline: 0; }
 .pular { position: absolute; left: -9999px; }
@@ -78,11 +79,12 @@ p { margin: 0 0 .75rem; }
 .ico { flex: none; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #menu-secoes { display: flex; font-size: .95rem; }
 #menu-secoes > a { flex: none; min-height: 60px; padding: 0 .5rem; display: inline-flex; align-items: center; color: var(--claro-2); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 var(--claro); }
-#menu-secoes > a:hover { color: var(--claro); box-shadow: inset 0 -3px 0 var(--traco); }
+@media (hover: hover) { #menu-secoes > a:hover { color: var(--claro); box-shadow: inset 0 -3px 0 var(--traco); } }
 #menu-secoes a[aria-current="true"] { color: var(--claro); box-shadow: inset 0 -3px 0 var(--claro); }
 .acoes-topo { display: flex; margin-right: -.7rem; }
 .topo .acoes-topo button { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; border: 0; background: transparent; color: var(--claro); }
-.topo .acoes-topo button:hover, .topo .acoes-topo [aria-expanded="true"] { background: var(--suave); }
+@media (hover: hover) { .topo .acoes-topo button:hover { background: var(--suave); } }
+.topo .acoes-topo [aria-expanded="true"] { background: var(--suave); }
 .topo .acoes-topo button:active { background: var(--suave-2); }
 .topo .acoes-topo button[hidden] { display: none; }
 .ico-x, [aria-expanded="true"] > .ico:not(.ico-x), .ico-sol, .escuro > .ico-lua { display: none; }
@@ -102,7 +104,8 @@ p { margin: 0 0 .75rem; }
 .busca-global input::placeholder { color: var(--claro-2); opacity: 1; }
 .busca-global ul { margin: .5rem 0 0; padding: .3rem; list-style: none; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; max-height: min(26rem, calc(100dvh - 10rem)); overflow: auto; overscroll-behavior: contain; }
 .busca-global button { width: 100%; text-align: left; border: 0; background: transparent; color: var(--texto); font-weight: 400; min-height: 40px; }
-.busca-global button:hover, .busca-global button:focus-visible, .busca-global button.ativo { background: var(--trilho); }
+@media (hover: hover) { .busca-global button:hover { background: var(--trilho); } }
+.busca-global button:active, .busca-global button:focus-visible, .busca-global button.ativo { background: var(--trilho); }
 .busca-global small { display: block; color: var(--texto-2); font-weight: 400; }
 .ao-topo { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; min-width: 44px; min-height: 44px; border-radius: 99px; box-shadow: var(--sombra); background: var(--painel); border-color: var(--campo); }
 .grafico + button, .legenda + button, .grafico + .leitura { margin-top: .7rem; }
@@ -124,11 +127,12 @@ p { margin: 0 0 .75rem; }
 .capa .erro { color: light-dark(#a3341a, #ffd2c2); }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
 .atalhos a { color: var(--sobre-marca); background: var(--marca); border: 1px solid var(--marca); font-weight: 650; border-radius: var(--raio); padding: .45rem 1rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.atalhos a:hover { background: var(--marca-2); border-color: var(--marca-2); }
+@media (hover: hover) { .atalhos a:hover { background: var(--marca-2); border-color: var(--marca-2); } }
 .atalhos a:active { background: var(--marca-3); border-color: var(--marca-3); }
 /* Um botão principal só: o segundo caminho é igual às outras ações da página, com contorno para aparecer sobre a capa */
 .atalhos a + a { color: var(--destaque); background: var(--suave); border-color: var(--destaque); }
-.atalhos a + a:hover { background: var(--suave-2); } .atalhos a + a:active { background: var(--suave-3); }
+@media (hover: hover) { .atalhos a + a:hover { background: var(--suave-2); } }
+.atalhos a + a:active { background: var(--suave-3); }
 @media (max-width: 30em) {
   .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .atalhos a { justify-content: center; text-align: center; line-height: 1.2; padding: .4rem .5rem; font-size: .95rem; }
@@ -175,7 +179,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 .dupla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); align-items: start; }
 .fonte { margin: .9rem 0 0; }
 .leitura { font-size: 1.05rem; margin: .9rem 0; }
-.painel > button, .painel > .grupo, .painel > .rolar + .nota { margin-top: .9rem; }
+.painel > button, .painel > .grupo, .painel > .rolar + .nota, #c-acoes-vazio + .nota { margin-top: .9rem; }
 .rolar + .nota { margin-bottom: 0; }
 .legenda + p, .grafico + p, .painel > button + p, .acoes-conta + p { margin-top: .9rem; }
 
@@ -189,7 +193,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 select, button, input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: .4rem .75rem; border: 1px solid var(--campo); border-radius: var(--raio); background: var(--painel); color: var(--texto); max-width: 100%; }
 /* Botão que faz algo (baixar, copiar, mostrar mais) não pode parecer campo nem filtro: fundo suave, na cor dos links */
 button { cursor: pointer; border-color: transparent; background: var(--suave); color: var(--destaque); font-weight: 600; }
-button:hover { background: var(--suave-2); } button:active { background: var(--suave-3); }
+/* No celular não há mouse, e o botão ficaria aceso depois do toque: por isso o tom de passar por cima só vale com mouse */
+@media (hover: hover) { button:hover { background: var(--suave-2); } }
+button:active { background: var(--suave-3); }
 select, input:not([type="checkbox"]) { font-size: 1rem; } /* abaixo de 16px o iPhone dá zoom sozinho ao tocar no campo */
 ::placeholder { color: var(--texto-2); opacity: 1; }
 select:hover, input:not([type="checkbox"]):hover { border-color: var(--texto); }
@@ -197,7 +203,8 @@ select:hover, input:not([type="checkbox"]):hover { border-color: var(--texto); }
 .grupo legend { font-size: .85rem; color: var(--texto-2); padding: 0; margin-bottom: .2rem; }
 /* Escolha entre opções: neutra como os campos, e cheia quando ligada */
 .grupo button { border-color: var(--campo); background: var(--painel); color: var(--texto); font-weight: 400; }
-.grupo button:hover { border-color: var(--texto); background: var(--suave); } .grupo button:active { background: var(--suave-2); }
+@media (hover: hover) { .grupo button:hover { border-color: var(--texto); background: var(--suave); } }
+.grupo button:active { background: var(--suave-2); }
 .grupo button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
 .caixa { display: flex; gap: .5rem; align-items: center; min-height: 44px; font-size: .92rem; }
 /* Desenhada aqui porque a do navegador, no tema escuro, é cinza-marrom, fora da paleta */
@@ -242,7 +249,7 @@ input[aria-invalid="true"] { border-color: var(--sobe); }
 .barras :is(button, .item) { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: .1rem .8rem; padding: .4rem .5rem; border-radius: 6px; }
 
 .barras .item { cursor: default; }
-.barras button:hover { background: var(--trilho); }
+@media (hover: hover) { .barras button:hover { background: var(--trilho); } }
 .barras button:focus-visible { outline: 2px solid var(--destaque); }
 .barras button[aria-pressed="true"] { background: var(--trilho); }
 .barras .nome { font-size: .93rem; } .barras .valor { font-size: .93rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -322,7 +329,7 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
   #menu-secoes { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; font-size: 1.05rem; padding: .3rem 1.25rem .6rem; background: var(--barra); border-bottom: 1px solid var(--traco); box-shadow: var(--sombra); max-height: calc(100dvh - 61px); overflow: auto; overscroll-behavior: contain; }
   #menu-secoes.aberto { display: flex; }
   #menu-secoes > a { min-height: 50px; padding: 0; border-bottom: 1px solid var(--traco); }
-  #menu-secoes > button:not([hidden]) { display: flex; flex: none; align-items: center; gap: .6rem; min-height: 50px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--claro-2); font-size: 1rem; }
+  #menu-secoes > button:not([hidden]) { display: flex; flex: none; align-items: center; gap: .6rem; min-height: 50px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--claro-2); font-size: 1rem; font-weight: 400; }
   #menu-secoes > a:hover { box-shadow: none; }
   #menu-secoes a[aria-current="true"] { box-shadow: none; font-weight: 700; }
 }

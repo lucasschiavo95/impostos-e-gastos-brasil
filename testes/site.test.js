@@ -126,7 +126,7 @@ const FOTOS = process.env.FOTOS;
     });
     for (const [id, esperado, achado] of selos) assert.equal(achado, esperado, `selo de ano parcial em ${id}`);
     assert.match(await p.textContent('#quem-faz + p'), /projeto pessoal.*Não tem financiamento nem anúncios/);
-    assert.match(await p.textContent('#v-governos-leitura'), /A média esconde a diferença entre os anos.*, em 20\d\d, a R\$ .*, em 20\d\d; no segundo/);
+    assert.match(await p.textContent('#v-governos-leitura'), /A média esconde a diferença entre os anos.*, em 20\d\d, a R\$\s.*, em 20\d\d; no segundo/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
     assert.ok(await p.locator(':is(.grafico, .legenda) + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);
     await abrirBusca();
@@ -416,6 +416,13 @@ const FOTOS = process.env.FOTOS;
   await pequeno.goBack(); await pequeno.waitForFunction(() => document.querySelector('#contagem').textContent !== '1 mudança'); assert.equal(await pequeno.inputValue('#f-busca'), '');
   await pequeno.goForward(); await pequeno.waitForFunction(() => document.querySelector('#contagem').textContent === '1 mudança'); assert.equal(await pequeno.textContent('#lista h3, #lista h4'), 'ICMS da gasolina');
   await pequeno.goto('about:blank'); await pequeno.goto(new URL(endereco, url).href); await pequeno.waitForSelector('#lista > li'); assert.equal(await quantas(), '1 mudança', 'capa: a linha aberta em outra aba mostra o seu cartão');
+  // Sem mouse, o botão não fica aceso depois do toque, e o item de tema tem a mesma letra dos outros do menu
+  await pequeno.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  const fundoMenu = () => pequeno.locator('#menu-btn').evaluate((n) => getComputedStyle(n).backgroundColor), apagado = await fundoMenu();
+  await pequeno.tap('#menu-btn');
+  assert.equal(new Set(await pequeno.evaluate(() => [...document.querySelectorAll('#menu-secoes > *')].map((n) => getComputedStyle(n).fontWeight))).size, 1, 'menu: itens com o mesmo peso');
+  await pequeno.tap('#menu-btn'); await pequeno.waitForTimeout(100);
+  assert.equal(await fundoMenu(), apagado, 'menu fechado: botão apagado depois do toque');
   // Alto contraste do sistema: barra, legenda e filtro ligado continuam visíveis
   await pequeno.emulateMedia({ forcedColors: 'active' });
   const corDeFundo = (s) => pequeno.evaluate((x) => getComputedStyle(document.querySelector(x)).backgroundColor, s);
@@ -633,7 +640,7 @@ const FOTOS = process.env.FOTOS;
   console.log('ok tablet e 320');
   };
   // Três por vez: cada etapa abre as próprias páginas e não depende das outras
-  const fila = [...Object.entries(formatos).map((f) => () => formato(f)), ...Object.entries(telas).map((t) => () => visitante(t)), tabletE320, celularPequeno, computador, semJavaScript, girar];
+  const fila = [girar, ...Object.entries(formatos).map((f) => () => formato(f)), ...Object.entries(telas).map((t) => () => visitante(t)), tabletE320, celularPequeno, computador, semJavaScript];
   await Promise.all([1, 2, 3].map(async () => { while (fila.length) await fila.shift()(); }));
   await nav.close(); fechar();
 })().catch((e) => { console.error(e); process.exit(1); });

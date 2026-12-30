@@ -1,6 +1,6 @@
 // Abre a página inteira, com tudo expandido, em dez larguras, nos dois temas, com letra ampliada e com fonte larga. Em cada uma procura
-// rolagem lateral, texto cortado ou fora da tela, rótulo de gráfico sobreposto, botão pequeno demais no celular e falhas do axe.
-// No fim planta seis defeitos numa página boa e exige que a procura ache cada um: um teste que nunca reclama não prova nada.
+// rolagem lateral, texto cortado ou fora da tela, rótulo de gráfico sobreposto, botão pequeno demais no celular, valor separado do R$ no fim da linha e falhas do axe.
+// No fim planta sete defeitos numa página boa e exige que a procura ache cada um: um teste que nunca reclama não prova nada.
 const { chromium } = require('playwright');
 const fs = require('fs'), assert = require('assert');
 const servir = require('./servir');
@@ -16,6 +16,7 @@ const DEFEITOS = {
   'CORTADO': () => { const p = document.createElement('p'); p.textContent = 'Texto comprido que não cabe no espaço'; p.style.cssText = 'width:60px;white-space:nowrap;overflow:hidden'; document.querySelector('main').append(p); },
   'SOBREPOSTO': () => { const t = document.querySelector('.grafico svg text'); t.after(t.cloneNode(true)); },
   'TOQUE': () => { const b = document.createElement('button'); b.textContent = 'Pequeno'; b.style.cssText = 'min-height:0;height:20px;padding:0'; document.querySelector('main').append(b); },
+  'PARTIDO': () => { const p = document.createElement('p'); p.textContent = 'Foram R$ 7'; p.style.cssText = 'width:1ch'; document.querySelector('main').append(p); },
   'color-contrast': () => { const p = document.createElement('p'); p.textContent = 'Texto apagado'; p.style.cssText = 'color:#ccc;background:#fff'; document.querySelector('main').append(p); },
 };
 
@@ -46,6 +47,14 @@ const procurar = (p) => p.evaluate(async () => {
     const b = e.getBoundingClientRect();
     if (b.width && (b.right > largura + 1 || b.left < -1)) achados.add(`FORA ${nome(e)}`);
     if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible') achados.add(`CORTADO ${nome(e)}`);
+  }
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), trecho = document.createRange();
+  for (let n = textos.nextNode(); n; n = textos.nextNode()) {
+    if (!n.data.includes('R$ ') || !visivel(n.parentElement) || n.parentElement.closest('option, script')) continue;
+    for (const m of n.data.matchAll(/R\$ (?=\d)/g)) {
+      trecho.setStart(n, m.index); trecho.setEnd(n, m.index + 4);
+      if (new Set([...trecho.getClientRects()].map((r) => Math.round(r.top))).size > 1) achados.add(`PARTIDO "${n.data.slice(Math.max(0, m.index - 15), m.index + 10)}"`);
+    }
   }
   for (const svg of document.querySelectorAll('.grafico svg')) {
     const s = svg.getBoundingClientRect();
@@ -80,12 +89,14 @@ const procurar = (p) => p.evaluate(async () => {
   };
   const plantar = async () => {
     const p = await abrir(nav, url, [390, 'light', 1]);
+    let percebidos = 0;
     for (const [marca, defeito] of Object.entries(DEFEITOS)) {
       await p.evaluate(defeito);
       const achados = await procurar(p);
-      if (!achados.some((a) => a.includes(marca))) problemas.push(`defeito plantado e não percebido: ${marca}`);
+      if (achados.some((a) => a.includes(marca))) percebidos++;
+      else problemas.push(`defeito plantado e não percebido: ${marca}`);
     }
-    console.log(`ok ${Object.keys(DEFEITOS).length} defeitos plantados`);
+    console.log(`${percebidos} de ${Object.keys(DEFEITOS).length} defeitos plantados foram percebidos`);
     await p.context().close();
   };
   // Quatro por vez: com todas juntas, a máquina do GitHub fica sem folga

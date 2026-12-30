@@ -1,6 +1,6 @@
 /* Arrecadação, gastos, estados, poderes, dívida, cortes e comparação entre governos. */
 import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, diaMes, soma, frase, nomeOrgao, lerConsulta, gravarConsulta } from './util.js';
-import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
+import { escrever, $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
 import { GOVERNOS, mediaGoverno } from './conta.js';
 import { por, opcoes, botoes, real, ehParcial, receitaParcial, seloDoAno, bi, abrirLista } from './pagina.js';
 
@@ -21,7 +21,7 @@ export function arrecadacao(d) {
     const ano = $('#r-ano').value, r = d.receitas[ano], total = soma(Object.values(r));
     const l = Object.entries(r).filter(([, v]) => v > 50).sort((a, b) => (a[0].startsWith('Outros') - b[0].startsWith('Outros')) || b[1] - a[1]);
     const consumo = (r.Cofins ?? 0) + (r['PIS/Pasep'] ?? 0);
-    $('#r-leitura').textContent = `O governo federal arrecadou ${reais(total)} em tributos ${receitaParcial(d, ano) ? `de janeiro a ${dataLonga(d.ultima_receita)}` : `em ${ano}`}. PIS e Cofins, que a CBS substitui em 2027, foram ${pct(consumo / total * 100, 0)} disso.`;
+    escrever('#r-leitura', `O governo federal arrecadou ${reais(total)} em tributos ${receitaParcial(d, ano) ? `de janeiro a ${dataLonga(d.ultima_receita)}` : `em ${ano}`}. PIS e Cofins, que a CBS substitui em 2027, foram ${pct(consumo / total * 100, 0)} disso.`);
     barras($('#r-barras'), l.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / total * 100)}`, cheia: v, etiqueta: FIM[nome] })), { detalhe: '#r-titulo', ativo: escolhido, aoEscolher: (n) => { escolhido = n; pintar(); evolucao(); } });
   };
   opcoes($('#r-ano'), anos.toReversed().map((a) => [a, receitaParcial(d, a) ? `${a} (até agora)` : a]), anos.at(-1));
@@ -37,12 +37,12 @@ export function peso(c) {
   linhas($('#p-carga'), anos, series, { formato: pp, rotulo: 'Impostos em porcentagem do PIB no Brasil, na OCDE e na América Latina' });
   $('#p-legenda').replaceChildren(...series.map((s) => el('li', {}, el('i', { style: `background:${s.cor}` }), s.nome === 'OCDE' ? 'Média da OCDE (38 países, a maioria ricos)' : s.nome === 'Brasil' ? 'Brasil' : 'Média da América Latina')));
   const maior = Math.max(...carga.Brasil), ult = carga.Brasil.at(-1);
-  $('#p-leitura').textContent = `Somando União, estados e municípios, os impostos foram ${pp(ult)} do PIB em ${anos.at(-1)}${ult === maior ? `, o maior valor desde ${carga.inicio}` : ''}. De cada R$ 100 de imposto, R$ ${Math.round(carga.esferas['Governo federal'] / ult * 100)} são federais, R$ ${Math.round(carga.esferas.Estados / ult * 100)} estaduais e R$ ${Math.round(carga.esferas['Municípios'] / ult * 100)} municipais.`;
+  escrever('#p-leitura', `Somando União, estados e municípios, os impostos foram ${pp(ult)} do PIB em ${anos.at(-1)}${ult === maior ? `, o maior valor desde ${carga.inicio}` : ''}. De cada R$ 100 de imposto, R$ ${Math.round(carga.esferas['Governo federal'] / ult * 100)} são federais, R$ ${Math.round(carga.esferas.Estados / ult * 100)} estaduais e R$ ${Math.round(carga.esferas['Municípios'] / ult * 100)} municipais.`);
   tabela($('#p-tabela'), ['Ano', ...series.map((s) => s.nome)], anos.map((a, i) => [a, ...series.map((s) => (s.valores[i] == null ? '–' : pp(s.valores[i])))]), 'Carga tributária por ano, em % do PIB');
   barras($('#p-bases'), Object.entries(carga.bases).map(([nome, v]) => ({ nome, valor: `${pp(v)} do PIB`, cheia: v })));
   $('#p-fonte').replaceChildren('Fonte: ', el('a', { href: carga.url, text: carga.fonte }), '. Os dados de 2025 são preliminares.');
 
-  $('#n-leitura').textContent = `O governo deixa de cobrar ${reais(renuncias.total)} em ${renuncias.ano}, ou ${pct(renuncias.pib)} do PIB. Esse dinheiro não aparece na lista de gastos do orçamento.`;
+  escrever('#n-leitura', `O governo deixa de cobrar ${reais(renuncias.total)} em ${renuncias.ano}, ou ${pct(renuncias.pib)} do PIB. Esse dinheiro não aparece na lista de gastos do orçamento.`);
   barras($('#n-barras'), renuncias.itens.map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / renuncias.total * 100)}`, cheia: v })));
   $('#n-fonte').replaceChildren('Fonte: ', el('a', { href: renuncias.url, text: renuncias.fonte }), '.');
 }
@@ -84,7 +84,7 @@ export function gastos(d) {
     const l = Object.entries(d.areas[ano]).filter(([k]) => k !== 'Reserva de contingência' && (comDivida || k !== DIVIDA)).sort((a, b) => b[1][3] - a[1][3]);
     const total = soma(l.map(([, v]) => v[3]));
     const p = (k) => Math.round((d.areas[ano][k]?.[3] ?? 0) / total * 100);
-    $('#g-leitura').textContent = `De cada R$ 100 pagos em ${ano}${ehParcial(d, ano) ? ' até agora' : ''}, R$ ${p('Previdência social')} foram para a Previdência, R$ ${p('Juros da dívida')} para juros da dívida, R$ ${p('Saúde')} para saúde e R$ ${p('Educação')} para educação.${d.estados ? ` Tudo somado, são ${dinheiro(total * 1e6 / soma(Object.values(d.estados.uf).map((v) => v[3]))).replace(/,\d+$/, '')} por habitante.` : ''}`;
+    escrever('#g-leitura', `De cada R$ 100 pagos em ${ano}${ehParcial(d, ano) ? ' até agora' : ''}, R$ ${p('Previdência social')} foram para a Previdência, R$ ${p('Juros da dívida')} para juros da dívida, R$ ${p('Saúde')} para saúde e R$ ${p('Educação')} para educação.${d.estados ? ` Tudo somado, são ${dinheiro(total * 1e6 / soma(Object.values(d.estados.uf).map((v) => v[3]))).replace(/,\d+$/, '')} por habitante.` : ''}`);
     const vis = todas ? l.filter(([, v]) => v[3] > 0.5) : l.slice(0, 12);
     barras($('#g-barras'), vis.map(([nome, v]) => ({ nome, valor: `${curto(v[3])} · ${pct(v[3] / total * 100)}`, cheia: v[3], oca: v[1], dica: `Autorizado: ${reais(v[1])}` })), { detalhe: '#g-titulo', ativo: escolhida, aoEscolher: (n) => { escolhida = n; pintar(); evolucao(); } });
     $('#g-mais').textContent = todas ? 'Mostrar só as maiores' : 'Mostrar todas as áreas';
@@ -112,7 +112,7 @@ const sentencas = ({ poderes: { sentencas: s, mes } }) => { const [ano, v] = Obj
 export function encargos(d, m) {
   const ano = String(d.anos.at(-1)), A = d.areas[ano], v = (k) => A[k] ?? [0, 0, 0, 0];
   document.querySelectorAll('.ano-atual').forEach((n) => { n.textContent = ano; });
-  $('#x-leitura').textContent = `${ehParcial(d, ano) ? `Até ${dataLonga(d.atualizado)}` : `Em ${ano}`}, o governo emprestou ${reais(v('Empréstimos do governo')[3])} e pagou ${reais(v('Subsídio aos combustíveis')[3])} para segurar o preço dos combustíveis. ${sentencas(d)}`;
+  escrever('#x-leitura', `${ehParcial(d, ano) ? `Até ${dataLonga(d.atualizado)}` : `Em ${ano}`}, o governo emprestou ${reais(v('Empréstimos do governo')[3])} e pagou ${reais(v('Subsídio aos combustíveis')[3])} para segurar o preço dos combustíveis. ${sentencas(d)}`);
   const partes = Object.keys(PARTES).filter((k) => d.encargos[k]);
   $('#x-partes').replaceChildren(...partes.map((k) => {
     const lista = el('ul', { class: 'barras' });
@@ -141,7 +141,7 @@ export function estados(d, e) {
       cartao('ICMS geral', troca(u), `${u.fundo ? `Já com ${aliquota(u.fundo)} do fundo de combate à pobreza. ` : ''}${u.icms[0] === u.icms[1] ? 'Não achamos mudança para 2027.' : 'Sobe em 2027.'}`),
       cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}. Num carro de R$ 50 mil, a partir de ${porPessoa(500 * u.ipva_menor)} por ano.`}${u.ipva_ano < 2027 ? ' A página da alíquota não diz se esse valor vale para 2027.' : ''}`),
       cartao('ICMS e IPVA por habitante', porPessoa(u.hab), `Em 12 meses, o estado arrecadou ${reais(u.icmsMi)} de ICMS e ${reais(u.ipvaMi)} de IPVA.`));
-    $('#u-nota').textContent = u.nota ?? '';
+    escrever('#u-nota', u.nota ?? '');
     $('#u-nota').hidden = !u.nota;
     $('#u-fonte').replaceChildren('Fontes: ICMS, ', el('a', { href: u.icms_fonte[1], text: u.icms_fonte[0] }), '; IPVA, ', el('a', { href: u.ipva_fonte[1], text: u.ipva_fonte[0] }), '.',
       u.trecho ? ` A página do ${u.trecho.join(' e a do ')} não abriu para nós; usamos o trecho mostrado pelo buscador. Vale conferir no link.` : '');
@@ -196,7 +196,7 @@ export function poderes(d) {
   };
   const pintar = () => {
     const ano = $('#o-ano').value, tot = de(ano, TODOS), t = tipos(ano, TODOS);
-    $('#o-leitura').textContent = `${parcial(ano) ? `De janeiro a ${dataLonga(P.mes)}` : `Em ${ano}`}, custaram ${reais(tot)}, ou ${dinheiro(tot * 1e6 / habitantes).replace(/,\d+$/, '')} por habitante. De cada R$ 100, R$ ${Math.round(t['Salários'] / tot * 100)} foram para salários e R$ ${Math.round(t['Aposentadorias e pensões'] / tot * 100)} para aposentadorias e pensões.`;
+    escrever('#o-leitura', `${parcial(ano) ? `De janeiro a ${dataLonga(P.mes)}` : `Em ${ano}`}, custaram ${reais(tot)}, ou ${dinheiro(tot * 1e6 / habitantes).replace(/,\d+$/, '')} por habitante. De cada R$ 100, R$ ${Math.round(t['Salários'] / tot * 100)} foram para salários e R$ ${Math.round(t['Aposentadorias e pensões'] / tot * 100)} para aposentadorias e pensões.`);
     barras($('#o-barras'), Object.keys(P.anos[ano]).map((o) => [o, de(ano, o)]).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100)}`, cheia: v })), { detalhe: '#o-titulo', ativo: escolhido, aoEscolher: escolher });
     $('#o-todos').hidden = escolhido === TODOS;
   };
@@ -270,9 +270,9 @@ export function governos(d) {
   const comReceita = linhasG.filter((g) => g.receita != null);
   const variacao = (g) => `de ${reais(g.menor.v)}, em ${g.menor.ano}, a ${reais(g.maior.v)}, em ${g.maior.ano}`;
   const [jair, lula] = ['Jair', 'Luiz'].map((n) => linhasG.find((g) => g.nome.startsWith(n)));
-  $('#v-governos-leitura').textContent = comReceita.length
+  escrever('#v-governos-leitura', comReceita.length
     ? `Com a inflação descontada, a média anual de gasto foi de ${reais(jair.gasto)} no governo Bolsonaro e de ${reais(lula.gasto)} nos anos inteiros do governo Lula. A média esconde a diferença entre os anos: no primeiro, o gasto foi ${variacao(jair)}; no segundo, ${variacao(lula)}.`
-    : 'Ainda não há anos suficientes para comparar.';
+    : 'Ainda não há anos suficientes para comparar.');
   tabela($('#v-governos-tabela'), ['Governo', 'Anos inteiros', 'Gasto médio por ano', 'Ano de menor gasto', 'Ano de maior gasto', 'Arrecadação média por ano'],
     linhasG.map((g) => [g.nome, g.anos.join(', '), g.gasto != null ? reais(g.gasto) : '–', ...[g.menor, g.maior].map((x) => (x ? `${reais(x.v)} (${x.ano})` : '–')), g.receita != null ? reais(g.receita) : 'sem dados nesta base']),
     'Média anual de gasto e arrecadação em cada governo, com inflação');

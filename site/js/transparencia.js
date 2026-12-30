@@ -1,6 +1,6 @@
 /* Emendas, cartão corporativo e busca por cidade ou autor. */
 import { reais, curto, mil, pct, dataLonga, diaMes, soma, lerConsulta, gravarConsulta } from './util.js';
-import { $, el, barras, colunas, tabela } from './graficos.js';
+import { escrever, $, el, barras, colunas, tabela } from './graficos.js';
 import { trazer } from './navegacao.js';
 import { real, ehParcial, seloDoAno, bi } from './pagina.js';
 
@@ -18,7 +18,7 @@ export function transparencia(d) {
     dica: (p) => [{ texto: `Total: ${reais(tot(p))}` }, ...TIPOS.filter((t) => p.partes[t.nome]).map((t) => ({ cor: t.cor, texto: `${t.nome}: ${curto(p.partes[t.nome])}` }))] });
   $('#t-legenda').replaceChildren(...TIPOS.map((t) => el('li', {}, el('i', { style: `background:${t.cor}` }), t.nome)));
   const ult = pts.at(-1), pix = 'Pix (transferências especiais)';
-  $('#t-emendas-leitura').textContent = `Em ${ult.ano}${ult.parcial ? ', até agora,' : ''} foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`;
+  escrever('#t-emendas-leitura', `Em ${ult.ano}${ult.parcial ? ', até agora,' : ''} foram ${reais(tot(ult))}, dos quais ${reais(ult.partes[pix] ?? 0)} em "emendas Pix", que caem direto na conta da prefeitura ou do estado. As emendas de relator, que não mostravam o parlamentar por trás de cada verba, foram derrubadas pelo STF em 2022.`);
   tabela($('#t-tabela'), ['Ano', ...TIPOS.map((t) => t.nome.replace(/ \(.*/, '')), 'Total'], pts.map((p) => [p.ano, ...TIPOS.map((t) => (p.partes[t.nome] ? curto(p.partes[t.nome]).slice(3) : '–')), curto(tot(p)).slice(3)]), 'Emendas por ano e tipo, em reais');
 
   const naUF = d.emendas_uf, semEstado = ['MÚLTIPLO', 'SEM INFORMAÇÃO'], somaUF = soma(Object.values(naUF).map((v) => v[0]));
@@ -34,7 +34,7 @@ export function transparencia(d) {
     dica: (p) => [{ texto: `Sigiloso: ${reais(p.sig)}` }, { texto: `Total: ${reais(p.total)}` }] });
   const u = car.at(-1);
   seloDoAno($('#t-cartao'), u.parcial ? `${u.ano} parcial, até ${diaMes(d.mes_cartao)}` : '');
-  $('#t-cartao-leitura').textContent = `${u.meses > 1 ? 'De janeiro a' : 'Em'} ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`;
+  escrever('#t-cartao-leitura', `${u.meses > 1 ? 'De janeiro a' : 'Em'} ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`);
   tabela($('#t-cartao-tabela'), ['Ano', 'Total', 'Sigiloso', 'Parte'], car.map((p) => [p.ano, curto(p.total), curto(p.sig), pct(p.partes.s)]), 'Cartão corporativo por ano');
 }
 
