@@ -1,7 +1,7 @@
 /* Abre o site: carrega os dados e liga cada parte. */
 import { dataLonga, atraso } from './util.js';
 import { $, el } from './graficos.js';
-import { buscaGlobal, buscaEmEspera, cabecalho, acompanharSecao, voltarAoTopo, ajustarRolagem } from './navegacao.js';
+import { buscaGlobal, buscaEmEspera, cabecalho, acompanharSecao, voltarAoTopo, ajustarRolagem, manterLugar } from './navegacao.js';
 import { buscar, por, botoesCSV, botoesImagem, rolaveis, conferencia, camposDeValor } from './pagina.js';
 import { impostos } from './impostos.js';
 import { calculadora, contaPerfil } from './simuladores.js';
@@ -30,6 +30,7 @@ try {
   try { buscaGlobal(d, m, e); espera.pronta(); } catch (erro) { console.error('busca', erro); espera.falhou(); }
   acompanharSecao();
   voltarAoTopo();
+  manterLugar();
   const conferido = buscar('dados/conferencia.json').then(conferencia).catch((erro) => { console.error(erro); $('#m-conferencia').hidden = true; });
   botoesCSV();
   botoesImagem();

@@ -295,7 +295,7 @@ footer div { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; 
   .topo-dentro { gap: 0 .4rem; }
   .marca { gap: .5rem; }
   .marca-sinal { width: 2rem; height: 2rem; }
-  .marca-nome { font-size: 1.1rem; }
+  .marca-nome { font-size: min(1.1rem, 5.5vw); } /* com letra muito grande, o nome ainda cabe na tela */
 }
 @media (max-width: 21.5em) { .marca-sinal { display: none; } }
 @media (max-width: 700px) {

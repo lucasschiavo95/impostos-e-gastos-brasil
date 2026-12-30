@@ -38,4 +38,6 @@ No mesmo dia essas 9 foram comparadas com outra publicação, vista pelo buscado
 
 **Atualização de 30/12/2026.** Os portais do Paraná abriram. A Lei 22.645/2025 e a lei do IPVA consolidada foram lidas inteiras: 1,9% desde 1º de janeiro de 2026, 1% para ônibus, caminhões, aluguel e GNV, e isenção para motos de até 170 cilindradas. O cartão deixou de ser "Conferido em parte". A Lei 21.850/2023 confirma os 19,5% de ICMS.
 
+No mesmo dia foram lidas as leis publicadas em 23 e 29/12/2026, muitas delas de vetos derrubados. A Lei 15.601/2026 (primeiro emprego) entrou no site como 56ª mudança. Duas ficaram de fora por alcançarem pouca gente: a isenção de importação para material de atletas de competição (Lei 14.597/2023, art. 104) e a não cobrança do adicional de frete da Marinha Mercante no Norte e no Nordeste, prorrogada só até 8 de janeiro de 2027 (Lei 15.599/2026).
+
 A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente. A [lista de revisão](REVISAO.md) mostra o que falta e como ajudar.

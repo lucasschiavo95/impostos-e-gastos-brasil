@@ -220,7 +220,7 @@
      "https://www.in.gov.br/web/dou/-/ato-declaratorio-n-27-de-28-de-outubro-de-2026-741102579"
     ]
    ],
-   "busca": "combustíveis"
+   "busca": "combustíveis posto"
   },
   {
    "ano": 2027,
@@ -1153,6 +1153,23 @@
    "situacao": "Já é lei",
    "norma": "LC 224/2025, art. 8º",
    "url": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-224-26-dezembro-2025-798608-normaatualizada-pl.html"
+  },
+  {
+   "ano": 2026,
+   "sentido": "desce",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "INSS da empresa no primeiro emprego",
+   "antes": "20% do salário",
+   "depois": "10% do salário",
+   "texto": "Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos e nunca teve emprego formal. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais. As outras contribuições sobre a folha não mudam.",
+   "quando": "29 de dezembro de 2026",
+   "situacao": "Em vigor; o Congresso derrubou o veto",
+   "norma": "Lei 15.601/2026, no Diário Oficial",
+   "url": "https://www.in.gov.br/web/dou/-/lei-n-15.601-de-28-de-dezembro-de-2026-753054869",
+   "inicio": "2026-12-29",
+   "busca": "jovem FGTS patronal desoneração da folha contratação"
   },
   {
    "ano": 2026,

@@ -67,7 +67,11 @@ export const certeza = (x) => (x.sentido === 'aberto' ? 'aberto' : x.pendente ? 
 export function filtrar(lista, { ano, sentido, quem, busca = '', certo = false }) {
   const palavras = semAcento(busca).split(/\s+/).filter(Boolean);
   return lista.filter((m) => m.ano === ano && (sentido === 'tudo' || GRUPOS[sentido].includes(m.sentido)) && (quem === 'todos' || m.quem.includes(quem)) && (!certo || certeza(m) === 'definido')
-    && palavras.every((p) => { const t = semAcento(`${m.titulo} ${m.texto} ${m.depois} ${m.busca ?? ''}`); return t.includes(p) || t.split(/[^a-z0-9]+/).some((x) => singular(x).includes(singular(p))); }));
+    && palavras.every((p) => {
+      const t = semAcento(`${m.titulo} ${m.texto} ${m.depois} ${m.busca ?? ''}`);
+      // Compara com o começo das palavras: "cide" não é "decide" e "posto" não é "imposto". Valor com pontuação ("1,9%") procura no texto
+      return /[^a-z0-9]/.test(p) ? t.includes(p) : t.split(/[^a-z0-9]+/).some((x) => x.startsWith(p) || singular(x).startsWith(singular(p)));
+    }));
 }
 // Filtros no endereço da página, para compartilhar. Valor desconhecido vira o padrão
 export function lerFiltro(consulta) {

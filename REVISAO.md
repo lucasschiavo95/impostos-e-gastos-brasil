@@ -1,6 +1,6 @@
 # Revisão independente
 
-O site mostra 55 mudanças de impostos. **Conferidas por alguém de fora do projeto: 0.** Até agora a leitura das normas foi do próprio projeto, com ajuda de inteligência artificial, e isso não substitui outra pessoa.
+O site mostra 56 mudanças de impostos. **Conferidas por alguém de fora do projeto: 0.** Até agora a leitura das normas foi do próprio projeto, com ajuda de inteligência artificial, e isso não substitui outra pessoa.
 
 ## Como ajudar
 
@@ -231,6 +231,16 @@ Nome e profissão são declarados por quem revisou. O projeto não confere diplo
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.270/2025, tabela da Receita](<https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20de%20renda%20no%20sal%C3%A1rio%20%282026%29&mudanca=Imposto%20de%20renda%20no%20sal%C3%A1rio%20%282026%29)
+
+### INSS da empresa no primeiro emprego (2026)
+
+- **O site diz:** 20% do salário → 10% do salário
+- **Explicação:** Vale para contratar, por 6 a 24 meses, quem tem de 18 a 29 anos e nunca teve emprego formal. A vaga precisa ser nova, e esses contratos têm limite: em geral, 10% dos empregados. MEI e empresa do Simples não têm esse desconto no INSS. O FGTS do trabalhador também fica menor: em vez de 8%, são 2% na microempresa, 4% na empresa de pequeno porte e em entidades sem fins lucrativos e 6% nas demais. As outras contribuições sobre a folha não mudam.
+- **Quando:** 29 de dezembro de 2026
+- **Situação:** Em vigor; o Congresso derrubou o veto
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.601/2026, no Diário Oficial](<https://www.in.gov.br/web/dou/-/lei-n-15.601-de-28-de-dezembro-de-2026-753054869>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20INSS%20da%20empresa%20no%20primeiro%20emprego%20%282026%29&mudanca=INSS%20da%20empresa%20no%20primeiro%20emprego%20%282026%29)
 
 ### CSLL das fintechs (2026)
 

@@ -255,6 +255,36 @@ export function ajustarRolagem() {
   return irAoHash;
 }
 
+// Girar o celular muda a altura de tudo: sem isto, a pessoa cai em outra parte da página
+export function manterLugar() {
+  const topo = $('.topo');
+  let largura = innerWidth, lugar = null, espera;
+  const guardar = () => {
+    if (scrollY < 200) return;
+    const base = topo.offsetHeight + 24, em = (y, quais) => document.elementFromPoint(innerWidth / 2, y)?.closest(quais);
+    // Quanto menor o trecho marcado, mais exata a volta; a seção inteira é o último recurso
+    for (const [quais, desce] of [...[0, 30, 60, 100, 150].map((n) => ['main li, main tr, main p, main h2, main h3, main h4, main button, main label, main dd', n]), ['main section', 0]]) {
+      const alvo = em(base + desce, quais);
+      if (alvo) { lugar = { alvo, desce, parte: (base + desce - alvo.getBoundingClientRect().top) / alvo.offsetHeight }; return; }
+    }
+  };
+  const voltar = () => {
+    if (!lugar?.alvo.isConnected) return;
+    const r = lugar.alvo.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top + r.height * lugar.parte - topo.offsetHeight - 24 - lugar.desce, behavior: 'instant' });
+  };
+  addEventListener('scroll', () => {
+    if (innerWidth !== largura) return; // a rolagem que o próprio giro provoca não conta
+    lugar = null; // rolou: o lugar antigo não vale mais
+    clearTimeout(espera); espera = setTimeout(guardar, 120);
+  }, { passive: true });
+  addEventListener('resize', () => {
+    if (innerWidth === largura) return; // teclado ou barra do navegador: só muda a altura
+    clearTimeout(espera);
+    requestAnimationFrame(() => { voltar(); setTimeout(() => { voltar(); largura = innerWidth; }, 200); });
+  });
+}
+
 const PARTES = [
   { menu: '#impostos', ids: ['impostos', 'arrecadacao', 'estados'] },
   { menu: '#salario', ids: ['salario', 'conta'] },

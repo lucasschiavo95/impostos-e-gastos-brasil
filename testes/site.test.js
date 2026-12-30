@@ -359,6 +359,19 @@ const servidor = http.createServer((q, r) => {
     await p.close();
     console.log('ok visitante', nome);
   }
+  // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
+  const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await giro.goto(url); await giro.waitForSelector('#t-cartao svg');
+  for (const id of ['estados', 'gastos', 'transparencia', 'metodo']) {
+    await giro.setViewportSize({ width: 390, height: 844 }); await giro.waitForTimeout(350);
+    await giro.evaluate((x) => { const n = document.getElementById(x); scrollTo({ top: scrollY + n.getBoundingClientRect().top + 700, behavior: 'instant' }); }, id); await giro.waitForTimeout(350);
+    await giro.setViewportSize({ width: 844, height: 390 }); await giro.waitForTimeout(500);
+    assert.ok(await giro.evaluate((x) => { const r = document.getElementById(x).getBoundingClientRect(); return r.top < 120 && r.bottom > 100; }, id), `girar o celular em ${id} mantém a seção`);
+  }
+  await giro.setViewportSize({ width: 390, height: 844 }); await giro.addStyleTag({ content: 'html { font-size: 200% !important }' }); await giro.waitForTimeout(300);
+  assert.equal(await giro.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, 'letra em 200% cabe na tela');
+  await giro.close(); console.log('ok girar e letra grande');
+
   // Quem lê sem JavaScript (buscadores, leitores automáticos) recebe a abertura e as datas, e nenhum aviso de falha
   const cru = await nav.newPage({ javaScriptEnabled: false }), pronta = await nav.newPage();
   await cru.goto(url); await pronta.goto(url); await pronta.waitForSelector('#t-cartao svg');

@@ -37,6 +37,8 @@ test('busca ignora acento e exige todas as palavras', () => {
   const f = { ano: 2027, sentido: 'sobe', quem: 'todos' };
   assert.equal(filtrar(l, { ...f, busca: 'GAS botijao' }).length, 1);
   assert.equal(filtrar(l, { ...f, busca: 'gas diesel' }).length, 0);
+  const um = (texto, busca) => filtrar([{ ...l[0], titulo: texto, texto: '' }], { ...f, busca }).length;
+  for (const [t, b, n] of [['ICMS dos combustíveis', 'combustivel', 1], ['Carro elétrico', 'carros', 1], ['O Congresso decide o imposto', 'cide', 0], ['O Congresso decide o imposto', 'posto', 0], ['IPVA de 1,9%', '1,9%', 1], ['IPVA', 'ipv', 1]]) assert.equal(um(t, b), n, `${b} em ${t}`);
 });
 test('filtros vão e voltam pelo endereço', () => {
   const f = { ano: 2026, sentido: 'desce', quem: 'pessoas', busca: 'imposto de renda', certo: true };
