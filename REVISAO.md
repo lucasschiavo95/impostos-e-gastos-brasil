@@ -251,7 +251,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 
 ### Tabela do INSS de 2027 (2027)
 
-- **O site diz:** teto de R$ 8.475,55 → ainda não publicada
+- **O site diz:** teto de R$ 8.475,55 → não publicada até 30 de dezembro
 - **Explicação:** As alíquotas do trabalhador vão de 7,5% a 14%, por faixa de salário. As faixas são corrigidas todo começo de ano pela inflação, e a primeira acompanha o salário mínimo.
 - **Quando:** Costuma sair em janeiro
 - **Situação:** Alíquotas sem mudança anunciada
@@ -261,8 +261,8 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 
 ### Tabela mensal do imposto de renda de 2027 (2027)
 
-- **O site diz:** ainda não publicada
-- **Explicação:** Até a data desta conferência, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.
+- **O site diz:** não publicada até 30 de dezembro
+- **Explicação:** Até 30 de dezembro de 2026, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.
 - **Quando:** Sem data
 - **Situação:** Sem mudança anunciada
 - **Grau de certeza:** Depende de decisão

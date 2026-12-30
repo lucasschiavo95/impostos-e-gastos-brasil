@@ -950,7 +950,7 @@
    ],
    "titulo": "Tabela do INSS de 2027",
    "antes": "teto de R$ 8.475,55",
-   "depois": "ainda não publicada",
+   "depois": "não publicada até 30 de dezembro",
    "texto": "As alíquotas do trabalhador vão de 7,5% a 14%, por faixa de salário. As faixas são corrigidas todo começo de ano pela inflação, e a primeira acompanha o salário mínimo.",
    "quando": "Costuma sair em janeiro",
    "situacao": "Alíquotas sem mudança anunciada",
@@ -964,8 +964,8 @@
     "pessoas"
    ],
    "titulo": "Tabela mensal do imposto de renda de 2027",
-   "depois": "ainda não publicada",
-   "texto": "Até a data desta conferência, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.",
+   "depois": "não publicada até 30 de dezembro",
+   "texto": "Até 30 de dezembro de 2026, a Receita não tinha página com a tabela de 2027. A isenção até R$ 5 mil por mês está na lei e não depende dessa publicação.",
    "quando": "Sem data",
    "situacao": "Sem mudança anunciada",
    "norma": "Receita Federal, tabelas de 2026",
@@ -1811,7 +1811,7 @@
   ],
   [
    "Março a maio",
-   "Declaração do imposto de renda, a primeira com isenção até R$ 60 mil por ano. A Receita ainda não divulgou as datas."
+   "Declaração do imposto de renda, a primeira com isenção até R$ 60 mil por ano. Até 29 de dezembro a Receita não tinha divulgado as datas."
   ],
   [
    "Abril",
