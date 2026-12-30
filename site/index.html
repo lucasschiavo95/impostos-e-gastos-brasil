@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impostos e gastos do Brasil</title>
   <meta name="description" content="Que impostos sobem e descem em 2027, quanto cada um arrecada, ICMS e IPVA de cada estado, para onde vai o dinheiro do governo federal e o que foi cortado do orçamento. Dados oficiais, com a fonte de cada número.">
+  <link rel="canonical" href="https://lucasschiavo95.github.io/impostos-e-gastos-brasil/">
   <meta property="og:title" content="Impostos e gastos do Brasil">
   <meta property="og:description" content="Que impostos sobem e descem, para onde vai o dinheiro e o que foi cortado. Com a fonte de cada número.">
   <meta property="og:type" content="website">
@@ -339,13 +340,13 @@
       <div class="dupla">
         <div class="painel">
           <h3>Tamanho da dívida</h3>
-          <p class="nota">Dívida bruta em dezembro de cada ano. Tracejado: até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <p class="nota">Dívida bruta em dezembro de cada ano, em porcentagem do PIB. Tracejado: até <span class="mes-bcb">outubro de 2026</span>.</p>
           <p class="leitura" id="v-divida-leitura"></p>
           <div class="grafico" id="v-divida"></div>
         </div>
         <div class="painel">
           <h3>Quanto faltou no ano</h3>
-          <p class="nota">Déficit do setor público, já com os juros. A última coluna soma 12 meses até <span class="mes-bcb">outubro de 2026</span>.</p>
+          <p class="nota">Déficit do setor público, já com os juros, em porcentagem do PIB. A última coluna soma 12 meses até <span class="mes-bcb">outubro de 2026</span>.</p>
           <p class="leitura" id="v-deficit-leitura"></p>
           <div class="grafico" id="v-deficit"></div>
         </div>
@@ -458,7 +459,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 11h35, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">398 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 12h03, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">399 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">29 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">
@@ -505,7 +506,7 @@
         <h3>Nossos números contra outra fonte oficial</h3>
         <p class="nota">A cada atualização, o site compara seus totais com um segundo relatório do governo. Se a diferença passa do limite, a atualização para e nada é trocado.</p>
         <div class="rolar" id="m-comparacao"></div>
-        <p class="nota">Nos impostos, o Tesouro desconta as restituições e a Receita não. Na Justiça, os dois relatórios separam as aposentadorias de jeitos diferentes. Nas emendas, uma parte do pagamento ainda não tem o recebedor na base.</p>
+        <p class="nota">Nos impostos, o Tesouro desconta as restituições e a Receita não. No Congresso e na Justiça, o site conta o pago e o Tesouro publica o liquidado, e os dois separam as aposentadorias de jeitos diferentes. Nas emendas, uma parte do pagamento ainda não tem o recebedor na base.</p>
       </div>
       <div class="painel">
         <details><summary>O que quer dizer cada palavra</summary><dl class="boatos">
@@ -514,6 +515,7 @@
           <dt>ICMS</dt><dd>Imposto estadual que já vem no preço de quase tudo que se compra.</dd>
           <dt>Orçamento autorizado</dt><dd>O máximo que o governo pode gastar naquele item no ano. Não quer dizer que vai gastar.</dd>
           <dt>Empenhado, ou reservado</dt><dd>O governo separou o dinheiro para uma compra ou repasse, mas ainda não pagou.</dd>
+          <dt>Liquidado</dt><dd>A etapa entre empenhar e pagar: o governo confirmou que recebeu o produto ou o serviço. O site mostra o empenhado e o pago, não esta etapa.</dd>
           <dt>Pago</dt><dd>O dinheiro saiu.</dd>
           <dt>Restos a pagar</dt><dd>Contas de um ano que ficaram para pagar nos anos seguintes.</dd>
           <dt>Contingenciar e bloquear</dt><dd>Segurar parte da verba durante o ano. Pode ser desfeito.</dd>
@@ -538,7 +540,7 @@
           <li><b>Conferência:</b> os totais do último ano fechado são comparados com o relatório fiscal do Tesouro Nacional a cada atualização.</li>
         </ul></details>
         <details><summary>Baixar todos os dados</summary>
-          <p>Os quadros têm um botão "Baixar CSV", que abre no Excel. Quem programa pode usar os arquivos completos: <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/site/dados">dados</a> e <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/scripts">scripts que montam tudo</a>. As escolhas de método estão em <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/blob/main/DECISOES.md">decisões</a>. O uso é livre, com a citação deste projeto.</p>
+          <p>Os quadros têm um botão "Baixar CSV", que abre no Excel. Quem programa pode usar os arquivos completos: <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/site/dados">dados</a> e <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/tree/main/scripts">scripts que montam tudo</a>. Cada arquivo baixado das fontes tem um código que o identifica, em <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/commits/main/site/dados/bases.json">bases.json</a>: se um número mudar, dá para ver qual arquivo mudou. As escolhas de método estão em <a href="https://github.com/lucasschiavo95/impostos-e-gastos-brasil/blob/main/DECISOES.md">decisões</a>. O uso é livre, com a citação deste projeto.</p>
         </details>
       </div>
       <div class="dupla">

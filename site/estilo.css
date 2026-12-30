@@ -388,9 +388,6 @@ details > button { margin-top: .5rem; }
   #v-governos-tabela tr { padding: .65rem 0; border-bottom: 1px solid var(--linha); }
   #v-governos-tabela :is(th, td) { text-align: left; white-space: normal; border: 0; padding: .12rem 0; }
   #v-governos-tabela tbody th { font-weight: 650; color: var(--texto); }
-  #v-governos-tabela td:nth-child(2)::before { content: "Anos inteiros: "; color: var(--texto-2); }
-  #v-governos-tabela td:nth-child(3)::before { content: "Gasto médio por ano: "; color: var(--texto-2); }
-  #v-governos-tabela td:nth-child(4)::before { content: "Arrecadação média por ano: "; color: var(--texto-2); }
 }
 @media (max-width: 560px) {
   #m-comparacao :is(th, td) { padding-inline: .2rem; font-size: .8125rem; }
@@ -408,16 +405,7 @@ details > button { margin-top: .5rem; }
   #v-tabela tr, #t-tabela tr { padding: .65rem 0; border-bottom: 1px solid var(--linha); }
   #v-tabela :is(th, td), #t-tabela :is(th, td) { text-align: left; white-space: normal; border: 0; padding: .12rem 0; }
   #v-tabela tbody th, #t-tabela tbody th { font-weight: 650; color: var(--texto); }
-  #v-tabela td:nth-child(2)::before { content: "Dívida: "; color: var(--texto-2); }
-  #v-tabela td:nth-child(3)::before { content: "Antes dos juros: "; color: var(--texto-2); }
-  #v-tabela td:nth-child(4)::before { content: "Juros: "; color: var(--texto-2); }
-  #v-tabela td:nth-child(5)::before { content: "Resultado: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(2)::before { content: "Individuais: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(3)::before { content: "Pix: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(4)::before { content: "De bancada: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(5)::before { content: "De comissão: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(6)::before { content: "De relator: "; color: var(--texto-2); }
-  #t-tabela td:nth-child(7)::before { content: "Total: "; color: var(--texto-2); }
+  :is(#v-governos-tabela, #v-tabela, #t-tabela) td[data-c]::before { content: attr(data-c) ": "; color: var(--texto-2); }
 }
 
 /* Lado a lado, o gráfico acompanha quem percorre a lista */

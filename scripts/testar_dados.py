@@ -209,6 +209,11 @@ nomes = {n for c in cidades.values() for x in c.values() for n, _ in x['de']}
 conferir(nomes <= set(em['autores']), 'Emendas: todo autor citado numa cidade está na lista')
 conferir(not any(re.search(r'\d{3}\.?\d{3}\.?\d{3}-?\d{2}', n) for c in cidades.values() for x in c.values() for n, _ in x['para']), 'Emendas: nenhum CPF nos nomes')
 
+# 10. Registro dos arquivos baixados: sem ele, não dá para saber qual arquivo da fonte mudou um número
+bases = json.loads((RAIZ / 'site/dados/bases.json').read_text())
+esperadas = {'arrecadacao.xlsx', 'emendas.zip', 'ipca.json', *(f'orcamento/{a}.zip' for a in d['anos']), *(f'bcb_{s}.json' for s in (13762, 5793, 5760, 5727))}
+conferir(esperadas <= set(bases) and all(t > 0 and re.fullmatch('[0-9a-f]{64}', h) for t, h in bases.values()), f'Bases: {len(bases)} arquivos da fonte com tamanho e sha256')
+
 # A página mostra quando foi a conferência, quantos testes passaram e as comparações com outras fontes oficiais.
 # Com qualquer erro nada é escrito e a publicação para
 if not erros:

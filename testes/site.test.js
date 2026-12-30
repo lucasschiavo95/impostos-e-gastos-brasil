@@ -103,6 +103,11 @@ const servidor = http.createServer((q, r) => {
       assert.ok(await p.locator('.capa .nota a').evaluateAll((ns) => ns.length > 0 && ns.every((n) => n.getBoundingClientRect().height >= 44)), `${nome}: links da capa fáceis de tocar`);
       const cabe = () => p.locator('#v-governos-tabela').evaluate((n) => n.scrollWidth <= n.clientWidth + 1);
       assert.ok(await cabe(), `${nome}: quadro dos governos cabe na tela`);
+      const trocados = await p.evaluate(() => ['#v-governos-tabela', '#v-tabela', '#t-tabela'].flatMap((q) => {
+        const nomes = [...document.querySelectorAll(`${q} thead th`)].map((n) => n.textContent);
+        return [...document.querySelectorAll(`${q} tbody tr:first-child td`)].filter((n) => !getComputedStyle(n, '::before').content.includes(nomes[n.cellIndex])).map((n) => `${q} ${n.textContent}`);
+      }));
+      assert.deepEqual(trocados, [], `${nome}: no celular, cada valor leva o nome da sua coluna`);
       await p.evaluate(() => { document.body.style.fontFamily = '"DejaVu Sans", sans-serif'; });
       assert.ok(await cabe(), `${nome}: quadro dos governos cabe com fonte mais larga`);
       await p.evaluate(() => { document.body.style.fontFamily = ''; });
@@ -116,6 +121,7 @@ const servidor = http.createServer((q, r) => {
       });
     }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
+    assert.match(await p.textContent('#v-governos-leitura'), /A média esconde a diferença entre os anos.*, em 20\d\d, a R\$ .*, em 20\d\d; no segundo/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
     assert.ok(await p.locator(':is(.grafico, .legenda) + button[data-imagem]').count() >= 8, `${nome}: botão de imagem`);
     await abrirBusca();
@@ -405,6 +411,15 @@ const servidor = http.createServer((q, r) => {
   const ano = pequeno.locator('#gastos select').first(); await ano.selectOption({ index: 1 }); await pequeno.waitForTimeout(150);
   await pequeno.locator('#gastos .volta').first().click(); await pequeno.waitForTimeout(250);
   assert.deepEqual(falhas, [], 'voltar à lista depois de trocar o ano'); assert.ok(await pequeno.evaluate(() => !!document.activeElement.closest('#gastos .barras')), 'voltar à lista: o foco chega à lista');
+  // A imagem baixada se explica sozinha: título, o que mede, legenda, fonte e endereço do site
+  await pequeno.evaluate(() => { window.escritos = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...r) { window.escritos.push(t); return f.call(this, t, ...r); }; });
+  for (const [g, partes] of [['#t-emendas', ['Emendas parlamentares', 'bilhões de reais', 'De relator', 'Portal da Transparência']], ['#v-divida', ['Tamanho da dívida', 'porcentagem do PIB', 'Banco Central']], ['#o-grafico', ['Congresso', 'Tesouro Nacional']]]) {
+    await pequeno.evaluate(() => { window.escritos.length = 0; });
+    const [arquivo] = await Promise.all([pequeno.waitForEvent('download'), pequeno.locator(`${g} ~ button[data-imagem]`).first().click()]);
+    assert.match(arquivo.suggestedFilename(), /\.png$/);
+    const texto = (await pequeno.evaluate(() => window.escritos.join(' ')));
+    for (const parte of [...partes, new URL(url).host]) assert.ok(texto.includes(parte), `imagem de ${g} traz "${parte}": ${texto}`);
+  }
   await pequeno.close(); console.log('ok busca leva à resposta');
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

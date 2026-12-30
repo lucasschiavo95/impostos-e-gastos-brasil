@@ -25,6 +25,8 @@ test('média do governo usa só os anos pedidos e corrige a inflação', () => {
     ultima_receita: '2020-12',
   };
   const m = mediaGoverno(d, { anos: [2019, 2020] });
+  assert.ok(m.menor.v <= m.gasto && m.gasto <= m.maior.v, 'a média fica entre o menor e o maior ano');
+  assert.deepEqual([m.menor.ano, m.maior.ano].sort(), [2019, 2020]);
   assert.equal(m.gasto, 20);
   assert.equal(m.receita, 9);
   assert.equal(m.anosGasto, 2);

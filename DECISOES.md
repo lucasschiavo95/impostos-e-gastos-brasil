@@ -48,6 +48,14 @@ Em 30/12/2026 foi lida a Lei 15.621/2026, com os benefícios fiscais da Copa do 
 
 Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezembro, mas não o de novembro (o endereço dá erro). O site soma só até o último mês sem buraco, então continua em outubro até novembro sair. `testar_dados.py` barra a publicação se faltar um mês no meio.
 
+## Registro das bases
+
+Os arquivos baixados não ficam no repositório, porque passam de 100 MB. Fica a impressão digital de cada um (tamanho e sha256), em `site/dados/bases.json`, escrita junto com os números. Quando um número muda, o mesmo commit mostra se o arquivo da fonte mudou ou se foi o cálculo. Quem baixar os arquivos pode comparar com `sha256sum`. A CGU e o Tesouro trocam os arquivos do ano em curso, então um código antigo pode não ter mais arquivo igual na fonte.
+
+## Média por governo
+
+A média junta anos muito diferentes, como 2020, da pandemia. Por isso o texto e a tabela mostram também o ano de menor e o de maior gasto de cada governo. A série inteira, ano a ano e por área, está em "Para onde vai o dinheiro".
+
 ## Cores
 
 A paleta é a do Saúde Brasil: azul-petróleo (`#144d6e`; `#80c1e1` no escuro) sobre azul bem claro ou azul quase preto. Só o laranja, as cores das séries e a borda dos campos são daqui: lá não há "sobe" nem gráfico com cinco séries, e a borda precisava de mais contraste.

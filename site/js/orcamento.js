@@ -262,10 +262,12 @@ export function governos(d) {
   barras($('#v-governos-gasto'), linhasG.filter((g) => g.gasto != null).map((g) => ({ nome: g.nome, valor: reais(g.gasto), cheia: g.gasto })), { maximo: teto });
   barras($('#v-governos-receita'), linhasG.filter((g) => g.receita != null).map((g) => ({ nome: g.nome, valor: reais(g.receita), cheia: g.receita })), { maximo: teto });
   const comReceita = linhasG.filter((g) => g.receita != null);
+  const variacao = (g) => `de ${reais(g.menor.v)}, em ${g.menor.ano}, a ${reais(g.maior.v)}, em ${g.maior.ano}`;
+  const [jair, lula] = ['Jair', 'Luiz'].map((n) => linhasG.find((g) => g.nome.startsWith(n)));
   $('#v-governos-leitura').textContent = comReceita.length
-    ? `Com a inflação descontada, a média anual de gasto foi de ${reais(linhasG.find((g) => g.nome.startsWith('Jair')).gasto)} no governo Bolsonaro e de ${reais(linhasG.find((g) => g.nome.startsWith('Luiz')).gasto)} nos anos inteiros do governo Lula. A arrecadação federal só entra a partir de 2019.`
+    ? `Com a inflação descontada, a média anual de gasto foi de ${reais(jair.gasto)} no governo Bolsonaro e de ${reais(lula.gasto)} nos anos inteiros do governo Lula. A média esconde a diferença entre os anos: no primeiro, o gasto foi ${variacao(jair)}; no segundo, ${variacao(lula)}.`
     : 'Ainda não há anos suficientes para comparar.';
-  tabela($('#v-governos-tabela'), ['Governo', 'Anos inteiros', 'Gasto médio por ano', 'Arrecadação média por ano'],
-    linhasG.map((g) => [g.nome, g.anos.join(', '), g.gasto != null ? reais(g.gasto) : '–', g.receita != null ? reais(g.receita) : 'sem dados nesta base']),
+  tabela($('#v-governos-tabela'), ['Governo', 'Anos inteiros', 'Gasto médio por ano', 'Ano de menor gasto', 'Ano de maior gasto', 'Arrecadação média por ano'],
+    linhasG.map((g) => [g.nome, g.anos.join(', '), g.gasto != null ? reais(g.gasto) : '–', ...[g.menor, g.maior].map((x) => (x ? `${reais(x.v)} (${x.ano})` : '–')), g.receita != null ? reais(g.receita) : 'sem dados nesta base']),
     'Média anual de gasto e arrecadação em cada governo, com inflação');
 }

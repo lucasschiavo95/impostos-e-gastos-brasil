@@ -6,6 +6,7 @@ site/dados/mudancas.json, escritas à mão a partir das leis, com a fonte de cad
 tributária e as renúncias, que saem uma vez por ano em PDF e planilha, ficam em contexto.json.
 """
 import csv
+import hashlib
 import io
 import json
 import re
@@ -19,6 +20,7 @@ from xml.etree import ElementTree
 
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTOS = RAIZ / 'dados' / 'brutos'
+BASES = RAIZ / 'site' / 'dados' / 'bases.json'
 SAIDA = RAIZ / 'site' / 'dados' / 'contas.json'
 
 INICIAL, ATUAL = 'ORÇAMENTO INICIAL (R$)', 'ORÇAMENTO ATUALIZADO (R$)'
@@ -519,6 +521,13 @@ def estados(anteriores):
     return {'mes': max(prontos), 'uf': dict(sorted(periodos[max(prontos)].items()))}
 
 
+def registrar_bases():
+    """Tamanho e sha256 de cada arquivo baixado. Se um número mudar, o histórico do Git mostra qual arquivo da fonte mudou junto."""
+    arqs = sorted(p for p in BRUTOS.rglob('*') if p.is_file() and p.suffix in ('.zip', '.xlsx', '.json'))
+    linhas = [f' "{p.relative_to(BRUTOS)}": [{p.stat().st_size}, "{hashlib.sha256(p.read_bytes()).hexdigest()}"]' for p in arqs]
+    BASES.write_text('{\n' + ',\n'.join(linhas) + '\n}\n')
+
+
 def main():
     publicado = json.loads(SAIDA.read_text()) if SAIDA.exists() else {}
     anos = anos_prontos(sorted(int(p.stem) for p in (BRUTOS / 'orcamento').glob('*.zip')))
@@ -570,6 +579,7 @@ def main():
         'estados': estados(publicado.get('estados')),
     }
     escrever(SAIDA, dados)
+    registrar_bases()
     print(f'{SAIDA.relative_to(RAIZ)}: {SAIDA.stat().st_size / 1024:.0f} KB, orçamento até {dados["atualizado"]}')
 
 

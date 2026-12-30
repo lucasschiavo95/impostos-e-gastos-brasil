@@ -67,7 +67,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Resolução do Senado 61/2026 e LC 214/2025, art. 347](<https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html>); [média de 7,1%, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027>)
+- **Fonte:** [Resolução do Senado 61/2026 e LC 214/2025, art. 347](<https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html>); [média de 7,1%, na Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29&mudanca=CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29)
 
 ### PIS e Cofins (2027)
@@ -77,7 +77,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [LC 214/2025, art. 542](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Fonte:** [LC 214/2025, art. 542](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20PIS%20e%20Cofins%20%282027%29&mudanca=PIS%20e%20Cofins%20%282027%29)
 
 ### IPI (2027)
@@ -87,7 +87,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, art. 454](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, art. 454](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IPI%20%282027%29&mudanca=IPI%20%282027%29)
 
 ### IOF dos seguros (2027)
@@ -97,7 +97,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já está na Constituição; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [EC 132/2023, em estudo publicado pela Fazenda](<https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf>)
+- **Fonte:** [EC 132/2023, em estudo publicado pela Fazenda](<https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/estudos/2024-02_ec-132_quadro_comparativo_nunes.pdf>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IOF%20dos%20seguros%20%282027%29&mudanca=IOF%20dos%20seguros%20%282027%29)
 
 ### Cashback da CBS para famílias de baixa renda (2027)
@@ -107,7 +107,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** Compras feitas a partir de 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, arts. 112 a 118, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Fonte:** [Cartilha da CBS, Receita Federal](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/>); [LC 214/2025, arts. 112 a 118, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29&mudanca=Cashback%20da%20CBS%20para%20fam%C3%ADlias%20de%20baixa%20renda%20%282027%29)
 
 ### Imposto Seletivo sobre cigarro, bebida e outros (2027)
@@ -117,7 +117,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de 2 de fevereiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Ministério da Fazenda, sobre a MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>)
+- **Fonte:** [Ministério da Fazenda, sobre a MP 1.399/2026](<https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/governo-federal-define-aliquotas-do-imposto-seletivo-para-2027-por-meio-de-medida-provisoria>); [Lei 15.588, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29&mudanca=Imposto%20Seletivo%20sobre%20cigarro%2C%20bebida%20e%20outros%20%282027%29)
 
 ### IBS, o novo imposto de estados e municípios (2027)
@@ -127,7 +127,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [LC 214/2025, art. 344](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Fonte:** [LC 214/2025, art. 344](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29&mudanca=IBS%2C%20o%20novo%20imposto%20de%20estados%20e%20munic%C3%ADpios%20%282027%29)
 
 ### Quais produtos continuam com IPI (2027)
@@ -415,7 +415,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou a CBS de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar
-- **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>); [LC 242, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html>); [Lei 14.592, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2023/lei-14592-30-maio-2023-794239-publicacaooriginal-167968-pl.html>)
+- **Fonte:** [Lei 14.592/2023, art. 2º](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14592.htm>); [regra da emissão, na LC 242/2026](<https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp242.htm>); [LC 242, na Câmara](<https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-242-18-dezembro-2026-800535-publicacaooriginal-182602-pl.html>); [Lei 14.592, na Câmara](<https://www2.camara.leg.br/legin/fed/lei/2023/lei-14592-30-maio-2023-794239-publicacaooriginal-167968-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29&mudanca=Passagem%20a%C3%A9rea%20em%20voo%20nacional%20%282027%29)
 
 ### Carro elétrico ou híbrido montado aqui com peças importadas (2027)
@@ -495,7 +495,7 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Quando:** 1º de março de 2027. O plenário do STF ainda vai julgar o acordo que fixou essa data.
 - **Situação:** Já é lei; acordo no STF adiou de janeiro para março
 - **Grau de certeza:** Regra definida, mas a data pode mudar; conta deste site
-- **Fonte:** [Receita Federal, guia do CNPJ para pessoas físicas](<https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf>); [limite, desconto e abatimento: LC 214/2025, arts. 251, 260 e 261](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>)
+- **Fonte:** [Receita Federal, guia do CNPJ para pessoas físicas](<https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf>); [limite, desconto e abatimento: LC 214/2025, arts. 251, 260 e 261](<https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html>); [data de 1º de março, no comunicado da Receita e do Comitê Gestor](<https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29&mudanca=Aluguel%20de%20quem%20tem%20quatro%20im%C3%B3veis%20ou%20mais%20%282027%29)
 
 ### CIDE-Digital, sobre as big techs (2027)

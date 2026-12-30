@@ -205,11 +205,35 @@ export function tabela(no, cabecalho, linhas, legenda) {
     ...(legenda ? [el('caption', { class: 'so-leitor', text: legenda })] : []),
     el('thead', {}, el('tr', {}, ...cabecalho.map((c) => el('th', { scope: 'col', text: c })))),
     el('tbody', {}, ...linhas.map((l) => el('tr', {}, ...l.map((c, i) => {
-      const cel = el(i ? 'td' : 'th', i ? {} : { scope: 'row' });
+      const cel = el(i ? 'td' : 'th', i ? { 'data-c': cabecalho[i] } : { scope: 'row' }); // data-c: o nome da coluna, que no celular vai ao lado do valor
       cel.append(c);
       return cel;
     })))));
   if (t !== no) no.replaceChildren(t);
+}
+
+// O que vai escrito em volta do gráfico na imagem: fora da página ela precisa se explicar sozinha
+function textosDaImagem(no, svg) {
+  const painel = no.closest('.painel'), secao = no.closest('section');
+  const antes = (s) => [...(painel?.querySelectorAll(s) ?? [])].filter((n) => n.compareDocumentPosition(no) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+  // Na dívida a fonte é uma só para os dois quadros, e vem depois deles
+  const fonte = painel?.querySelector('.fonte') ?? [...(secao?.querySelectorAll('.fonte') ?? [])].find((n) => no.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const legenda = no.nextElementSibling?.classList.contains('legenda') ? [...no.nextElementSibling.children] : [];
+  const limpo = (n) => (n?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  return {
+    secao: limpo(secao?.querySelector('h2')), titulo: limpo(antes('h3, h4')), nota: limpo(antes('.nota')) || (svg.getAttribute('aria-label') ?? ''),
+    legenda: legenda.map((li) => [getComputedStyle(li.querySelector('i')).backgroundColor, limpo(li)]),
+    fonte: limpo(fonte), site: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''),
+  };
+}
+function emLinhas(ctx, texto, largura) {
+  const linhas = [''];
+  for (const p of texto.split(' ')) {
+    const junto = linhas.at(-1) ? `${linhas.at(-1)} ${p}` : p;
+    if (ctx.measureText(junto).width <= largura || !linhas.at(-1)) linhas[linhas.length - 1] = junto;
+    else linhas.push(p);
+  }
+  return linhas;
 }
 
 // O SVG usa cores do tema. Na imagem elas precisam ir escritas, senão o arquivo sai sem cor.
@@ -225,21 +249,54 @@ export async function baixarImagem(no, nome) {
     if (cs.fontSize) copia[i].setAttribute('font-size', cs.fontSize);
     if (cs.fontFamily) copia[i].setAttribute('font-family', cs.fontFamily);
     if (cs.fontWeight) copia[i].setAttribute('font-weight', cs.fontWeight);
+    // Sem isto o contorno dos números sai por cima deles
+    if (n.matches('text')) for (const k of ['paint-order', 'stroke-width']) copia[i].setAttribute(k, cs.getPropertyValue(k));
     copia[i].removeAttribute('class');
   });
   const w = Number(svg.getAttribute('width')) || svg.clientWidth, h = Number(svg.getAttribute('height')) || svg.clientHeight;
   clone.setAttribute('width', w);
   clone.setAttribute('height', h);
-  const fundo = getComputedStyle(no.closest('.painel') ?? document.body).backgroundColor;
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
   const img = new Image();
   await new Promise((ok, falha) => { img.onload = ok; img.onerror = falha; img.src = url; });
-  const tela = document.createElement('canvas');
-  tela.width = w * 2; tela.height = h * 2;
-  const ctx = tela.getContext('2d');
-  ctx.fillStyle = fundo;
+  const tela = document.createElement('canvas'), ctx = tela.getContext('2d');
+  const estilo = getComputedStyle(no.closest('.painel') ?? document.body), fraca = getComputedStyle(svg.querySelector('text') ?? svg).fill;
+  const x = textosDaImagem(no, svg), M = 20, fonte = (peso, px) => { ctx.font = `${peso} ${px}px ${estilo.fontFamily}`; };
+  const pedacos = []; // [y, desenho]: primeiro mede, depois pinta, porque mudar o tamanho da tela apaga tudo
+  let y = M;
+  const escrever = (texto, peso, px, cor) => {
+    if (!texto) return;
+    fonte(peso, px);
+    for (const linha of emLinhas(ctx, texto, w)) {
+      const base = y + px;
+      pedacos.push(() => { fonte(peso, px); ctx.fillStyle = cor; ctx.fillText(linha, M, base); });
+      y += px * 1.4;
+    }
+  };
+  escrever(x.secao, 400, 12, fraca);
+  escrever(x.titulo, 650, 18, estilo.color);
+  escrever(x.nota, 400, 13, fraca);
+  y += 10;
+  const topo = y;
+  pedacos.push(() => ctx.drawImage(img, M, topo, w, h));
+  y += h + 10;
+  fonte(400, 13);
+  let lx = M;
+  for (const [cor, nome] of x.legenda) {
+    const larg = 17 + ctx.measureText(nome).width;
+    if (lx > M && lx + larg > M + w) { lx = M; y += 20; }
+    const [px, py] = [lx, y];
+    pedacos.push(() => { fonte(400, 13); ctx.fillStyle = cor; ctx.fillRect(px, py + 2, 11, 11); ctx.fillStyle = estilo.color; ctx.fillText(nome, px + 17, py + 13); });
+    lx += larg + 18;
+  }
+  if (x.legenda.length) y += 28;
+  escrever(x.fonte, 400, 12, fraca);
+  escrever(x.site, 600, 12, estilo.color);
+  tela.width = (w + 2 * M) * 2; tela.height = Math.ceil(y + M - 4) * 2;
+  ctx.scale(2, 2);
+  ctx.fillStyle = estilo.backgroundColor;
   ctx.fillRect(0, 0, tela.width, tela.height);
-  ctx.drawImage(img, 0, 0, tela.width, tela.height);
+  pedacos.forEach((pintar) => pintar());
   URL.revokeObjectURL(url);
   const png = await new Promise((ok) => tela.toBlob(ok, 'image/png'));
   const href = URL.createObjectURL(png);

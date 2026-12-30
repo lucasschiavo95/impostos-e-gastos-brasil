@@ -19,11 +19,13 @@ export function gastoPago(areas, ano) {
 }
 
 export function mediaGoverno(d, governo) {
-  const gastos = governo.anos.filter((a) => d.areas?.[a] && d.fator?.[a]).map((a) => gastoPago(d.areas, a) * d.fator[a]);
+  const anosGasto = governo.anos.filter((a) => d.areas?.[a] && d.fator?.[a]), gastos = anosGasto.map((a) => gastoPago(d.areas, a) * d.fator[a]);
+  // O menor e o maior ano: a média sozinha esconde o quanto os anos variam
+  const ordem = anosGasto.map((a, i) => ({ ano: a, v: gastos[i] })).sort((a, b) => a.v - b.v);
   const receitas = governo.anos.filter((a) => d.receitas?.[a] && d.fator?.[a] && !(String(a) === d.ultima_receita?.slice(0, 4) && !d.ultima_receita.endsWith('-12')))
     .map((a) => Object.values(d.receitas[a]).reduce((s, v) => s + v, 0) * d.fator[a]);
   const media = (l) => (l.length ? l.reduce((s, v) => s + v, 0) / l.length : null);
-  return { gasto: media(gastos), receita: media(receitas), anosGasto: gastos.length, anosReceita: receitas.length };
+  return { gasto: media(gastos), receita: media(receitas), anosGasto: gastos.length, anosReceita: receitas.length, menor: ordem[0], maior: ordem.at(-1) };
 }
 
 // IPVA usa a alíquota de carro comum; quando ela depende da potência, a menor. ICMS usa a alíquota geral de 2026, já com o fundo de pobreza.
