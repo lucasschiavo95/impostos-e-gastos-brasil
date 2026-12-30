@@ -42,6 +42,8 @@ Na mesma noite foram lidas as leis publicadas em 23 e 29/12/2026, muitas delas d
 
 A releitura foi feita pelo próprio projeto, com ajuda de inteligência artificial. Não substitui a revisão de um tributarista ou de outra pessoa independente. A [lista de revisão](REVISAO.md) mostra o que falta e como ajudar.
 
+Em 30/12/2026 foi lida a Lei 15.621/2026, com os benefícios fiscais da Copa do Mundo Feminina de 2027. Ficou de fora por valer para a FIFA e quem trabalha no evento, não para o público em geral.
+
 ## Conferência dos simuladores
 
 Em 29/12/2026 o imposto do salário foi refeito por um programa à parte, que lê as tabelas nas páginas da [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026) e do [INSS](https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal) e não usa nada do código do site. Em 176 casos, de R$ 1.500 a R$ 50 mil e com até 5 dependentes, os dois deram o mesmo valor ao centavo.

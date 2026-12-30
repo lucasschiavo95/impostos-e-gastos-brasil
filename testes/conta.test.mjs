@@ -138,6 +138,8 @@ test('busca sem todas as palavras mostra o mais próximo e avisa', () => {
   for (const [q, nome] of [['a gasolina vai subir', 'ICMS da gasolina'], ['sou mei quanto vou pagar', 'Limite do MEI'], ['quanto a prefeitura de contagem recebeu', 'Contagem']]) {
     const r = buscarItens(itens, q); assert.deepEqual([r.length, r[0]?.nome, r.aproximado], [1, nome, true], q);
   }
+  const emendas = [{ tipo: 'Parte do site', atalho: true, nome: 'Emendas parlamentares', texto: '' }, { tipo: 'Estado', sigla: 'PA', nome: 'Pará', texto: 'ICMS' }, { tipo: 'Cidade', nome: 'Contagem', texto: '' }];
+  assert.deepEqual(buscarItens(emendas, 'emendas para contagem').map((x) => x.nome), ['Contagem', 'Emendas parlamentares']);
   assert.equal(buscarItens(itens, 'gasolina').aproximado, false);
   assert.equal(buscarItens(itens, 'conta bitcoin').length, 0);
 });

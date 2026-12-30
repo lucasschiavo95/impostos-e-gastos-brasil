@@ -366,6 +366,16 @@ const servidor = http.createServer((q, r) => {
     await p.close();
     console.log('ok visitante', nome);
   }
+  // No celular pequeno, escolher na busca leva à resposta, sem precisar rolar
+  const pequeno = await nav.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
+  for (const [q, resposta] of [['contagem', '#q-cidade-saida .leitura'], ['nikolas', '#q-autor-saida'], ['bahia', '#u-cartoes']]) {
+    await pequeno.goto('about:blank'); await pequeno.goto(url); await pequeno.waitForSelector('#t-cartao svg', { state: 'attached' });
+    await pequeno.click('#busca-btn'); await pequeno.fill('#g-busca', q); await pequeno.waitForFunction((x) => document.querySelector('#g-resultados button')?.innerText.toLowerCase().includes(x), q);
+    await pequeno.locator('#g-resultados button').first().click(); await pequeno.waitForFunction((s) => document.querySelector(s)?.innerText, resposta); await pequeno.waitForTimeout(400);
+    const [alto, tela, barra] = await pequeno.evaluate((s) => [document.querySelector(s).getBoundingClientRect().top, innerHeight, document.querySelector('.topo').offsetHeight], resposta);
+    assert.ok(alto >= barra && alto < tela - 80, `busca por ${q}: a resposta aparece na tela (${Math.round(alto)} de ${tela})`);
+  }
+  await pequeno.close(); console.log('ok busca leva à resposta');
   // Girar o celular não tira a pessoa do lugar, e letra em 200% não cria rolagem para o lado
   const giro = await nav.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await giro.goto(url); await giro.waitForSelector('#t-cartao svg');

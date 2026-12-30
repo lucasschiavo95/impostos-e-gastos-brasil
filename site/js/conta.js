@@ -162,16 +162,19 @@ function semPergunta(palavras) {
 }
 
 // Ninguém tem tudo o que foi digitado: vale quem tem mais palavras que dizem algo. "A gasolina vai subir" fica com "gasolina"
-const VAGAS = new Set('sou estou esta estao vao ha isso esse essa este mais menos muito ficar fica sobe subir sobem subiu aumenta aumentar desce descer baixa baixar cair caro cara barato novo nova criou fez faz preciso posso quero saber sobre com sem por ate acaba acabar imposto impostos valor preco dinheiro'.split(' '));
+const VAGAS = new Set('para sou estou esta estao vao ha isso esse essa este mais menos muito ficar fica sobe subir sobem subiu aumenta aumentar desce descer baixa baixar cair caro cara barato novo nova criou fez faz preciso posso quero saber sobre com sem por ate acaba acabar imposto impostos valor preco dinheiro'.split(' '));
 function maisProximos(itens, palavras) {
+  const daCidade = palavras.some((p) => /^(emendas?|cidade|municipio|prefeitura|recebeu|verba)$/.test(p));
   const fortes = palavras.filter((p) => p.length >= 3 && !VAGAS.has(p));
   const usar = fortes.length ? fortes : palavras.filter((p) => /^(impostos?|precos?|dinheiro)$/.test(p));
   return itens.map((item) => {
     const flex = flexiona(item);
     // Palavra inteira, e no imposto só no título ou no apelido: citar de passagem no texto não é estar perto
     const onde = item.perto ??= (flex ? comSingular : (x) => x)(palavrasDe(`${item.nome} ${(item.atalho ? item.texto : item.chave) ?? ''}`));
+    // "Emendas para Contagem": o nome inteiro da cidade vem antes da parte geral
+    const nomeInteiro = daCidade && item.tipo === 'Cidade' && palavrasDe(item.nome).every((p) => palavras.includes(p) || /^(d[aeo]s?|e)$/.test(p));
     const achadas = usar.filter((p) => onde.includes(p) || (flex && onde.includes(singular(p))));
-    return achadas.length ? { item, peso: achadas.length * 10 + Math.max(...achadas.map((p) => peso(item, p, [p]))) } : null;
+    return achadas.length ? { item, peso: achadas.length * 10 + Math.max(...achadas.map((p) => peso(item, p, [p]))) + (nomeInteiro ? 20 : 0) } : null;
   }).filter(Boolean);
 }
 

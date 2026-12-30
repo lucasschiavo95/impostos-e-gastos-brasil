@@ -68,7 +68,7 @@ export function buscaGlobal(d, m, e) {
     busca.value = x.titulo; busca.dispatchEvent(new Event('input'));
     irSecao('lista'); // direto no cartão achado, abaixo dos filtros
   };
-  const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); irSecao('estados'); };
+  const irEstado = (sigla) => { $('#u-uf').value = sigla; $('#u-uf').dispatchEvent(new Event('change')); irSecao('estado-escolhido'); };
   const irMinisterio = (nome) => {
     const mostrar = () => document.dispatchEvent(new CustomEvent('mostrar-ministerio', { detail: nome }));
     if (location.hash === '#cortes') { irSecao('cortes'); mostrar(); return; }
@@ -81,13 +81,13 @@ export function buscaGlobal(d, m, e) {
     autor.dispatchEvent(new Event('focus'));
     await new Promise((ok) => { const t = setInterval(() => { if ([...autor.options].some((o) => o.value === n)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
     autor.value = n; autor.dispatchEvent(new Event('change'));
-    irSecao('transparencia');
+    irSecao('emendas-autor');
   };
   const irCidade = async (uf, nome) => {
     $('#q-uf').value = uf; $('#q-uf').dispatchEvent(new Event('change'));
     await new Promise((ok) => { const t = setInterval(() => { if (!$('#q-cidade').disabled && [...$('#q-cidade').options].some((o) => o.value === nome)) { clearInterval(t); ok(); } }, 50); setTimeout(() => { clearInterval(t); ok(); }, 8000); });
     $('#q-cidade').value = nome; $('#q-cidade').dispatchEvent(new Event('change'));
-    irSecao('transparencia');
+    irSecao('emendas-cidade'); // direto no quadro: no celular, do alto da seção a resposta fica fora da tela
   };
   let espera = 0, ativo = -1;
   const botoes = () => [...lista.querySelectorAll('button')];
@@ -240,7 +240,7 @@ export function ajustarRolagem() {
     const campo = document.activeElement;
     if (campo?.matches('input, select, textarea') && !campo.closest('.topo')) return;
     alvo.scrollIntoView();
-    const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3');
+    const titulo = alvo.matches('h1, h2') ? alvo : alvo.querySelector('h2, h1') ?? alvo.querySelector('h3') ?? (alvo.matches('[role="group"]') ? alvo : null);
     if (titulo) {
       if (!titulo.hasAttribute('tabindex')) titulo.setAttribute('tabindex', '-1');
       titulo.focus({ preventScroll: true });

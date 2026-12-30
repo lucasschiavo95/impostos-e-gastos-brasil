@@ -44,7 +44,7 @@ h3 { font-size: 1.15rem; margin: 0 0 .3rem; }
 p { margin: 0 0 .75rem; }
 :focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; border-radius: 3px; }
 /* Título que recebe o foco pelo link: serve ao leitor de tela, mas a moldura parecia um campo de digitar */
-:is(h2, h3, h4)[tabindex="-1"]:focus-visible { outline: 0; }
+:is(h2, h3, h4, [role="group"])[tabindex="-1"]:focus-visible { outline: 0; }
 .pular { position: absolute; left: -9999px; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--painel); padding: .5rem 1rem; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

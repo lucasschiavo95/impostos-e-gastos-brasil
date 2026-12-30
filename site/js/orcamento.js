@@ -134,7 +134,7 @@ export function estados(d, e) {
     const u = l.find((x) => x.sigla === $('#u-uf').value), cartao = (t, n, x) => el('div', { class: 'cartao' }, el('h3', { text: t }), el('p', { class: 'n', text: n }), el('p', { text: x }));
     $('#u-cartoes').replaceChildren(
       cartao('ICMS geral', troca(u), `${u.fundo ? `Já com ${aliquota(u.fundo)} do fundo de combate à pobreza. ` : ''}${u.icms[0] === u.icms[1] ? 'Não achamos mudança para 2027.' : 'Sobe em 2027.'}`),
-      cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}.`}${u.ipva_ano < 2027 ? ' A página da alíquota não diz se esse valor vale para 2027.' : ''}`),
+      cartao('IPVA de carro comum', aliquota(u.ipva_menor) === u.ipva ? u.ipva : `a partir de ${aliquota(u.ipva_menor)}`, `${aliquota(u.ipva_menor) === u.ipva ? `Num carro de R$ 50 mil, são ${porPessoa(500 * u.ipva_menor)} por ano.` : `${u.ipva}. Num carro de R$ 50 mil, a partir de ${porPessoa(500 * u.ipva_menor)} por ano.`}${u.ipva_ano < 2027 ? ' A página da alíquota não diz se esse valor vale para 2027.' : ''}`),
       cartao('ICMS e IPVA por habitante', porPessoa(u.hab), `Em 12 meses, o estado arrecadou ${reais(u.icmsMi)} de ICMS e ${reais(u.ipvaMi)} de IPVA.`));
     $('#u-nota').textContent = u.nota ?? '';
     $('#u-nota').hidden = !u.nota;
