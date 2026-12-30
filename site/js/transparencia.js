@@ -29,7 +29,7 @@ export function transparencia(d) {
   tabela($('#e-tabela'), ['Estado', 'Reservado', 'Pago'], Object.entries(naUF).map(([k, v]) => [nomeUF(k), curto(v[0]), curto(v[1])]), `Emendas por estado em ${ult.ano}`);
 
   const car = Object.entries(d.cartao).map(([ano, [total, sig, meses]]) => ({ ano, total, sig, meses, parcial: meses < 12, partes: { s: sig / total * 100 } }));
-  colunas($('#t-cartao'), car, [{ nome: 's', cor: 'var(--serie-1)' }], { maximo: 100, formato: (v) => pct(v, 0), rotulo: 'Parte sigilosa do gasto no cartão corporativo por ano', rotulos: () => true,
+  colunas($('#t-cartao'), car, [{ nome: 's', cor: 'var(--escolha)' }], { maximo: 100, formato: (v) => pct(v, 0), rotulo: 'Parte sigilosa do gasto no cartão corporativo por ano', rotulos: () => true,
     dica: (p) => [{ texto: `Sigiloso: ${reais(p.sig)}` }, { texto: `Total: ${reais(p.total)}` }] });
   const u = car.at(-1);
   $('#t-cartao-leitura').textContent = `${u.meses > 1 ? 'De janeiro a' : 'Em'} ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`;

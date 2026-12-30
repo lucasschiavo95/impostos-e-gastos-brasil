@@ -109,7 +109,7 @@ function eixos(no, h, m, pontos, max, formato) {
 const nomeAno = (p, i, n, w) => (w / n < 34 && (n - 1 - i) % 2 ? '' : w / n < 46 && n > 8 ? `’${p.ano.slice(2)}` : p.ano);
 
 // Uma série por ano; o ano em curso, ainda incompleto, sai tracejado
-export function linha(no, pontos, { formato, dica, rotulo, fim = false, cor = 'var(--serie-2)' }) {
+export function linha(no, pontos, { formato, dica, rotulo, fim = false, cor = 'var(--escolha)' }) {
   desenhar(no, () => {
     const h = 260, m = { t: 26, r: 26, b: 26, l: 48 };
     const { s, w, y } = eixos(no, h, m, pontos, Math.max(...pontos.map((p) => p.v)), formato);

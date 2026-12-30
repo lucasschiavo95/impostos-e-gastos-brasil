@@ -50,7 +50,9 @@ Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezemb
 
 ## Cores
 
-Laranja sobe e azul desce: é a direção do imposto, não um julgamento de bom ou ruim, por isso não há verde e vermelho. A cor nunca vai sozinha: há sempre símbolo, palavra ou legenda, e os gráficos têm tabela. Os pares foram medidos nos dois temas: 4,5 de contraste para texto, 3 para gráfico e borda de campo (WCAG 2.2, nível AA), e as cinco cores de série seguem distinguíveis nos tipos mais comuns de daltonismo. `testes/util.test.mjs` confere o contraste a cada envio.
+A paleta é a do Saúde Brasil: azul-petróleo (`#144d6e`; `#80c1e1` no escuro) sobre azul bem claro ou azul quase preto. Só o laranja, as cores das séries e a borda dos campos são daqui: lá não há "sobe" nem gráfico com cinco séries, e a borda precisava de mais contraste.
+
+Laranja sobe e azul desce: é a direção do imposto, não um julgamento de bom ou ruim, por isso não há verde e vermelho. A barra escolhida é a mais forte, sem usar o laranja de "sobe". A cor nunca vai sozinha: há sempre símbolo, palavra ou legenda, e os gráficos têm tabela. Os pares foram medidos nos dois temas: 4,5 de contraste para texto, 3 para gráfico e borda de campo (WCAG 2.2, nível AA), e as cinco cores de série seguem distinguíveis nos tipos mais comuns de daltonismo. `testes/util.test.mjs` confere o contraste a cada envio.
 
 ## Conferência dos simuladores
 

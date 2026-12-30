@@ -56,7 +56,7 @@ export function contas(d) {
   const pts = chaves.map((a) => ({ ano: a, v: anos[a], parcial: parcial(a), partes: { t: anos[a][3] } }));
   const primario = (v) => (v > 0 ? `Faltaram ${p1(v)} antes dos juros` : `Sobraram ${p1(-v)} antes dos juros`);
   const maior = pts.reduce((a, p) => (p.v[3] > a.v[3] ? p : a));
-  colunas($('#v-deficit'), pts, [{ nome: 't', cor: 'var(--serie-1)' }], { formato: p0, rotulo: 'Déficit do setor público, com juros, em porcentagem do PIB por ano', rotulos: (p, i) => i === 0 || p === maior || i === pts.length - 1,
+  colunas($('#v-deficit'), pts, [{ nome: 't', cor: 'var(--escolha)' }], { formato: p0, rotulo: 'Déficit do setor público, com juros, em porcentagem do PIB por ano', rotulos: (p, i) => i === 0 || p === maior || i === pts.length - 1,
     dica: (p) => [{ texto: `Faltaram ${p1(p.v[3])} do PIB` }, { texto: primario(p.v[1]) }, { texto: `Juros: ${p1(p.v[2])}` }] });
   $('#v-deficit-leitura').textContent = `Nos 12 meses até ${dataLonga(mes)}, governos e estatais gastaram ${p1(ult[3])} do PIB a mais do que receberam. Os juros foram ${p1(ult[2])}. ${ult[1] > 0 ? `Antes deles, já faltavam ${p1(ult[1])}` : `Antes deles, sobravam ${p1(-ult[1])}`}.`;
   tabela($('#v-tabela'), ['Ano', 'Dívida', 'Antes dos juros', 'Juros', 'Resultado'], chaves.map((a) => { const [dv, pr, j, f] = anos[a]; return [parcial(a) ? `${a} (até ${dataLonga(mes).split(' ')[0]})` : a, p1(dv), saldo(pr), p1(j), saldo(f)]; }), 'Dívida e resultado das contas públicas, em % do PIB');

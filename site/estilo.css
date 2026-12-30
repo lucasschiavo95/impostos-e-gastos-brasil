@@ -1,33 +1,36 @@
-/* Mesma família visual do projeto de segurança pública. Laranja = sobe, azul = desce: são cores de
+/* A mesma paleta do Saúde Brasil (azul-petróleo sobre azul bem claro). Laranja = sobe, azul = desce: são cores de
    direção, não de bom ou ruim (um imposto maior sobre cigarro não é "ruim" para todo mundo). */
 :root {
   color-scheme: light dark;
-  --fundo: light-dark(#f7f6f3, #141619);
-  --painel: light-dark(#ffffff, #1c1f23);
-  --texto: light-dark(#1d1f22, #ececea);
-  --texto-2: light-dark(#5b6068, #a3a7ad);
-  --linha: light-dark(#e1dfda, #30343a);
-  --grade: light-dark(#ebe9e4, #2a2d32);
-  --eixo: light-dark(#b9b6ae, #575b62);
-  --campo: light-dark(#85827a, #7a7f87);
-  --destaque: light-dark(#245c86, #6fa8d6);
-  /* Barra e capa: claras no tema claro, escuras no escuro. O azul da marca fica no símbolo e nos botões principais */
-  --barra: light-dark(#ffffff, #10283b);
-  --capa: light-dark(#e8f0f7, #10283b);
-  --capa-texto: light-dark(#1d1f22, #ffffff);
-  --capa-texto-2: light-dark(#4b545d, #cbd7e1);
-  --capa-traco: light-dark(#c5d3df, #40525f);
-  --marca: light-dark(#173f5f, #ffffff);
-  --sobre-marca: light-dark(#ffffff, #173f5f);
+  --fundo: light-dark(#ecf6ff, #08121d);
+  --painel: light-dark(#fbfeff, #131e2a);
+  --texto: light-dark(#283c51, #ecf3f8);
+  --texto-2: light-dark(#526274, #acb9c3);
+  --linha: light-dark(#d6dfe8, #2f3944);
+  --grade: light-dark(#e4ecf4, #202a35);
+  --eixo: light-dark(#a9b8c6, #4b5966);
+  --campo: light-dark(#6f8294, #7b8b99);
+  --destaque: light-dark(#144d6e, #80c1e1);
+  /* Cabeçalho na cor dos cartões; a capa segue o fundo da página */
+  --barra: light-dark(#fbfeff, #131e2a);
+  --capa: light-dark(#ecf6ff, #08121d);
+  --capa-texto: light-dark(#283c51, #ecf3f8);
+  --capa-texto-2: light-dark(#526274, #acb9c3);
+  --capa-traco: light-dark(#c9d6e2, #2f3944);
+  --marca: light-dark(#144d6e, #80c1e1);
+  --sobre-marca: light-dark(#f3f9ff, #07121e);
   --sobe: light-dark(#b54b23, #e88a5f);
-  --desce: light-dark(#1b64be, #6aabf1);
-  --neutra: light-dark(#6d6a63, #a09c94);
-  --serie-1: light-dark(#257de0, #338ced);
+  --desce: light-dark(#144d6e, #80c1e1);
+  /* Dado de uma série só e item escolhido: a cor principal. Item que dá para escolher: um tom abaixo */
+  --escolhivel: light-dark(#4a7797, #5b8092);
+  --escolha: light-dark(#144d6e, #80c1e1);
+  --neutra: light-dark(#526274, #acb9c3);
+  --serie-1: light-dark(#1f78ad, #4597c4);
   --serie-2: light-dark(#d9540f, #e76624);
   --serie-3: light-dark(#009e80, #00a888);
   --serie-4: light-dark(#bd7d00, #d28e05);
   --serie-5: light-dark(#d9508c, #e24d8b);
-  --trilho: light-dark(#eceae5, #2a2d32);
+  --trilho: light-dark(#e0edf8, #222f3c);
   --sombra: 0 6px 24px light-dark(rgb(20 20 30 / .12), rgb(0 0 0 / .5));
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -72,7 +75,7 @@ p { margin: 0 0 .75rem; }
 #menu-secoes a[aria-current="true"] { color: var(--claro); box-shadow: inset 0 -3px 0 var(--claro); }
 .acoes-topo { display: flex; margin-right: -.7rem; }
 .topo .acoes-topo button { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; border: 0; background: transparent; color: var(--claro); }
-.topo .acoes-topo button:hover, .topo .acoes-topo [aria-expanded="true"] { background: light-dark(#e8f0f7, #2b4254); }
+.topo .acoes-topo button:hover, .topo .acoes-topo [aria-expanded="true"] { background: light-dark(#d3edf6, #1f3641); }
 .topo .acoes-topo button[hidden] { display: none; }
 .ico-x, [aria-expanded="true"] > .ico:not(.ico-x), .ico-sol, .escuro > .ico-lua { display: none; }
 [aria-expanded="true"] > .ico-x, .escuro > .ico-sol { display: block; }
@@ -87,7 +90,7 @@ p { margin: 0 0 .75rem; }
 .busca-global .campo .ico { position: absolute; left: .7rem; top: 50%; translate: 0 -50%; width: 1.15rem; height: 1.15rem; color: var(--claro-2); pointer-events: none; }
 .busca-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .busca-global .campo { width: 100%; gap: 0; }
-.busca-global input[type="search"] { width: 100%; min-width: 0; min-height: 44px; padding-left: 2.35rem; color: var(--capa-texto); background: light-dark(#ffffff, #283e4f); border-color: light-dark(#7b858f, #879bab); }
+.busca-global input[type="search"] { width: 100%; min-width: 0; min-height: 44px; padding-left: 2.35rem; color: var(--capa-texto); background: light-dark(#fbfeff, #222f3c); border-color: var(--campo); }
 .busca-global input::placeholder { color: var(--claro-2); opacity: 1; }
 .busca-global ul { margin: .5rem 0 0; padding: .3rem; list-style: none; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; max-height: min(26rem, calc(100dvh - 10rem)); overflow: auto; overscroll-behavior: contain; }
 .busca-global button { width: 100%; text-align: left; border: 0; background: transparent; min-height: 40px; }
@@ -102,7 +105,7 @@ p { margin: 0 0 .75rem; }
 .capa h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 .8rem; letter-spacing: -.015em; max-width: 22ch; }
 .capa .proposta { font-size: clamp(1.05rem, 1.8vw, 1.25rem); max-width: 44rem; margin: 0; }
 .capa .lede { font-size: 1.05rem; max-width: 52rem; margin: 1.1rem 0 0; }
-.capa a { color: light-dark(#1f5279, #bfe0fb); }
+.capa a { color: var(--destaque); }
 .capa :focus-visible { outline-color: var(--marca); }
 .capa .nota { color: var(--capa-texto-2); margin: 1.25rem 0 0; }
 .capa .nota a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -113,7 +116,7 @@ p { margin: 0 0 .75rem; }
 .capa .erro { color: light-dark(#a3341a, #ffd2c2); }
 .atalhos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 0; }
 .atalhos a { color: var(--sobre-marca); background: var(--marca); border: 1px solid var(--marca); font-weight: 650; border-radius: 99px; padding: .45rem .85rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.atalhos a:hover { background: light-dark(#0f2f49, #e8f2fb); }
+.atalhos a:hover { background: light-dark(#103d57, #a3d3eb); }
 @media (max-width: 30em) {
   .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .atalhos a { justify-content: center; text-align: center; line-height: 1.2; padding: .4rem .5rem; font-size: .95rem; }
@@ -125,7 +128,7 @@ p { margin: 0 0 .75rem; }
 .placar-resto { margin: 1rem 0 0; }
 .placar-resto a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 .placar h2 { font-size: 1rem; margin: 0; padding: .5rem 0; border-bottom: 2px solid; display: flex; gap: .5rem; align-items: baseline; }
-.placar .p-sobe h2 { border-color: light-dark(#b54b23, #f0905f); } .placar .p-desce h2 { border-color: light-dark(#1b64be, #7cb8f5); }
+.placar .p-sobe h2 { border-color: var(--sobe); } .placar .p-desce h2 { border-color: var(--desce); }
 .placar ul { list-style: none; margin: 0; padding: 0; }
 .placar li { border-bottom: 1px solid var(--capa-traco); }
 .placar li, .placar li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; }
@@ -178,9 +181,9 @@ button { cursor: pointer; }
 button:hover, select:hover { border-color: var(--texto-2); }
 .grupo { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0; }
 .grupo legend { font-size: .85rem; color: var(--texto-2); padding: 0; margin-bottom: .2rem; }
-.grupo button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: var(--painel); }
+.grupo button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
 .caixa { display: flex; gap: .5rem; align-items: center; min-height: 44px; font-size: .92rem; }
-.caixa input { width: 1.1rem; height: 1.1rem; }
+.caixa input { accent-color: var(--marca); width: 1.1rem; height: 1.1rem; }
 
 /* Mudanças de impostos */
 .mudancas { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
@@ -224,10 +227,11 @@ input[aria-invalid="true"] { border-color: var(--sobe); }
 .barras .nome { font-size: .93rem; } .barras .valor { font-size: .93rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .barras .trilho { grid-column: 1 / -1; height: 10px; position: relative; }
 .barras .cheia, .barras .oca { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
-.barras .cheia { background: var(--serie-1); }
-.barras .oca { background: color-mix(in srgb, var(--serie-1) 26%, var(--painel)); }
-.barras button[aria-pressed="true"] .cheia { background: var(--serie-2); }
-.barras button[aria-pressed="true"] .oca { background: color-mix(in srgb, var(--serie-2) 30%, var(--trilho)); }
+.barras .cheia { background: var(--escolha); }
+.barras button .cheia { background: var(--escolhivel); }
+.barras .oca { background: color-mix(in srgb, var(--escolhivel) 30%, var(--painel)); }
+.barras button[aria-pressed="true"] .cheia { background: var(--escolha); }
+.barras button[aria-pressed="true"] .oca { background: color-mix(in srgb, var(--escolha) 30%, var(--trilho)); }
 .etiqueta { font-size: .78rem; border: 1px solid var(--eixo); border-radius: 99px; padding: 0 .5rem; margin-left: .35rem; color: var(--texto-2); white-space: nowrap; }
 .legenda { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .86rem; list-style: none; padding: 0; margin: .5rem 0 0; }
 .legenda li { display: flex; align-items: center; gap: .4rem; }
@@ -425,7 +429,7 @@ details > button { margin-top: .5rem; }
 /* Alto contraste do sistema: o navegador apaga os fundos, e com eles iam as barras, as cores da legenda e o botão ligado */
 @media (forced-colors: active) {
   .barras :is(.cheia, .oca), .legenda i { forced-color-adjust: none; }
-  .barras .cheia { background: CanvasText; } .barras .oca, .barras button[aria-pressed="true"] .oca { background: Canvas; border: 1px solid CanvasText; }
+  .barras :is(button, .item) .cheia { background: CanvasText; } .barras .oca, .barras button[aria-pressed="true"] .oca { background: Canvas; border: 1px solid CanvasText; }
   .barras button[aria-pressed="true"] { outline: 2px solid Highlight; }
   .barras button[aria-pressed="true"] .cheia { background: Highlight; }
   .grupo button[aria-pressed="true"], .busca-global button.ativo { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
