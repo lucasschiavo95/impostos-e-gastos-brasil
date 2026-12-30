@@ -44,6 +44,15 @@ jobs:
           npm install --no-fund --no-audit
           npx playwright install --with-deps chromium
           npm test
+      # Cópia datada dos arquivos baixados, para comparar se um número mudar. O sha256 de cada um fica em site/dados/bases.json, sem prazo
+      - name: Guardar as bases desta semana por 90 dias
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bases-${{ github.run_id }}
+          path: dados/brutos
+          retention-days: 90
+          compression-level: 0
       - name: Publicar se algo mudou
         if: github.event_name != 'push'
         run: |

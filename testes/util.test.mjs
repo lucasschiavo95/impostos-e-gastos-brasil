@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro, atraso } from '../site/js/util.js';
+import { reais, curto, mil, certeza, comSinal, variacao, dataLonga, diaMes, prazo, frase, marcas, filtrar, lerFiltro, escreverFiltro, atraso } from '../site/js/util.js';
 import { irMensal, inss, lerReais } from '../site/js/ir.js';
 
 test('valores em milhões viram texto', () => {
@@ -126,4 +126,9 @@ test('cores: contraste mínimo nos dois temas (4,5 para texto; 3 para gráfico e
     assert.ok(cor[a] && cor[b], `cor ${a} ou ${b} não achada`);
     assert.ok(contraste(cor[a][t], cor[b][t]) >= minimo, `${a} sobre ${b}, tema ${t ? 'escuro' : 'claro'}: ${contraste(cor[a][t], cor[b][t]).toFixed(2)}`);
   }
+});
+
+test('dia e mês sem o ano, para os selos', () => {
+  assert.equal(diaMes('2026-12-25'), '25 de dezembro');
+  assert.equal(diaMes('2026-10'), 'outubro');
 });

@@ -50,7 +50,7 @@ Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezemb
 
 ## Registro das bases
 
-Os arquivos baixados não ficam no repositório, porque passam de 100 MB. Fica a impressão digital de cada um (tamanho e sha256), em `site/dados/bases.json`, escrita junto com os números. Quando um número muda, o mesmo commit mostra se o arquivo da fonte mudou ou se foi o cálculo. Quem baixar os arquivos pode comparar com `sha256sum`. A CGU e o Tesouro trocam os arquivos do ano em curso, então um código antigo pode não ter mais arquivo igual na fonte.
+Os arquivos baixados não ficam no repositório, porque passam de 100 MB. A cada atualização semanal, uma cópia de todos fica guardada por 90 dias na página da execução, na aba Actions do GitHub. Sem prazo, fica a impressão digital de cada um (tamanho e sha256), em `site/dados/bases.json`, escrita junto com os números. Quando um número muda, o mesmo commit mostra se o arquivo da fonte mudou ou se foi o cálculo. Quem baixar os arquivos pode comparar com `sha256sum`. A CGU e o Tesouro trocam os arquivos do ano em curso, então um código antigo pode não ter mais arquivo igual na fonte.
 
 ## Média por governo
 

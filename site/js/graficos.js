@@ -221,7 +221,7 @@ function textosDaImagem(no, svg) {
   const legenda = no.nextElementSibling?.classList.contains('legenda') ? [...no.nextElementSibling.children] : [];
   const limpo = (n) => (n?.textContent ?? '').replace(/\s+/g, ' ').trim();
   return {
-    secao: limpo(secao?.querySelector('h2')), titulo: limpo(antes('h3, h4')), nota: limpo(antes('.nota')) || (svg.getAttribute('aria-label') ?? ''),
+    secao: [secao?.querySelector('h2'), ...(antes('.selos')?.querySelectorAll('.selo') ?? [])].map(limpo).filter(Boolean).join(' · '), titulo: limpo(antes('h3, h4')), nota: limpo(antes('.nota')) || (svg.getAttribute('aria-label') ?? ''),
     legenda: legenda.map((li) => [getComputedStyle(li.querySelector('i')).backgroundColor, limpo(li)]),
     fonte: limpo(fonte), site: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''),
   };

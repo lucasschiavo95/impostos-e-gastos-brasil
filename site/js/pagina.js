@@ -84,6 +84,18 @@ export const real = (d, ano, v) => v * d.fator[ano];
 export const ehParcial = (d, ano) => d.parcial && +ano === d.anos.at(-1);
 // A arrecadação sai um mês depois: o ano fica em curso até a Receita publicar dezembro
 export const receitaParcial = (d, ano) => ano === d.ultima_receita.slice(0, 4) && !d.ultima_receita.endsWith('-12');
+// Selo ao lado do título do gráfico: o último ano ainda não é final. Sem texto, o selo sai
+export function seloDoAno(grafico, texto) {
+  const painel = grafico.closest('.painel'), id = `selo-${grafico.id}`;
+  let p = document.getElementById(id);
+  if (!texto) { p?.remove(); return; }
+  if (!p) {
+    const titulo = [...painel.querySelectorAll('h3')].filter((h) => h.compareDocumentPosition(grafico) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+    p = el('p', { class: 'selos', id });
+    titulo.after(p);
+  }
+  p.replaceChildren(el('b', { class: 'selo emcurso', text: texto }));
+}
 export const bi = (v) => curto(v).replace('R$ ', '');
 
 export function botoesImagem() {

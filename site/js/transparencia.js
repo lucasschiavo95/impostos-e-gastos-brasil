@@ -1,8 +1,8 @@
 /* Emendas, cartão corporativo e busca por cidade ou autor. */
-import { reais, curto, mil, pct, dataLonga, soma, lerConsulta, gravarConsulta } from './util.js';
+import { reais, curto, mil, pct, dataLonga, diaMes, soma, lerConsulta, gravarConsulta } from './util.js';
 import { $, el, barras, colunas, tabela } from './graficos.js';
 import { trazer } from './navegacao.js';
-import { real, ehParcial, bi } from './pagina.js';
+import { real, ehParcial, seloDoAno, bi } from './pagina.js';
 
 // ---------- transparência ----------
 const nomeUF = (s) => ({ 'MÚLTIPLO': 'Vários estados', 'SEM INFORMAÇÃO': 'Sem informação' })[s] ?? s.toLowerCase().replace(/(^|\s)(?!d[eo]s?\s)\S/g, (c) => c.toUpperCase());
@@ -12,6 +12,7 @@ export function transparencia(d) {
   const pts = Object.entries(d.emendas).map(([ano, t]) => ({ ano, parcial: ehParcial(d, ano), partes: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, real(d, ano, v[0])])) }));
   const tot = (p) => soma(Object.values(p.partes));
   const maior = pts.reduce((a, p) => (tot(p) > tot(a) ? p : a));
+  seloDoAno($('#t-emendas'), pts.at(-1).parcial ? `${pts.at(-1).ano} parcial, até ${diaMes(d.atualizado)}` : '');
   colunas($('#t-emendas'), pts, TIPOS, { formato: (v) => bi(v).replace(' bi', '').replace(',0', ''), rotulo: 'Emendas parlamentares empenhadas por ano e tipo, em bilhões de reais',
     rotulos: (p, i) => i === 0 || p === maior || i === pts.length - 1,
     dica: (p) => [{ texto: `Total: ${reais(tot(p))}` }, ...TIPOS.filter((t) => p.partes[t.nome]).map((t) => ({ cor: t.cor, texto: `${t.nome}: ${curto(p.partes[t.nome])}` }))] });
@@ -32,6 +33,7 @@ export function transparencia(d) {
   colunas($('#t-cartao'), car, [{ nome: 's', cor: 'var(--escolha)' }], { maximo: 100, formato: (v) => pct(v, 0), rotulo: 'Parte sigilosa do gasto no cartão corporativo por ano', rotulos: () => true,
     dica: (p) => [{ texto: `Sigiloso: ${reais(p.sig)}` }, { texto: `Total: ${reais(p.total)}` }] });
   const u = car.at(-1);
+  seloDoAno($('#t-cartao'), u.parcial ? `${u.ano} parcial, até ${diaMes(d.mes_cartao)}` : '');
   $('#t-cartao-leitura').textContent = `${u.meses > 1 ? 'De janeiro a' : 'Em'} ${dataLonga(d.mes_cartao)}, o cartão pagou ${reais(u.total)}, e ${reais(u.sig)} estão sob sigilo. A lei permite sigilo em casos como segurança do presidente e investigações.`;
   tabela($('#t-cartao-tabela'), ['Ano', 'Total', 'Sigiloso', 'Parte'], car.map((p) => [p.ano, curto(p.total), curto(p.sig), pct(p.partes.s)]), 'Cartão corporativo por ano');
 }

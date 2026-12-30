@@ -18,6 +18,7 @@ export const pct = (v, casas = 1) => `${nf(casas).format(v)}%`;
 export const comSinal = (v) => (Math.abs(v) < 0.05 ? '0,0%' : `${v > 0 ? '+' : '−'}${pct(Math.abs(v))}`);
 export const variacao = (antes, depois) => (antes > 0 ? (depois / antes - 1) * 100 : null);
 
+export const diaMes = (iso) => dataLonga(iso).replace(/ de \d{4}$/, ''); // 25 de dezembro
 export function dataLonga(iso) { // 2026-12-17 ou 2026-11
   const [a, m, d] = iso.split('-').map(Number);
   return d ? `${d === 1 ? '1º' : d} de ${MESES[m - 1]} de ${a}` : `${MESES[m - 1]} de ${a}`;

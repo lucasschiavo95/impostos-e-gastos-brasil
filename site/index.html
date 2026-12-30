@@ -86,7 +86,7 @@
     <section id="impostos" class="secao">
       <nav class="nesta-parte" aria-label="Partes de impostos, reforma tributária"><a href="#impostos">Reforma tributária</a><a href="#arrecadacao">Arrecadação</a><a href="#estados">ICMS e IPVA</a></nav>
       <h2>Impostos: o que sobe e o que desce</h2>
-      <p class="origem">Normas conferidas em <span class="d-normas">29 de dezembro de 2026</span>. Origem: <b>leis e órgãos públicos</b>, com o link em cada cartão.</p>
+      <p class="origem">Normas conferidas em <span class="d-normas">29 de dezembro de 2026</span>. Origem: <b>leis e órgãos públicos</b>, com o link em cada cartão. <span id="i-revisao">Lidas pelo projeto, com ajuda de inteligência artificial; <a href="#revisao">nenhuma revisada por alguém de fora ainda</a>.</span></p>
       <p class="sub">Que imposto sobe, desce ou acaba, quando começa e se já é certo.</p>
       <dl class="guia"><div><dt>Siglas</dt><dd>CBS é o imposto federal novo sobre as compras. ICMS é o imposto do estado, já cobrado dentro do preço.</dd></div><div><dt>Como ler</dt><dd>Laranja sobe e azul desce. A cor mostra a direção da alíquota, não se a mudança é boa ou ruim.</dd></div><div><dt>Cuidado</dt><dd>O preço final depende também de quanto as empresas repassam.</dd></div></dl>
       <p class="pulos"><b>Vá direto:</b> <a href="#filtros">lista de mudanças</a> <a href="#cbs-por-compra">CBS de uma compra</a> <a href="#imposto-seletivo">Imposto Seletivo</a> <a href="#calendario">calendário</a> <a href="#boatos">boatos</a></p>
@@ -159,7 +159,7 @@
       <div class="dupla">
         <div class="painel">
           <h3>O Brasil paga muito imposto?</h3>
-          <p class="selos"><b class="selo estimado">≈ Estimativa oficial</b></p>
+          <p class="selos"><b class="selo estimado">≈ Estimativa oficial</b> <b class="selo emcurso">2025 preliminar</b></p>
           <p class="nota">Impostos federais, estaduais e municipais, em porcentagem de tudo que o país produz no ano (PIB).</p>
           <p class="leitura" id="p-leitura"></p>
           <div class="grafico" id="p-carga"></div><ul class="legenda" id="p-legenda"></ul>
@@ -459,7 +459,7 @@
       <div class="painel" id="situacao">
         <h3>Situação dos dados</h3>
         <p class="erro" id="m-atraso" role="status" hidden></p>
-        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 12h16, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">399 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
+        <div class="cartoes" id="m-situacao"><article class="cartao"><h4>Última conferência</h4><p class="n">30/12/2026</p><p>Às 12h32, no horário de Brasília. É refeita toda segunda-feira.</p></article><article class="cartao"><h4>Testes dos dados</h4><p class="n">399 aprovados</p><p>Somas, datas e valores possíveis. Se um só falhar, o site fica com os dados anteriores.</p></article><article class="cartao"><h4>Comparação com outra fonte</h4><p class="n">11 de 11</p><p>Totais dentro do limite de diferença aceito, na <a href="#m-conferencia">tabela mais abaixo</a>.</p></article></div>
         <p class="nota">Gastos até <span class="d-orcamento">25 de dezembro de 2026</span> e arrecadação até <span class="d-receita">novembro de 2026</span>. As mudanças de imposto são conferidas à mão, a última vez em <span class="d-normas">29 de dezembro de 2026</span>.</p>
       </div>
       <div class="painel">
@@ -495,6 +495,12 @@
         <h3>Quanto confiar em cada mudança de imposto</h3>
         <ul class="links certeza" id="m-certeza"></ul>
         <p class="nota" id="m-trecho"></p>
+        <h3>Quanto confiar em cada número dos gráficos</h3>
+        <ul class="links certeza">
+          <li><b class="selo emcurso">Parcial ou preliminar</b> o ano ainda não acabou, ou a fonte avisou que vai revisar o número.</li>
+          <li><b class="selo estimado">≈ Estimativa oficial</b> o próprio governo calcula por aproximação, porque não há como contar um a um.</li>
+          <li><b>Sem selo</b> ano fechado na fonte. Mesmo assim, ela pode corrigir o número depois.</li>
+        </ul>
       </div>
       <div class="painel" id="revisao">
         <h3>Quem já conferiu</h3>

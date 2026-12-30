@@ -1,4 +1,4 @@
-name: Revisão de uma mudança de imposto
+name: Revisão de uma mudança de imposto ou de um número
 description: Você abriu a fonte e conferiu uma das mudanças, esteja ela certa ou errada
 title: "Revisão: "
 body:
@@ -8,7 +8,7 @@ body:
   - type: input
     id: mudanca
     attributes:
-      label: Qual mudança
+      label: Qual mudança ou número
       description: O título do cartão, como "ICMS geral em Sergipe"
     validations: { required: true }
   - type: dropdown

@@ -12,6 +12,31 @@ O resultado fica num aviso público do GitHub, e o cartão do site passa a mostr
 
 Nome e profissão são declarados por quem revisou. O projeto não confere diploma nem registro profissional, e a revisão não é um certificado.
 
+## Auditoria rápida: três números
+
+Se for conferir só três, estes sustentam boa parte do site. Os dois primeiros pedem alguém que entenda de imposto. O terceiro, só uma planilha.
+
+**1. CBS de 10,4% a partir de 1º de março de 2027**
+
+1. Na [Resolução do Senado 61/2026](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html), ache a alíquota de referência da CBS: 10,5%.
+2. Na [LC 214/2025, art. 347](https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html), veja o desconto de 0,1 ponto em 2027.
+3. No [comunicado da Receita e do Comitê Gestor](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs), veja a data. O plenário do STF ainda vai julgar o acordo.
+4. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CBS%20de%2010%2C4%25&mudanca=CBS%2C%20o%20novo%20imposto%20federal%20sobre%20o%20consumo%20%282027%29)
+
+**2. Imposto de renda de R$ 385,10 num salário de R$ 6.000, sem dependentes**
+
+1. Abra as [tabelas de 2026 da Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026). O INSS desse salário é de R$ 641,51.
+2. Faça a conta com a tabela mensal e com o desconto de quem ganha até R$ 7.350, ou compare com um sistema de folha.
+3. Se puder, repita com R$ 5.000 (dá zero) e R$ 10.000 com 2 dependentes (dá R$ 1.465,27).
+4. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20imposto%20de%20renda%20no%20sal%C3%A1rio&mudanca=Imposto%20de%20renda%20no%20sal%C3%A1rio%20%282026%29)
+
+**3. Gasto do Executivo federal em 2025: R$ 3,10 trilhões na época**
+
+1. Baixe o [arquivo de 2025 no Portal da Transparência](https://portaldatransparencia.gov.br/download-de-dados/orcamento-despesa/2025) (menos de 1 MB) e abra a planilha.
+2. Some a coluna "ORÇAMENTO REALIZADO (R$)", menos as linhas em que o "CÓDIGO GRUPO DE DESPESA" é 6, que é a amortização da dívida. Em 30/12/2026 dava R$ 3.096.635 milhões.
+3. O site mostra esse valor com a inflação, em "Gastos e impostos em cada governo", e por isso ele muda todo mês. Multiplique pelo último número-índice do IPCA e divida pela média de 2025, na [tabela 1737 do IBGE](https://sidra.ibge.gov.br/tabela/1737). Com novembro de 2026, a conta é vezes 1,05938 e dá R$ 3,28 trilhões.
+4. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20gasto%20federal%20de%202025&mudanca=Gasto%20do%20Executivo%20federal%20em%202025)
+
 ## Só tem meia hora?
 
 Estas alcançam mais gente. Conferir uma já ajuda:

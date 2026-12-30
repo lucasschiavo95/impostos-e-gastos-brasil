@@ -1,8 +1,8 @@
 /* Arrecadação, gastos, estados, poderes, dívida, cortes e comparação entre governos. */
-import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, soma, frase, nomeOrgao, lerConsulta, gravarConsulta } from './util.js';
+import { reais, curto, dinheiro, pct, comSinal, variacao, dataLonga, diaMes, soma, frase, nomeOrgao, lerConsulta, gravarConsulta } from './util.js';
 import { $, el, barras, linha, linhas, colunas, tabela, baixarCSV } from './graficos.js';
 import { GOVERNOS, mediaGoverno } from './conta.js';
-import { por, opcoes, botoes, real, ehParcial, receitaParcial, bi, abrirLista } from './pagina.js';
+import { por, opcoes, botoes, real, ehParcial, receitaParcial, seloDoAno, bi, abrirLista } from './pagina.js';
 
 // ---------- arrecadação ----------
 const FIM = { Cofins: 'acaba em março de 2027', 'PIS/Pasep': 'acaba em março de 2027', IPI: 'zera para quase tudo em março de 2027' };
@@ -13,6 +13,7 @@ export function arrecadacao(d) {
     const pts = anos.map((a) => ({ ano: a, nominal: d.receitas[a][escolhido] ?? 0, v: real(d, a, d.receitas[a][escolhido] ?? 0), parcial: receitaParcial(d, a) }));
     $('#r-titulo').textContent = escolhido;
     $('#r-sub').textContent = `Arrecadação por ano, em reais de ${dataLonga(d.mes_ipca)}. Tracejado: ano ainda em curso.`;
+    seloDoAno($('#r-grafico'), receitaParcial(d, anos.at(-1)) ? `${anos.at(-1)} parcial, até ${diaMes(d.ultima_receita)}` : '');
     linha($('#r-grafico'), pts, { formato: bi, rotulo: `Arrecadação de ${escolhido} por ano`, dica: (p) => [{ texto: `${reais(p.v)}, já com a inflação` }, { texto: `${reais(p.nominal)} na época` }] });
     tabela($('#r-tabela'), ['Ano', 'Na época', 'Com inflação'], pts.map((p) => [p.ano, curto(p.nominal), curto(p.v)]), `Arrecadação de ${escolhido}`);
   };
@@ -51,6 +52,9 @@ export function contas(d) {
   const { mes, anos } = d.contas_publicas, chaves = Object.keys(anos), ult = anos[chaves.at(-1)];
   const parcial = (a) => a === mes.slice(0, 4) && !mes.endsWith('-12');
   const p1 = (v) => pct(v), p0 = (v) => pct(v, 0);
+  const emCurso = parcial(chaves.at(-1)), ate = diaMes(mes);
+  seloDoAno($('#v-divida'), emCurso ? `${chaves.at(-1)} parcial, até ${ate}` : '');
+  seloDoAno($('#v-deficit'), emCurso ? `${chaves.at(-1)}: 12 meses até ${ate}` : '');
   linha($('#v-divida'), chaves.map((a) => ({ ano: a, v: anos[a][0], parcial: parcial(a) })), { formato: p0, fim: true, rotulo: 'Dívida bruta do governo em porcentagem do PIB, no fim de cada ano', dica: (p) => [{ texto: `${p1(p.v)} do PIB` }] });
   $('#v-divida-leitura').textContent = `Em ${dataLonga(mes)} a dívida era de ${p1(ult[0])} do PIB. No fim de ${chaves.at(-2)} era ${p1(anos[chaves.at(-2)][0])}, e no de ${chaves[0]}, ${p1(anos[chaves[0]][0])}.`;
   const pts = chaves.map((a) => ({ ano: a, v: anos[a], parcial: parcial(a), partes: { t: anos[a][3] } }));
@@ -71,6 +75,7 @@ export function gastos(d) {
     const pts = d.anos.map(String).map((a) => { const v = d.areas[a][escolhida]?.[3] ?? 0; return { ano: a, nominal: v, v: real(d, a, v), parcial: ehParcial(d, a) }; });
     $('#g-titulo').textContent = escolhida;
     $('#g-sub').textContent = `Valor pago por ano, em reais de ${dataLonga(d.mes_ipca)}. Tracejado: ano ainda em curso.`;
+    seloDoAno($('#g-grafico'), ehParcial(d, d.anos.at(-1)) ? `${d.anos.at(-1)} parcial, até ${diaMes(d.atualizado)}` : '');
     linha($('#g-grafico'), pts, { formato: bi, rotulo: `Gasto com ${escolhida} por ano`, dica: (p) => [{ texto: `${reais(p.v)}, já com a inflação` }, { texto: `${reais(p.nominal)} na época` }] });
     tabela($('#g-tabela'), ['Ano', 'Na época', 'Com inflação'], pts.map((p) => [p.ano, curto(p.nominal), curto(p.v)]), `Gasto com ${escolhida}`);
   };
@@ -184,6 +189,7 @@ export function poderes(d) {
     $('#o-titulo').textContent = escolhido;
     $('#o-sub').textContent = `Valor pago por ano, em reais de ${dataLonga(d.mes_ipca)}.${parcial(anos.at(-1)) ? ' Tracejado: ano ainda em curso.' : ''}`;
     linha($('#o-grafico'), pts, { formato: bi, rotulo: `Gasto por ano: ${escolhido}`, dica: (p) => [{ texto: `${reais(p.v)}, já com a inflação` }, { texto: `${reais(p.nominal)} na época` }] });
+    seloDoAno($('#o-grafico'), parcial(anos.at(-1)) ? `${anos.at(-1)} parcial, até ${diaMes(P.mes)}` : '');
     $('#o-tipos-titulo').textContent = `Em que foi gasto, em ${ano}${parcial(ano) ? ', até agora' : ''}`;
     barras($('#o-tipos'), Object.entries(t).filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, valor: `${curto(v)} · ${pct(v / tot * 100, 0)}`, cheia: v })));
     tabela($('#o-tabela'), ['Ano', 'Na época', 'Com inflação'], pts.map((p) => [p.ano, curto(p.nominal), curto(p.v)]), `Gasto por ano: ${escolhido}`);

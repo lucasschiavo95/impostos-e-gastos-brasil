@@ -122,6 +122,14 @@ const servidor = http.createServer((q, r) => {
     }
     assert.match(await p.textContent('#v-governos-tabela'), /Dilma Rousseff/);
     assert.equal(await p.locator('footer a[href="#quem-faz"]').count(), 1);
+    assert.match(await p.textContent('#i-revisao'), /inteligência artificial.*(nenhuma revisada|de \d+ revisadas) por alguém de fora/);
+    // O selo de ano parcial aparece uma vez em cada gráfico que termina num ano aberto, e em nenhum outro
+    const selos = await p.evaluate(async () => {
+      const d = await (await fetch('dados/contas.json')).json(), aberto = (mes) => !mes.endsWith('-12');
+      const deveria = { 'r-grafico': aberto(d.ultima_receita), 'g-grafico': d.parcial, 'o-grafico': aberto(d.poderes.mes), 'v-divida': aberto(d.contas_publicas.mes), 'v-deficit': aberto(d.contas_publicas.mes), 't-emendas': d.parcial, 't-cartao': Object.values(d.cartao).at(-1)[2] < 12 };
+      return Object.entries(deveria).map(([id, sim]) => [id, sim ? 1 : 0, document.querySelectorAll(`#selo-${id}`).length]);
+    });
+    for (const [id, esperado, achado] of selos) assert.equal(achado, esperado, `selo de ano parcial em ${id}`);
     assert.match(await p.textContent('#quem-faz + p'), /projeto pessoal.*Não tem financiamento nem anúncios/);
     assert.match(await p.textContent('#v-governos-leitura'), /A média esconde a diferença entre os anos.*, em 20\d\d, a R\$ .*, em 20\d\d; no segundo/);
     assert.match(await p.textContent('#v-governos-tabela'), /sem dados nesta base/);
@@ -415,7 +423,7 @@ const servidor = http.createServer((q, r) => {
   assert.deepEqual(falhas, [], 'voltar à lista depois de trocar o ano'); assert.ok(await pequeno.evaluate(() => !!document.activeElement.closest('#gastos .barras')), 'voltar à lista: o foco chega à lista');
   // A imagem baixada se explica sozinha: título, o que mede, legenda, fonte e endereço do site
   await pequeno.evaluate(() => { window.escritos = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...r) { window.escritos.push(t); return f.call(this, t, ...r); }; });
-  for (const [g, partes] of [['#t-emendas', ['Emendas parlamentares', 'bilhões de reais', 'De relator', 'Portal da Transparência']], ['#v-divida', ['Tamanho da dívida', 'porcentagem do PIB', 'Banco Central']], ['#o-grafico', ['Congresso', 'Tesouro Nacional']]]) {
+  for (const [g, partes] of [['#t-emendas', [...(await pequeno.locator('#selo-t-emendas').allTextContents()), 'Emendas parlamentares', 'bilhões de reais', 'De relator', 'Portal da Transparência']], ['#v-divida', ['Tamanho da dívida', 'porcentagem do PIB', 'Banco Central']], ['#o-grafico', ['Congresso', 'Tesouro Nacional']]]) {
     await pequeno.evaluate(() => { window.escritos.length = 0; });
     const [arquivo] = await Promise.all([pequeno.waitForEvent('download'), pequeno.locator(`${g} ~ button[data-imagem]`).first().click()]);
     assert.match(arquivo.suggestedFilename(), /\.png$/);

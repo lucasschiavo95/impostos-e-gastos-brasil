@@ -99,6 +99,7 @@ export function impostos(m) {
     return el('li', {}, selo(k, v), ` ${n} ${n === 1 ? 'mudança' : 'mudanças'}: ${v[1]}.`);
   }));
   const revistas = m.mudancas.filter(revisada).length;
+  $('#i-revisao a').textContent = revistas ? `${revistas} de ${m.mudancas.length} revisadas por alguém de fora` : 'nenhuma revisada por alguém de fora ainda';
   $('#m-revisao').textContent = `${revistas ? `${revistas} das ${m.mudancas.length} mudanças de impostos já foram conferidas` : `Nenhuma das ${m.mudancas.length} mudanças de impostos foi conferida ainda`} por alguém de fora do projeto. A leitura das normas foi do próprio projeto, com ajuda de inteligência artificial. Antes de decidir algo com base num número, abra a fonte dele.`;
   $('#conferido').textContent = `Normas conferidas em ${dataLonga(m.conferido_em)}.${velha ? ' Já faz mais de dois meses: confirme na fonte antes de usar.' : ''}`;
   $('#i-aviso').replaceChildren(el('h3', { text: m.aviso.titulo }), el('p', { text: m.aviso.texto }),
