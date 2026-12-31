@@ -1,6 +1,6 @@
 # Revisão independente
 
-O site mostra 56 mudanças de impostos. **Conferidas por alguém de fora do projeto: 0.** Até agora a leitura das normas foi do próprio projeto, com ajuda de inteligência artificial, e isso não substitui outra pessoa.
+O site mostra 57 mudanças de impostos. **Conferidas por alguém de fora do projeto: 0.** Até agora a leitura das normas foi do próprio projeto, com ajuda de inteligência artificial, e isso não substitui outra pessoa.
 
 ## Como ajudar
 
@@ -532,6 +532,16 @@ Trabalha com folha de pagamento? Compare os simuladores com o seu sistema. Com a
 - **Grau de certeza:** Definido
 - **Fonte:** [Lei 15.588/2026](<https://www2.camara.leg.br/legin/fed/lei/2026/lei-15588-15-dezembro-2026-800522-publicacaooriginal-182546-pl.html>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs>)
 - **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29&mudanca=CIDE-Digital%2C%20sobre%20as%20big%20techs%20%282027%29)
+
+### Contribuição dos serviços de streaming (Condecine) (2027)
+
+- **O site diz:** até 3% da receita no Brasil
+- **Explicação:** Quem paga é a empresa, não o assinante; a lei não diz se o custo pode ir para a mensalidade. Vale para vídeo sob demanda e TV pela internet, com até 3%, e para plataformas de compartilhamento de vídeo, com até 0,8%. Quem fatura menos de R$ 4,8 milhões por ano não paga. Streaming e TV pela internet podem abater até 60% do valor se contratarem obras brasileiras independentes. O pagamento vence em 31 de março do ano seguinte ao da receita. Como a lei só começa a valer no fim de 2027, nada é cobrado antes de 2028. Ficam de fora, entre outros, jornalismo, jogos eletrônicos e aulas em vídeo.
+- **Quando:** Fim de dezembro de 2027; nenhum pagamento antes de 2028
+- **Situação:** Já é lei
+- **Grau de certeza:** Definido
+- **Fonte:** [Lei 15.616/2026, arts. 12 e 18](<https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15616.htm>); [notícia da Agência Brasil](<https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/sancionada-lei-que-cria-cota-nacional-nos-streamings>)
+- **Revisão:** falta. [Mandar o resultado](https://github.com/lucasschiavo95/impostos-e-gastos-brasil/issues/new?template=revisao-tributaria.yml&title=Revis%C3%A3o%3A%20Contribui%C3%A7%C3%A3o%20dos%20servi%C3%A7os%20de%20streaming%20%28Condecine%29%20%282027%29&mudanca=Contribui%C3%A7%C3%A3o%20dos%20servi%C3%A7os%20de%20streaming%20%28Condecine%29%20%282027%29)
 
 ### Corte nos benefícios fiscais (2027)
 

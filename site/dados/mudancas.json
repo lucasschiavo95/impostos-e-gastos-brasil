@@ -1,5 +1,5 @@
 {
- "conferido_em": "2026-12-29",
+ "conferido_em": "2026-12-30",
  "abertura": "Em março de 2027 o PIS e a Cofins acabam e a CBS começa, com alíquota de 10,4%. Seria em janeiro, mas um acordo no STF adiou; falta o plenário julgar.",
  "mudancas": [
   {
@@ -814,6 +814,27 @@
      "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/publicada-lei-que-institui-imposto-para-big-techs"
     ]
    ]
+  },
+  {
+   "ano": 2027,
+   "sentido": "novo",
+   "quem": [
+    "empresas"
+   ],
+   "titulo": "Contribuição dos serviços de streaming (Condecine)",
+   "depois": "até 3% da receita no Brasil",
+   "texto": "Quem paga é a empresa, não o assinante; a lei não diz se o custo pode ir para a mensalidade. Vale para vídeo sob demanda e TV pela internet, com até 3%, e para plataformas de compartilhamento de vídeo, com até 0,8%. Quem fatura menos de R$ 4,8 milhões por ano não paga. Streaming e TV pela internet podem abater até 60% do valor se contratarem obras brasileiras independentes.\nO pagamento vence em 31 de março do ano seguinte ao da receita. Como a lei só começa a valer no fim de 2027, nada é cobrado antes de 2028. Ficam de fora, entre outros, jornalismo, jogos eletrônicos e aulas em vídeo.",
+   "quando": "Fim de dezembro de 2027; nenhum pagamento antes de 2028",
+   "situacao": "Já é lei",
+   "norma": "Lei 15.616/2026, arts. 12 e 18",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15616.htm",
+   "mais": [
+    [
+     "notícia da Agência Brasil",
+     "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/sancionada-lei-que-cria-cota-nacional-nos-streamings"
+    ]
+   ],
+   "busca": "Netflix YouTube TikTok Prime Video Disney assinatura filme série"
   },
   {
    "ano": 2027,
@@ -1819,7 +1840,7 @@
   ],
   [
    "2028",
-   "O limite do MEI vai a R$ 140 mil por ano. O INSS da folha dos 17 setores volta aos 20%. Quem tem energia solar passa a pagar 90% do custo da rede. O IPVA de carro usado no Acre vai a 3%, se a governadora sancionar."
+   "O limite do MEI vai a R$ 140 mil por ano. O INSS da folha dos 17 setores volta aos 20%. Quem tem energia solar passa a pagar 90% do custo da rede. O IPVA de carro usado no Acre vai a 3%, se a governadora sancionar. Em 31 de março já pode vencer a nova Condecine das empresas de streaming."
   ],
   [
    "2029 a 2032",

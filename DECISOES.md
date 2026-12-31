@@ -44,6 +44,8 @@ A releitura foi feita pelo próprio projeto, com ajuda de inteligência artifici
 
 Em 30/12/2026 foi lida a Lei 15.621/2026, com os benefícios fiscais da Copa do Mundo Feminina de 2027. Ficou de fora por valer para a FIFA e quem trabalha no evento, não para o público em geral.
 
+Na mesma noite foram abertas as leis 15.606 a 15.621, a LC 242 e as medidas provisórias 1.406 a 1.409 no site do Planalto. Só a Lei 15.616/2026, dos serviços de streaming, cria cobrança nova para um setor inteiro, e entrou no site como 57ª mudança. As alíquotas vêm do Anexo I, a data vem do art. 18 (um ano depois da publicação, em 29/12/2026) e o vencimento vem do novo inciso VIII do art. 36 da MP 2.228-1/2001. O cartão não traz o dia exato do início. A MP 1.407/2026 muda a divisão do dinheiro das loterias, não um imposto, e ficou de fora.
+
 ## Mês faltando na fonte
 
 Em 30/12/2026 a CGU tinha publicado o cartão corporativo de outubro e de dezembro, mas não o de novembro (o endereço dá erro). O site soma só até o último mês sem buraco, então continua em outubro até novembro sair. `testar_dados.py` barra a publicação se faltar um mês no meio.
